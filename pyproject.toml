@@ -1,0 +1,19 @@
+[project]
+name = "ea-print"
+version = "0.1.0"
+description = "Re-reading of the Eidgenössische Abschiede (EA): OCR, TEI, record metadata vs. text, super-index"
+requires-python = ">=3.11"
+dependencies = ["pymupdf>=1.24", "httpx>=0.27", "lxml>=5", "rapidfuzz>=3", "mcp>=2.0", "pillow>=10"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.ruff]
+line-length = 120
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["ea_print"]

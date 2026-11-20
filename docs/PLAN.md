@@ -1,0 +1,177 @@
+# ea_print — Plan
+
+Neulesung der *Amtlichen Sammlung der ältern Eidgenössischen Abschiede* (EA, 1839/1856–1886) mit qwen3.8-27b
+auf GPUStack, TEI je Band, Trennung von **Stückbeschreibung/Metadaten** und **Text**, Super-Register über alle
+Bände, Verknüpfung mit SSRQ, HLS, Königsfelden und Wikidata. Parallelprojekt zu ssrq_print, Website unter
+https://thodel.github.io/ea_print_pages/.
+
+Stand 20.11.2026: Analyse, nichts gelaufen.
+
+---
+
+## 1. Material (`/Users/TH_1/Documents/EA`, 7,3 GB, 23 PDFs, 25 916 Seiten)
+
+Alle PDFs stammen aus der Visual Library der ULB Düsseldorf (2014), **durchgehend Fraktur**, ein Bild pro Seite
+mit **nur 1000 px Breite**. Ein Textlayer ist vorhanden (alte OCR), aber unbrauchbar (`deHein`, `iren kinde»`, Zeichensalat
+in den Gesandtenlisten) → Neulesung ist nötig.
+
+| ID (Vorschlag) | Band | Zeitraum | Seiten | Datei |
+|---|---|---|---:|---|
+| EA_1 | 1 (2. Aufl. 1874) | 1245–1420 | 564 | `…1245 bis 1420.pdf` |
+| EA_2 | 2 | 1421–1477 | 1 066 | `…1421 bis 1477.pdf` |
+| EA_3_1 | 3/1 | 1478–1499 | 820 | `…1478 bis 1499.pdf` |
+| EA_3_2 | 3/2 | 1500–1520 | 1 550 | `…1500 bis 1520.pdf` |
+| EA_4_1a | 4/1a | 1521–1528 | 1 718 | `…1521 bis 1528.pdf` |
+| EA_4_1b | 4/1b | 1529–1532 | 1 764 | `…1529 bis 1532.pdf` |
+| EA_4_1c | 4/1c | 1533–1540 | 1 457 | `…1533 bis 1540.pdf` |
+| EA_4_1d | 4/1d | 1541–1548 | 1 224 | `…1541 bis 1548.pdf` |
+| EA_4_1e | 4/1e | 1549–1555 | 1 571 | `…1549 bis 1555.pdf` |
+| EA_4_2_I | 4/2, Allg. Teil | 1556–1586 | 1 008 | `…1556 bis 1586.pdf` |
+| EA_4_2_II | 4/2, Herrschafts-/Schirmortsang. + Register | 1556–1586 | 738 | `…1556 bis 1586-1.pdf` |
+| EA_5_1_I | 5/1, Allg. Teil | 1587–1617 | 1 350 | `…1587 bis 1617.pdf` (**ohne Textlayer**) |
+| EA_5_1_II | 5/1, Herrschaftsang. + Register | 1587–1617 | 806 | `…1587 bis 1617-1.pdf` |
+| EA_5_2_I | 5/2, Allg. Teil (Nr. 1–1160) | 1618–1648 | 1 515 | `…1618 bis 1648.pdf` |
+| EA_6_1_I | 6/1, Allg. Teil | 1649–1680 | 1 163 | `…1649 bis 1680.pdf` |
+| EA_6_1_II | 6/1, Herrschaftsang. + Register | 1649–1680 | 814 | `…1649 bis 1680-1.pdf` |
+| EA_6_2_I | 6/2, Allg. Teil | 1681–1712 | 1 743 | `…1681 bis 1712.pdf` |
+| EA_6_2_II | 6/2, Herrschaftsang. + Register | 1681–1712 | 1 110 | `…1681 bis 1712-1.pdf` |
+| EA_7_1 | 7/1 | 1712–1743 | 1 496 | `…1712 bis 1743.pdf` |
+| EA_7_2 | 7/2 | 1744–1777 | 1 432 | `…1744 bis 1777.pdf` |
+| EA_8 | 8 | 1778–1798 | 785 | `…1778 bis 1798.pdf` |
+| EA_1_1839 | 1. Aufl. (Segesser 1839) | 1291–1420 | 195 | `[Abschiede (1291 - 1429)].pdf` |
+| EA_1_REG | Register zu Bd. 1 (Sonderdruck?) | – | 27 | `Register zu Band 1.pdf` |
+
+Nach Teilen (aus den Lesezeichen): Edition 21 690 · Beilagen/Anhang 2 452 · Register 1 261 · Titelei/Verzeichnisse 513.
+
+**Lücken:** Zu Bd. 5/2 fehlt der zweite Teil (Herrschafts- und Schirmortsangelegenheiten + Register). EA_1_1839 und
+EA_1_REG doppeln Bd. 1 weitgehend → niedrige Priorität, am Schluss.
+
+**Was es leichter macht als bei der SSRQ:**
+- Die **Lesezeichen** der PDFs enthalten Gliederung (Titelei / Abschiede / Beilagen / Anhang / Register / Berichtigungen),
+  Nummernblöcke (`1 - 99`, `100 - 199` …) und die **gedruckte Seitenzahl je PDF-Seite** (`Seite 179`). Das ersetzt die
+  Viewer-Daten (`data.js`) und die Seitenzuordnung über Kolumnentitel.
+- Ab Bd. 4/2 steht ein gedrucktes **„Verzeichnis der Tagsatzungen und Conferenzen“** in der Titelei: das
+  Stückverzeichnis jedes Bandes (Nr., Ort, Datum), Grundlage für die Stückanker.
+- **Gemeinfrei** (Druck 1839–1886): Texte, Daten und Seitenbilder dürfen ohne Einschränkung publiziert werden
+  (anders als bei der SSRQ). Vorschlag: Daten CC0, Code MIT.
+
+**Was es schwerer macht:**
+- **1000 px Fraktur**, Fussnoten in kleinem Grad. Die Telefonbuch-Läufe lesen deshalb mit `--upscale 2`. Zu prüfen:
+  bietet die ULB Düsseldorf (digital.ub.uni-duesseldorf.de, IIIF/Download) höhere Auflösung? Der SSRQ-Siglenkonkordanz
+  nennt bereits `…/ihd/content/structure/207967`.
+- **Keine gedruckten Zeilennummern.** Register verweisen auf Seite (+ teils Nr./Art./Buchstabe), nicht auf Seite^Zeile.
+  Der ganze `⟦n⟧`-Zeilenapparat von ssrq_print entfällt; die Verankerung geht über Seite + Stücknummer + Artikelbuchstaben.
+- **Der Haupttext ist weitgehend Bearbeiterreferat** (Segesser, Kaiser, Strickler … paraphrasieren die Abschiede in
+  Deutsch des 19. Jh.), dazwischen **Zitate im Wortlaut** („…“) und ganze Aktenstücke in den Beilagen. Die SSRQ-Regel
+  „modernes Deutsch ⇒ Kommentar“ trägt hier nicht.
+
+---
+
+## 2. Datenmodell: was ein „Stück“ ist und wie getrennt wird
+
+Analog zu ssrq_print (`edition` vs. `paratext`), aber mit EA-eigenen Feldern.
+
+**Stück = ein Abschied** (eine Tagsatzung/Konferenz), in den Herrschaftsbänden **ein Artikel** zu einer Herrschaft
+mit Rückverweis auf den Abschied.
+
+| Teil | Inhalt | Block-Label (OCR) | Ausgabe |
+|---|---|---|---|
+| **Titel/Kopf** | Nr., Art der Versammlung („Jahrrechnungs-Tagsatzung“), Ort, Datum | `HEADING`, `PLACEDATE` | Metadaten |
+| **Überlieferung** | Archive und Signaturen am Rand/Kopf (`Staatsarchiv Lucern: Absch. …`, `Kantonsarchiv Aargau: Gem. eidg. Absch. Bd. 13`) | `ARCHIVE` | Metadaten (`msIdentifier`) |
+| **Gesandte** | je Ort die Boten mit Amt („Hans Heinrich Holzhalb, Bürgermeister“) | `ENVOYS` | Metadaten + Personenliste (prosopographisch wertvoll) |
+| **Verhandlungen** | Traktanden a, b, c … bzw. Art. 1, 2 … (Bearbeiterreferat) | `ITEM` | Text, Typ *Referat* |
+| **Wortlaut** | Zitate und eingerückte Aktenstücke in Quellensprache | `QUOTE`, `SOURCE` | Text, Typ *Quelle* |
+| **Apparat** | Fussnoten, „Zudienliche Acten“, „Vergl. …“, Herausgeberbemerkungen | `NOTES`, `COMMENTARY` | Paratext |
+| **Kolumnentitel** | Monat/Jahr, Seitenzahl | `HEADER` | `<pb n>` |
+| **Register, Verzeichnisse** | | `INDEX`, `TOC` | Register-Pipeline |
+
+Die Trennung „Bearbeiterreferat vs. Quellenwortlaut“ ist **die eigentliche EA-Aufgabe** und wird als eigener
+Schritt gebaut (OCR-Label + Anführungszeichen + Sprachmerkmale frühneuhochdeutsch, Nachprüfung mit gpt-oss nur
+für unklare Blöcke, wie das `segment`-Repair bei der SSRQ).
+
+Ausgabe je Stück (`out/split/<vol>.jsonl`): `id` (`EA-4_1b-123`), `nr`, `type` (Tagsatzung, Conferenz,
+Jahrrechnung, Badener Tagsatzung …), `place`, `date_text`, `date_iso` (alter/neuer Stil vermerkt, nicht
+umrechnen), `archives[]`, `envoys[{ort, name, amt}]`, `items[{sig: "a", kind: referat|quelle, text}]`,
+`notes[]`, `page_from/to`, `pdf_pages`, `refs[]` (Verweise auf andere Abschiede/Bände).
+
+---
+
+## 3. Pipeline (Wiederverwendung ssrq_print)
+
+Neues privates Code-Repo **thodel/ea_print**, als Fork von ssrq_print (gleiche Module, gleiche Läufe auf tei).
+Das spätere Herauslösen eines gemeinsamen Kerns (ocr, tei, llm_slots, superindex, link, places, site) bleibt
+offen; erst einmal ist der Fork schneller.
+
+| # | Stufe | Modul (Herkunft) | Änderung für EA |
+|---|---|---|---|
+| 0 | Inventar | `inventory` | Band-IDs wie oben, Teile + Druckseiten **aus den Lesezeichen** |
+| 1 | Seiten-OCR | `ocr` | Prompt EA-v1: Fraktur, EA-Labels (§2), keine Zeilennummern, ſ-Regel (Entscheid offen), Hochskalierung |
+| 2 | TEI je Band | `tei` | `<pb n>` aus Lesezeichen statt Kolumnentitel |
+| 3 | Struktur/Stücke | `structure` | Anker: „Verzeichnis der Tagsatzungen“ + Nummernblöcke der Lesezeichen + nummerierte HEADINGs |
+| 4 | Trennung | `segment` | Metadaten-Extraktion (Kopf, Archive, Gesandte) + Referat/Wortlaut/Apparat; gpt-oss nur für unklare Blöcke |
+| 5 | Register | `indices`, `superindex` | EA-Register: Seite (+ Nr./Buchstabe) statt Seite^Zeile; Personen/Orte/Sachen gemischt → typisieren |
+| 6 | Verknüpfung | `link`, `places`, `persons` | SSRQ-, KF-, HLS-, HBLS-, wd-pre1500-MCP; Wikidata-Gazetteer von ssrq_print wiederverwenden |
+| 7 | Verweise | `refs` | intern („A. 123“, „Bd. IV 1b S. 224“); **SSRQ → EA**: `ref_konkordanz.tsv` kennt schon ~400 Zitate („Eidg. Absch. IV Abt. 1 c 224 Nr 116 t“, „EA I 153 Nr 341“) |
+| 8 | Site | `site` | ea_print_pages: Bände, Stückverzeichnis, Super-Register, Suche, Karte, **Gesandten-Ansicht** (wer sass wann für welchen Ort) |
+| 9 | MCP | `export_mcp` | Ausgabe für einen EA-MCP / den swiss-history-bot (später) |
+
+Neu gegenüber SSRQ, mit eigenem Mehrwert:
+- **Gesandtenregister:** ~25 000 Tagsatzungsbeteiligungen 1245–1798 mit Ort und Amt → Ämterlisten, Karrieren,
+  Verknüpfung mit HLS-Personen und SSRQ-Personen (`get_persons_by_year`).
+- **Rückverlinkung von der SSRQ-Seite:** jeder „EA …“-Verweis in ssrq_print_pages zeigt auf das Stück in ea_print_pages.
+
+---
+
+## 4. GPU-Teilung: SSRQ, Telefonbücher und Vernetzte Schweiz haben Vorrang
+
+Stand 20.11.2026 auf GPUStack (qwen3.8-27b): SSRQ-OCR ist fertig (81 839 Seiten ok, 0 pending), es läuft der
+Downstream (gpt-oss, über `llm_slots` begrenzt). Aktiv auf qwen3.8: Adressbuch Zürich (`run_qwen.py --workers 4`),
+`zh_weekly.py` stündlich, e-periodica-OCR (`supervise_ocr.sh` alle 20 min). GPUStack hat keine Prioritäten, also
+muss **der EA-Lauf selbst nachgeben**:
+
+- **Vorrang-Erkennung** vor jedem Seitenpaket: `pgrep` auf tei nach `ssrq_print.ocr run`, `run_qwen.py`,
+  `zh_weekly.py`, Telefonbuch-/`neulesung`-Läufen und ssrq_print-Downstream mit LLM (Liste in `config/priority.tsv`).
+- **Arbeiter-Zahl:** Vorrang aktiv → 1 Arbeiter; tags ohne Vorrang → 3; nachts 23–7 Uhr ohne Vorrang → 6.
+  Wird `N` beim Warten neu gelesen, wie in `llm_slots`.
+- **Latenz-Bremse:** steigt der eigene Median über 1,5× des gemessenen Basiswerts oder kommen 5xx, wird halbiert.
+- **gpt-oss-Schritte** (Trennung, Register) teilen sich die Slots mit ssrq_print (`data/llm_slots` gemeinsam
+  nutzen, nicht eine zweite Grenze daneben).
+
+Grobe Dauer (im Pilot messen): 25 900 Seiten × ~30–40 s (Fraktur, dichte Seiten, Hochskalierung) bei
+durchschnittlich 3–4 Arbeitern ≈ **60–90 h reine Laufzeit**, mit Nachgeben realistisch **5–8 Tage**.
+
+---
+
+## 5. Phasen
+
+| Phase | Was | Ergebnis / Abnahme |
+|---|---|---|
+| **P0** Einrichten | Repos `thodel/ea_print` (privat) und `thodel/ea_print_pages` (öffentlich, Pages, MIT + CC0) anlegen; PDFs nach `/mnt/wbkolleg_dh_1/tei/ea_print/pdfs` (3 TB frei); Inventar aus Lesezeichen; ULB-Hochauflösung prüfen | `config/volumes.tsv`, Platzhalterseite online |
+| **P1** Auflösungstest | 30 Seiten (Text, Fussnoten, Gesandtenliste, Register) in drei Varianten: 1000 px · ×2 hochskaliert · ULB-Original | Entscheid Bildquelle (Unterschiede mit `compare_readings` aus dem ATR-MCP, Endabschnitte lesen) |
+| **P2** Pilot | ~300 Seiten aus 6 Bänden (EA_1, EA_2, EA_4_1b, EA_5_2_I, EA_6_2_II, EA_8), Prompt EA-v1 | Labels, ſ/f, Umlaute über Fraktur-e, Truncation; Prompt v2 |
+| **P3** Vollauf | alle Seiten nach §4, Priorität: zuerst Bände, die von SSRQ am häufigsten zitiert werden (IV 1a–1e, I, II, III) | `pages.db`, `ocr status` |
+| **P4** Struktur + Trennung | Stückanker, Metadaten, Referat/Wortlaut | Stichprobe 50 Stücke von Hand: Nr./Datum/Ort/Gesandte richtig |
+| **P5** Register + Super-Register | 1 261 Registerseiten → Einträge → Cluster | Auflösung der Seitenverweise auf Stücke ≥ 95 % |
+| **P6** Verknüpfung | SSRQ/HLS/KF/HBLS/Wikidata, Gesandte → Personen | Präzision in Stichprobe |
+| **P7** Site + Querverweise | ea_print_pages; SSRQ→EA-Links in ssrq_print_pages | öffentlich |
+| **P8** (später) | EA_1_1839, Register Bd. 1, fehlender Teil von Bd. 5/2 beschaffen; MCP | |
+
+P0 und P1 sind in einem Tag machbar und blockieren nichts bei SSRQ/Telefonbüchern.
+
+---
+
+## 6. Offene Entscheide (für Tobias)
+
+1. **ſ in Fraktur:** Die EA setzen ſ rein typographisch (Fraktursatz, keine diplomatische Absicht). Vorschlag:
+   als `s` normalisieren, rund-s/lang-s nicht unterscheiden. Bei der SSRQ war es umgekehrt (ſ nur, wo die Edition es setzt).
+2. **Code-Repo:** Fork `thodel/ea_print` (privat) neben `ea_print_pages` (öffentlich) wie bei der SSRQ — oder alles in einem öffentlichen Repo, da gemeinfrei?
+3. **Bildquelle:** ULB-Hochauflösung nachladen (falls verfügbar) oder mit ×2 auf den vorhandenen PDFs arbeiten (Entscheid nach P1).
+4. **Bd. 5/2, zweiter Teil:** fehlt; nachbeschaffen (ULB Düsseldorf / e-rara / Google Books)?
+5. **Daten (Liste) nach P4:** EA-Daten nach altem Stil belassen (Vorschlag, wie zentraleserien) und nur kennzeichnen.
+
+## 7. Risiken
+
+- **Gesandtenlisten** sind eng gesetzt (Ort, Name, Amt im Fliesssatz); die alte OCR zerfällt dort völlig. Eigene Stichprobe in P2.
+- **Seiten, die fertig aussehen, aber abbrechen:** `finish_reason=length`, Wiederholungsschleifen → `truncated`, Retry; Enden lesen.
+- **Herrschaftsbände** verweisen in Kurzform auf Abschiede („A. 345, Art. 12“) — der Rückverweis muss auf den Allgemeinen Teil desselben Bandes auflösen, sonst fehlen die Hälfte der Stück-Links.
+- **tei-Ressourcen:** 1 CPU, 3,9 GB RAM, `/` bei 82 %. Alles Grosse auf den Share, `pages.db` lokal (SQLite über SMB unzuverlässig).

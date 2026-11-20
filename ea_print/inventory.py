@@ -1,0 +1,119 @@
+"""Stage 0 — inventory from the PDF bookmarks.
+
+The ULB Düsseldorf PDFs carry a full bookmark tree: level-2 parts (Titel, Vorwort, Abschiede, Beilagen, Anhang,
+Register, Berichtigungen, Herrschaftsangelegenheiten …), deeper sections (number blocks "100 - 199", Herrschaften
+such as "Landgrafschaft Thurgau.") and one bookmark per page with the printed page number ("Seite 179") or
+"[Seite]" for unnumbered pages. This replaces the running-head page mapping that ssrq_print needed.
+
+Writes config/volumes.tsv and config/structure/<vol>.json:
+  {"volume", "pages", "parts": [{title, kind, first, last}], "page_map": [{pdf, printed, kind, section}]}
+pdf = 0-based page index; kind = front | edition | beilagen | anhang | register | corrigenda | cover.
+
+  python -m ea_print.inventory --src ~/Documents/EA
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import re
+from pathlib import Path
+
+import pymupdf
+
+from . import config
+
+PAGE_RE = re.compile(r"^(?:Seite\s+(\S+)|\[Seite\])$")
+RANGE_RE = re.compile(r"^\d+\s*-\s*\d+$")
+KINDS = [
+    (re.compile(r"^(Vorderdeckel|Rückdeckel)"), "cover"),
+    (re.compile(r"^(Titel|Vorwort|Verzeichni|Uebersicht|Inhalt)"), "front"),
+    (re.compile(r"^Beilagen"), "beilagen"),
+    (re.compile(r"^(Erster |Zweiter )?Anhang"), "anhang"),
+    (re.compile(r"^Register"), "register"),
+    (re.compile(r"^(Berichtig|Druckfehler|Corrigenda)"), "corrigenda"),
+]
+
+
+def kind_of(title: str) -> str:
+    for rx, k in KINDS:
+        if rx.match(title.strip()):
+            return k
+    return "edition"   # Abschiede, Abschnitt, Allgemeiner Theil, Herrschafts-/Schirmortsangelegenheiten, Stände …
+
+
+def sources(path: Path = config.SOURCES_TSV) -> list[dict]:
+    with path.open() as fh:
+        return list(csv.DictReader(fh, delimiter="\t"))
+
+
+def structure(doc: pymupdf.Document, volume: str) -> dict:
+    toc = doc.get_toc()
+    n = doc.page_count
+    # level-2 parts; split PDFs with two "Teile" (T.1 / T.2) repeat the level-1 head, which we ignore
+    parts = []
+    for i, (lvl, title, page) in enumerate(toc):
+        if lvl != 2 or PAGE_RE.match(title):
+            continue
+        parts.append({"title": title.strip(), "kind": kind_of(title), "first": page - 1})
+    for a, b in zip(parts, parts[1:] + [None]):
+        a["last"] = (b["first"] - 1) if b else n - 1
+    page_map = [{"pdf": p, "printed": None, "kind": None, "section": None} for p in range(n)]
+    for part in parts:
+        for p in range(part["first"], part["last"] + 1):
+            page_map[p]["kind"] = part["kind"]
+            page_map[p]["section"] = part["title"]
+    # deeper sections (not page bookmarks, not number blocks) refine `section` from their page on
+    secs = sorted(((page - 1, title.strip()) for lvl, title, page in toc
+                   if lvl >= 3 and not PAGE_RE.match(title) and not RANGE_RE.match(title)), key=lambda x: x[0])
+    for p, title in secs:
+        for q in range(p, n):
+            if q > p and any(s[0] == q for s in secs):
+                break
+            if page_map[q]["kind"] != page_map[p]["kind"]:
+                break
+            page_map[q]["section"] = title
+    for lvl, title, page in toc:
+        m = PAGE_RE.match(title)
+        if m and 0 < page <= n and m.group(1):
+            page_map[page - 1]["printed"] = m.group(1)
+    return {"volume": volume, "pages": n, "parts": parts, "page_map": page_map}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--src", type=Path, default=Path("~/Documents/EA").expanduser(),
+                    help="folder with the original ULB file names")
+    ap.add_argument("--link", type=Path, help="also hard-link the PDFs as <id>.pdf into this folder")
+    a = ap.parse_args()
+    config.STRUCTURE_DIR.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for s in sources():
+        f = a.src / s["file"]
+        doc = pymupdf.open(f)
+        st = structure(doc, s["volume"])
+        (config.STRUCTURE_DIR / f"{s['volume']}.json").write_text(json.dumps(st, ensure_ascii=False, indent=0))
+        img = doc[min(40, doc.page_count - 1)].get_images()
+        width = doc.extract_image(img[0][0])["width"] if img else 0
+        counts = {}
+        for pm in st["page_map"]:
+            counts[pm["kind"]] = counts.get(pm["kind"], 0) + 1
+        rows.append({"volume": s["volume"], "band": s["band"], "period": s["period"], "pages": doc.page_count,
+                     "edition": counts.get("edition", 0), "beilagen": counts.get("beilagen", 0) + counts.get("anhang", 0),
+                     "register": counts.get("register", 0),
+                     "printed_known": sum(1 for pm in st["page_map"] if pm["printed"]), "img_width": width,
+                     "has_text": int(any(doc[p].get_text().strip() for p in range(30, min(40, doc.page_count))))})
+        if a.link:
+            a.link.mkdir(parents=True, exist_ok=True)
+            dst = a.link / f"{s['volume']}.pdf"
+            if not dst.exists():
+                dst.hardlink_to(f)
+        print(*rows[-1].values(), sep="\t", flush=True)
+    with config.VOLUMES_TSV.open("w") as fh:
+        w = csv.DictWriter(fh, rows[0].keys(), delimiter="\t")
+        w.writeheader()
+        w.writerows(rows)
+
+
+if __name__ == "__main__":
+    main()

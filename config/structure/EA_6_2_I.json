@@ -1,0 +1,10502 @@
+{
+"volume": "EA_6_2_I",
+"pages": 1743,
+"parts": [
+{
+"title": "Vorderdeckel",
+"kind": "cover",
+"first": 0,
+"last": 3
+},
+{
+"title": "Titel",
+"kind": "front",
+"first": 4,
+"last": 7
+},
+{
+"title": "Vorwort.",
+"kind": "front",
+"first": 8,
+"last": 13
+},
+{
+"title": "Verzeichnis der Tagsatzungen und Conferenzen.",
+"kind": "front",
+"first": 14,
+"last": 29
+},
+{
+"title": "I. Allgemeiner Theil.",
+"kind": "edition",
+"first": 30,
+"last": 1740
+},
+{
+"title": "Rückdeckel",
+"kind": "cover",
+"first": 1741,
+"last": 1742
+}
+],
+"page_map": [
+{
+"pdf": 0,
+"printed": null,
+"kind": "cover",
+"section": "Vorderdeckel"
+},
+{
+"pdf": 1,
+"printed": null,
+"kind": "cover",
+"section": "Vorderdeckel"
+},
+{
+"pdf": 2,
+"printed": null,
+"kind": "cover",
+"section": "Vorderdeckel"
+},
+{
+"pdf": 3,
+"printed": null,
+"kind": "cover",
+"section": "Vorderdeckel"
+},
+{
+"pdf": 4,
+"printed": null,
+"kind": "front",
+"section": "Titel"
+},
+{
+"pdf": 5,
+"printed": null,
+"kind": "front",
+"section": "Titel"
+},
+{
+"pdf": 6,
+"printed": null,
+"kind": "front",
+"section": "Titel"
+},
+{
+"pdf": 7,
+"printed": null,
+"kind": "front",
+"section": "Titel"
+},
+{
+"pdf": 8,
+"printed": null,
+"kind": "front",
+"section": "Vorwort."
+},
+{
+"pdf": 9,
+"printed": "VI",
+"kind": "front",
+"section": "Vorwort."
+},
+{
+"pdf": 10,
+"printed": "VII",
+"kind": "front",
+"section": "Vorwort."
+},
+{
+"pdf": 11,
+"printed": "VIII",
+"kind": "front",
+"section": "Vorwort."
+},
+{
+"pdf": 12,
+"printed": "IX",
+"kind": "front",
+"section": "Vorwort."
+},
+{
+"pdf": 13,
+"printed": "X",
+"kind": "front",
+"section": "Vorwort."
+},
+{
+"pdf": 14,
+"printed": "XI",
+"kind": "front",
+"section": "Verzeichnis der Tagsatzungen und Conferenzen."
+},
+{
+"pdf": 15,
+"printed": "XII",
+"kind": "front",
+"section": "Verzeichnis der Tagsatzungen und Conferenzen."
+},
+{
+"pdf": 16,
+"printed": "XIII",
+"kind": "front",
+"section": "Verzeichnis der Tagsatzungen und Conferenzen."
+},
+{
+"pdf": 17,
+"printed": "XIV",
+"kind": "front",
+"section": "Verzeichnis der Tagsatzungen und Conferenzen."
+},
+{
+"pdf": 18,
+"printed": "XV",
+"kind": "front",
+"section": "Verzeichnis der Tagsatzungen und Conferenzen."
+},
+{
+"pdf": 19,
+"printed": "XVI",
+"kind": "front",
+"section": "Verzeichnis der Tagsatzungen und Conferenzen."
+},
+{
+"pdf": 20,
+"printed": "XVII",
+"kind": "front",
+"section": "Verzeichnis der Tagsatzungen und Conferenzen."
+},
+{
+"pdf": 21,
+"printed": "XVIII",
+"kind": "front",
+"section": "Verzeichnis der Tagsatzungen und Conferenzen."
+},
+{
+"pdf": 22,
+"printed": "XIX",
+"kind": "front",
+"section": "Verzeichnis der Tagsatzungen und Conferenzen."
+},
+{
+"pdf": 23,
+"printed": "XX",
+"kind": "front",
+"section": "Verzeichnis der Tagsatzungen und Conferenzen."
+},
+{
+"pdf": 24,
+"printed": "XXI",
+"kind": "front",
+"section": "Verzeichnis der Tagsatzungen und Conferenzen."
+},
+{
+"pdf": 25,
+"printed": "XXII",
+"kind": "front",
+"section": "Verzeichnis der Tagsatzungen und Conferenzen."
+},
+{
+"pdf": 26,
+"printed": "XXIII",
+"kind": "front",
+"section": "Verzeichnis der Tagsatzungen und Conferenzen."
+},
+{
+"pdf": 27,
+"printed": "XXIV",
+"kind": "front",
+"section": "Verzeichnis der Tagsatzungen und Conferenzen."
+},
+{
+"pdf": 28,
+"printed": "XXV",
+"kind": "front",
+"section": "Verzeichnis der Tagsatzungen und Conferenzen."
+},
+{
+"pdf": 29,
+"printed": "XXVI",
+"kind": "front",
+"section": "Verzeichnis der Tagsatzungen und Conferenzen."
+},
+{
+"pdf": 30,
+"printed": null,
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 31,
+"printed": null,
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 32,
+"printed": null,
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 33,
+"printed": "2",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 34,
+"printed": "3",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 35,
+"printed": "4",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 36,
+"printed": "5",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 37,
+"printed": "6",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 38,
+"printed": "7",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 39,
+"printed": "8",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 40,
+"printed": "9",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 41,
+"printed": "10",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 42,
+"printed": "11",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 43,
+"printed": "12",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 44,
+"printed": "13",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 45,
+"printed": "14",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 46,
+"printed": "15",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 47,
+"printed": "16",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 48,
+"printed": "17",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 49,
+"printed": "18",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 50,
+"printed": "19",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 51,
+"printed": "20",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 52,
+"printed": "21",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 53,
+"printed": "22",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 54,
+"printed": "23",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 55,
+"printed": "24",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 56,
+"printed": "25",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 57,
+"printed": "26",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 58,
+"printed": "27",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 59,
+"printed": "28",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 60,
+"printed": "29",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 61,
+"printed": "30",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 62,
+"printed": "31",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 63,
+"printed": "32",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 64,
+"printed": "33",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 65,
+"printed": "34",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 66,
+"printed": "35",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 67,
+"printed": "36",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 68,
+"printed": "37",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 69,
+"printed": "38",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 70,
+"printed": "39",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 71,
+"printed": "40",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 72,
+"printed": "41",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 73,
+"printed": "42",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 74,
+"printed": "43",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 75,
+"printed": "44",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 76,
+"printed": "45",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 77,
+"printed": "46",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 78,
+"printed": "47",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 79,
+"printed": "48",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 80,
+"printed": "49",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 81,
+"printed": "50",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 82,
+"printed": "51",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 83,
+"printed": "52",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 84,
+"printed": "53",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 85,
+"printed": "54",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 86,
+"printed": "55",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 87,
+"printed": "56",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 88,
+"printed": "57",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 89,
+"printed": "58",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 90,
+"printed": "59",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 91,
+"printed": "60",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 92,
+"printed": "61",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 93,
+"printed": "62",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 94,
+"printed": "63",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 95,
+"printed": "64",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 96,
+"printed": "65",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 97,
+"printed": "66",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 98,
+"printed": "67",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 99,
+"printed": "68",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 100,
+"printed": "69",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 101,
+"printed": "70",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 102,
+"printed": "71",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 103,
+"printed": "72",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 104,
+"printed": "73",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 105,
+"printed": "74",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 106,
+"printed": "75",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 107,
+"printed": "76",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 108,
+"printed": "77",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 109,
+"printed": "78",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 110,
+"printed": "79",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 111,
+"printed": "80",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 112,
+"printed": "81",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 113,
+"printed": "82",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 114,
+"printed": "83",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 115,
+"printed": "84",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 116,
+"printed": "85",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 117,
+"printed": "86",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 118,
+"printed": "87",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 119,
+"printed": "88",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 120,
+"printed": "89",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 121,
+"printed": "90",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 122,
+"printed": "91",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 123,
+"printed": "92",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 124,
+"printed": "93",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 125,
+"printed": "94",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 126,
+"printed": "95",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 127,
+"printed": "96",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 128,
+"printed": "97",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 129,
+"printed": "98",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 130,
+"printed": "99",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 131,
+"printed": "100",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 132,
+"printed": "101",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 133,
+"printed": "102",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 134,
+"printed": "103",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 135,
+"printed": "104",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 136,
+"printed": "105",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 137,
+"printed": "106",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 138,
+"printed": "107",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 139,
+"printed": "108",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 140,
+"printed": "109",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 141,
+"printed": "110",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 142,
+"printed": "111",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 143,
+"printed": "112",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 144,
+"printed": "113",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 145,
+"printed": "114",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 146,
+"printed": "115",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 147,
+"printed": "116",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 148,
+"printed": "117",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 149,
+"printed": "118",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 150,
+"printed": "119",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 151,
+"printed": "120",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 152,
+"printed": "121",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 153,
+"printed": "122",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 154,
+"printed": "123",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 155,
+"printed": "124",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 156,
+"printed": "125",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 157,
+"printed": "126",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 158,
+"printed": "127",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 159,
+"printed": "128",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 160,
+"printed": "129",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 161,
+"printed": "130",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 162,
+"printed": "131",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 163,
+"printed": "132",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 164,
+"printed": "133",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 165,
+"printed": "134",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 166,
+"printed": "135",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 167,
+"printed": "136",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 168,
+"printed": "137",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 169,
+"printed": "138",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 170,
+"printed": "139",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 171,
+"printed": "140",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 172,
+"printed": "141",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 173,
+"printed": "142",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 174,
+"printed": "143",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 175,
+"printed": "144",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 176,
+"printed": "145",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 177,
+"printed": "146",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 178,
+"printed": "147",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 179,
+"printed": "148",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 180,
+"printed": "149",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 181,
+"printed": "150",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 182,
+"printed": "151",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 183,
+"printed": "152",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 184,
+"printed": "153",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 185,
+"printed": "154",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 186,
+"printed": "155",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 187,
+"printed": "156",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 188,
+"printed": "157",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 189,
+"printed": "158",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 190,
+"printed": "159",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 191,
+"printed": "160",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 192,
+"printed": "161",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 193,
+"printed": "162",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 194,
+"printed": "163",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 195,
+"printed": "164",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 196,
+"printed": "165",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 197,
+"printed": "166",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 198,
+"printed": "167",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 199,
+"printed": "168",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 200,
+"printed": "169",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 201,
+"printed": "170",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 202,
+"printed": "171",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 203,
+"printed": "172",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 204,
+"printed": "173",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 205,
+"printed": "174",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 206,
+"printed": "175",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 207,
+"printed": "176",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 208,
+"printed": "177",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 209,
+"printed": "178",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 210,
+"printed": "179",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 211,
+"printed": "180",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 212,
+"printed": "181",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 213,
+"printed": "182",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 214,
+"printed": "183",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 215,
+"printed": "184",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 216,
+"printed": "185",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 217,
+"printed": "186",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 218,
+"printed": "187",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 219,
+"printed": "188",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 220,
+"printed": "189",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 221,
+"printed": "190",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 222,
+"printed": "191",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 223,
+"printed": "192",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 224,
+"printed": "193",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 225,
+"printed": "194",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 226,
+"printed": "195",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 227,
+"printed": "196",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 228,
+"printed": "197",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 229,
+"printed": "198",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 230,
+"printed": "199",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 231,
+"printed": "200",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 232,
+"printed": "201",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 233,
+"printed": "202",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 234,
+"printed": "203",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 235,
+"printed": "204",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 236,
+"printed": "205",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 237,
+"printed": "206",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 238,
+"printed": "207",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 239,
+"printed": "208",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 240,
+"printed": "209",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 241,
+"printed": "210",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 242,
+"printed": "211",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 243,
+"printed": "212",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 244,
+"printed": "213",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 245,
+"printed": "214",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 246,
+"printed": "215",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 247,
+"printed": "216",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 248,
+"printed": "217",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 249,
+"printed": "218",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 250,
+"printed": "219",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 251,
+"printed": "220",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 252,
+"printed": "221",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 253,
+"printed": "222",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 254,
+"printed": "223",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 255,
+"printed": "224",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 256,
+"printed": "225",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 257,
+"printed": "226",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 258,
+"printed": "227",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 259,
+"printed": "228",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 260,
+"printed": "229",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 261,
+"printed": "230",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 262,
+"printed": "231",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 263,
+"printed": "232",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 264,
+"printed": "233",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 265,
+"printed": "234",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 266,
+"printed": "235",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 267,
+"printed": "236",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 268,
+"printed": "237",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 269,
+"printed": "238",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 270,
+"printed": "239",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 271,
+"printed": "240",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 272,
+"printed": "241",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 273,
+"printed": "242",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 274,
+"printed": "243",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 275,
+"printed": "244",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 276,
+"printed": "245",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 277,
+"printed": "246",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 278,
+"printed": "247",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 279,
+"printed": "248",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 280,
+"printed": "249",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 281,
+"printed": "250",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 282,
+"printed": "251",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 283,
+"printed": "252",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 284,
+"printed": "253",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 285,
+"printed": "254",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 286,
+"printed": "255",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 287,
+"printed": "256",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 288,
+"printed": "257",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 289,
+"printed": "258",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 290,
+"printed": "259",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 291,
+"printed": "260",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 292,
+"printed": "261",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 293,
+"printed": "262",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 294,
+"printed": "263",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 295,
+"printed": "264",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 296,
+"printed": "265",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 297,
+"printed": "266",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 298,
+"printed": "267",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 299,
+"printed": "268",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 300,
+"printed": "269",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 301,
+"printed": "270",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 302,
+"printed": "271",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 303,
+"printed": "272",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 304,
+"printed": "273",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 305,
+"printed": "274",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 306,
+"printed": "275",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 307,
+"printed": "276",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 308,
+"printed": "277",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 309,
+"printed": "278",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 310,
+"printed": "279",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 311,
+"printed": "280",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 312,
+"printed": "281",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 313,
+"printed": "282",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 314,
+"printed": "283",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 315,
+"printed": "284",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 316,
+"printed": "285",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 317,
+"printed": "286",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 318,
+"printed": "287",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 319,
+"printed": "288",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 320,
+"printed": "289",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 321,
+"printed": "290",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 322,
+"printed": "291",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 323,
+"printed": "292",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 324,
+"printed": "293",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 325,
+"printed": "294",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 326,
+"printed": "295",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 327,
+"printed": "296",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 328,
+"printed": "297",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 329,
+"printed": "298",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 330,
+"printed": "299",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 331,
+"printed": "300",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 332,
+"printed": "301",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 333,
+"printed": "302",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 334,
+"printed": "303",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 335,
+"printed": "304",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 336,
+"printed": "305",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 337,
+"printed": "306",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 338,
+"printed": "307",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 339,
+"printed": "308",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 340,
+"printed": "309",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 341,
+"printed": "310",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 342,
+"printed": "311",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 343,
+"printed": "312",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 344,
+"printed": "313",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 345,
+"printed": "314",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 346,
+"printed": "315",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 347,
+"printed": "316",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 348,
+"printed": "317",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 349,
+"printed": "318",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 350,
+"printed": "319",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 351,
+"printed": "320",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 352,
+"printed": "321",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 353,
+"printed": "322",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 354,
+"printed": "323",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 355,
+"printed": "324",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 356,
+"printed": "325",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 357,
+"printed": "326",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 358,
+"printed": "327",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 359,
+"printed": "328",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 360,
+"printed": "329",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 361,
+"printed": "330",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 362,
+"printed": "331",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 363,
+"printed": "332",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 364,
+"printed": "333",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 365,
+"printed": "334",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 366,
+"printed": "335",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 367,
+"printed": "336",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 368,
+"printed": "337",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 369,
+"printed": "338",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 370,
+"printed": "339",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 371,
+"printed": "340",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 372,
+"printed": "341",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 373,
+"printed": "342",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 374,
+"printed": "343",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 375,
+"printed": "344",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 376,
+"printed": "345",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 377,
+"printed": "346",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 378,
+"printed": "347",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 379,
+"printed": "348",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 380,
+"printed": "349",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 381,
+"printed": "350",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 382,
+"printed": "351",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 383,
+"printed": "352",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 384,
+"printed": "353",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 385,
+"printed": "354",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 386,
+"printed": "355",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 387,
+"printed": "356",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 388,
+"printed": "357",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 389,
+"printed": "358",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 390,
+"printed": "359",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 391,
+"printed": "360",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 392,
+"printed": "361",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 393,
+"printed": "362",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 394,
+"printed": "363",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 395,
+"printed": "364",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 396,
+"printed": "365",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 397,
+"printed": "366",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 398,
+"printed": "367",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 399,
+"printed": "368",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 400,
+"printed": "369",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 401,
+"printed": "370",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 402,
+"printed": "371",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 403,
+"printed": "372",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 404,
+"printed": "373",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 405,
+"printed": "374",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 406,
+"printed": "375",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 407,
+"printed": "376",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 408,
+"printed": "377",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 409,
+"printed": "378",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 410,
+"printed": "379",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 411,
+"printed": "380",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 412,
+"printed": "381",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 413,
+"printed": "382",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 414,
+"printed": "383",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 415,
+"printed": "384",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 416,
+"printed": "385",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 417,
+"printed": "386",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 418,
+"printed": "387",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 419,
+"printed": "388",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 420,
+"printed": "389",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 421,
+"printed": "390",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 422,
+"printed": "391",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 423,
+"printed": "392",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 424,
+"printed": "393",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 425,
+"printed": "394",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 426,
+"printed": "395",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 427,
+"printed": "396",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 428,
+"printed": "397",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 429,
+"printed": "398",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 430,
+"printed": "399",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 431,
+"printed": "400",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 432,
+"printed": "401",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 433,
+"printed": "402",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 434,
+"printed": "403",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 435,
+"printed": "404",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 436,
+"printed": "405",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 437,
+"printed": "406",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 438,
+"printed": "407",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 439,
+"printed": "408",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 440,
+"printed": "409",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 441,
+"printed": "410",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 442,
+"printed": "411",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 443,
+"printed": "412",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 444,
+"printed": "413",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 445,
+"printed": "414",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 446,
+"printed": "415",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 447,
+"printed": "416",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 448,
+"printed": "417",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 449,
+"printed": "418",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 450,
+"printed": "419",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 451,
+"printed": "420",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 452,
+"printed": "421",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 453,
+"printed": "422",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 454,
+"printed": "423",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 455,
+"printed": "424",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 456,
+"printed": "425",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 457,
+"printed": "426",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 458,
+"printed": "427",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 459,
+"printed": "428",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 460,
+"printed": "429",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 461,
+"printed": "430",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 462,
+"printed": "431",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 463,
+"printed": "432",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 464,
+"printed": "433",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 465,
+"printed": "434",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 466,
+"printed": "435",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 467,
+"printed": "436",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 468,
+"printed": "437",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 469,
+"printed": "438",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 470,
+"printed": "439",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 471,
+"printed": "440",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 472,
+"printed": "441",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 473,
+"printed": "442",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 474,
+"printed": "443",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 475,
+"printed": "444",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 476,
+"printed": "445",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 477,
+"printed": "446",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 478,
+"printed": "447",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 479,
+"printed": "448",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 480,
+"printed": "449",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 481,
+"printed": "450",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 482,
+"printed": "451",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 483,
+"printed": "452",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 484,
+"printed": "453",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 485,
+"printed": "454",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 486,
+"printed": "455",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 487,
+"printed": "456",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 488,
+"printed": "457",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 489,
+"printed": "458",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 490,
+"printed": "459",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 491,
+"printed": "460",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 492,
+"printed": "461",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 493,
+"printed": "462",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 494,
+"printed": "463",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 495,
+"printed": "464",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 496,
+"printed": "465",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 497,
+"printed": "466",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 498,
+"printed": "467",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 499,
+"printed": "468",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 500,
+"printed": "469",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 501,
+"printed": "470",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 502,
+"printed": "471",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 503,
+"printed": "472",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 504,
+"printed": "473",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 505,
+"printed": "474",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 506,
+"printed": "475",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 507,
+"printed": "476",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 508,
+"printed": "477",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 509,
+"printed": "478",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 510,
+"printed": "479",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 511,
+"printed": "480",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 512,
+"printed": "481",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 513,
+"printed": "482",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 514,
+"printed": "483",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 515,
+"printed": "484",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 516,
+"printed": "485",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 517,
+"printed": "486",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 518,
+"printed": "487",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 519,
+"printed": "488",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 520,
+"printed": "489",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 521,
+"printed": "490",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 522,
+"printed": "491",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 523,
+"printed": "492",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 524,
+"printed": "493",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 525,
+"printed": "494",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 526,
+"printed": "495",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 527,
+"printed": "496",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 528,
+"printed": "497",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 529,
+"printed": "498",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 530,
+"printed": "499",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 531,
+"printed": "500",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 532,
+"printed": "501",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 533,
+"printed": "502",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 534,
+"printed": "503",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 535,
+"printed": "504",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 536,
+"printed": "505",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 537,
+"printed": "506",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 538,
+"printed": "507",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 539,
+"printed": "508",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 540,
+"printed": "509",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 541,
+"printed": "510",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 542,
+"printed": "511",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 543,
+"printed": "512",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 544,
+"printed": "513",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 545,
+"printed": "514",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 546,
+"printed": "515",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 547,
+"printed": "516",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 548,
+"printed": "517",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 549,
+"printed": "518",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 550,
+"printed": "519",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 551,
+"printed": "520",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 552,
+"printed": "521",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 553,
+"printed": "522",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 554,
+"printed": "523",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 555,
+"printed": "524",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 556,
+"printed": "525",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 557,
+"printed": "526",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 558,
+"printed": "527",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 559,
+"printed": "528",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 560,
+"printed": "529",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 561,
+"printed": "530",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 562,
+"printed": "531",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 563,
+"printed": "532",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 564,
+"printed": "533",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 565,
+"printed": "534",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 566,
+"printed": "535",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 567,
+"printed": "536",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 568,
+"printed": "537",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 569,
+"printed": "538",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 570,
+"printed": "539",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 571,
+"printed": "540",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 572,
+"printed": "541",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 573,
+"printed": "542",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 574,
+"printed": "543",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 575,
+"printed": "544",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 576,
+"printed": "545",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 577,
+"printed": "546",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 578,
+"printed": "547",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 579,
+"printed": "548",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 580,
+"printed": "549",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 581,
+"printed": "550",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 582,
+"printed": "551",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 583,
+"printed": "552",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 584,
+"printed": "553",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 585,
+"printed": "554",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 586,
+"printed": "555",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 587,
+"printed": "556",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 588,
+"printed": "557",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 589,
+"printed": "558",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 590,
+"printed": "559",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 591,
+"printed": "560",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 592,
+"printed": "561",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 593,
+"printed": "562",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 594,
+"printed": "563",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 595,
+"printed": "564",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 596,
+"printed": "565",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 597,
+"printed": "566",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 598,
+"printed": "567",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 599,
+"printed": "568",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 600,
+"printed": "569",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 601,
+"printed": "570",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 602,
+"printed": "571",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 603,
+"printed": "572",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 604,
+"printed": "573",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 605,
+"printed": "574",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 606,
+"printed": "575",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 607,
+"printed": "576",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 608,
+"printed": "577",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 609,
+"printed": "578",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 610,
+"printed": "579",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 611,
+"printed": "580",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 612,
+"printed": "581",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 613,
+"printed": "582",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 614,
+"printed": "583",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 615,
+"printed": "584",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 616,
+"printed": "585",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 617,
+"printed": "586",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 618,
+"printed": "587",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 619,
+"printed": "588",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 620,
+"printed": "589",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 621,
+"printed": "590",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 622,
+"printed": "591",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 623,
+"printed": "592",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 624,
+"printed": "593",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 625,
+"printed": "594",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 626,
+"printed": "595",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 627,
+"printed": "596",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 628,
+"printed": "597",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 629,
+"printed": "598",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 630,
+"printed": "599",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 631,
+"printed": "600",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 632,
+"printed": "601",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 633,
+"printed": "602",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 634,
+"printed": "603",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 635,
+"printed": "604",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 636,
+"printed": "605",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 637,
+"printed": "606",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 638,
+"printed": "607",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 639,
+"printed": "608",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 640,
+"printed": "609",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 641,
+"printed": "610",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 642,
+"printed": "611",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 643,
+"printed": "612",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 644,
+"printed": "613",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 645,
+"printed": "614",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 646,
+"printed": "615",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 647,
+"printed": "616",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 648,
+"printed": "617",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 649,
+"printed": "618",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 650,
+"printed": "619",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 651,
+"printed": "620",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 652,
+"printed": "621",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 653,
+"printed": "622",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 654,
+"printed": "623",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 655,
+"printed": "624",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 656,
+"printed": "625",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 657,
+"printed": "626",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 658,
+"printed": "627",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 659,
+"printed": "628",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 660,
+"printed": "629",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 661,
+"printed": "630",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 662,
+"printed": "631",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 663,
+"printed": "632",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 664,
+"printed": "633",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 665,
+"printed": "634",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 666,
+"printed": "635",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 667,
+"printed": "636",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 668,
+"printed": "637",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 669,
+"printed": "638",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 670,
+"printed": "639",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 671,
+"printed": "640",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 672,
+"printed": "641",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 673,
+"printed": "642",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 674,
+"printed": "643",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 675,
+"printed": "644",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 676,
+"printed": "645",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 677,
+"printed": "646",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 678,
+"printed": "647",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 679,
+"printed": "648",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 680,
+"printed": "649",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 681,
+"printed": "650",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 682,
+"printed": "651",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 683,
+"printed": "652",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 684,
+"printed": "653",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 685,
+"printed": "654",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 686,
+"printed": "655",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 687,
+"printed": "656",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 688,
+"printed": "657",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 689,
+"printed": "658",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 690,
+"printed": "659",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 691,
+"printed": "660",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 692,
+"printed": "661",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 693,
+"printed": "662",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 694,
+"printed": "663",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 695,
+"printed": "664",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 696,
+"printed": "665",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 697,
+"printed": "666",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 698,
+"printed": "667",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 699,
+"printed": "668",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 700,
+"printed": "669",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 701,
+"printed": "670",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 702,
+"printed": "671",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 703,
+"printed": "672",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 704,
+"printed": "673",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 705,
+"printed": "674",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 706,
+"printed": "675",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 707,
+"printed": "676",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 708,
+"printed": "677",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 709,
+"printed": "678",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 710,
+"printed": "679",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 711,
+"printed": "680",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 712,
+"printed": "681",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 713,
+"printed": "682",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 714,
+"printed": "683",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 715,
+"printed": "684",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 716,
+"printed": "685",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 717,
+"printed": "686",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 718,
+"printed": "687",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 719,
+"printed": "688",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 720,
+"printed": "689",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 721,
+"printed": "690",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 722,
+"printed": "691",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 723,
+"printed": "692",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 724,
+"printed": "693",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 725,
+"printed": "694",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 726,
+"printed": "695",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 727,
+"printed": "696",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 728,
+"printed": "697",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 729,
+"printed": "698",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 730,
+"printed": "699",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 731,
+"printed": "700",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 732,
+"printed": "701",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 733,
+"printed": "702",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 734,
+"printed": "703",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 735,
+"printed": "704",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 736,
+"printed": "705",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 737,
+"printed": "706",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 738,
+"printed": "707",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 739,
+"printed": "708",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 740,
+"printed": "709",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 741,
+"printed": "710",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 742,
+"printed": "711",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 743,
+"printed": "712",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 744,
+"printed": "713",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 745,
+"printed": "714",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 746,
+"printed": "715",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 747,
+"printed": "716",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 748,
+"printed": "717",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 749,
+"printed": "718",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 750,
+"printed": "719",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 751,
+"printed": "720",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 752,
+"printed": "721",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 753,
+"printed": "722",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 754,
+"printed": "723",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 755,
+"printed": "724",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 756,
+"printed": "725",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 757,
+"printed": "726",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 758,
+"printed": "727",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 759,
+"printed": "728",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 760,
+"printed": "729",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 761,
+"printed": "730",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 762,
+"printed": "731",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 763,
+"printed": "732",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 764,
+"printed": "733",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 765,
+"printed": "734",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 766,
+"printed": "735",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 767,
+"printed": "736",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 768,
+"printed": "737",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 769,
+"printed": "738",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 770,
+"printed": "739",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 771,
+"printed": "740",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 772,
+"printed": "741",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 773,
+"printed": "742",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 774,
+"printed": "743",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 775,
+"printed": "744",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 776,
+"printed": "745",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 777,
+"printed": "746",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 778,
+"printed": "747",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 779,
+"printed": "748",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 780,
+"printed": "749",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 781,
+"printed": "750",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 782,
+"printed": "751",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 783,
+"printed": "752",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 784,
+"printed": "753",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 785,
+"printed": "754",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 786,
+"printed": "755",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 787,
+"printed": "756",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 788,
+"printed": "757",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 789,
+"printed": "758",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 790,
+"printed": "759",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 791,
+"printed": "760",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 792,
+"printed": "761",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 793,
+"printed": "762",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 794,
+"printed": "763",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 795,
+"printed": "764",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 796,
+"printed": "765",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 797,
+"printed": "766",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 798,
+"printed": "767",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 799,
+"printed": "768",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 800,
+"printed": "769",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 801,
+"printed": "770",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 802,
+"printed": "771",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 803,
+"printed": "772",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 804,
+"printed": "773",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 805,
+"printed": "774",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 806,
+"printed": "775",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 807,
+"printed": "776",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 808,
+"printed": "777",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 809,
+"printed": "778",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 810,
+"printed": "779",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 811,
+"printed": "780",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 812,
+"printed": "781",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 813,
+"printed": "782",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 814,
+"printed": "783",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 815,
+"printed": "784",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 816,
+"printed": "785",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 817,
+"printed": "786",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 818,
+"printed": "787",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 819,
+"printed": "788",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 820,
+"printed": "789",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 821,
+"printed": "790",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 822,
+"printed": "791",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 823,
+"printed": "792",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 824,
+"printed": "793",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 825,
+"printed": "794",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 826,
+"printed": "795",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 827,
+"printed": "796",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 828,
+"printed": "797",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 829,
+"printed": "798",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 830,
+"printed": "799",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 831,
+"printed": "800",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 832,
+"printed": "801",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 833,
+"printed": "802",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 834,
+"printed": "803",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 835,
+"printed": "804",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 836,
+"printed": "805",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 837,
+"printed": "806",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 838,
+"printed": "807",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 839,
+"printed": "808",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 840,
+"printed": "809",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 841,
+"printed": "810",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 842,
+"printed": "811",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 843,
+"printed": "812",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 844,
+"printed": "813",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 845,
+"printed": "814",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 846,
+"printed": "815",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 847,
+"printed": "816",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 848,
+"printed": "817",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 849,
+"printed": "818",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 850,
+"printed": "819",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 851,
+"printed": "820",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 852,
+"printed": "821",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 853,
+"printed": "822",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 854,
+"printed": "823",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 855,
+"printed": "824",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 856,
+"printed": "825",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 857,
+"printed": "826",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 858,
+"printed": "827",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 859,
+"printed": "828",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 860,
+"printed": "829",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 861,
+"printed": "830",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 862,
+"printed": "831",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 863,
+"printed": "832",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 864,
+"printed": "833",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 865,
+"printed": "834",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 866,
+"printed": "835",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 867,
+"printed": "836",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 868,
+"printed": "837",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 869,
+"printed": "838",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 870,
+"printed": "839",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 871,
+"printed": "840",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 872,
+"printed": "841",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 873,
+"printed": "842",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 874,
+"printed": "843",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 875,
+"printed": "844",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 876,
+"printed": "845",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 877,
+"printed": "846",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 878,
+"printed": "847",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 879,
+"printed": "848",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 880,
+"printed": "849",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 881,
+"printed": "850",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 882,
+"printed": "851",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 883,
+"printed": "852",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 884,
+"printed": "853",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 885,
+"printed": "854",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 886,
+"printed": "855",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 887,
+"printed": "856",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 888,
+"printed": "857",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 889,
+"printed": "858",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 890,
+"printed": "859",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 891,
+"printed": "860",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 892,
+"printed": "861",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 893,
+"printed": "862",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 894,
+"printed": "863",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 895,
+"printed": "864",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 896,
+"printed": "865",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 897,
+"printed": "866",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 898,
+"printed": "867",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 899,
+"printed": "868",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 900,
+"printed": "869",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 901,
+"printed": "870",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 902,
+"printed": "871",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 903,
+"printed": "872",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 904,
+"printed": "873",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 905,
+"printed": "874",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 906,
+"printed": "875",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 907,
+"printed": "876",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 908,
+"printed": "877",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 909,
+"printed": "878",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 910,
+"printed": "879",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 911,
+"printed": "880",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 912,
+"printed": "881",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 913,
+"printed": "882",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 914,
+"printed": "883",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 915,
+"printed": "884",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 916,
+"printed": "885",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 917,
+"printed": "886",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 918,
+"printed": "887",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 919,
+"printed": "888",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 920,
+"printed": "889",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 921,
+"printed": "890",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 922,
+"printed": "891",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 923,
+"printed": "892",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 924,
+"printed": "893",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 925,
+"printed": "894",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 926,
+"printed": "895",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 927,
+"printed": "896",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 928,
+"printed": "897",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 929,
+"printed": "898",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 930,
+"printed": "899",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 931,
+"printed": "900",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 932,
+"printed": "901",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 933,
+"printed": "902",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 934,
+"printed": "903",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 935,
+"printed": "904",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 936,
+"printed": "905",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 937,
+"printed": "906",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 938,
+"printed": "907",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 939,
+"printed": "908",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 940,
+"printed": "909",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 941,
+"printed": "910",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 942,
+"printed": "911",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 943,
+"printed": "912",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 944,
+"printed": "913",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 945,
+"printed": "914",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 946,
+"printed": "915",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 947,
+"printed": "916",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 948,
+"printed": "917",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 949,
+"printed": "918",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 950,
+"printed": "919",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 951,
+"printed": "920",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 952,
+"printed": "921",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 953,
+"printed": "922",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 954,
+"printed": "923",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 955,
+"printed": "924",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 956,
+"printed": "925",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 957,
+"printed": "926",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 958,
+"printed": "927",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 959,
+"printed": "928",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 960,
+"printed": "929",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 961,
+"printed": "930",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 962,
+"printed": "931",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 963,
+"printed": "932",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 964,
+"printed": "933",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 965,
+"printed": "934",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 966,
+"printed": "935",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 967,
+"printed": "936",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 968,
+"printed": "937",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 969,
+"printed": "938",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 970,
+"printed": "939",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 971,
+"printed": "940",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 972,
+"printed": "941",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 973,
+"printed": "942",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 974,
+"printed": "943",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 975,
+"printed": "944",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 976,
+"printed": "945",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 977,
+"printed": "946",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 978,
+"printed": "947",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 979,
+"printed": "948",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 980,
+"printed": "949",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 981,
+"printed": "950",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 982,
+"printed": "951",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 983,
+"printed": "952",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 984,
+"printed": "953",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 985,
+"printed": "954",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 986,
+"printed": "955",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 987,
+"printed": "956",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 988,
+"printed": "957",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 989,
+"printed": "958",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 990,
+"printed": "959",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 991,
+"printed": "960",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 992,
+"printed": "961",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 993,
+"printed": "962",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 994,
+"printed": "963",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 995,
+"printed": "964",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 996,
+"printed": "965",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 997,
+"printed": "966",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 998,
+"printed": "967",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 999,
+"printed": "968",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1000,
+"printed": "969",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1001,
+"printed": "970",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1002,
+"printed": "971",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1003,
+"printed": "972",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1004,
+"printed": "973",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1005,
+"printed": "974",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1006,
+"printed": "975",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1007,
+"printed": "976",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1008,
+"printed": "977",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1009,
+"printed": "978",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1010,
+"printed": "979",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1011,
+"printed": "980",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1012,
+"printed": "981",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1013,
+"printed": "982",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1014,
+"printed": "983",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1015,
+"printed": "984",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1016,
+"printed": "985",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1017,
+"printed": "986",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1018,
+"printed": "987",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1019,
+"printed": "988",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1020,
+"printed": "989",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1021,
+"printed": "990",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1022,
+"printed": "991",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1023,
+"printed": "992",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1024,
+"printed": "993",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1025,
+"printed": "994",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1026,
+"printed": "995",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1027,
+"printed": "996",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1028,
+"printed": "997",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1029,
+"printed": "998",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1030,
+"printed": "999",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1031,
+"printed": "1000",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1032,
+"printed": "1001",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1033,
+"printed": "1002",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1034,
+"printed": "1003",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1035,
+"printed": "1004",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1036,
+"printed": "1005",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1037,
+"printed": "1006",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1038,
+"printed": "1007",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1039,
+"printed": "1008",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1040,
+"printed": "1009",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1041,
+"printed": "1010",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1042,
+"printed": "1011",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1043,
+"printed": "1012",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1044,
+"printed": "1013",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1045,
+"printed": "1014",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1046,
+"printed": "1015",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1047,
+"printed": "1016",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1048,
+"printed": "1017",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1049,
+"printed": "1018",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1050,
+"printed": "1019",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1051,
+"printed": "1020",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1052,
+"printed": "1021",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1053,
+"printed": "1022",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1054,
+"printed": "1023",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1055,
+"printed": "1024",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1056,
+"printed": "1025",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1057,
+"printed": "1026",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1058,
+"printed": "1027",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1059,
+"printed": "1028",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1060,
+"printed": "1029",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1061,
+"printed": "1030",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1062,
+"printed": "1031",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1063,
+"printed": "1032",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1064,
+"printed": "1033",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1065,
+"printed": "1034",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1066,
+"printed": "1035",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1067,
+"printed": "1036",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1068,
+"printed": "1037",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1069,
+"printed": "1038",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1070,
+"printed": "1039",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1071,
+"printed": "1040",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1072,
+"printed": "1041",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1073,
+"printed": "1042",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1074,
+"printed": "1043",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1075,
+"printed": "1044",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1076,
+"printed": "1045",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1077,
+"printed": "1046",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1078,
+"printed": "1047",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1079,
+"printed": "1048",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1080,
+"printed": "1049",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1081,
+"printed": "1050",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1082,
+"printed": "1051",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1083,
+"printed": "1052",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1084,
+"printed": "1053",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1085,
+"printed": "1054",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1086,
+"printed": "1055",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1087,
+"printed": "1056",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1088,
+"printed": "1057",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1089,
+"printed": "1058",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1090,
+"printed": "1059",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1091,
+"printed": "1060",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1092,
+"printed": "1061",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1093,
+"printed": "1062",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1094,
+"printed": "1063",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1095,
+"printed": "1064",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1096,
+"printed": "1065",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1097,
+"printed": "1066",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1098,
+"printed": "1067",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1099,
+"printed": "1068",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1100,
+"printed": "1069",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1101,
+"printed": "1070",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1102,
+"printed": "1071",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1103,
+"printed": "1072",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1104,
+"printed": "1073",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1105,
+"printed": "1074",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1106,
+"printed": "1075",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1107,
+"printed": "1076",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1108,
+"printed": "1077",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1109,
+"printed": "1078",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1110,
+"printed": "1079",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1111,
+"printed": "1080",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1112,
+"printed": "1081",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1113,
+"printed": "1082",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1114,
+"printed": "1083",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1115,
+"printed": "1084",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1116,
+"printed": "1085",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1117,
+"printed": "1086",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1118,
+"printed": "1087",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1119,
+"printed": "1088",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1120,
+"printed": "1089",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1121,
+"printed": "1090",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1122,
+"printed": "1091",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1123,
+"printed": "1092",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1124,
+"printed": "1093",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1125,
+"printed": "1094",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1126,
+"printed": "1095",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1127,
+"printed": "1096",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1128,
+"printed": "1097",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1129,
+"printed": "1098",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1130,
+"printed": "1099",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1131,
+"printed": "1100",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1132,
+"printed": "1101",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1133,
+"printed": "1102",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1134,
+"printed": "1103",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1135,
+"printed": "1104",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1136,
+"printed": "1105",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1137,
+"printed": "1106",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1138,
+"printed": "1107",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1139,
+"printed": "1108",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1140,
+"printed": "1109",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1141,
+"printed": "1110",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1142,
+"printed": "1111",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1143,
+"printed": "1112",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1144,
+"printed": "1113",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1145,
+"printed": "1114",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1146,
+"printed": "1115",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1147,
+"printed": "1116",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1148,
+"printed": "1117",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1149,
+"printed": "1118",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1150,
+"printed": "1119",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1151,
+"printed": "1120",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1152,
+"printed": "1121",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1153,
+"printed": "1122",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1154,
+"printed": "1123",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1155,
+"printed": "1124",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1156,
+"printed": "1125",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1157,
+"printed": "1126",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1158,
+"printed": "1127",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1159,
+"printed": "1128",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1160,
+"printed": "1129",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1161,
+"printed": "1130",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1162,
+"printed": "1131",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1163,
+"printed": "1132",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1164,
+"printed": "1133",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1165,
+"printed": "1134",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1166,
+"printed": "1135",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1167,
+"printed": "1136",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1168,
+"printed": "1137",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1169,
+"printed": "1138",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1170,
+"printed": "1139",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1171,
+"printed": "1140",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1172,
+"printed": "1141",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1173,
+"printed": "1142",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1174,
+"printed": "1143",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1175,
+"printed": "1144",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1176,
+"printed": "1145",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1177,
+"printed": "1146",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1178,
+"printed": "1147",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1179,
+"printed": "1148",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1180,
+"printed": "1149",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1181,
+"printed": "1150",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1182,
+"printed": "1151",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1183,
+"printed": "1152",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1184,
+"printed": "1153",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1185,
+"printed": "1154",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1186,
+"printed": "1155",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1187,
+"printed": "1156",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1188,
+"printed": "1157",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1189,
+"printed": "1158",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1190,
+"printed": "1159",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1191,
+"printed": "1160",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1192,
+"printed": "1161",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1193,
+"printed": "1162",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1194,
+"printed": "1163",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1195,
+"printed": "1164",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1196,
+"printed": "1165",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1197,
+"printed": "1166",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1198,
+"printed": "1167",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1199,
+"printed": "1168",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1200,
+"printed": "1169",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1201,
+"printed": "1170",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1202,
+"printed": "1171",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1203,
+"printed": "1172",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1204,
+"printed": "1173",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1205,
+"printed": "1174",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1206,
+"printed": "1175",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1207,
+"printed": "1176",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1208,
+"printed": "1177",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1209,
+"printed": "1178",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1210,
+"printed": "1179",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1211,
+"printed": "1180",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1212,
+"printed": "1181",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1213,
+"printed": "1182",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1214,
+"printed": "1183",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1215,
+"printed": "1184",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1216,
+"printed": "1185",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1217,
+"printed": "1186",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1218,
+"printed": "1187",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1219,
+"printed": "1188",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1220,
+"printed": "1189",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1221,
+"printed": "1190",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1222,
+"printed": "1191",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1223,
+"printed": "1192",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1224,
+"printed": "1193",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1225,
+"printed": "1194",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1226,
+"printed": "1195",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1227,
+"printed": "1196",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1228,
+"printed": "1197",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1229,
+"printed": "1198",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1230,
+"printed": "1199",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1231,
+"printed": "1200",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1232,
+"printed": "1201",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1233,
+"printed": "1202",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1234,
+"printed": "1203",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1235,
+"printed": "1204",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1236,
+"printed": "1205",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1237,
+"printed": "1206",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1238,
+"printed": "1207",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1239,
+"printed": "1208",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1240,
+"printed": "1209",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1241,
+"printed": "1210",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1242,
+"printed": "1211",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1243,
+"printed": "1212",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1244,
+"printed": "1213",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1245,
+"printed": "1214",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1246,
+"printed": "1215",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1247,
+"printed": "1216",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1248,
+"printed": "1217",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1249,
+"printed": "1218",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1250,
+"printed": "1219",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1251,
+"printed": "1220",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1252,
+"printed": "1221",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1253,
+"printed": "1222",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1254,
+"printed": "1223",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1255,
+"printed": "1224",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1256,
+"printed": "1225",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1257,
+"printed": "1226",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1258,
+"printed": "1227",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1259,
+"printed": "1228",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1260,
+"printed": "1229",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1261,
+"printed": "1230",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1262,
+"printed": "1231",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1263,
+"printed": "1232",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1264,
+"printed": "1233",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1265,
+"printed": "1234",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1266,
+"printed": "1235",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1267,
+"printed": "1236",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1268,
+"printed": "1237",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1269,
+"printed": "1238",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1270,
+"printed": "1239",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1271,
+"printed": "1240",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1272,
+"printed": "1241",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1273,
+"printed": "1242",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1274,
+"printed": "1243",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1275,
+"printed": "1244",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1276,
+"printed": "1245",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1277,
+"printed": "1246",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1278,
+"printed": "1247",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1279,
+"printed": "1248",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1280,
+"printed": "1249",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1281,
+"printed": "1250",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1282,
+"printed": "1251",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1283,
+"printed": "1252",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1284,
+"printed": "1253",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1285,
+"printed": "1254",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1286,
+"printed": "1255",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1287,
+"printed": "1256",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1288,
+"printed": "1257",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1289,
+"printed": "1258",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1290,
+"printed": "1259",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1291,
+"printed": "1260",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1292,
+"printed": "1261",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1293,
+"printed": "1262",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1294,
+"printed": "1263",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1295,
+"printed": "1264",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1296,
+"printed": "1265",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1297,
+"printed": "1266",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1298,
+"printed": "1267",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1299,
+"printed": "1268",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1300,
+"printed": "1269",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1301,
+"printed": "1270",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1302,
+"printed": "1271",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1303,
+"printed": "1272",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1304,
+"printed": "1273",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1305,
+"printed": "1274",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1306,
+"printed": "1275",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1307,
+"printed": "1276",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1308,
+"printed": "1277",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1309,
+"printed": "1278",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1310,
+"printed": "1279",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1311,
+"printed": "1280",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1312,
+"printed": "1281",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1313,
+"printed": "1282",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1314,
+"printed": "1283",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1315,
+"printed": "1284",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1316,
+"printed": "1285",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1317,
+"printed": "1286",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1318,
+"printed": "1287",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1319,
+"printed": "1288",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1320,
+"printed": "1289",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1321,
+"printed": "1290",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1322,
+"printed": "1291",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1323,
+"printed": "1292",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1324,
+"printed": "1293",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1325,
+"printed": "1294",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1326,
+"printed": "1295",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1327,
+"printed": "1296",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1328,
+"printed": "1297",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1329,
+"printed": "1298",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1330,
+"printed": "1299",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1331,
+"printed": "1300",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1332,
+"printed": "1301",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1333,
+"printed": "1302",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1334,
+"printed": "1303",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1335,
+"printed": "1304",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1336,
+"printed": "1305",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1337,
+"printed": "1306",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1338,
+"printed": "1307",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1339,
+"printed": "1308",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1340,
+"printed": "1309",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1341,
+"printed": "1310",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1342,
+"printed": "1311",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1343,
+"printed": "1312",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1344,
+"printed": "1313",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1345,
+"printed": "1314",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1346,
+"printed": "1315",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1347,
+"printed": "1316",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1348,
+"printed": "1317",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1349,
+"printed": "1318",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1350,
+"printed": "1319",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1351,
+"printed": "1320",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1352,
+"printed": "1321",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1353,
+"printed": "1322",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1354,
+"printed": "1323",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1355,
+"printed": "1324",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1356,
+"printed": "1325",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1357,
+"printed": "1326",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1358,
+"printed": "1327",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1359,
+"printed": "1328",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1360,
+"printed": "1329",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1361,
+"printed": "1330",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1362,
+"printed": "1331",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1363,
+"printed": "1332",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1364,
+"printed": "1333",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1365,
+"printed": "1334",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1366,
+"printed": "1335",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1367,
+"printed": "1336",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1368,
+"printed": "1337",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1369,
+"printed": "1338",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1370,
+"printed": "1339",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1371,
+"printed": "1340",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1372,
+"printed": "1341",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1373,
+"printed": "1342",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1374,
+"printed": "1343",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1375,
+"printed": "1344",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1376,
+"printed": "1345",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1377,
+"printed": "1346",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1378,
+"printed": "1347",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1379,
+"printed": "1348",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1380,
+"printed": "1349",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1381,
+"printed": "1350",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1382,
+"printed": "1351",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1383,
+"printed": "1352",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1384,
+"printed": "1353",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1385,
+"printed": "1354",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1386,
+"printed": "1355",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1387,
+"printed": "1356",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1388,
+"printed": "1357",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1389,
+"printed": "1358",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1390,
+"printed": "1359",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1391,
+"printed": "1360",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1392,
+"printed": "1361",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1393,
+"printed": "1362",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1394,
+"printed": "1363",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1395,
+"printed": "1364",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1396,
+"printed": "1365",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1397,
+"printed": "1366",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1398,
+"printed": "1367",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1399,
+"printed": "1368",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1400,
+"printed": "1369",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1401,
+"printed": "1370",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1402,
+"printed": "1371",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1403,
+"printed": "1372",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1404,
+"printed": "1373",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1405,
+"printed": "1374",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1406,
+"printed": "1375",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1407,
+"printed": "1376",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1408,
+"printed": "1377",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1409,
+"printed": "1378",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1410,
+"printed": "1379",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1411,
+"printed": "1380",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1412,
+"printed": "1381",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1413,
+"printed": "1382",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1414,
+"printed": "1383",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1415,
+"printed": "1384",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1416,
+"printed": "1385",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1417,
+"printed": "1386",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1418,
+"printed": "1387",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1419,
+"printed": "1388",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1420,
+"printed": "1389",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1421,
+"printed": "1390",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1422,
+"printed": "1391",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1423,
+"printed": "1392",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1424,
+"printed": "1393",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1425,
+"printed": "1394",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1426,
+"printed": "1395",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1427,
+"printed": "1396",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1428,
+"printed": "1397",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1429,
+"printed": "1398",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1430,
+"printed": "1399",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1431,
+"printed": "1400",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1432,
+"printed": "1401",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1433,
+"printed": "1402",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1434,
+"printed": "1403",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1435,
+"printed": "1404",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1436,
+"printed": "1405",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1437,
+"printed": "1406",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1438,
+"printed": "1407",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1439,
+"printed": "1408",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1440,
+"printed": "1409",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1441,
+"printed": "1410",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1442,
+"printed": "1411",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1443,
+"printed": "1412",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1444,
+"printed": "1413",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1445,
+"printed": "1414",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1446,
+"printed": "1415",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1447,
+"printed": "1416",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1448,
+"printed": "1417",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1449,
+"printed": "1418",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1450,
+"printed": "1419",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1451,
+"printed": "1420",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1452,
+"printed": "1421",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1453,
+"printed": "1422",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1454,
+"printed": "1423",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1455,
+"printed": "1424",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1456,
+"printed": "1425",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1457,
+"printed": "1426",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1458,
+"printed": "1427",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1459,
+"printed": "1428",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1460,
+"printed": "1429",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1461,
+"printed": "1430",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1462,
+"printed": "1431",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1463,
+"printed": "1432",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1464,
+"printed": "1433",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1465,
+"printed": "1434",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1466,
+"printed": "1435",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1467,
+"printed": "1436",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1468,
+"printed": "1437",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1469,
+"printed": "1438",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1470,
+"printed": "1439",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1471,
+"printed": "1440",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1472,
+"printed": "1441",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1473,
+"printed": "1442",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1474,
+"printed": "1443",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1475,
+"printed": "1444",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1476,
+"printed": "1445",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1477,
+"printed": "1446",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1478,
+"printed": "1447",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1479,
+"printed": "1448",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1480,
+"printed": "1449",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1481,
+"printed": "1450",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1482,
+"printed": "1451",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1483,
+"printed": "1452",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1484,
+"printed": "1453",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1485,
+"printed": "1454",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1486,
+"printed": "1455",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1487,
+"printed": "1456",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1488,
+"printed": "1457",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1489,
+"printed": "1458",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1490,
+"printed": "1459",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1491,
+"printed": "1460",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1492,
+"printed": "1461",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1493,
+"printed": "1462",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1494,
+"printed": "1463",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1495,
+"printed": "1464",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1496,
+"printed": "1465",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1497,
+"printed": "1466",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1498,
+"printed": "1467",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1499,
+"printed": "1468",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1500,
+"printed": "1469",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1501,
+"printed": "1470",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1502,
+"printed": "1471",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1503,
+"printed": "1472",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1504,
+"printed": "1473",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1505,
+"printed": "1474",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1506,
+"printed": "1475",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1507,
+"printed": "1476",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1508,
+"printed": "1477",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1509,
+"printed": "1478",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1510,
+"printed": "1479",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1511,
+"printed": "1480",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1512,
+"printed": "1481",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1513,
+"printed": "1482",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1514,
+"printed": "1483",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1515,
+"printed": "1484",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1516,
+"printed": "1485",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1517,
+"printed": "1486",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1518,
+"printed": "1487",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1519,
+"printed": "1488",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1520,
+"printed": "1489",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1521,
+"printed": "1490",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1522,
+"printed": "1491",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1523,
+"printed": "1492",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1524,
+"printed": "1493",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1525,
+"printed": "1494",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1526,
+"printed": "1495",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1527,
+"printed": "1496",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1528,
+"printed": "1497",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1529,
+"printed": "1498",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1530,
+"printed": "1499",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1531,
+"printed": "1500",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1532,
+"printed": "1501",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1533,
+"printed": "1502",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1534,
+"printed": "1503",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1535,
+"printed": "1504",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1536,
+"printed": "1505",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1537,
+"printed": "1506",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1538,
+"printed": "1507",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1539,
+"printed": "1508",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1540,
+"printed": "1509",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1541,
+"printed": "1510",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1542,
+"printed": "1511",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1543,
+"printed": "1512",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1544,
+"printed": "1513",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1545,
+"printed": "1514",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1546,
+"printed": "1515",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1547,
+"printed": "1516",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1548,
+"printed": "1517",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1549,
+"printed": "1518",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1550,
+"printed": "1519",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1551,
+"printed": "1520",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1552,
+"printed": "1521",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1553,
+"printed": "1522",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1554,
+"printed": "1523",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1555,
+"printed": "1524",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1556,
+"printed": "1525",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1557,
+"printed": "1526",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1558,
+"printed": "1527",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1559,
+"printed": "1528",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1560,
+"printed": "1529",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1561,
+"printed": "1530",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1562,
+"printed": "1531",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1563,
+"printed": "1532",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1564,
+"printed": "1533",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1565,
+"printed": "1534",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1566,
+"printed": "1535",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1567,
+"printed": "1536",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1568,
+"printed": "1537",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1569,
+"printed": "1538",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1570,
+"printed": "1539",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1571,
+"printed": "1540",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1572,
+"printed": "1541",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1573,
+"printed": "1542",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1574,
+"printed": "1543",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1575,
+"printed": "1544",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1576,
+"printed": "1545",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1577,
+"printed": "1546",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1578,
+"printed": "1547",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1579,
+"printed": "1548",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1580,
+"printed": "1549",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1581,
+"printed": "1550",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1582,
+"printed": "1551",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1583,
+"printed": "1552",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1584,
+"printed": "1553",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1585,
+"printed": "1554",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1586,
+"printed": "1555",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1587,
+"printed": "1556",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1588,
+"printed": "1557",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1589,
+"printed": "1558",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1590,
+"printed": "1559",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1591,
+"printed": "1560",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1592,
+"printed": "1561",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1593,
+"printed": "1562",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1594,
+"printed": "1563",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1595,
+"printed": "1564",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1596,
+"printed": "1565",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1597,
+"printed": "1566",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1598,
+"printed": "1567",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1599,
+"printed": "1568",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1600,
+"printed": "1569",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1601,
+"printed": "1570",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1602,
+"printed": "1571",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1603,
+"printed": "1572",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1604,
+"printed": "1573",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1605,
+"printed": "1574",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1606,
+"printed": "1575",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1607,
+"printed": "1576",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1608,
+"printed": "1577",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1609,
+"printed": "1578",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1610,
+"printed": "1579",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1611,
+"printed": "1580",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1612,
+"printed": "1581",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1613,
+"printed": "1582",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1614,
+"printed": "1583",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1615,
+"printed": "1584",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1616,
+"printed": "1585",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1617,
+"printed": "1586",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1618,
+"printed": "1587",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1619,
+"printed": "1588",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1620,
+"printed": "1589",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1621,
+"printed": "1590",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1622,
+"printed": "1591",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1623,
+"printed": "1592",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1624,
+"printed": "1593",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1625,
+"printed": "1594",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1626,
+"printed": "1595",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1627,
+"printed": "1596",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1628,
+"printed": "1597",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1629,
+"printed": "1598",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1630,
+"printed": "1599",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1631,
+"printed": "1600",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1632,
+"printed": "1601",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1633,
+"printed": "1602",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1634,
+"printed": "1603",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1635,
+"printed": "1604",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1636,
+"printed": "1605",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1637,
+"printed": "1606",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1638,
+"printed": "1607",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1639,
+"printed": "1608",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1640,
+"printed": "1609",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1641,
+"printed": "1610",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1642,
+"printed": "1611",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1643,
+"printed": "1612",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1644,
+"printed": "1613",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1645,
+"printed": "1614",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1646,
+"printed": "1615",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1647,
+"printed": "1616",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1648,
+"printed": "1617",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1649,
+"printed": "1618",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1650,
+"printed": "1619",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1651,
+"printed": "1620",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1652,
+"printed": "1621",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1653,
+"printed": "1622",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1654,
+"printed": "1623",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1655,
+"printed": "1624",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1656,
+"printed": "1625",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1657,
+"printed": "1626",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1658,
+"printed": "1627",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1659,
+"printed": "1628",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1660,
+"printed": "1629",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1661,
+"printed": "1630",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1662,
+"printed": "1631",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1663,
+"printed": "1632",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1664,
+"printed": "1633",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1665,
+"printed": "1634",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1666,
+"printed": "1635",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1667,
+"printed": "1636",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1668,
+"printed": "1637",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1669,
+"printed": "1638",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1670,
+"printed": "1639",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1671,
+"printed": "1640",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1672,
+"printed": "1641",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1673,
+"printed": "1642",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1674,
+"printed": "1643",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1675,
+"printed": "1644",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1676,
+"printed": "1645",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1677,
+"printed": "1646",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1678,
+"printed": "1647",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1679,
+"printed": "1648",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1680,
+"printed": "1649",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1681,
+"printed": "1650",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1682,
+"printed": "1651",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1683,
+"printed": "1652",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1684,
+"printed": "1653",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1685,
+"printed": "1654",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1686,
+"printed": "1655",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1687,
+"printed": "1656",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1688,
+"printed": "1657",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1689,
+"printed": "1658",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1690,
+"printed": "1659",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1691,
+"printed": "1660",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1692,
+"printed": "1661",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1693,
+"printed": "1662",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1694,
+"printed": "1663",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1695,
+"printed": "1664",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1696,
+"printed": "1665",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1697,
+"printed": "1666",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1698,
+"printed": "1667",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1699,
+"printed": "1668",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1700,
+"printed": "1669",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1701,
+"printed": "1670",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1702,
+"printed": "1671",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1703,
+"printed": "1672",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1704,
+"printed": "1673",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1705,
+"printed": "1674",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1706,
+"printed": "1675",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1707,
+"printed": "1676",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1708,
+"printed": "1677",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1709,
+"printed": "1678",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1710,
+"printed": "1679",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1711,
+"printed": "1680",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1712,
+"printed": "1681",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1713,
+"printed": "1682",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1714,
+"printed": "1683",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1715,
+"printed": "1684",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1716,
+"printed": "1685",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1717,
+"printed": "1686",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1718,
+"printed": "1687",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1719,
+"printed": "1688",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1720,
+"printed": "1689",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1721,
+"printed": "1690",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1722,
+"printed": "1691",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1723,
+"printed": "1692",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1724,
+"printed": "1693",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1725,
+"printed": "1694",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1726,
+"printed": "1695",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1727,
+"printed": "1696",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1728,
+"printed": "1697",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1729,
+"printed": "1698",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1730,
+"printed": "1699",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1731,
+"printed": "1700",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1732,
+"printed": "1701",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1733,
+"printed": "1702",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1734,
+"printed": "1703",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1735,
+"printed": "1704",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1736,
+"printed": null,
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1737,
+"printed": null,
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1738,
+"printed": null,
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1739,
+"printed": null,
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1740,
+"printed": null,
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 1741,
+"printed": null,
+"kind": "cover",
+"section": "Rückdeckel"
+},
+{
+"pdf": 1742,
+"printed": null,
+"kind": "cover",
+"section": "Rückdeckel"
+}
+]
+}

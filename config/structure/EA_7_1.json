@@ -1,0 +1,9050 @@
+{
+"volume": "EA_7_1",
+"pages": 1496,
+"parts": [
+{
+"title": "Vorderdeckel",
+"kind": "cover",
+"first": 0,
+"last": 3
+},
+{
+"title": "Titel",
+"kind": "front",
+"first": 4,
+"last": 7
+},
+{
+"title": "Vorwort.",
+"kind": "front",
+"first": 8,
+"last": 11
+},
+{
+"title": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte.",
+"kind": "edition",
+"first": 12,
+"last": 701
+},
+{
+"title": "Herrschaftsangelegenheiten.",
+"kind": "edition",
+"first": 702,
+"last": 1307
+},
+{
+"title": "Schirmortsangelegenheiten.",
+"kind": "edition",
+"first": 1308,
+"last": 1337
+},
+{
+"title": "Anhang.",
+"kind": "anhang",
+"first": 1338,
+"last": 1355
+},
+{
+"title": "Beilagen.",
+"kind": "beilagen",
+"first": 1356,
+"last": 1423
+},
+{
+"title": "Register zu Band 7, Abtheilung I, der Abschiedesammlung.",
+"kind": "register",
+"first": 1424,
+"last": 1489
+},
+{
+"title": "Corrigenda.",
+"kind": "corrigenda",
+"first": 1490,
+"last": 1493
+},
+{
+"title": "Rückdeckel",
+"kind": "cover",
+"first": 1494,
+"last": 1495
+}
+],
+"page_map": [
+{
+"pdf": 0,
+"printed": null,
+"kind": "cover",
+"section": "Vorderdeckel"
+},
+{
+"pdf": 1,
+"printed": null,
+"kind": "cover",
+"section": "Vorderdeckel"
+},
+{
+"pdf": 2,
+"printed": null,
+"kind": "cover",
+"section": "Vorderdeckel"
+},
+{
+"pdf": 3,
+"printed": null,
+"kind": "cover",
+"section": "Vorderdeckel"
+},
+{
+"pdf": 4,
+"printed": null,
+"kind": "front",
+"section": "Titel"
+},
+{
+"pdf": 5,
+"printed": null,
+"kind": "front",
+"section": "Titel"
+},
+{
+"pdf": 6,
+"printed": null,
+"kind": "front",
+"section": "Titel"
+},
+{
+"pdf": 7,
+"printed": null,
+"kind": "front",
+"section": "Titel"
+},
+{
+"pdf": 8,
+"printed": null,
+"kind": "front",
+"section": "Vorwort."
+},
+{
+"pdf": 9,
+"printed": null,
+"kind": "front",
+"section": "Vorwort."
+},
+{
+"pdf": 10,
+"printed": null,
+"kind": "front",
+"section": "Vorwort."
+},
+{
+"pdf": 11,
+"printed": null,
+"kind": "front",
+"section": "Vorwort."
+},
+{
+"pdf": 12,
+"printed": null,
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 13,
+"printed": null,
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 14,
+"printed": null,
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 15,
+"printed": "2",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 16,
+"printed": "3",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 17,
+"printed": "4",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 18,
+"printed": "5",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 19,
+"printed": "6",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 20,
+"printed": "7",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 21,
+"printed": "8",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 22,
+"printed": "9",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 23,
+"printed": "10",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 24,
+"printed": "11",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 25,
+"printed": "12",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 26,
+"printed": "13",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 27,
+"printed": "14",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 28,
+"printed": "15",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 29,
+"printed": "16",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 30,
+"printed": "17",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 31,
+"printed": "18",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 32,
+"printed": "19",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 33,
+"printed": "20",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 34,
+"printed": "21",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 35,
+"printed": "22",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 36,
+"printed": "23",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 37,
+"printed": "24",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 38,
+"printed": "25",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 39,
+"printed": "26",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 40,
+"printed": "27",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 41,
+"printed": "28",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 42,
+"printed": "29",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 43,
+"printed": "30",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 44,
+"printed": "31",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 45,
+"printed": "32",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 46,
+"printed": "33",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 47,
+"printed": "34",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 48,
+"printed": "35",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 49,
+"printed": "36",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 50,
+"printed": "37",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 51,
+"printed": "38",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 52,
+"printed": "39",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 53,
+"printed": "40",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 54,
+"printed": "41",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 55,
+"printed": "42",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 56,
+"printed": "43",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 57,
+"printed": "44",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 58,
+"printed": "45",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 59,
+"printed": "46",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 60,
+"printed": "47",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 61,
+"printed": "48",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 62,
+"printed": "49",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 63,
+"printed": "50",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 64,
+"printed": "51",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 65,
+"printed": "52",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 66,
+"printed": "53",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 67,
+"printed": "54",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 68,
+"printed": "55",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 69,
+"printed": "56",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 70,
+"printed": "57",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 71,
+"printed": "58",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 72,
+"printed": "59",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 73,
+"printed": "60",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 74,
+"printed": "61",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 75,
+"printed": "62",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 76,
+"printed": "63",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 77,
+"printed": "64",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 78,
+"printed": "65",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 79,
+"printed": "66",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 80,
+"printed": "67",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 81,
+"printed": "68",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 82,
+"printed": "69",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 83,
+"printed": "70",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 84,
+"printed": "71",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 85,
+"printed": "72",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 86,
+"printed": "73",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 87,
+"printed": "74",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 88,
+"printed": "75",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 89,
+"printed": "76",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 90,
+"printed": "77",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 91,
+"printed": "78",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 92,
+"printed": "79",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 93,
+"printed": "80",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 94,
+"printed": "81",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 95,
+"printed": "82",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 96,
+"printed": "83",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 97,
+"printed": "84",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 98,
+"printed": "85",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 99,
+"printed": "86",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 100,
+"printed": "87",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 101,
+"printed": "88",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 102,
+"printed": "89",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 103,
+"printed": "90",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 104,
+"printed": "91",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 105,
+"printed": "92",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 106,
+"printed": "93",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 107,
+"printed": "94",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 108,
+"printed": "95",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 109,
+"printed": "96",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 110,
+"printed": "97",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 111,
+"printed": "98",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 112,
+"printed": "99",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 113,
+"printed": "100",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 114,
+"printed": "101",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 115,
+"printed": "102",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 116,
+"printed": "103",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 117,
+"printed": "104",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 118,
+"printed": "105",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 119,
+"printed": "106",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 120,
+"printed": "107",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 121,
+"printed": "108",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 122,
+"printed": "109",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 123,
+"printed": "110",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 124,
+"printed": "111",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 125,
+"printed": "112",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 126,
+"printed": "113",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 127,
+"printed": "114",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 128,
+"printed": "115",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 129,
+"printed": "116",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 130,
+"printed": "117",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 131,
+"printed": "118",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 132,
+"printed": "119",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 133,
+"printed": "120",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 134,
+"printed": "121",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 135,
+"printed": "122",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 136,
+"printed": "123",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 137,
+"printed": "124",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 138,
+"printed": "125",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 139,
+"printed": "126",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 140,
+"printed": "127",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 141,
+"printed": "128",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 142,
+"printed": "129",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 143,
+"printed": "130",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 144,
+"printed": "131",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 145,
+"printed": "132",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 146,
+"printed": "133",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 147,
+"printed": "134",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 148,
+"printed": "135",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 149,
+"printed": "136",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 150,
+"printed": "137",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 151,
+"printed": "138",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 152,
+"printed": "139",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 153,
+"printed": "140",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 154,
+"printed": "141",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 155,
+"printed": "142",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 156,
+"printed": "143",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 157,
+"printed": "144",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 158,
+"printed": "145",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 159,
+"printed": "146",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 160,
+"printed": "147",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 161,
+"printed": "148",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 162,
+"printed": "149",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 163,
+"printed": "150",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 164,
+"printed": "151",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 165,
+"printed": "152",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 166,
+"printed": "153",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 167,
+"printed": "154",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 168,
+"printed": "155",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 169,
+"printed": "156",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 170,
+"printed": "157",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 171,
+"printed": "158",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 172,
+"printed": "159",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 173,
+"printed": "160",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 174,
+"printed": "161",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 175,
+"printed": "162",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 176,
+"printed": "163",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 177,
+"printed": "164",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 178,
+"printed": "165",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 179,
+"printed": "166",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 180,
+"printed": "167",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 181,
+"printed": "168",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 182,
+"printed": "169",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 183,
+"printed": "170",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 184,
+"printed": "171",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 185,
+"printed": "172",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 186,
+"printed": "173",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 187,
+"printed": "174",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 188,
+"printed": "175",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 189,
+"printed": "176",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 190,
+"printed": "177",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 191,
+"printed": "178",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 192,
+"printed": "179",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 193,
+"printed": "180",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 194,
+"printed": "181",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 195,
+"printed": "182",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 196,
+"printed": "183",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 197,
+"printed": "184",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 198,
+"printed": "185",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 199,
+"printed": "186",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 200,
+"printed": "187",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 201,
+"printed": "188",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 202,
+"printed": "189",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 203,
+"printed": "190",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 204,
+"printed": "191",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 205,
+"printed": "192",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 206,
+"printed": "193",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 207,
+"printed": "194",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 208,
+"printed": "195",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 209,
+"printed": "196",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 210,
+"printed": "197",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 211,
+"printed": "198",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 212,
+"printed": "199",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 213,
+"printed": "200",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 214,
+"printed": "201",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 215,
+"printed": "202",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 216,
+"printed": "203",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 217,
+"printed": "204",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 218,
+"printed": "205",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 219,
+"printed": "206",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 220,
+"printed": "207",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 221,
+"printed": "208",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 222,
+"printed": "209",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 223,
+"printed": "210",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 224,
+"printed": "211",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 225,
+"printed": "212",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 226,
+"printed": "213",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 227,
+"printed": "214",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 228,
+"printed": "215",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 229,
+"printed": "216",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 230,
+"printed": "217",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 231,
+"printed": "218",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 232,
+"printed": "219",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 233,
+"printed": "220",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 234,
+"printed": "221",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 235,
+"printed": "222",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 236,
+"printed": "223",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 237,
+"printed": "224",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 238,
+"printed": "225",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 239,
+"printed": "226",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 240,
+"printed": "227",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 241,
+"printed": "228",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 242,
+"printed": "229",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 243,
+"printed": "230",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 244,
+"printed": "231",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 245,
+"printed": "232",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 246,
+"printed": "233",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 247,
+"printed": "234",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 248,
+"printed": "235",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 249,
+"printed": "236",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 250,
+"printed": "237",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 251,
+"printed": "238",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 252,
+"printed": "239",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 253,
+"printed": "240",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 254,
+"printed": "241",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 255,
+"printed": "242",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 256,
+"printed": "243",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 257,
+"printed": "244",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 258,
+"printed": "245",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 259,
+"printed": "246",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 260,
+"printed": "247",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 261,
+"printed": "248",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 262,
+"printed": "249",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 263,
+"printed": "250",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 264,
+"printed": "251",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 265,
+"printed": "252",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 266,
+"printed": "253",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 267,
+"printed": "254",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 268,
+"printed": "255",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 269,
+"printed": "256",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 270,
+"printed": "257",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 271,
+"printed": "258",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 272,
+"printed": "259",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 273,
+"printed": "260",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 274,
+"printed": "261",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 275,
+"printed": "262",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 276,
+"printed": "263",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 277,
+"printed": "264",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 278,
+"printed": "265",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 279,
+"printed": "266",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 280,
+"printed": "267",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 281,
+"printed": "268",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 282,
+"printed": "269",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 283,
+"printed": "270",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 284,
+"printed": "271",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 285,
+"printed": "272",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 286,
+"printed": "273",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 287,
+"printed": "274",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 288,
+"printed": "275",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 289,
+"printed": "276",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 290,
+"printed": "277",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 291,
+"printed": "278",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 292,
+"printed": "279",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 293,
+"printed": "280",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 294,
+"printed": "281",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 295,
+"printed": "282",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 296,
+"printed": "283",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 297,
+"printed": "284",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 298,
+"printed": "285",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 299,
+"printed": "286",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 300,
+"printed": "287",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 301,
+"printed": "288",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 302,
+"printed": "289",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 303,
+"printed": "290",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 304,
+"printed": "291",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 305,
+"printed": "292",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 306,
+"printed": "293",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 307,
+"printed": "294",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 308,
+"printed": "295",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 309,
+"printed": "296",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 310,
+"printed": "297",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 311,
+"printed": "298",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 312,
+"printed": "299",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 313,
+"printed": "300",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 314,
+"printed": "301",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 315,
+"printed": "302",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 316,
+"printed": "303",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 317,
+"printed": "304",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 318,
+"printed": "305",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 319,
+"printed": "306",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 320,
+"printed": "307",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 321,
+"printed": "308",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 322,
+"printed": "309",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 323,
+"printed": "310",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 324,
+"printed": "311",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 325,
+"printed": "312",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 326,
+"printed": "313",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 327,
+"printed": "314",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 328,
+"printed": "315",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 329,
+"printed": "316",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 330,
+"printed": "317",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 331,
+"printed": "318",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 332,
+"printed": "319",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 333,
+"printed": "320",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 334,
+"printed": "321",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 335,
+"printed": "322",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 336,
+"printed": "323",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 337,
+"printed": "324",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 338,
+"printed": "325",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 339,
+"printed": "326",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 340,
+"printed": "327",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 341,
+"printed": "328",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 342,
+"printed": "329",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 343,
+"printed": "330",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 344,
+"printed": "331",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 345,
+"printed": "332",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 346,
+"printed": "333",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 347,
+"printed": "334",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 348,
+"printed": "335",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 349,
+"printed": "336",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 350,
+"printed": "337",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 351,
+"printed": "338",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 352,
+"printed": "339",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 353,
+"printed": "340",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 354,
+"printed": "341",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 355,
+"printed": "342",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 356,
+"printed": "343",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 357,
+"printed": "344",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 358,
+"printed": "345",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 359,
+"printed": "346",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 360,
+"printed": "347",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 361,
+"printed": "348",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 362,
+"printed": "349",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 363,
+"printed": "350",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 364,
+"printed": "351",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 365,
+"printed": "352",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 366,
+"printed": "353",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 367,
+"printed": "354",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 368,
+"printed": "355",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 369,
+"printed": "356",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 370,
+"printed": "357",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 371,
+"printed": "358",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 372,
+"printed": "359",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 373,
+"printed": "360",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 374,
+"printed": "361",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 375,
+"printed": "362",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 376,
+"printed": "363",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 377,
+"printed": "364",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 378,
+"printed": "365",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 379,
+"printed": "366",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 380,
+"printed": "367",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 381,
+"printed": "368",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 382,
+"printed": "369",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 383,
+"printed": "370",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 384,
+"printed": "371",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 385,
+"printed": "372",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 386,
+"printed": "373",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 387,
+"printed": "374",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 388,
+"printed": "375",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 389,
+"printed": "376",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 390,
+"printed": "377",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 391,
+"printed": "378",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 392,
+"printed": "379",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 393,
+"printed": "380",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 394,
+"printed": "381",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 395,
+"printed": "382",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 396,
+"printed": "383",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 397,
+"printed": "384",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 398,
+"printed": "385",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 399,
+"printed": "386",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 400,
+"printed": "387",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 401,
+"printed": "388",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 402,
+"printed": "389",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 403,
+"printed": "390",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 404,
+"printed": "391",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 405,
+"printed": "392",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 406,
+"printed": "393",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 407,
+"printed": "394",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 408,
+"printed": "395",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 409,
+"printed": "396",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 410,
+"printed": "397",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 411,
+"printed": "398",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 412,
+"printed": "399",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 413,
+"printed": "400",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 414,
+"printed": "401",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 415,
+"printed": "402",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 416,
+"printed": "403",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 417,
+"printed": "404",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 418,
+"printed": "405",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 419,
+"printed": "406",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 420,
+"printed": "407",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 421,
+"printed": "408",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 422,
+"printed": "409",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 423,
+"printed": "410",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 424,
+"printed": "411",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 425,
+"printed": "412",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 426,
+"printed": "413",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 427,
+"printed": "414",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 428,
+"printed": "415",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 429,
+"printed": "416",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 430,
+"printed": "417",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 431,
+"printed": "418",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 432,
+"printed": "419",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 433,
+"printed": "420",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 434,
+"printed": "421",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 435,
+"printed": "422",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 436,
+"printed": "423",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 437,
+"printed": "424",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 438,
+"printed": "425",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 439,
+"printed": "426",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 440,
+"printed": "427",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 441,
+"printed": "428",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 442,
+"printed": "429",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 443,
+"printed": "430",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 444,
+"printed": "431",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 445,
+"printed": "432",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 446,
+"printed": "433",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 447,
+"printed": "434",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 448,
+"printed": "435",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 449,
+"printed": "436",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 450,
+"printed": "437",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 451,
+"printed": "438",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 452,
+"printed": "439",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 453,
+"printed": "440",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 454,
+"printed": "441",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 455,
+"printed": "442",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 456,
+"printed": "443",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 457,
+"printed": "444",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 458,
+"printed": "445",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 459,
+"printed": "446",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 460,
+"printed": "447",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 461,
+"printed": "448",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 462,
+"printed": "449",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 463,
+"printed": "450",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 464,
+"printed": "451",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 465,
+"printed": "452",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 466,
+"printed": "453",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 467,
+"printed": "454",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 468,
+"printed": "455",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 469,
+"printed": "456",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 470,
+"printed": "457",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 471,
+"printed": "458",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 472,
+"printed": "459",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 473,
+"printed": "460",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 474,
+"printed": "461",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 475,
+"printed": "462",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 476,
+"printed": "463",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 477,
+"printed": "464",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 478,
+"printed": "465",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 479,
+"printed": "466",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 480,
+"printed": "467",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 481,
+"printed": "468",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 482,
+"printed": "469",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 483,
+"printed": "470",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 484,
+"printed": "471",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 485,
+"printed": "472",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 486,
+"printed": "473",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 487,
+"printed": "474",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 488,
+"printed": "475",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 489,
+"printed": "476",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 490,
+"printed": "477",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 491,
+"printed": "478",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 492,
+"printed": "479",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 493,
+"printed": "480",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 494,
+"printed": "481",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 495,
+"printed": "482",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 496,
+"printed": "483",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 497,
+"printed": "484",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 498,
+"printed": "485",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 499,
+"printed": "486",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 500,
+"printed": "487",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 501,
+"printed": "488",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 502,
+"printed": "489",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 503,
+"printed": "490",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 504,
+"printed": "491",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 505,
+"printed": "492",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 506,
+"printed": "493",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 507,
+"printed": "494",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 508,
+"printed": "495",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 509,
+"printed": "496",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 510,
+"printed": "497",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 511,
+"printed": "498",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 512,
+"printed": "499",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 513,
+"printed": "500",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 514,
+"printed": "501",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 515,
+"printed": "502",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 516,
+"printed": "503",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 517,
+"printed": "504",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 518,
+"printed": "505",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 519,
+"printed": "506",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 520,
+"printed": "507",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 521,
+"printed": "508",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 522,
+"printed": "509",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 523,
+"printed": "510",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 524,
+"printed": "511",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 525,
+"printed": "512",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 526,
+"printed": "513",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 527,
+"printed": "514",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 528,
+"printed": "515",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 529,
+"printed": "516",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 530,
+"printed": "517",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 531,
+"printed": "518",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 532,
+"printed": "519",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 533,
+"printed": "520",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 534,
+"printed": "521",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 535,
+"printed": "522",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 536,
+"printed": "523",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 537,
+"printed": "524",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 538,
+"printed": "525",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 539,
+"printed": "526",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 540,
+"printed": "527",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 541,
+"printed": "528",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 542,
+"printed": "529",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 543,
+"printed": "530",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 544,
+"printed": "531",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 545,
+"printed": "532",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 546,
+"printed": "533",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 547,
+"printed": "534",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 548,
+"printed": "535",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 549,
+"printed": "536",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 550,
+"printed": "537",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 551,
+"printed": "538",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 552,
+"printed": "539",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 553,
+"printed": "540",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 554,
+"printed": "541",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 555,
+"printed": "542",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 556,
+"printed": "543",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 557,
+"printed": "544",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 558,
+"printed": "545",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 559,
+"printed": "546",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 560,
+"printed": "547",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 561,
+"printed": "548",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 562,
+"printed": "549",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 563,
+"printed": "550",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 564,
+"printed": "551",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 565,
+"printed": "552",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 566,
+"printed": "553",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 567,
+"printed": "554",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 568,
+"printed": "555",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 569,
+"printed": "556",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 570,
+"printed": "557",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 571,
+"printed": "558",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 572,
+"printed": "559",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 573,
+"printed": "560",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 574,
+"printed": "561",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 575,
+"printed": "562",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 576,
+"printed": "563",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 577,
+"printed": "564",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 578,
+"printed": "565",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 579,
+"printed": "566",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 580,
+"printed": "567",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 581,
+"printed": "568",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 582,
+"printed": "569",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 583,
+"printed": "570",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 584,
+"printed": "571",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 585,
+"printed": "572",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 586,
+"printed": "573",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 587,
+"printed": "574",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 588,
+"printed": "575",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 589,
+"printed": "576",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 590,
+"printed": "577",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 591,
+"printed": "578",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 592,
+"printed": "579",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 593,
+"printed": "580",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 594,
+"printed": "581",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 595,
+"printed": "582",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 596,
+"printed": "583",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 597,
+"printed": "584",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 598,
+"printed": "585",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 599,
+"printed": "586",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 600,
+"printed": "587",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 601,
+"printed": "588",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 602,
+"printed": "589",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 603,
+"printed": "590",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 604,
+"printed": "591",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 605,
+"printed": "592",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 606,
+"printed": "593",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 607,
+"printed": "594",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 608,
+"printed": "595",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 609,
+"printed": "596",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 610,
+"printed": "597",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 611,
+"printed": "598",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 612,
+"printed": "599",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 613,
+"printed": "600",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 614,
+"printed": "601",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 615,
+"printed": "602",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 616,
+"printed": "603",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 617,
+"printed": "604",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 618,
+"printed": "605",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 619,
+"printed": "606",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 620,
+"printed": "607",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 621,
+"printed": "608",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 622,
+"printed": "609",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 623,
+"printed": "610",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 624,
+"printed": "611",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 625,
+"printed": "612",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 626,
+"printed": "613",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 627,
+"printed": "614",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 628,
+"printed": "615",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 629,
+"printed": "616",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 630,
+"printed": "617",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 631,
+"printed": "618",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 632,
+"printed": "619",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 633,
+"printed": "620",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 634,
+"printed": "621",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 635,
+"printed": "622",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 636,
+"printed": "623",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 637,
+"printed": "624",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 638,
+"printed": "625",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 639,
+"printed": "626",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 640,
+"printed": "627",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 641,
+"printed": "628",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 642,
+"printed": "629",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 643,
+"printed": "630",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 644,
+"printed": "631",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 645,
+"printed": "632",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 646,
+"printed": "633",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 647,
+"printed": "634",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 648,
+"printed": "635",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 649,
+"printed": "636",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 650,
+"printed": "637",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 651,
+"printed": "638",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 652,
+"printed": "639",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 653,
+"printed": "640",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 654,
+"printed": "641",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 655,
+"printed": "642",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 656,
+"printed": "643",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 657,
+"printed": "644",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 658,
+"printed": "645",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 659,
+"printed": "646",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 660,
+"printed": "647",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 661,
+"printed": "648",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 662,
+"printed": "649",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 663,
+"printed": "650",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 664,
+"printed": "651",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 665,
+"printed": "652",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 666,
+"printed": "653",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 667,
+"printed": "654",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 668,
+"printed": "655",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 669,
+"printed": "656",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 670,
+"printed": "657",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 671,
+"printed": "658",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 672,
+"printed": "659",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 673,
+"printed": "660",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 674,
+"printed": "661",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 675,
+"printed": "662",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 676,
+"printed": "663",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 677,
+"printed": "664",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 678,
+"printed": "665",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 679,
+"printed": "666",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 680,
+"printed": "667",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 681,
+"printed": "668",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 682,
+"printed": "669",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 683,
+"printed": "670",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 684,
+"printed": "671",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 685,
+"printed": "672",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 686,
+"printed": "673",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 687,
+"printed": "674",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 688,
+"printed": "675",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 689,
+"printed": "676",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 690,
+"printed": "677",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 691,
+"printed": "678",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 692,
+"printed": "679",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 693,
+"printed": "680",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 694,
+"printed": "681",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 695,
+"printed": "682",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 696,
+"printed": "683",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 697,
+"printed": "684",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 698,
+"printed": "685",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 699,
+"printed": "686",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 700,
+"printed": "687",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 701,
+"printed": "688",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 702,
+"printed": null,
+"kind": "edition",
+"section": "Herrschaftsangelegenheiten."
+},
+{
+"pdf": 703,
+"printed": null,
+"kind": "edition",
+"section": "Herrschaftsangelegenheiten."
+},
+{
+"pdf": 704,
+"printed": null,
+"kind": "edition",
+"section": "Uebersicht."
+},
+{
+"pdf": 705,
+"printed": null,
+"kind": "edition",
+"section": "Uebersicht."
+},
+{
+"pdf": 706,
+"printed": null,
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 707,
+"printed": "694",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 708,
+"printed": "695",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 709,
+"printed": "696",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 710,
+"printed": "697",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 711,
+"printed": "698",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 712,
+"printed": "699",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 713,
+"printed": "700",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 714,
+"printed": "701",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 715,
+"printed": "702",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 716,
+"printed": "703",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 717,
+"printed": "704",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 718,
+"printed": "705",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 719,
+"printed": "706",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 720,
+"printed": "707",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 721,
+"printed": "708",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 722,
+"printed": "709",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 723,
+"printed": "710",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 724,
+"printed": "711",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 725,
+"printed": "712",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 726,
+"printed": "713",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 727,
+"printed": "714",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 728,
+"printed": "715",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 729,
+"printed": "716",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 730,
+"printed": null,
+"kind": "edition",
+"section": "Landgrafschaft Thurgau und Rheinthal."
+},
+{
+"pdf": 731,
+"printed": "718",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau und Rheinthal."
+},
+{
+"pdf": 732,
+"printed": "719",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau und Rheinthal."
+},
+{
+"pdf": 733,
+"printed": "720",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau und Rheinthal."
+},
+{
+"pdf": 734,
+"printed": "721",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau und Rheinthal."
+},
+{
+"pdf": 735,
+"printed": "722",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau und Rheinthal."
+},
+{
+"pdf": 736,
+"printed": "723",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau und Rheinthal."
+},
+{
+"pdf": 737,
+"printed": "724",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau und Rheinthal."
+},
+{
+"pdf": 738,
+"printed": null,
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 739,
+"printed": "726",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 740,
+"printed": "727",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 741,
+"printed": "728",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 742,
+"printed": "729",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 743,
+"printed": "730",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 744,
+"printed": "731",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 745,
+"printed": "732",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 746,
+"printed": "733",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 747,
+"printed": "734",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 748,
+"printed": "735",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 749,
+"printed": "736",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 750,
+"printed": "737",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 751,
+"printed": "738",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 752,
+"printed": "739",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 753,
+"printed": "740",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 754,
+"printed": "741",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 755,
+"printed": "742",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 756,
+"printed": "743",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 757,
+"printed": "744",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 758,
+"printed": "745",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 759,
+"printed": "746",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 760,
+"printed": "747",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 761,
+"printed": "748",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 762,
+"printed": "749",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 763,
+"printed": "750",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 764,
+"printed": "751",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 765,
+"printed": "752",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 766,
+"printed": "753",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 767,
+"printed": "754",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 768,
+"printed": "755",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 769,
+"printed": "756",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 770,
+"printed": "757",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 771,
+"printed": "758",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 772,
+"printed": "759",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 773,
+"printed": "760",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 774,
+"printed": "761",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 775,
+"printed": "762",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 776,
+"printed": "763",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 777,
+"printed": "764",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 778,
+"printed": "765",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 779,
+"printed": "766",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 780,
+"printed": "767",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 781,
+"printed": "768",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 782,
+"printed": "769",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 783,
+"printed": "770",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 784,
+"printed": "771",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 785,
+"printed": "772",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 786,
+"printed": "773",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 787,
+"printed": "774",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 788,
+"printed": "775",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 789,
+"printed": "776",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 790,
+"printed": "777",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 791,
+"printed": "778",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 792,
+"printed": "779",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 793,
+"printed": "780",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 794,
+"printed": "781",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 795,
+"printed": "782",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 796,
+"printed": "783",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 797,
+"printed": "784",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 798,
+"printed": "785",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 799,
+"printed": "786",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 800,
+"printed": "787",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 801,
+"printed": "788",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 802,
+"printed": "789",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 803,
+"printed": "790",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 804,
+"printed": "791",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 805,
+"printed": "792",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 806,
+"printed": "793",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 807,
+"printed": "794",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 808,
+"printed": "795",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 809,
+"printed": "796",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 810,
+"printed": "797",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 811,
+"printed": "798",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 812,
+"printed": "799",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 813,
+"printed": "800",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 814,
+"printed": "801",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 815,
+"printed": "802",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 816,
+"printed": "803",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 817,
+"printed": "804",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 818,
+"printed": "805",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 819,
+"printed": "806",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 820,
+"printed": "807",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 821,
+"printed": "808",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 822,
+"printed": "809",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 823,
+"printed": "810",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 824,
+"printed": "811",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 825,
+"printed": "812",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 826,
+"printed": "813",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 827,
+"printed": "814",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 828,
+"printed": "815",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 829,
+"printed": "816",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 830,
+"printed": "817",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 831,
+"printed": "818",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 832,
+"printed": "819",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 833,
+"printed": "820",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 834,
+"printed": "821",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 835,
+"printed": "822",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 836,
+"printed": "823",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 837,
+"printed": "824",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 838,
+"printed": "825",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 839,
+"printed": "826",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 840,
+"printed": "827",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 841,
+"printed": "828",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 842,
+"printed": "829",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 843,
+"printed": "830",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 844,
+"printed": "831",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 845,
+"printed": "832",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 846,
+"printed": "833",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 847,
+"printed": "834",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 848,
+"printed": "835",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 849,
+"printed": "836",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 850,
+"printed": "837",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 851,
+"printed": null,
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 852,
+"printed": "839",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 853,
+"printed": "840",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 854,
+"printed": "841",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 855,
+"printed": "842",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 856,
+"printed": "843",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 857,
+"printed": "844",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 858,
+"printed": "845",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 859,
+"printed": "846",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 860,
+"printed": "847",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 861,
+"printed": "848",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 862,
+"printed": "849",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 863,
+"printed": "850",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 864,
+"printed": "851",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 865,
+"printed": "852",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 866,
+"printed": "853",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 867,
+"printed": "854",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 868,
+"printed": "855",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 869,
+"printed": "856",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 870,
+"printed": "857",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 871,
+"printed": "858",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 872,
+"printed": "859",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 873,
+"printed": "860",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 874,
+"printed": "861",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 875,
+"printed": "862",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 876,
+"printed": "863",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 877,
+"printed": "864",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 878,
+"printed": "865",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 879,
+"printed": "866",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 880,
+"printed": "867",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 881,
+"printed": "868",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 882,
+"printed": "869",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 883,
+"printed": "870",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 884,
+"printed": "871",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 885,
+"printed": "872",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 886,
+"printed": "873",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 887,
+"printed": "874",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 888,
+"printed": "875",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 889,
+"printed": "876",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 890,
+"printed": "877",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 891,
+"printed": "878",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 892,
+"printed": "879",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 893,
+"printed": "880",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 894,
+"printed": "881",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 895,
+"printed": "882",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 896,
+"printed": "883",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 897,
+"printed": "884",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 898,
+"printed": "885",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 899,
+"printed": "886",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 900,
+"printed": "887",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 901,
+"printed": "888",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 902,
+"printed": "889",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 903,
+"printed": "890",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 904,
+"printed": "891",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 905,
+"printed": "892",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 906,
+"printed": "893",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 907,
+"printed": "894",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 908,
+"printed": "895",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 909,
+"printed": "896",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 910,
+"printed": "897",
+"kind": "edition",
+"section": "Rheinthal."
+},
+{
+"pdf": 911,
+"printed": null,
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 912,
+"printed": "899",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 913,
+"printed": "900",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 914,
+"printed": "901",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 915,
+"printed": "902",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 916,
+"printed": "903",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 917,
+"printed": "904",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 918,
+"printed": "905",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 919,
+"printed": "906",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 920,
+"printed": "907",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 921,
+"printed": "908",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 922,
+"printed": "909",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 923,
+"printed": "910",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 924,
+"printed": "911",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 925,
+"printed": "912",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 926,
+"printed": "913",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 927,
+"printed": "914",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 928,
+"printed": "915",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 929,
+"printed": "916",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 930,
+"printed": "917",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 931,
+"printed": "918",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 932,
+"printed": "919",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 933,
+"printed": "920",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 934,
+"printed": "921",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 935,
+"printed": "922",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 936,
+"printed": "923",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 937,
+"printed": "924",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 938,
+"printed": "925",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 939,
+"printed": "926",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 940,
+"printed": "927",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 941,
+"printed": "928",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 942,
+"printed": "929",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 943,
+"printed": "930",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 944,
+"printed": "931",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 945,
+"printed": "932",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 946,
+"printed": "933",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 947,
+"printed": "934",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 948,
+"printed": "935",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 949,
+"printed": "936",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 950,
+"printed": "937",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 951,
+"printed": "938",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 952,
+"printed": "939",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 953,
+"printed": "940",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 954,
+"printed": "941",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 955,
+"printed": "942",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 956,
+"printed": "943",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 957,
+"printed": "944",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 958,
+"printed": "945",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 959,
+"printed": null,
+"kind": "edition",
+"section": "Obere freie Aemter."
+},
+{
+"pdf": 960,
+"printed": "947",
+"kind": "edition",
+"section": "Obere freie Aemter."
+},
+{
+"pdf": 961,
+"printed": "948",
+"kind": "edition",
+"section": "Obere freie Aemter."
+},
+{
+"pdf": 962,
+"printed": "949",
+"kind": "edition",
+"section": "Obere freie Aemter."
+},
+{
+"pdf": 963,
+"printed": "950",
+"kind": "edition",
+"section": "Obere freie Aemter."
+},
+{
+"pdf": 964,
+"printed": "951",
+"kind": "edition",
+"section": "Obere freie Aemter."
+},
+{
+"pdf": 965,
+"printed": "952",
+"kind": "edition",
+"section": "Obere freie Aemter."
+},
+{
+"pdf": 966,
+"printed": "953",
+"kind": "edition",
+"section": "Obere freie Aemter."
+},
+{
+"pdf": 967,
+"printed": "954",
+"kind": "edition",
+"section": "Obere freie Aemter."
+},
+{
+"pdf": 968,
+"printed": "955",
+"kind": "edition",
+"section": "Obere freie Aemter."
+},
+{
+"pdf": 969,
+"printed": "956",
+"kind": "edition",
+"section": "Obere freie Aemter."
+},
+{
+"pdf": 970,
+"printed": "957",
+"kind": "edition",
+"section": "Obere freie Aemter."
+},
+{
+"pdf": 971,
+"printed": "958",
+"kind": "edition",
+"section": "Obere freie Aemter."
+},
+{
+"pdf": 972,
+"printed": "959",
+"kind": "edition",
+"section": "Obere freie Aemter."
+},
+{
+"pdf": 973,
+"printed": "960",
+"kind": "edition",
+"section": "Obere freie Aemter."
+},
+{
+"pdf": 974,
+"printed": "961",
+"kind": "edition",
+"section": "Obere freie Aemter."
+},
+{
+"pdf": 975,
+"printed": "962",
+"kind": "edition",
+"section": "Obere freie Aemter."
+},
+{
+"pdf": 976,
+"printed": "963",
+"kind": "edition",
+"section": "Obere freie Aemter."
+},
+{
+"pdf": 977,
+"printed": "964",
+"kind": "edition",
+"section": "Obere freie Aemter."
+},
+{
+"pdf": 978,
+"printed": "965",
+"kind": "edition",
+"section": "Obere freie Aemter."
+},
+{
+"pdf": 979,
+"printed": "966",
+"kind": "edition",
+"section": "Obere freie Aemter."
+},
+{
+"pdf": 980,
+"printed": "967",
+"kind": "edition",
+"section": "Obere freie Aemter."
+},
+{
+"pdf": 981,
+"printed": null,
+"kind": "edition",
+"section": "Grafschaft Baden und untere freie Aemter."
+},
+{
+"pdf": 982,
+"printed": "969",
+"kind": "edition",
+"section": "Grafschaft Baden und untere freie Aemter."
+},
+{
+"pdf": 983,
+"printed": "970",
+"kind": "edition",
+"section": "Grafschaft Baden und untere freie Aemter."
+},
+{
+"pdf": 984,
+"printed": "971",
+"kind": "edition",
+"section": "Grafschaft Baden und untere freie Aemter."
+},
+{
+"pdf": 985,
+"printed": "972",
+"kind": "edition",
+"section": "Grafschaft Baden und untere freie Aemter."
+},
+{
+"pdf": 986,
+"printed": "973",
+"kind": "edition",
+"section": "Grafschaft Baden und untere freie Aemter."
+},
+{
+"pdf": 987,
+"printed": "974",
+"kind": "edition",
+"section": "Grafschaft Baden und untere freie Aemter."
+},
+{
+"pdf": 988,
+"printed": "975",
+"kind": "edition",
+"section": "Grafschaft Baden und untere freie Aemter."
+},
+{
+"pdf": 989,
+"printed": "976",
+"kind": "edition",
+"section": "Grafschaft Baden und untere freie Aemter."
+},
+{
+"pdf": 990,
+"printed": "977",
+"kind": "edition",
+"section": "Grafschaft Baden und untere freie Aemter."
+},
+{
+"pdf": 991,
+"printed": "978",
+"kind": "edition",
+"section": "Grafschaft Baden und untere freie Aemter."
+},
+{
+"pdf": 992,
+"printed": "979",
+"kind": "edition",
+"section": "Grafschaft Baden und untere freie Aemter."
+},
+{
+"pdf": 993,
+"printed": "980",
+"kind": "edition",
+"section": "Grafschaft Baden und untere freie Aemter."
+},
+{
+"pdf": 994,
+"printed": "981",
+"kind": "edition",
+"section": "Grafschaft Baden und untere freie Aemter."
+},
+{
+"pdf": 995,
+"printed": null,
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 996,
+"printed": "983",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 997,
+"printed": "984",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 998,
+"printed": "985",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 999,
+"printed": "986",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1000,
+"printed": "987",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1001,
+"printed": "988",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1002,
+"printed": "989",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1003,
+"printed": "990",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1004,
+"printed": "991",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1005,
+"printed": "992",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1006,
+"printed": "993",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1007,
+"printed": "994",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1008,
+"printed": "995",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1009,
+"printed": "996",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1010,
+"printed": "997",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1011,
+"printed": "998",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1012,
+"printed": "999",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1013,
+"printed": "1000",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1014,
+"printed": "1001",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1015,
+"printed": "1002",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1016,
+"printed": "1003",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1017,
+"printed": "1004",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1018,
+"printed": "1005",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1019,
+"printed": "1006",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1020,
+"printed": "1007",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1021,
+"printed": "1008",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1022,
+"printed": "1009",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1023,
+"printed": "1010",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1024,
+"printed": "1011",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1025,
+"printed": "1012",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1026,
+"printed": "1013",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1027,
+"printed": "1014",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1028,
+"printed": "1015",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1029,
+"printed": "1016",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1030,
+"printed": "1017",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1031,
+"printed": "1018",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1032,
+"printed": "1019",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1033,
+"printed": "1020",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1034,
+"printed": "1021",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1035,
+"printed": "1022",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1036,
+"printed": "1023",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1037,
+"printed": "1024",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1038,
+"printed": "1025",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1039,
+"printed": "1026",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1040,
+"printed": "1027",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1041,
+"printed": "1028",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1042,
+"printed": "1029",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1043,
+"printed": "1030",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1044,
+"printed": "1031",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1045,
+"printed": "1032",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1046,
+"printed": "1033",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1047,
+"printed": "1034",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1048,
+"printed": "1035",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1049,
+"printed": "1036",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1050,
+"printed": "1037",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 1051,
+"printed": null,
+"kind": "edition",
+"section": "Untere freie Aemter."
+},
+{
+"pdf": 1052,
+"printed": "1039",
+"kind": "edition",
+"section": "Untere freie Aemter."
+},
+{
+"pdf": 1053,
+"printed": "1040",
+"kind": "edition",
+"section": "Untere freie Aemter."
+},
+{
+"pdf": 1054,
+"printed": "1041",
+"kind": "edition",
+"section": "Untere freie Aemter."
+},
+{
+"pdf": 1055,
+"printed": "1042",
+"kind": "edition",
+"section": "Untere freie Aemter."
+},
+{
+"pdf": 1056,
+"printed": "1043",
+"kind": "edition",
+"section": "Untere freie Aemter."
+},
+{
+"pdf": 1057,
+"printed": "1044",
+"kind": "edition",
+"section": "Untere freie Aemter."
+},
+{
+"pdf": 1058,
+"printed": "1045",
+"kind": "edition",
+"section": "Untere freie Aemter."
+},
+{
+"pdf": 1059,
+"printed": "1046",
+"kind": "edition",
+"section": "Untere freie Aemter."
+},
+{
+"pdf": 1060,
+"printed": "1047",
+"kind": "edition",
+"section": "Untere freie Aemter."
+},
+{
+"pdf": 1061,
+"printed": "1048",
+"kind": "edition",
+"section": "Untere freie Aemter."
+},
+{
+"pdf": 1062,
+"printed": "1049",
+"kind": "edition",
+"section": "Untere freie Aemter."
+},
+{
+"pdf": 1063,
+"printed": "1050",
+"kind": "edition",
+"section": "Untere freie Aemter."
+},
+{
+"pdf": 1064,
+"printed": "1051",
+"kind": "edition",
+"section": "Untere freie Aemter."
+},
+{
+"pdf": 1065,
+"printed": "1052",
+"kind": "edition",
+"section": "Untere freie Aemter."
+},
+{
+"pdf": 1066,
+"printed": "1053",
+"kind": "edition",
+"section": "Untere freie Aemter."
+},
+{
+"pdf": 1067,
+"printed": "1054",
+"kind": "edition",
+"section": "Untere freie Aemter."
+},
+{
+"pdf": 1068,
+"printed": "1055",
+"kind": "edition",
+"section": "Untere freie Aemter."
+},
+{
+"pdf": 1069,
+"printed": "1056",
+"kind": "edition",
+"section": "Untere freie Aemter."
+},
+{
+"pdf": 1070,
+"printed": null,
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 1071,
+"printed": "1058",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 1072,
+"printed": "1059",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 1073,
+"printed": "1060",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 1074,
+"printed": "1061",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 1075,
+"printed": "1062",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 1076,
+"printed": "1063",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 1077,
+"printed": "1064",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 1078,
+"printed": "1065",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 1079,
+"printed": "1066",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 1080,
+"printed": "1067",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 1081,
+"printed": "1068",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 1082,
+"printed": "1069",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 1083,
+"printed": "1070",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 1084,
+"printed": "1071",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 1085,
+"printed": "1072",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 1086,
+"printed": "1073",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 1087,
+"printed": "1074",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 1088,
+"printed": "1075",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 1089,
+"printed": "1076",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 1090,
+"printed": "1077",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 1091,
+"printed": "1078",
+"kind": "edition",
+"section": "Lauis und Mendris."
+},
+{
+"pdf": 1092,
+"printed": "1079",
+"kind": "edition",
+"section": "Lauis und Mendris."
+},
+{
+"pdf": 1093,
+"printed": "1080",
+"kind": "edition",
+"section": "Lauis und Mendris."
+},
+{
+"pdf": 1094,
+"printed": "1081",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 1095,
+"printed": "1082",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 1096,
+"printed": "1083",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 1097,
+"printed": "1084",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 1098,
+"printed": "1085",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 1099,
+"printed": "1086",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 1100,
+"printed": "1087",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 1101,
+"printed": "1088",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 1102,
+"printed": "1089",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 1103,
+"printed": "1090",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 1104,
+"printed": "1091",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 1105,
+"printed": "1092",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 1106,
+"printed": "1093",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 1107,
+"printed": "1094",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 1108,
+"printed": "1095",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 1109,
+"printed": "1096",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 1110,
+"printed": "1097",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 1111,
+"printed": "1098",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 1112,
+"printed": "1099",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 1113,
+"printed": "1100",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 1114,
+"printed": "1101",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 1115,
+"printed": "1102",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 1116,
+"printed": "1103",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 1117,
+"printed": "1104",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 1118,
+"printed": "1105",
+"kind": "edition",
+"section": "Mendris oder Mendrisio."
+},
+{
+"pdf": 1119,
+"printed": "1106",
+"kind": "edition",
+"section": "Mendris oder Mendrisio."
+},
+{
+"pdf": 1120,
+"printed": "1107",
+"kind": "edition",
+"section": "Mendris oder Mendrisio."
+},
+{
+"pdf": 1121,
+"printed": "1108",
+"kind": "edition",
+"section": "Mendris oder Mendrisio."
+},
+{
+"pdf": 1122,
+"printed": "1109",
+"kind": "edition",
+"section": "Mendris oder Mendrisio."
+},
+{
+"pdf": 1123,
+"printed": "1110",
+"kind": "edition",
+"section": "Mendris oder Mendrisio."
+},
+{
+"pdf": 1124,
+"printed": "1111",
+"kind": "edition",
+"section": "Mendris oder Mendrisio."
+},
+{
+"pdf": 1125,
+"printed": "1112",
+"kind": "edition",
+"section": "Luggarus und Mainthal."
+},
+{
+"pdf": 1126,
+"printed": "1113",
+"kind": "edition",
+"section": "Luggarus und Mainthal."
+},
+{
+"pdf": 1127,
+"printed": "1114",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 1128,
+"printed": "1115",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 1129,
+"printed": "1116",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 1130,
+"printed": "1117",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 1131,
+"printed": "1118",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 1132,
+"printed": "1119",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 1133,
+"printed": "1120",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 1134,
+"printed": "1121",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 1135,
+"printed": "1122",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 1136,
+"printed": "1123",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 1137,
+"printed": "1124",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 1138,
+"printed": "1125",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 1139,
+"printed": "1126",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 1140,
+"printed": "1127",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 1141,
+"printed": "1128",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 1142,
+"printed": "1129",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 1143,
+"printed": "1130",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 1144,
+"printed": "1131",
+"kind": "edition",
+"section": "Mainthal oder Val Maggia."
+},
+{
+"pdf": 1145,
+"printed": "1132",
+"kind": "edition",
+"section": "Mainthal oder Val Maggia."
+},
+{
+"pdf": 1146,
+"printed": "1133",
+"kind": "edition",
+"section": "Mainthal oder Val Maggia."
+},
+{
+"pdf": 1147,
+"printed": "1134",
+"kind": "edition",
+"section": "Mainthal oder Val Maggia."
+},
+{
+"pdf": 1148,
+"printed": "1135",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1149,
+"printed": "1136",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1150,
+"printed": "1137",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1151,
+"printed": "1138",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1152,
+"printed": "1139",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1153,
+"printed": "1140",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1154,
+"printed": "1141",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1155,
+"printed": "1142",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1156,
+"printed": "1143",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1157,
+"printed": "1144",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1158,
+"printed": "1145",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1159,
+"printed": "1146",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1160,
+"printed": "1147",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1161,
+"printed": "1148",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1162,
+"printed": "1149",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1163,
+"printed": "1150",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1164,
+"printed": "1151",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1165,
+"printed": "1152",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1166,
+"printed": "1153",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1167,
+"printed": "1154",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1168,
+"printed": "1155",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1169,
+"printed": "1156",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1170,
+"printed": "1157",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1171,
+"printed": "1158",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1172,
+"printed": "1159",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1173,
+"printed": "1160",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1174,
+"printed": "1161",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1175,
+"printed": "1162",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1176,
+"printed": "1163",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1177,
+"printed": "1164",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1178,
+"printed": "1165",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1179,
+"printed": "1166",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1180,
+"printed": "1167",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Palese, Revier oder Riviera."
+},
+{
+"pdf": 1181,
+"printed": null,
+"kind": "edition",
+"section": "Schwarzenburg, Orbe mit Tscherliz, Grandson und Murten überhaupt."
+},
+{
+"pdf": 1182,
+"printed": "1169",
+"kind": "edition",
+"section": "Schwarzenburg, Orbe mit Tscherliz, Grandson und Murten überhaupt."
+},
+{
+"pdf": 1183,
+"printed": "1170",
+"kind": "edition",
+"section": "Schwarzenburg, Orbe mit Tscherliz, Grandson und Murten überhaupt."
+},
+{
+"pdf": 1184,
+"printed": "1171",
+"kind": "edition",
+"section": "Schwarzenburg, Orbe mit Tscherliz, Grandson und Murten überhaupt."
+},
+{
+"pdf": 1185,
+"printed": "1172",
+"kind": "edition",
+"section": "Schwarzenburg, Orbe mit Tscherliz, Grandson und Murten überhaupt."
+},
+{
+"pdf": 1186,
+"printed": "1173",
+"kind": "edition",
+"section": "Schwarzenburg, Orbe mit Tscherliz, Grandson und Murten überhaupt."
+},
+{
+"pdf": 1187,
+"printed": "1174",
+"kind": "edition",
+"section": "Schwarzenburg, Orbe mit Tscherliz, Grandson und Murten überhaupt."
+},
+{
+"pdf": 1188,
+"printed": "1175",
+"kind": "edition",
+"section": "Schwarzenburg."
+},
+{
+"pdf": 1189,
+"printed": "1176",
+"kind": "edition",
+"section": "Schwarzenburg."
+},
+{
+"pdf": 1190,
+"printed": "1177",
+"kind": "edition",
+"section": "Schwarzenburg."
+},
+{
+"pdf": 1191,
+"printed": "1178",
+"kind": "edition",
+"section": "Schwarzenburg."
+},
+{
+"pdf": 1192,
+"printed": "1179",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1193,
+"printed": "1180",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1194,
+"printed": "1181",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1195,
+"printed": "1182",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1196,
+"printed": "1183",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1197,
+"printed": "1184",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1198,
+"printed": "1185",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1199,
+"printed": "1186",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1200,
+"printed": "1187",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1201,
+"printed": "1188",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1202,
+"printed": "1189",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1203,
+"printed": "1190",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1204,
+"printed": "1191",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1205,
+"printed": "1192",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1206,
+"printed": "1193",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1207,
+"printed": "1194",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1208,
+"printed": "1195",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1209,
+"printed": "1196",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1210,
+"printed": "1197",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1211,
+"printed": "1198",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1212,
+"printed": "1199",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1213,
+"printed": "1200",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1214,
+"printed": "1201",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1215,
+"printed": "1202",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1216,
+"printed": "1203",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1217,
+"printed": "1204",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1218,
+"printed": "1205",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1219,
+"printed": "1206",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1220,
+"printed": "1207",
+"kind": "edition",
+"section": "Orbe mit Tscherliz."
+},
+{
+"pdf": 1221,
+"printed": "1208",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1222,
+"printed": "1209",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1223,
+"printed": "1210",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1224,
+"printed": "1211",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1225,
+"printed": "1212",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1226,
+"printed": "1213",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1227,
+"printed": "1214",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1228,
+"printed": "1215",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1229,
+"printed": "1216",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1230,
+"printed": "1217",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1231,
+"printed": "1218",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1232,
+"printed": "1219",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1233,
+"printed": "1220",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1234,
+"printed": "1221",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1235,
+"printed": "1222",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1236,
+"printed": "1223",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1237,
+"printed": "1224",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1238,
+"printed": "1225",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1239,
+"printed": "1226",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1240,
+"printed": "1227",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1241,
+"printed": "1228",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1242,
+"printed": "1229",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1243,
+"printed": "1230",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1244,
+"printed": "1231",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1245,
+"printed": "1232",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1246,
+"printed": "1233",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1247,
+"printed": "1234",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1248,
+"printed": "1235",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1249,
+"printed": "1236",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1250,
+"printed": "1237",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1251,
+"printed": "1238",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1252,
+"printed": "1239",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1253,
+"printed": "1240",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1254,
+"printed": "1241",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1255,
+"printed": "1242",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1256,
+"printed": "1243",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1257,
+"printed": "1244",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1258,
+"printed": "1245",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1259,
+"printed": "1246",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 1260,
+"printed": "1247",
+"kind": "edition",
+"section": "Murten oder Morat."
+},
+{
+"pdf": 1261,
+"printed": "1248",
+"kind": "edition",
+"section": "Murten oder Morat."
+},
+{
+"pdf": 1262,
+"printed": "1249",
+"kind": "edition",
+"section": "Murten oder Morat."
+},
+{
+"pdf": 1263,
+"printed": "1250",
+"kind": "edition",
+"section": "Murten oder Morat."
+},
+{
+"pdf": 1264,
+"printed": "1251",
+"kind": "edition",
+"section": "Murten oder Morat."
+},
+{
+"pdf": 1265,
+"printed": "1252",
+"kind": "edition",
+"section": "Murten oder Morat."
+},
+{
+"pdf": 1266,
+"printed": "1253",
+"kind": "edition",
+"section": "Murten oder Morat."
+},
+{
+"pdf": 1267,
+"printed": "1254",
+"kind": "edition",
+"section": "Murten oder Morat."
+},
+{
+"pdf": 1268,
+"printed": "1255",
+"kind": "edition",
+"section": "Murten oder Morat."
+},
+{
+"pdf": 1269,
+"printed": "1256",
+"kind": "edition",
+"section": "Murten oder Morat."
+},
+{
+"pdf": 1270,
+"printed": "1257",
+"kind": "edition",
+"section": "Murten oder Morat."
+},
+{
+"pdf": 1271,
+"printed": "1258",
+"kind": "edition",
+"section": "Murten oder Morat."
+},
+{
+"pdf": 1272,
+"printed": "1259",
+"kind": "edition",
+"section": "Murten oder Morat."
+},
+{
+"pdf": 1273,
+"printed": "1260",
+"kind": "edition",
+"section": "Murten oder Morat."
+},
+{
+"pdf": 1274,
+"printed": "1261",
+"kind": "edition",
+"section": "Murten oder Morat."
+},
+{
+"pdf": 1275,
+"printed": "1262",
+"kind": "edition",
+"section": "Murten oder Morat."
+},
+{
+"pdf": 1276,
+"printed": "1263",
+"kind": "edition",
+"section": "Murten oder Morat."
+},
+{
+"pdf": 1277,
+"printed": "1264",
+"kind": "edition",
+"section": "Murten oder Morat."
+},
+{
+"pdf": 1278,
+"printed": "1265",
+"kind": "edition",
+"section": "Murten oder Morat."
+},
+{
+"pdf": 1279,
+"printed": "1266",
+"kind": "edition",
+"section": "Grafschaft Uznach und Gaster."
+},
+{
+"pdf": 1280,
+"printed": "1267",
+"kind": "edition",
+"section": "Grafschaft Uznach und Gaster."
+},
+{
+"pdf": 1281,
+"printed": "1268",
+"kind": "edition",
+"section": "Grafschaft Uznach."
+},
+{
+"pdf": 1282,
+"printed": "1269",
+"kind": "edition",
+"section": "Grafschaft Uznach."
+},
+{
+"pdf": 1283,
+"printed": "1270",
+"kind": "edition",
+"section": "Grafschaft Uznach."
+},
+{
+"pdf": 1284,
+"printed": "1271",
+"kind": "edition",
+"section": "Grafschaft Uznach."
+},
+{
+"pdf": 1285,
+"printed": "1272",
+"kind": "edition",
+"section": "Grafschaft Uznach."
+},
+{
+"pdf": 1286,
+"printed": "1273",
+"kind": "edition",
+"section": "Grafschaft Uznach."
+},
+{
+"pdf": 1287,
+"printed": "1274",
+"kind": "edition",
+"section": "Gaster."
+},
+{
+"pdf": 1288,
+"printed": "1275",
+"kind": "edition",
+"section": "Gaster."
+},
+{
+"pdf": 1289,
+"printed": "1276",
+"kind": "edition",
+"section": "Gaster."
+},
+{
+"pdf": 1290,
+"printed": "1277",
+"kind": "edition",
+"section": "Gaster."
+},
+{
+"pdf": 1291,
+"printed": "1278",
+"kind": "edition",
+"section": "Gaster."
+},
+{
+"pdf": 1292,
+"printed": "1279",
+"kind": "edition",
+"section": "Gaster."
+},
+{
+"pdf": 1293,
+"printed": "1280",
+"kind": "edition",
+"section": "Gaster."
+},
+{
+"pdf": 1294,
+"printed": "1281",
+"kind": "edition",
+"section": "Gaster."
+},
+{
+"pdf": 1295,
+"printed": "1282",
+"kind": "edition",
+"section": "Abt-sanctgallische Lande."
+},
+{
+"pdf": 1296,
+"printed": "1283",
+"kind": "edition",
+"section": "Abt-sanctgallische Lande."
+},
+{
+"pdf": 1297,
+"printed": "1284",
+"kind": "edition",
+"section": "Abt-sanctgallische Lande."
+},
+{
+"pdf": 1298,
+"printed": "1285",
+"kind": "edition",
+"section": "Abt-sanctgallische Lande."
+},
+{
+"pdf": 1299,
+"printed": "1286",
+"kind": "edition",
+"section": "Abt-sanctgallische Lande."
+},
+{
+"pdf": 1300,
+"printed": "1287",
+"kind": "edition",
+"section": "Abt-sanctgallische Lande."
+},
+{
+"pdf": 1301,
+"printed": "1288",
+"kind": "edition",
+"section": "Abt-sanctgallische Lande."
+},
+{
+"pdf": 1302,
+"printed": "1289",
+"kind": "edition",
+"section": "Abt-sanctgallische Lande."
+},
+{
+"pdf": 1303,
+"printed": "1290",
+"kind": "edition",
+"section": "Abt-sanctgallische Lande."
+},
+{
+"pdf": 1304,
+"printed": "1291",
+"kind": "edition",
+"section": "Abt-sanctgallische Lande."
+},
+{
+"pdf": 1305,
+"printed": "1292",
+"kind": "edition",
+"section": "Abt-sanctgallische Lande."
+},
+{
+"pdf": 1306,
+"printed": "1293",
+"kind": "edition",
+"section": "Abt-sanctgallische Lande."
+},
+{
+"pdf": 1307,
+"printed": "1294",
+"kind": "edition",
+"section": "Abt-sanctgallische Lande."
+},
+{
+"pdf": 1308,
+"printed": null,
+"kind": "edition",
+"section": "Abt-sanctgallische Lande."
+},
+{
+"pdf": 1309,
+"printed": null,
+"kind": "edition",
+"section": "Abt-sanctgallische Lande."
+},
+{
+"pdf": 1310,
+"printed": null,
+"kind": "edition",
+"section": "Stift St. Gallen."
+},
+{
+"pdf": 1311,
+"printed": "1298",
+"kind": "edition",
+"section": "Stift St. Gallen."
+},
+{
+"pdf": 1312,
+"printed": "1299",
+"kind": "edition",
+"section": "Stift St. Gallen."
+},
+{
+"pdf": 1313,
+"printed": "1300",
+"kind": "edition",
+"section": "Stift St. Gallen."
+},
+{
+"pdf": 1314,
+"printed": "1301",
+"kind": "edition",
+"section": "Stift St. Gallen."
+},
+{
+"pdf": 1315,
+"printed": "1302",
+"kind": "edition",
+"section": "Stift St. Gallen."
+},
+{
+"pdf": 1316,
+"printed": "1303",
+"kind": "edition",
+"section": "Stift St. Gallen."
+},
+{
+"pdf": 1317,
+"printed": "1304",
+"kind": "edition",
+"section": "Stift St. Gallen."
+},
+{
+"pdf": 1318,
+"printed": "1305",
+"kind": "edition",
+"section": "Stift St. Gallen."
+},
+{
+"pdf": 1319,
+"printed": "1306",
+"kind": "edition",
+"section": "Rapperschwyl und dessen Höfe, nebst dem Dorfe Hurden."
+},
+{
+"pdf": 1320,
+"printed": "1307",
+"kind": "edition",
+"section": "Rapperschwyl und dessen Höfe, nebst dem Dorfe Hurden."
+},
+{
+"pdf": 1321,
+"printed": "1308",
+"kind": "edition",
+"section": "Rapperschwyl und dessen Höfe, nebst dem Dorfe Hurden."
+},
+{
+"pdf": 1322,
+"printed": "1309",
+"kind": "edition",
+"section": "Rapperschwyl und dessen Höfe, nebst dem Dorfe Hurden."
+},
+{
+"pdf": 1323,
+"printed": "1310",
+"kind": "edition",
+"section": "Rapperschwyl und dessen Höfe, nebst dem Dorfe Hurden."
+},
+{
+"pdf": 1324,
+"printed": "1311",
+"kind": "edition",
+"section": "Rapperschwyl und dessen Höfe, nebst dem Dorfe Hurden."
+},
+{
+"pdf": 1325,
+"printed": "1312",
+"kind": "edition",
+"section": "Rapperschwyl und dessen Höfe, nebst dem Dorfe Hurden."
+},
+{
+"pdf": 1326,
+"printed": "1313",
+"kind": "edition",
+"section": "Rapperschwyl und dessen Höfe, nebst dem Dorfe Hurden."
+},
+{
+"pdf": 1327,
+"printed": "1314",
+"kind": "edition",
+"section": "Rapperschwyl und dessen Höfe, nebst dem Dorfe Hurden."
+},
+{
+"pdf": 1328,
+"printed": "1315",
+"kind": "edition",
+"section": "Rapperschwyl und dessen Höfe, nebst dem Dorfe Hurden."
+},
+{
+"pdf": 1329,
+"printed": "1316",
+"kind": "edition",
+"section": "Rapperschwyl und dessen Höfe, nebst dem Dorfe Hurden."
+},
+{
+"pdf": 1330,
+"printed": "1317",
+"kind": "edition",
+"section": "Rapperschwyl und dessen Höfe, nebst dem Dorfe Hurden."
+},
+{
+"pdf": 1331,
+"printed": "1318",
+"kind": "edition",
+"section": "Rapperschwyl und dessen Höfe, nebst dem Dorfe Hurden."
+},
+{
+"pdf": 1332,
+"printed": "1319",
+"kind": "edition",
+"section": "Rapperschwyl und dessen Höfe, nebst dem Dorfe Hurden."
+},
+{
+"pdf": 1333,
+"printed": "1320",
+"kind": "edition",
+"section": "Abtei und Herrschaft Engelberg."
+},
+{
+"pdf": 1334,
+"printed": "1321",
+"kind": "edition",
+"section": "Abtei und Herrschaft Engelberg."
+},
+{
+"pdf": 1335,
+"printed": "1322",
+"kind": "edition",
+"section": "Abtei und Herrschaft Engelberg."
+},
+{
+"pdf": 1336,
+"printed": "1323",
+"kind": "edition",
+"section": "Abtei und Herrschaft Engelberg."
+},
+{
+"pdf": 1337,
+"printed": "1324",
+"kind": "edition",
+"section": "Abtei und Herrschaft Engelberg."
+},
+{
+"pdf": 1338,
+"printed": null,
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 1339,
+"printed": null,
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 1340,
+"printed": null,
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 1341,
+"printed": "1328",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 1342,
+"printed": "1329",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 1343,
+"printed": "1330",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 1344,
+"printed": "1331",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 1345,
+"printed": "1332",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 1346,
+"printed": "1333",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 1347,
+"printed": "1334",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 1348,
+"printed": "1335",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 1349,
+"printed": "1336",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 1350,
+"printed": "1337",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 1351,
+"printed": "1338",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 1352,
+"printed": "1339",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 1353,
+"printed": "1340",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 1354,
+"printed": "1341",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 1355,
+"printed": "1342",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 1356,
+"printed": null,
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1357,
+"printed": null,
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1358,
+"printed": null,
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1359,
+"printed": "1346",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1360,
+"printed": "1347",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1361,
+"printed": "1348",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1362,
+"printed": "1349",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1363,
+"printed": "1350",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1364,
+"printed": "1351",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1365,
+"printed": "1352",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1366,
+"printed": "1353",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1367,
+"printed": "1354",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1368,
+"printed": "1355",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1369,
+"printed": "1356",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1370,
+"printed": "1357",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1371,
+"printed": "1358",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1372,
+"printed": "1359",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1373,
+"printed": "1360",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1374,
+"printed": "1361",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1375,
+"printed": "1362",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1376,
+"printed": "1363",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1377,
+"printed": "1364",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1378,
+"printed": "1365",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1379,
+"printed": "1366",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1380,
+"printed": "1367",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1381,
+"printed": "1368",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1382,
+"printed": "1369",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1383,
+"printed": "1370",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1384,
+"printed": "1371",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1385,
+"printed": "1372",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1386,
+"printed": "1373",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1387,
+"printed": "1374",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1388,
+"printed": "1375",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1389,
+"printed": "1376",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1390,
+"printed": "1377",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1391,
+"printed": "1378",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1392,
+"printed": "1379",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1393,
+"printed": "1380",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1394,
+"printed": "1381",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1395,
+"printed": "1382",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1396,
+"printed": "1383",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1397,
+"printed": "1384",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1398,
+"printed": "1385",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1399,
+"printed": "1386",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1400,
+"printed": "1387",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1401,
+"printed": "1388",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1402,
+"printed": "1389",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1403,
+"printed": "1390",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1404,
+"printed": "1391",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1405,
+"printed": "1392",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1406,
+"printed": "1393",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1407,
+"printed": "1394",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1408,
+"printed": "1395",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1409,
+"printed": "1396",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1410,
+"printed": "1397",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1411,
+"printed": "1398",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1412,
+"printed": "1399",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1413,
+"printed": "1400",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1414,
+"printed": "1401",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1415,
+"printed": "1402",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1416,
+"printed": "1403",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1417,
+"printed": "1404",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1418,
+"printed": "1405",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1419,
+"printed": "1406",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1420,
+"printed": "1407",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1421,
+"printed": "1408",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1422,
+"printed": "1409",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1423,
+"printed": "1410",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 1424,
+"printed": null,
+"kind": "register",
+"section": "Register zu Band 7, Abtheilung I, der Abschiedesammlung."
+},
+{
+"pdf": 1425,
+"printed": null,
+"kind": "register",
+"section": "Register zu Band 7, Abtheilung I, der Abschiedesammlung."
+},
+{
+"pdf": 1426,
+"printed": null,
+"kind": "register",
+"section": "Materienregister."
+},
+{
+"pdf": 1427,
+"printed": null,
+"kind": "register",
+"section": "Materienregister."
+},
+{
+"pdf": 1428,
+"printed": null,
+"kind": "register",
+"section": "Materienregister."
+},
+{
+"pdf": 1429,
+"printed": null,
+"kind": "register",
+"section": "Materienregister."
+},
+{
+"pdf": 1430,
+"printed": null,
+"kind": "register",
+"section": "Materienregister."
+},
+{
+"pdf": 1431,
+"printed": null,
+"kind": "register",
+"section": "Materienregister."
+},
+{
+"pdf": 1432,
+"printed": null,
+"kind": "register",
+"section": "Materienregister."
+},
+{
+"pdf": 1433,
+"printed": null,
+"kind": "register",
+"section": "Materienregister."
+},
+{
+"pdf": 1434,
+"printed": null,
+"kind": "register",
+"section": "Materienregister."
+},
+{
+"pdf": 1435,
+"printed": null,
+"kind": "register",
+"section": "Materienregister."
+},
+{
+"pdf": 1436,
+"printed": null,
+"kind": "register",
+"section": "Materienregister."
+},
+{
+"pdf": 1437,
+"printed": null,
+"kind": "register",
+"section": "Materienregister."
+},
+{
+"pdf": 1438,
+"printed": null,
+"kind": "register",
+"section": "Materienregister."
+},
+{
+"pdf": 1439,
+"printed": null,
+"kind": "register",
+"section": "Materienregister."
+},
+{
+"pdf": 1440,
+"printed": null,
+"kind": "register",
+"section": "Materienregister."
+},
+{
+"pdf": 1441,
+"printed": null,
+"kind": "register",
+"section": "Materienregister."
+},
+{
+"pdf": 1442,
+"printed": null,
+"kind": "register",
+"section": "Materienregister."
+},
+{
+"pdf": 1443,
+"printed": null,
+"kind": "register",
+"section": "Materienregister."
+},
+{
+"pdf": 1444,
+"printed": null,
+"kind": "register",
+"section": "Materienregister."
+},
+{
+"pdf": 1445,
+"printed": null,
+"kind": "register",
+"section": "Materienregister."
+},
+{
+"pdf": 1446,
+"printed": null,
+"kind": "register",
+"section": "Materienregister."
+},
+{
+"pdf": 1447,
+"printed": null,
+"kind": "register",
+"section": "Materienregister."
+},
+{
+"pdf": 1448,
+"printed": null,
+"kind": "register",
+"section": "Materienregister."
+},
+{
+"pdf": 1449,
+"printed": null,
+"kind": "register",
+"section": "Ortsregister."
+},
+{
+"pdf": 1450,
+"printed": null,
+"kind": "register",
+"section": "Ortsregister."
+},
+{
+"pdf": 1451,
+"printed": null,
+"kind": "register",
+"section": "Ortsregister."
+},
+{
+"pdf": 1452,
+"printed": null,
+"kind": "register",
+"section": "Ortsregister."
+},
+{
+"pdf": 1453,
+"printed": null,
+"kind": "register",
+"section": "Ortsregister."
+},
+{
+"pdf": 1454,
+"printed": null,
+"kind": "register",
+"section": "Ortsregister."
+},
+{
+"pdf": 1455,
+"printed": null,
+"kind": "register",
+"section": "Ortsregister."
+},
+{
+"pdf": 1456,
+"printed": null,
+"kind": "register",
+"section": "Ortsregister."
+},
+{
+"pdf": 1457,
+"printed": null,
+"kind": "register",
+"section": "Ortsregister."
+},
+{
+"pdf": 1458,
+"printed": null,
+"kind": "register",
+"section": "Ortsregister."
+},
+{
+"pdf": 1459,
+"printed": null,
+"kind": "register",
+"section": "Ortsregister."
+},
+{
+"pdf": 1460,
+"printed": null,
+"kind": "register",
+"section": "Ortsregister."
+},
+{
+"pdf": 1461,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1462,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1463,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1464,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1465,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1466,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1467,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1468,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1469,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1470,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1471,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1472,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1473,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1474,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1475,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1476,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1477,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1478,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1479,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1480,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1481,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1482,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1483,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1484,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1485,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1486,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1487,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1488,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1489,
+"printed": null,
+"kind": "register",
+"section": "Personenregister."
+},
+{
+"pdf": 1490,
+"printed": null,
+"kind": "corrigenda",
+"section": "Corrigenda."
+},
+{
+"pdf": 1491,
+"printed": null,
+"kind": "corrigenda",
+"section": "Corrigenda."
+},
+{
+"pdf": 1492,
+"printed": null,
+"kind": "corrigenda",
+"section": "Corrigenda."
+},
+{
+"pdf": 1493,
+"printed": null,
+"kind": "corrigenda",
+"section": "Corrigenda."
+},
+{
+"pdf": 1494,
+"printed": null,
+"kind": "cover",
+"section": "Rückdeckel"
+},
+{
+"pdf": 1495,
+"printed": null,
+"kind": "cover",
+"section": "Rückdeckel"
+}
+]
+}
