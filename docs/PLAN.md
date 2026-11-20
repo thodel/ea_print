@@ -5,7 +5,7 @@ auf GPUStack, TEI je Band, Trennung von **Stückbeschreibung/Metadaten** und **T
 Bände, Verknüpfung mit SSRQ, HLS, Königsfelden und Wikidata. Parallelprojekt zu ssrq_print, Website unter
 https://thodel.github.io/ea_print_pages/.
 
-Stand 20.11.2026: P0 erledigt (Repos, Inventar, PDFs auf tei), P1 Lesetest läuft.
+Stand 20.11.2026: P0 erledigt (Repos, Inventar, PDFs auf tei), P1 Lesetest abgeschlossen (×2 gewählt), nächster Schritt Prompt ea-v2.
 
 ---
 
@@ -183,6 +183,34 @@ Variante auf denselben 30 Seiten (< 1 $). Die Folgeschritte (Trennung, Register)
 P0 und P1 sind in einem Tag machbar und blockieren nichts bei SSRQ/Telefonbüchern.
 
 ---
+
+## P1 — Ergebnis des Auflösungstests (20.11.2026)
+
+30 Seiten aus 9 Bänden (Abschiede, Beilagen, Anhang, Titelei), qwen3.8-27b, Prompt ea-v1; dazu 10 Seiten aus Bd. 4/1c
+mit BSB-Scans (archive.org, ~1600 px, Blatt je Seite über die gedruckten Seitenzahlen zugeordnet: +2 in Teil 1,
+−9 in Teil 2).
+
+| Variante | Seiten | ok | s/Seite | Tokens/Seite | Zeichen/Seite |
+|---|---:|---:|---:|---:|---:|
+| native (ULB, 1000 px) | 30 | 30 | 33 | 1 506 | 3 782 |
+| ×2 (Lanczos) | 30 | 30 | 28 | 1 416 | 3 772 |
+| ext (BSB, nur 4/1c) | 10 | 10 | 35 | – | – |
+
+Keine abgebrochenen Seiten. Abweichung native↔×2 3,4 %; auf 4/1c native↔ext 10,8 %, ×2↔ext 9,0 %.
+Abgleich am Bild (Bd. 4/1c S. 310, 10 Zeilen):
+- **native** liest am schlechtesten: „Seinzubringen“, „Solberg“, „Zufuhreite“; auf S. 179 von 4/1b „fein folle“, „jubilischen“ (zudienlichen), „Wülflinen“ (Mülinen).
+- **×2** behebt die meisten dieser Fehler (4/1b S. 179 richtig: sein solle, zudienlichen, Mülinen, gnediger).
+- **ext** ist nicht klar besser als ×2 (eigene Fehler: „Goldern“, „Fuhrleute“), deckt nur einen Teil der Bände ab und
+  braucht die Seitenzuordnung → **Entscheid: ×2 auf den ULB-PDFs** für alle Bände.
+
+**Fehler aller Varianten → Prompt ea-v2:**
+1. **Artikelbuchstaben** (fett gesetzt **q. r. s. t.**) gehen verloren oder werden erfunden (×2: „a. b. c. d.“, ext: „¶.“,
+   native: „⟦m: 1.⟧“). Sie sind die Adresse der Verhandlungspunkte (Register und SSRQ zitieren „Nr 116 t“) → im Prompt
+   ausdrücklich: fette Buchstaben/Ziffern am Absatz- oder Satzanfang genau so übernehmen.
+2. **Stilles Modernisieren:** „Bürgermeister“ für gedrucktes „Burgermeister“, „absondere“ für „absöndere“,
+   „Landschreibers“ für „Landschribers“, „gnädiger“ für „gnediger“ (native).
+3. **ſ als f:** ~0,5 % der Wörter („fo“, „fie“, „fich“, „ift“, „diefe“, „Abfchied“), in allen Varianten. Die Formen sind im
+   Korpus nie richtig → Nachkorrektur über eine feste Liste (wie `glyph_fix.tsv` bei der SSRQ), zusätzlich im Prompt.
 
 ## 6. Offene Entscheide (für Tobias)
 
