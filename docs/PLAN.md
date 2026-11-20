@@ -5,7 +5,7 @@ auf GPUStack, TEI je Band, Trennung von **Stückbeschreibung/Metadaten** und **T
 Bände, Verknüpfung mit SSRQ, HLS, Königsfelden und Wikidata. Parallelprojekt zu ssrq_print, Website unter
 https://thodel.github.io/ea_print_pages/.
 
-Stand 20.11.2026: Analyse, nichts gelaufen.
+Stand 20.11.2026: P0 erledigt (Repos, Inventar, PDFs auf tei), P1 Lesetest läuft.
 
 ---
 
@@ -139,6 +139,30 @@ muss **der EA-Lauf selbst nachgeben**:
 
 Grobe Dauer (im Pilot messen): 25 900 Seiten × ~30–40 s (Fraktur, dichte Seiten, Hochskalierung) bei
 durchschnittlich 3–4 Arbeitern ≈ **60–90 h reine Laufzeit**, mit Nachgeben realistisch **5–8 Tage**.
+
+### Alternative: Gemini 3.5 Flash (Kostenschätzung 20.11.2026)
+
+Grundlage: SSRQ-Seiten mit > 2 500 Zeichen brauchten bei qwen3.8 im Mittel 1 239 Ausgabetokens für 3 186 Zeichen
+(54 654 Seiten). Eine EA-Seite hat ~3 500 Zeichen (alte OCR, Stichprobe 311 Seiten) → **~1 350 Ausgabetokens**.
+Eingabe je Seite: Bild in hoher Auflösung ~1 120 Tokens (Gemini 3, `media_resolution` high) + Prompt ~800 → **~1 900**.
+Preise laut Drittquellen (nicht Googles eigene Preisseite, vor einem Entscheid dort prüfen): 1,50 $ Eingabe / 9,00 $
+Ausgabe je Mio. Tokens (Denk-Tokens zählen als Ausgabe), Batch-API etwa die Hälfte.
+
+| 25 900 Seiten | Eingabe | Ausgabe | zusammen | + 10 % Wiederholungen/Pilot |
+|---|---:|---:|---:|---:|
+| Standard, Denken minimal | 49 M Tok. → 74 $ | 35 M → 315 $ | **~390 $** | ~430 $ |
+| Standard, +500 Denk-Tokens/Seite | 74 $ | 48 M → 432 $ | **~505 $** | ~560 $ |
+| Batch-API (−50 %) | | | **~195–255 $** | ~215–280 $ |
+
+Dafür: keine Last auf GPUStack (kein Konflikt mit SSRQ/Telefonbüchern/Vernetzte Schweiz), Batch in 1–2 Tagen statt
+5–8. Dagegen: Kosten, externer Dienst, Lesequalität auf 1000-px-Fraktur unbekannt → im Lesetest P1 als weitere
+Variante auf denselben 30 Seiten (< 1 $). Die Folgeschritte (Trennung, Register) bleiben auf gpt-oss, sie sind klein.
+
+### Bildquellen (20.11.2026)
+- ULB-PDFs: 1000 px; die ULB-Website hat einen Bot-Schutz (kein automatischer Abruf höherer Auflösung).
+- **BSB-Scans auf archive.org** (IIIF, 1800–2500 px): mindestens Bd. 2 (zwei Items), 4/1a (Teil), 4/1c, 4/1e,
+  4/2 (Teil II, dazu ein Google-Scan des ganzen Bandes), 8 und die 1. Auflage 1839. `ea_print.ia_images` richtet
+  sie seitengenau aus (`config/ia_items.tsv`).
 
 ---
 
