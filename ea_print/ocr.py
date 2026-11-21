@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import contextlib
 import csv
 import io
 import os
@@ -394,8 +395,9 @@ def cmd_run(con, volume=None, limit=None, workers=config.WORKERS, retry=False, p
         q += f" LIMIT {int(limit)}"
     todo = con.execute(q, args).fetchall()
     print(f"{len(todo)} pages, up to {workers} workers, {config.OCR_MODEL}, image {config.IMAGE_VARIANT}", flush=True)
-    c = client()
-    gate = Yield(workers)
+    external = config.OCR_MODEL.startswith("gemini")   # no GPUStack load: no client, no yielding
+    c = None if external else client()
+    gate = contextlib.nullcontext() if external else Yield(workers)
 
     def job(v, p, attempts):
         def run():
@@ -403,7 +405,8 @@ def cmd_run(con, volume=None, limit=None, workers=config.WORKERS, retry=False, p
                 with gate:
                     img, mime, _, _ = page_image(v, p)
                     res = ocr_image(c, img, mime, attempt=attempts)
-                gate.seen(res["seconds"])
+                if not external:
+                    gate.seen(res["seconds"])
                 with _lock:
                     con.execute("UPDATE pages SET status=?, text=?, finish=?, seconds=?, prompt_tokens=?, "
                                 "completion_tokens=?, model=?, prompt=?, variant=?, error=NULL, attempts=attempts+1, "
