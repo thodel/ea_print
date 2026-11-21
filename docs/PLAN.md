@@ -212,6 +212,37 @@ Abgleich am Bild (Bd. 4/1c S. 310, 10 Zeilen):
 3. **ſ als f:** ~0,5 % der Wörter („fo“, „fie“, „fich“, „ift“, „diefe“, „Abfchied“), in allen Varianten. Die Formen sind im
    Korpus nie richtig → Nachkorrektur über eine feste Liste (wie `glyph_fix.tsv` bei der SSRQ), zusätzlich im Prompt.
 
+## Lesertest qwen ↔ Gemini (21.11.2026)
+
+Dieselben 30 Seiten, Prompt ea-v2, Bild ×2. Gemini mit `thinking_level=LOW` wie in adressbuecher-aarau (dort
+16.11.2026 auf Fraktur: Gemini 95 % der Seiten voll korrekt, qwen 61 %). Schlüssel wie dort aus `GEMINI_API_KEY` oder
+`~/Repos/adressbuecher-bern-frueh/.env`; Gemini läuft vom Mac, nicht auf tei.
+
+| Leser | s/Seite | Eingabe-Tok. | Ausgabe-Tok. (davon Denken) | ſ-als-f-Reste | Artikelbuchstaben |
+|---|---:|---:|---:|---:|---|
+| qwen3.8-27b, ea-v1 | 28 | – | 1 416 | 157 | teils erfunden (a. b. c.) |
+| qwen3.8-27b, ea-v2 | ~30 | – | ~1 400 | 160 (nach Nachkorrektur) | richtig |
+| gemini-3.5-flash | 11 | 2 093 | 2 285 (Denken bis 5 700 auf Registerseiten) | 65 | richtig |
+| **gemini-3.8-flash** | 11 | 2 093 | **1 340 (kein Denken)** | **0** | richtig (fett: `**m.**`) |
+
+Abweichung der beiden Gemini untereinander 0,7 %, qwen ↔ Gemini 1,9 %. **Am Bild geprüft** (Bd. 2 S. 90, Bd. 4/1c S. 310):
+wo qwen und Gemini abweichen, hat Gemini recht — *Crütz* (qwen „Erstig“), *Eideserneuerung* („Eiderneuerung“),
+*Vitznau* („Bignau“, 5×), *Raths*, *Abyberg* („Ahyberg“), *absöndere*, *Burgermeister*, *Golder*, *Fuhrleite*.
+qwen macht auf Druckseiten etwa 15 Wortfehler auf 540 Wörter (~3 %), vor allem bei Namen — genau dort, wo das
+Register und die Verknüpfung sie brauchen.
+
+**Kosten, gemessen** (25 900 Seiten, Preise aus Drittquellen, vor Entscheid auf ai.google.dev/pricing prüfen):
+
+| Modell | $/Seite | ganzes Korpus | Batch-API |
+|---|---:|---:|---:|
+| gemini-3.5-flash (1,50/9,00 $) | 0,024 | ~615 $ | ~310 $ |
+| gemini-3.8-flash, Einführungspreis bis 31.12.2026 (0,75/3,75 $) | 0,0066 | **~170 $** | ~85 $ |
+| gemini-3.8-flash ab 1.1.2027 (1,50/7,50 $) | 0,013 | ~340 $ | ~170 $ |
+
+→ **Empfehlung: gemini-3.8-flash** für die Seiten-OCR. Besser als qwen und billiger als 3.5. Dazu entfällt der
+Konflikt mit SSRQ/Telefonbüchern/Vernetzte Schweiz auf GPUStack. Mit 6 parallelen Anfragen ~2 000 Seiten/h → Korpus in
+~13 h, also noch zum Einführungspreis. Die Folgeschritte (Trennung, Register) bleiben auf gpt-oss.
+
 ## 6. Offene Entscheide (für Tobias)
 
 1. **ſ in Fraktur:** Die EA setzen ſ rein typographisch (Fraktursatz, keine diplomatische Absicht). Vorschlag:
