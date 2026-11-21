@@ -15,7 +15,7 @@ from rapidfuzz.distance import Levenshtein
 
 from .ocr import connect
 
-LABEL = re.compile(r"^\[([A-Z]+)\]\s*$", re.M)
+LABEL = re.compile(r"^\[([A-Z]+)\]\s*$", re.MULTILINE)
 
 
 def body(t: str) -> str:
