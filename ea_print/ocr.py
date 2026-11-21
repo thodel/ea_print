@@ -21,6 +21,7 @@ import argparse
 import base64
 import csv
 import io
+import os
 import re
 import sqlite3
 import sys
@@ -34,17 +35,24 @@ import pymupdf
 
 from . import config
 
-PROMPT_VERSION = "ea-v1"
+PROMPT_VERSION = "ea-v2"
 PROMPT = """You are transcribing one printed page of the "Amtliche Sammlung der ältern Eidgenössischen Abschiede" (1839–1886), the edition of the records of the Swiss Diet (Tagsatzung), 1245–1798. It is set in Fraktur (blackletter); Latin, French and Italian passages may be in roman type. The editors' text is 19th-century German; quoted sources are in Early New High German, Latin, French or Italian.
 
-Transcribe EXACTLY what is printed. Do not modernise, normalise, translate, correct or complete anything.
+Transcribe EXACTLY what is printed, letter by letter. Do not modernise, normalise, translate, correct or complete anything.
 - Keep the printed line breaks: one printed line = one output line. Write a line-end hyphen (- or ⸗) as "-".
-- Long s (ſ) and round s are both written s. Never output ſ. Fraktur ligatures (ch, ck, tz, ß) are plain letters; keep ß.
-- Umlauts printed as a small e above the vowel are written ä, ö, ü. Superscript letters over a vowel (o over u: uͦ) are written as combining letters (uͦ).
-- Keep the printed spelling of the old texts (vnd, jn, thun, Rhat, Lucern, Zürich) and every quotation mark („ “ » «) as printed.
-- Marginal notes and marginal references: at the start of their line as ⟦m:…⟧.
-- Footnote signs and superscripts: ^{1}, ^{*}, ^{a}.
-- Letter-spaced (gesperrt) and bold text: plain text. Roman-type words inside Fraktur: plain text.
+- Never replace a printed letter by the modern one. The print has many old and dialect forms; copy them:
+  "Burgermeister" stays Burgermeister (not Bürgermeister), "absöndere" stays absöndere, "Landschribers" stays
+  Landschribers, "gnediger" stays gnediger, "zuo", "uff", "jnen", "Rhat", "Lucern", "Fuhrleite" stay as printed.
+- The long s (ſ) looks like f but its crossbar stops at the stem. Write it as s. It is never an f in words like
+  so, sie, sich, sei, ist, sind, sollen, diese, unser, also, Abschied, zwischen, Gesandte — never "fo", "fie",
+  "fich", "ift", "diefe", "Abfchied". Never output ſ. Fraktur ligatures (ch, ck, tz) are plain letters; keep ß.
+- Umlauts printed as a small e above the vowel are ä, ö, ü. A small o over u is uͦ (combining letter).
+- ITEM LETTERS: the proceedings are divided into items that begin with a bold letter or number inside the running
+  text (a. b. c. … q. r. s. t. … aa. bb., or 1. 2. 3.). Copy each one exactly as printed, at its place in the line.
+  They are the addresses of the items: never renumber them, never restart at "a.", never replace them by ¶ or by a
+  marginal mark.
+- Marginal notes: at the start of their line as ⟦m:…⟧. Footnote signs and superscripts: ^{1}, ^{*}, ^{a}.
+- Letter-spaced (gesperrt) and bold text: plain text (except item letters, see above). Keep every quotation mark („ “ » «).
 - Two-column pages (registers, lists): transcribe the left column completely, then the right column.
 - Dot leaders (". . . . .") are written as a single " … ".
 - A page without any printed text: output exactly [BLANK] and nothing else.
@@ -53,8 +61,8 @@ Split the page into blocks separated by one empty line. Start every block with e
 [HEADER]   running head (month and year, section) and page number
 [HEADING]  number and title of a Diet record (e.g. "24." / "Jahrrechnungs-Tagsatzung." / "Baden. 1618, 1. bis 20. Juli.") or a section heading
 [ARCHIVE]  archive references of a record (Staatsarchiv Lucern: Abschiede Bd. …, Kantonsarchiv …, Stadtarchiv …)
-[ENVOYS]   the list of envoys ("Gesandte:" followed by place and names with offices)
-[TEXT]     the editor's account of the proceedings, usually items lettered a, b, c … or numbered 1, 2, 3 …
+[ENVOYS]   the list of envoys ("Gesandte:" followed by place and names with offices), one place per line
+[TEXT]     the editor's account of the proceedings (the items a. b. c. …)
 [QUOTE]    a paragraph that is (mostly) a verbatim quotation of the old source, in old spelling, often in „…“
 [SOURCE]   a full document printed in its original wording (in the Beilagen and Anhang)
 [NOTES]    footnotes at the foot of the page (smaller type, keyed by * or numbers)
@@ -64,6 +72,22 @@ If a paragraph mixes the editor's account with short quotations, label it [TEXT]
 
 Transcribe every printed line exactly once, top to bottom. Stop at the last printed line of the page:
 never repeat a block, never add text that is not printed. Output only the labelled transcription."""
+
+# ſ read as f: whole-word forms that are never right in the EA (config/fs_fix.tsv, from the P1 readings)
+_FS: dict[str, str] | None = None
+
+
+def fs_fix(text: str) -> str:
+    global _FS
+    if _FS is None:
+        _FS = {}
+        f = config.CONFIG_DIR / "fs_fix.tsv"
+        if f.exists():
+            for r in csv.DictReader(f.open(), delimiter="\t"):
+                _FS[r["wrong"]] = r["right"]
+                _FS[r["wrong"][:1].upper() + r["wrong"][1:]] = r["right"][:1].upper() + r["right"][1:]
+    return re.sub(r"\b\w+\b", lambda m: _FS.get(m.group(0), m.group(0)), text) if _FS else text
+
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS pages (
@@ -137,7 +161,7 @@ def page_image(volume: str, page: int, variant: str = config.IMAGE_VARIANT) -> t
 _LEADERS = re.compile(r"(?:\.\s*){5,}")
 _REPEAT = re.compile(r"(.{1,12}?)(?:\s*\1){25,}", re.DOTALL)
 ECHO = ("one entry per line", "running head (month and year", "Transcribe EXACTLY", "If a paragraph mixes",
-        "the editor's account of the proceedings")
+        "the editor's account of the proceedings", "ITEM LETTERS", "crossbar stops at the stem")
 
 
 def looks_looped(text: str) -> bool:
@@ -145,7 +169,7 @@ def looks_looped(text: str) -> bool:
 
 
 def classify(text: str, finish: str | None) -> tuple[str, str]:
-    text = text.strip().replace("ſ", "s")
+    text = fs_fix(text.strip().replace("ſ", "s"))
     if text == "[BLANK]":
         return "", "ok"
     if not text:
@@ -155,7 +179,48 @@ def classify(text: str, finish: str | None) -> tuple[str, str]:
     return text, "ok"
 
 
+def gemini_key() -> str:
+    """GEMINI_API_KEY, else the key file the address-book projects use (../adressbuecher-bern-frueh/.env).
+    The key is never printed or stored."""
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    env = Path("~/Repos/adressbuecher-bern-frueh/.env").expanduser()
+    if not key and env.exists():
+        for ln in env.read_text().splitlines():
+            k, _, v = ln.partition("=")
+            if k.strip() in ("GEMINI_API_KEY", "GOOGLE_API_KEY") and v.strip():
+                key = v.strip().strip('"')
+    if not key:
+        sys.exit("no Gemini key (GEMINI_API_KEY)")
+    return key
+
+
+_gem = None
+
+
+def ocr_gemini(img: bytes, mime: str, model: str) -> dict:
+    """Same prompt through the Gemini API (thinking LOW, as in adressbuecher-aarau 02d_llm_pages.py)."""
+    global _gem
+    from google import genai
+    from google.genai import types
+    if _gem is None:
+        _gem = genai.Client(api_key=gemini_key())
+    cfg = types.GenerateContentConfig(temperature=0, max_output_tokens=16000,
+                                      thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel.LOW))
+    t0 = time.time()
+    r = _gem.models.generate_content(model=model, contents=[types.Part.from_bytes(data=img, mime_type=mime), PROMPT],
+                                     config=cfg)
+    fin = str(r.candidates[0].finish_reason).rsplit(".", 1)[-1] if r.candidates else None
+    u = r.usage_metadata
+    thoughts = getattr(u, "thoughts_token_count", None) or 0
+    text, status = classify(r.text or "", "length" if fin == "MAX_TOKENS" else fin)
+    return {"status": status, "text": text, "finish": f"{fin}|thoughts={thoughts}", "seconds": round(time.time() - t0, 1),
+            "prompt_tokens": getattr(u, "prompt_token_count", None),
+            "completion_tokens": (getattr(u, "candidates_token_count", None) or 0) + thoughts}
+
+
 def ocr_image(client: httpx.Client, img: bytes, mime: str, model: str = config.OCR_MODEL, attempt: int = 0) -> dict:
+    if model.startswith("gemini"):
+        return ocr_gemini(img, mime, model)
     body = {
         "model": model,
         "messages": [{"role": "user", "content": [
@@ -223,7 +288,7 @@ def cmd_trial(con, sample: Path, variant: str, model: str, workers: int, redo: b
                                                "AND status='ok'", (variant, model))}
         todo = [x for x in todo if x not in have]
     print(f"trial {variant} / {model}: {len(todo)} pages", flush=True)
-    c = client()
+    c = None if model.startswith("gemini") else client()
 
     def job(v, p):
         def run():
