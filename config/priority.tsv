@@ -1,0 +1,7 @@
+pattern	project	note
+ssrq_print\.ocr run	SSRQ	Seiten-OCR (qwen3.8)
+ssrq_print\.(indices|segment|roles|definitions|bios|review|persons|link)	SSRQ	Downstream mit gpt-oss / MCP
+run_qwen\.py	Vernetzte Schweiz	Adressbücher (adressbuch_qwen)
+zh_weekly\.py	Vernetzte Schweiz	Zürcher Adressbücher, Wochenlauf
+read_2[a-z]\.py	Telefonbücher	Neulesung PTT-Telefonbücher (vernetzte-schweiz/scripts/neulesung)
+vernetzte-schweiz	Vernetzte Schweiz	alles aus dem Repo

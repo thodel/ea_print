@@ -202,8 +202,9 @@ def ocr_gemini(img: bytes, mime: str, model: str) -> dict:
     global _gem
     from google import genai
     from google.genai import types
-    if _gem is None:
-        _gem = genai.Client(api_key=gemini_key())
+    with _lock:  # one client for all threads: a second one, created in a race, closes the first when collected
+        if _gem is None:
+            _gem = genai.Client(api_key=gemini_key())
     cfg = types.GenerateContentConfig(temperature=0, max_output_tokens=16000,
                                       thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel.LOW))
     t0 = time.time()
@@ -267,6 +268,73 @@ def cmd_init(con):
     print(f"registered {n} pages")
 
 
+class Yield:
+    """SSRQ, the phone books and Vernetzte Schweiz have priority on GPUStack, which has no priorities of its own,
+    so this run gives way (Tobias, 20.11.2026):
+      a priority job runs on tei (config/priority.tsv, pgrep -f)  -> EA_WORKERS_YIELD (1)
+      none, 23–7 h                                                -> EA_WORKERS_NIGHT (6)
+      none, by day                                                -> EA_WORKERS_DAY (3)
+    and halves that when its own median latency rises above 1.5× the baseline (the first 20 pages).
+    The limit is re-read every 60 s, so it follows the other jobs without a restart."""
+
+    def __init__(self, cap: int):
+        self.cap = cap
+        self.cond = threading.Condition()
+        self.active = 0
+        self.lat: list[float] = []
+        self.base: float | None = None
+        self._limit, self._at, self.reason = 1, 0.0, ""
+        pf = config.CONFIG_DIR / "priority.tsv"
+        self.patterns = [r for r in csv.DictReader(pf.open(), delimiter="\t")] if pf.exists() else []
+
+    def busy(self) -> list[str]:
+        import subprocess
+        hits = []
+        for r in self.patterns:
+            out = subprocess.run(["pgrep", "-f", r["pattern"]], check=False, capture_output=True, text=True).stdout.split()
+            if [x for x in out if int(x) != os.getpid()]:
+                hits.append(r["project"])
+        return sorted(set(hits))
+
+    def limit(self) -> int:
+        if time.time() - self._at < 60:
+            return self._limit
+        busy = self.busy()
+        h = time.localtime().tm_hour
+        if busy:
+            n, why = int(os.environ.get("EA_WORKERS_YIELD", "1")), "Vorrang: " + ", ".join(busy)
+        elif h >= 23 or h < 7:
+            n, why = int(os.environ.get("EA_WORKERS_NIGHT", "6")), "Nacht"
+        else:
+            n, why = int(os.environ.get("EA_WORKERS_DAY", "3")), "Tag"
+        if self.base and len(self.lat) >= 10:
+            med = sorted(self.lat[-20:])[len(self.lat[-20:]) // 2]
+            if med > 1.5 * self.base:
+                n, why = max(1, n // 2), why + f", Latenz {med:.0f}s > 1.5×{self.base:.0f}s"
+        n = min(n, self.cap)
+        if (n, why) != (self._limit, self.reason):
+            print(f"[{time.strftime('%H:%M:%S')}] Arbeiter {n} ({why})", flush=True)
+        self._limit, self._at, self.reason = n, time.time(), why
+        return n
+
+    def __enter__(self):
+        with self.cond:
+            while self.active >= self.limit():
+                self.cond.wait(timeout=30)
+            self.active += 1
+
+    def __exit__(self, *exc):
+        with self.cond:
+            self.active -= 1
+            self.cond.notify_all()
+
+    def seen(self, seconds: float | None):
+        if seconds:
+            self.lat.append(seconds)
+            if self.base is None and len(self.lat) >= 20:
+                self.base = sorted(self.lat)[10]
+
+
 def _run(jobs, workers, label):
     done, t0 = 0, time.time()
     with ThreadPoolExecutor(workers) as ex:
@@ -325,14 +393,17 @@ def cmd_run(con, volume=None, limit=None, workers=config.WORKERS, retry=False, p
     if limit:
         q += f" LIMIT {int(limit)}"
     todo = con.execute(q, args).fetchall()
-    print(f"{len(todo)} pages, {workers} workers, {config.OCR_MODEL}, image {config.IMAGE_VARIANT}", flush=True)
+    print(f"{len(todo)} pages, up to {workers} workers, {config.OCR_MODEL}, image {config.IMAGE_VARIANT}", flush=True)
     c = client()
+    gate = Yield(workers)
 
     def job(v, p, attempts):
         def run():
             try:
-                img, mime, _, _ = page_image(v, p)
-                res = ocr_image(c, img, mime, attempt=attempts)
+                with gate:
+                    img, mime, _, _ = page_image(v, p)
+                    res = ocr_image(c, img, mime, attempt=attempts)
+                gate.seen(res["seconds"])
                 with _lock:
                     con.execute("UPDATE pages SET status=?, text=?, finish=?, seconds=?, prompt_tokens=?, "
                                 "completion_tokens=?, model=?, prompt=?, variant=?, error=NULL, attempts=attempts+1, "
@@ -375,7 +446,7 @@ def main():
     r.add_argument("--volume")
     r.add_argument("--per-volume", type=int)
     r.add_argument("--limit", type=int)
-    r.add_argument("--workers", type=int, default=config.WORKERS)
+    r.add_argument("--workers", type=int, default=6, help="upper bound; the Yield gate sets the actual number")
     r.add_argument("--retry", action="store_true")
     a = ap.parse_args()
     con = connect()
