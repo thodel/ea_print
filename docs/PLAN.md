@@ -243,6 +243,22 @@ Register und die Verknüpfung sie brauchen.
 Konflikt mit SSRQ/Telefonbüchern/Vernetzte Schweiz auf GPUStack. Mit 6 parallelen Anfragen ~2 000 Seiten/h → Korpus in
 ~13 h, also noch zum Einführungspreis. Die Folgeschritte (Trennung, Register) bleiben auf gpt-oss.
 
+## P2 — Pilot (21.11.2026)
+
+300 Seiten, je 50 aus EA_1, EA_2, EA_4_1b, EA_5_2_I, EA_6_2_II, EA_8 (über den Band verteilt), Prompt ea-v2, Bild ×2.
+
+**gemini-3.8-flash** (Mac, 6 parallel): 300 Seiten in 9 min (~1 950 Seiten/h), **1,72 $** (2 095 Eingabe- und
+1 109 Ausgabetokens je Seite → ganzes Korpus **~150 $** zum Einführungspreis).
+- 298 ok, **2 leer mit `finish=RECITATION`** (EA_1 S. 345, 419): Googles Filter gegen das Wiedergeben bekannter Texte
+  (die EA stehen in Google Books). Hochgerechnet ~170 Seiten → **Rückfall auf qwen3.8** für genau diese Seiten.
+- Seitenenden vollständig (Stichprobe), keine Schleifen, kein Abbruch.
+- Labels: Abschiede `TEXT 409, HEADING 272, ARCHIVE 195, ENVOYS 70, QUOTE 65, NOTES 35`; Beilagen überwiegend `SOURCE`;
+  Register `INDEX`. Zwei erfundene Labels (`FOOTER`, `FOOTNOTE`) → beim TEI-Bau auf HEADER/NOTES abbilden.
+- Gesandtenlisten sauber („Uri. Heinrich Trösch, Landammann; Melchior Megnet, Alt-Landammann und Landshauptmann.
+  Schwyz. …“), Artikelbuchstaben a.–h. vollständig. Kleinigkeit: ꝛc. wird als „2c.“ gelesen → Nachkorrektur.
+
+**qwen3.8-27b** (tei): läuft mit 1 Arbeiter, weil Vernetzte Schweiz aktiv ist (Vorrang-Steuerung greift) — Vergleich folgt.
+
 ## 6. Offene Entscheide (für Tobias)
 
 1. **ſ in Fraktur:** Die EA setzen ſ rein typographisch (Fraktursatz, keine diplomatische Absicht). Vorschlag:
