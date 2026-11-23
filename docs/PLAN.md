@@ -5,7 +5,7 @@ auf GPUStack, TEI je Band, Trennung von **Stückbeschreibung/Metadaten** und **T
 Bände, Verknüpfung mit SSRQ, HLS, Königsfelden und Wikidata. Parallelprojekt zu ssrq_print, Website unter
 https://thodel.github.io/ea_print_pages/.
 
-Stand 20.11.2026: P0 erledigt (Repos, Inventar, PDFs auf tei), P1 Lesetest abgeschlossen (×2 gewählt), nächster Schritt Prompt ea-v2.
+Stand 20.11.2026: P0 erledigt (Repos, Inventar, PDFs auf tei), P2 Pilot abgeschlossen; Vollauf mit gemini-3.8-flash startet am 1.12.2026 (launchd).
 
 ---
 
@@ -257,7 +257,26 @@ Konflikt mit SSRQ/Telefonbüchern/Vernetzte Schweiz auf GPUStack. Mit 6 parallel
 - Gesandtenlisten sauber („Uri. Heinrich Trösch, Landammann; Melchior Megnet, Alt-Landammann und Landshauptmann.
   Schwyz. …“), Artikelbuchstaben a.–h. vollständig. Kleinigkeit: ꝛc. wird als „2c.“ gelesen → Nachkorrektur.
 
-**qwen3.8-27b** (tei): läuft mit 1 Arbeiter, weil Vernetzte Schweiz aktiv ist (Vorrang-Steuerung greift) — Vergleich folgt.
+**qwen3.8-27b** (tei): 300/300 ok, 2 h 10 min mit 1 Arbeiter (Vorrang Vernetzte Schweiz, Steuerung greift), 26 s/Seite.
+
+**qwen ↔ Gemini auf denselben 300 Seiten** (23.11.2026): 7,2 abweichende Stellen je 100 Wörter; in Beilagen (Quellen im
+Wortlaut) am meisten. Häufigste Abweichungen (qwen → Gemini): *und → vnd* 602×, *auch → ouch* 146×, *uns → vns* 68×,
+*laffen → lassen*, *Eidgenoffen → Eidgenossen*, *fy → sy*, *Jnen → Inen*, *umb → vmb*. **qwen modernisiert die
+Quellenzitate systematisch** (v → u, ou → au) und liest dort ſ als f — trotz Prompt ea-v2.
+Am Bild geprüft (Bd. 2 S. 158, ~60 Wörter Urkundentext): **Gemini ~5 Fehler** (*Desterrich* für Oesterrich,
+*Lousfenberg*, *Walt⸗hut*, normalisiert *Graffschaft*, *herschaft*), **qwen ~20** (*fol, und, zwifchent, gnedigsten,
+Oesterreich, liete, Kronenfeld* für Frowenfeld, *Kinegk, Veldstich, Bluden, Kapperschwy*).
+
+→ **Entscheid (Tobias, 21.11.2026: „falls Gemini so viel besser ist, am 1.12. starten“): Vollauf mit gemini-3.8-flash
+ab 1.12.2026**, weil die Kosten erst im Dezember anfallen dürfen.
+- `scripts/run_gemini_full.sh`, ausgelöst von launchd (`~/Library/LaunchAgents/ch.unibe.dh.ea-gemini.plist`, täglich
+  00:10; das Skript arbeitet nur vom 1. bis 31.12.2026 und bis `data/gemini38/DONE` existiert). Ein verpasster Start
+  wird beim Aufwachen nachgeholt; ein abgebrochener Lauf setzt am nächsten Tag fort. `caffeinate` hält den Mac wach.
+- Budgetgrenze 250 $ (`--budget`, aus den gespeicherten Tokens), erwartet ~145 $ für 25 394 offene Seiten.
+- PDFs als Hardlinks in `data/pdfs` (launchd darf `~/Documents` nicht lesen — am 23.11. geprüft, Zugriff und
+  Schlüssel ok).
+- Danach: Seiten mit `RECITATION` (erwartet ~170) mit qwen auf tei nachlesen; Gemini-Lesungen in die `pages.db` auf
+  tei übernehmen (`variant`/`model` je Seite); Nachkorrektur *2c. → ꝛc.*, Hochzahlen *² → ^{2}*, Labels *FOOTER/FOOTNOTE*.
 
 ## 6. Offene Entscheide (für Tobias)
 
