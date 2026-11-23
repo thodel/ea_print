@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>ch.unibe.dh.ea-gemini</string>
+  <key>ProgramArguments</key><array><string>/Users/TH_1/Repos/ea_print/scripts/run_gemini_full.sh</string></array>
+  <!-- daily at 00:10; the script itself only runs in December 2026 and only until done (a missed run fires on wake) -->
+  <key>StartCalendarInterval</key><dict><key>Hour</key><integer>0</integer><key>Minute</key><integer>10</integer></dict>
+  <key>StandardOutPath</key><string>/Users/TH_1/Repos/ea_print/data/gemini38/launchd.out</string>
+  <key>StandardErrorPath</key><string>/Users/TH_1/Repos/ea_print/data/gemini38/launchd.err</string>
+</dict>
+</plist>

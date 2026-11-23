@@ -379,7 +379,18 @@ def cmd_trial(con, sample: Path, variant: str, model: str, workers: int, redo: b
     _run([job(v, p) for v, p in todo], workers, f"trial {variant}")
 
 
-def cmd_run(con, volume=None, limit=None, workers=config.WORKERS, retry=False, per_volume=None, max_attempts=3):
+PRICES = {"gemini-3.8-flash": (0.75, 3.75), "gemini-3.5-flash": (1.50, 9.00)}   # $/M tokens in/out (intro rate 3.8)
+
+
+def spent_usd(con, model: str) -> float:
+    pin, pout = PRICES.get(model, (0.0, 0.0))
+    a, b = con.execute("SELECT COALESCE(SUM(prompt_tokens),0), COALESCE(SUM(completion_tokens),0) FROM pages "
+                       "WHERE model=?", (model,)).fetchone()
+    return (a * pin + b * pout) / 1e6
+
+
+def cmd_run(con, volume=None, limit=None, workers=config.WORKERS, retry=False, per_volume=None, max_attempts=3,
+            budget=None):
     states = ("error", "truncated", "empty") if retry else ("pending",)
     q = f"SELECT volume, page, attempts FROM pages WHERE status IN ({','.join('?' * len(states))}) AND attempts < ?"
     args: list = [*states, max_attempts]
@@ -398,9 +409,22 @@ def cmd_run(con, volume=None, limit=None, workers=config.WORKERS, retry=False, p
     external = config.OCR_MODEL.startswith("gemini")   # no GPUStack load: no client, no yielding
     c = None if external else client()
     gate = contextlib.nullcontext() if external else Yield(workers)
+    done_n = [0]
+
+    stop = threading.Event()
 
     def job(v, p, attempts):
         def run():
+            if stop.is_set():
+                return None
+            if budget is not None and done_n[0] % 50 == 0:
+                with _lock:
+                    usd = spent_usd(con, config.OCR_MODEL)
+                if usd >= budget:
+                    stop.set()
+                    print(f"[{time.strftime('%H:%M:%S')}] BUDGET reached: {usd:.2f} $ >= {budget} $ — stopping", flush=True)
+                    return None
+            done_n[0] += 1
             try:
                 with gate:
                     img, mime, _, _ = page_image(v, p)
@@ -451,6 +475,7 @@ def main():
     r.add_argument("--limit", type=int)
     r.add_argument("--workers", type=int, default=6, help="upper bound; the Yield gate sets the actual number")
     r.add_argument("--retry", action="store_true")
+    r.add_argument("--budget", type=float, help="stop a paid run once the recorded tokens cost this many $")
     a = ap.parse_args()
     con = connect()
     if a.cmd == "init":
@@ -460,7 +485,7 @@ def main():
     elif a.cmd == "trial":
         cmd_trial(con, a.sample, a.variant, a.model, a.workers, a.redo)
     else:
-        cmd_run(con, a.volume, a.limit, a.workers, a.retry, a.per_volume)
+        cmd_run(con, a.volume, a.limit, a.workers, a.retry, a.per_volume, budget=a.budget)
 
 
 if __name__ == "__main__":
