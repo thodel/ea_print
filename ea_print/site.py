@@ -393,7 +393,7 @@ def piece_html(v: dict, r: dict) -> str:
         body += f'<section class="description"><h2>Stückbeschreibung</h2><dl class="sb">{sb}</dl></section>'
     if r.get("envoys"):
         rows = "".join(f'<tr><td>{e(x["ort"])}{" <span class=meta>(" + e(x["sub"]) + ")</span>" if x.get("sub") else ""}</td>'
-                       f'<td>{envoy_name(r["id"], i, x["name"])}</td><td>{e(x.get("amt") or "")}</td></tr>' for i, x in enumerate(r["envoys"]))
+                       f'<td>{envoy_name(r["id"], i, x["name"])}{" <span class=meta title=\"im Druck eingeklammert: aus anderer Quelle als dem Abschied\">(andere Quelle)</span>" if x.get("bracket") else ""}</td><td>{e(x.get("amt") or "")}</td></tr>' for i, x in enumerate(r["envoys"]))
         body += ('<section class="envoys"><h2>Gesandte</h2><table class="pieces"><thead><tr><th>Ort</th><th>Name</th>'
                  f'<th>Amt</th></tr></thead><tbody>{rows}</tbody></table></section>')
     if r.get("items"):
