@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# After the page OCR: TEI per volume -> segmentation -> website (into ~/Repos/ea_print_pages; publishing is a
+# separate, manual step: cd ~/Repos/ea_print_pages && git add -A && git commit && git push).
+# Readings: Gemini first (data/gemini38/pages.db, from this Mac), then qwen (copy of tei's pages.db), so pages
+# that Gemini left empty (RECITATION) are filled by qwen.
+#   scripts/run_downstream.sh [EA_4_1b,EA_5_2_I]
+set -euo pipefail
+cd "$(dirname "$0")/.."
+VOLS="${1:-}"
+export EA_OUT_DIR="${EA_OUT_DIR:-$PWD/out}"
+QWEN=data/qwen_tei.db
+ssh -o BatchMode=yes dh@130.92.252.85 'cd /home/dh/ea_print/data && /home/dh/ea_print/.venv/bin/python -c "import sqlite3; sqlite3.connect(\"pages.db\").backup(sqlite3.connect(\"/tmp/ea_pages_copy.db\"))"' \
+  && scp -q dh@130.92.252.85:/tmp/ea_pages_copy.db $QWEN || echo "tei not reachable: using the last copy of the qwen readings"
+.venv/bin/python -m ea_print.tei ${VOLS:+--volume $VOLS} --db data/gemini38/pages.db --db $QWEN
+.venv/bin/python -m ea_print.segment ${VOLS:+--volume $VOLS}
+.venv/bin/python -m ea_print.site

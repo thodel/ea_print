@@ -16,6 +16,7 @@ import argparse
 import csv
 import html
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -23,7 +24,12 @@ import time
 from collections import defaultdict
 from pathlib import Path
 
+from lxml import etree
+
 from . import config
+
+T = "{http://www.tei-c.org/ns/1.0}"
+XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 
 BUILD = time.strftime("%Y%m%d%H%M")  # cache-busting stamp on CSS/JS (GitHub Pages: max-age=600)
 SSRQ = "https://thodel.github.io/ssrq_print_pages"
@@ -129,6 +135,64 @@ def title_of(v: dict) -> str:
     return f"Abschiede {v['period'].replace('-', '–')}" + (f": {srcs[v['volume']]['part']}" if v["volume"] in srcs else "")
 
 
+def slug(s: str) -> str:
+    return re.sub(r"[^A-Za-z0-9._-]+", "_", s).strip("_") or "x"
+
+
+def piece_file(pid: str) -> str:
+    return f"d/{slug(pid.split('-', 1)[1])}.html"
+
+
+def jsonl(path: Path) -> list[dict]:
+    return [json.loads(x) for x in path.open()] if path.exists() else []
+
+
+BLOCK_DE = {"HEADING": "Kopf", "ARCHIVE": "Überlieferung", "ENVOYS": "Gesandte", "TEXT": "Verhandlungen",
+            "QUOTE": "Wortlaut", "SOURCE": "Aktenstück", "NOTES": "Anmerkungen", "INDEX": "Register", "OTHER": "Sonstiges"}
+ITEM_KIND_DE = {"referat": "Bericht des Bearbeiters", "quelle": "Wortlaut der Quelle",
+                "referat+quelle": "Bericht mit Wortlaut", "other": "Sonstiges", "index": "Register", "heading": "Zwischentitel"}
+INL = re.compile(r"(\^\{[^}]*\}|\*\*[^*]+\*\*|„[^“]{2,}“)")
+
+
+def rich(text: str) -> str:
+    """Escape, then superscripts, bold item letters and quoted source wording (in „…“) as marked-up spans."""
+    out = []
+    for part in INL.split(text or ""):
+        if not part:
+            continue
+        if part.startswith("^{"):
+            out.append(f"<sup>{e(part[2:-1])}</sup>")
+        elif part.startswith("**"):
+            out.append(f"<b>{e(part[2:-2])}</b>")
+        elif part.startswith("„"):
+            out.append(f'<q class="src">{e(part[1:-1])}</q>')
+        else:
+            out.append(e(part))
+    return "".join(out)
+
+
+def ab_html(ab) -> str:
+    lines, cur = [], ""
+    for node in ab.iter():
+        tag = etree.QName(node).localname
+        if tag == "lb" and cur.strip():
+            lines.append(cur)
+            cur = ""
+        if tag == "hi" and node.get("rend") == "sup":
+            cur += "^{" + (node.text or "") + "}"
+        elif tag == "hi" and node.get("rend") == "bold":
+            cur += "**" + (node.text or "") + "**"
+        elif tag not in ("lb", "ab") and node.text or tag == "ab" and node.text:
+            cur += node.text
+        if node is not ab and node.tail:
+            cur += node.tail
+    if cur.strip():
+        lines.append(cur)
+    k = ab.get("type")
+    return (f'<div class="blk {k.lower()}"><span class="lab">{e(BLOCK_DE.get(k, k))}</span>'
+            + "".join(f'<span class="l">{rich(x.strip())}</span>' for x in lines if x.strip()) + "</div>")
+
+
 KIND_DE = {"front": "Titelei und Verzeichnisse", "edition": "Abschiede", "beilagen": "Beilagen", "anhang": "Anhang",
            "register": "Register", "corrigenda": "Berichtigungen", "cover": "Einband"}
 
@@ -161,10 +225,13 @@ def build(out: Path):
                 f' · {e(v["pages"])} PDF-Seiten · Fraktur</p>')
         note = ("<p class='todo'>Zurückgestellt: " + e(excl[name]["note"]) + "</p>") if name in excl else \
                "<p class='todo'>Noch nicht verarbeitet (OCR läuft oder steht aus).</p>"
-        write(out / "v" / name / "index.html", page(
-            vl(v), head + note + '<h2>Gliederung (aus dem Digitalisat)</h2><table class="pieces"><thead><tr><th>Teil</th>'
-            f'<th>Art</th><th>PDF-Seiten</th></tr></thead><tbody>{parts}</tbody></table>',
-            2, [("Bände", "index.html"), (vl(v), "")]))
+        gliederung = ('<h2>Gliederung (aus dem Digitalisat)</h2><table class="pieces"><thead><tr><th>Teil</th>'
+                      f'<th>Art</th><th>PDF-Seiten</th></tr></thead><tbody>{parts}</tbody></table>')
+        if status[name]:
+            build_volume(out, v, head, gliederung)
+        else:
+            write(out / "v" / name / "index.html", page(vl(v), head + note + gliederung, 2,
+                                                         [("Bände", "index.html"), (vl(v), "")]))
 
     # home: hero with search and key figures, volumes as cards by Band (ssrq_print: by canton)
     counted = [v for v in vols if v["volume"] not in excl]
@@ -198,6 +265,114 @@ def build(out: Path):
             '<div class="cantons">' + "".join(cards) + "</div></section>")
     write(out / "index.html", page("Bände", body, 0))
     print(f"site: {sum(status.values())}/{len(vols)} volumes processed -> {out}")
+
+
+def build_pages_json(out: Path, v: dict, recs: list[dict]) -> int:
+    """pages.json for the page browser (app.js #pager), from the volume TEI."""
+    name = v["volume"]
+    tei = config.OUT_DIR / "tei" / f"{name}.xml"
+    if not tei.exists():
+        return 0
+    starts: dict[int, list] = {}
+    for r in recs:
+        if r["pages"]:
+            starts.setdefault(r["pages"][0], []).append([r["id"], f"{r['no']}{r['sub'] or ''}",
+                                                         (r.get("kind") or r.get("date_text") or "")[:80]])
+    pages, cur = [], None
+    for el in etree.parse(str(tei)).find(f".//{T}body/{T}div"):
+        tag = etree.QName(el).localname
+        if tag == "pb":
+            idx = int(el.get("facs").rsplit("=", 1)[1]) - 1
+            cur = {"i": idx, "n": el.get("n"), "s": (el.get("ana") or "").replace("ocr-", ""), "h": "", "b": [], "v": "",
+                   "d": starts.get(idx, [])}
+            if cur["s"] == "pending":
+                cur["s"] = "noch nicht gelesen"
+            pages.append(cur)
+        elif tag == "fw" and cur is not None:
+            cur["h"] = "".join(el.itertext())
+        elif tag == "ab" and cur is not None:
+            cur["b"].append([el.get("type"), ab_html(el)])
+    read = [p for p in pages if not p["s"]]
+    write(out / "v" / name / "pages.json", json.dumps({"volume": name, "pdf": "", "pages": read},
+                                                       ensure_ascii=False, separators=(",", ":")))
+    return len(read)
+
+
+def piece_html(v: dict, r: dict) -> str:
+    no = f"{r['no']}{r['sub'] or ''}" if r["no"] is not None else ""
+    title = r.get("kind") or (r.get("heading") or [""])[-1]
+    meta = " · ".join(x for x in (r.get("place"), r.get("date_text"), r.get("section") if r["part"] == "edition" and
+                                  r.get("section") and not r.get("date_text") else None,
+                                  {"beilagen": "Beilage", "anhang": "Anhang"}.get(r["part"]),
+                                  "S. " + "–".join(dict.fromkeys([r["printed"][0], r["printed"][-1]])) if r["printed"] else None) if x)
+    body = (f'<h1><span class="no">{e(no)}</span> {e(title)}</h1><p class="meta">{e(meta)}</p>'
+            f'<p class="links"><a href="../p.html#{r["pages"][0] if r["pages"] else 0}">Seite im OCR</a> '
+            f'<a href="../index.html">Band {e(vl(v))}</a></p>')
+    sb = ""
+    if r.get("heading"):
+        sb += f'<dt>Kopf</dt><dd>{"<br>".join(rich(x) for x in r["heading"])}</dd>'
+    if r.get("date_from"):
+        iso = r["date_from"] + ("" if r["date_to"] == r["date_from"] else f" – {r['date_to']}")
+        sb += f'<dt>Datum</dt><dd>{e(r["date_text"])} <span class="meta">({e(iso)})</span></dd>'
+    if r.get("place"):
+        sb += f'<dt>Ort</dt><dd>{e(r["place"])}</dd>'
+    if r.get("kind"):
+        sb += f'<dt>Art</dt><dd>{e(r["kind"])}</dd>'
+    if r.get("archives"):
+        sb += "<dt>Überlieferung</dt><dd><ul>" + "".join(f"<li>{rich(a)}</li>" for a in r["archives"]) + "</ul></dd>"
+    if sb:
+        body += f'<section class="description"><h2>Stückbeschreibung</h2><dl class="sb">{sb}</dl></section>'
+    if r.get("envoys"):
+        rows = "".join(f'<tr><td>{e(x["ort"])}{" <span class=meta>(" + e(x["sub"]) + ")</span>" if x.get("sub") else ""}</td>'
+                       f'<td>{e(x["name"])}</td><td>{e(x.get("amt") or "")}</td></tr>' for x in r["envoys"])
+        body += ('<section class="envoys"><h2>Gesandte</h2><table class="pieces"><thead><tr><th>Ort</th><th>Name</th>'
+                 f'<th>Amt</th></tr></thead><tbody>{rows}</tbody></table></section>')
+    if r.get("items"):
+        its = "".join(f'<div class="item {e(i["kind"].replace("+", "-"))}" title="{e(ITEM_KIND_DE.get(i["kind"], i["kind"]))}">'
+                      f'{"<b class=sig>" + e(i["sig"]) + ".</b> " if i["sig"] else ""}{rich(i["text"])}</div>'
+                      for i in r["items"])
+        body += f'<section class="edition"><h2>Verhandlungen</h2>{its}</section>'
+    if r.get("source"):
+        body += ('<section class="edition source"><h2>Aktenstück (Wortlaut)</h2>'
+                 + "".join(f"<p>{rich(x['text'])}</p>" for x in r["source"]) + "</section>")
+    if r.get("notes"):
+        body += ('<section class="notes"><h2>Anmerkungen</h2>' + "".join(f"<p>{rich(n)}</p>" for n in r["notes"])
+                 + "</section>")
+    return body
+
+
+def build_volume(out: Path, v: dict, head: str, gliederung: str) -> None:
+    name = v["volume"]
+    recs = jsonl(config.OUT_DIR / "split" / f"{name}.jsonl")
+    vdir = out / "v" / name
+    nread = build_pages_json(out, v, recs)
+    write(vdir / "p.html", page(f"{vl(v)} · Seiten", head + '<div id="pager" data-volume="' + e(name) + '"></div>', 2,
+                                [("Bände", "index.html"), (vl(v), f"v/{name}/index.html"), ("Seiten", "")]))
+    rows, group = [], None
+    for r in recs:
+        g = {"edition": r.get("section") or "Abschiede", "beilagen": "Beilagen", "anhang": "Anhang"}[r["part"]]
+        if g != group:
+            group = g
+            rows.append(f'<tr class="grp"><td colspan="5">{e(g)}</td></tr>')
+        no = f"{r['no']}{r['sub'] or ''}" if r["no"] is not None else ""
+        write(vdir / piece_file(r["id"]), page(f"{vl(v)} {no}", piece_html(v, r), 3,
+                                               [("Bände", "index.html"), (vl(v), f"v/{name}/index.html"), (f"Nr. {no}", "")]))
+        title = r.get("kind") or " ".join(r.get("heading") or [])[:120]
+        pg = r["printed"][0] if r["printed"] else ""
+        rows.append(f'<tr data-year="{r.get("year") or ""}"><td class="no">{e(no)}</td><td>{e(r.get("date_text") or "")}</td>'
+                    f'<td>{e(r.get("place") or "")}</td><td><a href="{piece_file(r["id"])}">{e(title or "—")}</a>'
+                    f'{" <span class=meta>· " + str(len(r["envoys"])) + " Gesandte</span>" if r.get("envoys") else ""}</td>'
+                    f'<td class="pg"><a href="p.html#{r["pages"][0] if r["pages"] else 0}">{e(pg)}</a></td></tr>')
+    rep_p = config.OUT_DIR / "split" / f"{name}.report.json"
+    rep = json.loads(rep_p.read_text()) if rep_p.exists() else {}
+    body = (head + f'<p class="links"><a href="p.html#{0}">Seiten (OCR)</a></p>'
+            f'<p class="meta">{len(recs)} Stücke · {nread} von {v["pages"]} Seiten gelesen'
+            f'{" · " + str(rep.get("unread_pages")) + " Seiten noch offen" if rep.get("unread_pages") else ""}</p>'
+            '<h2>Stückverzeichnis</h2><div class="ctl wide" data-yslider="ptab"></div>'
+            '<p><input class="filter" data-target="ptab" placeholder="Filter: Ort, Art, Datum …"></p>'
+            '<table class="pieces" id="ptab"><thead><tr><th>Nr.</th><th>Datum</th><th>Ort</th><th>Art / Titel</th>'
+            f'<th>Seite</th></tr></thead><tbody>{"".join(rows)}</tbody></table>' + gliederung)
+    write(vdir / "index.html", page(vl(v), body, 2, [("Bände", "index.html"), (vl(v), "")]))
 
 
 def sync(src: Path, dst: Path) -> None:
