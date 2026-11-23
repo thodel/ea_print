@@ -61,6 +61,16 @@ ENVOY_PLACES = [
 _PL = "|".join(re.escape(p) for p in sorted(ENVOY_PLACES, key=len, reverse=True))
 ENVOY_PLACE = re.compile(rf"(?:(?<=^)|(?<=[.;:]\s))({_PL})\.\s+")
 GENERIC_PLACE = re.compile(r"(?:(?<=^)|(?<=[.;:]\s))([A-ZÄÖÜ][a-zäöüß]+(?:[ -][A-ZÄÖÜ]?[a-zäöüß.]+){0,2})\.\s+(?=[A-ZÄÖÜ])")
+# Anhang regests (Bd. 1): "1250, Verbindung der rheinischen Städte …" / "1291, 1. August. …" -> date from the text
+_MON = r"(?:Jan|Jän|Jenner|Feb|Hornung|März|Merz|Apr|Mai|May|Jun|Brachm|Jul|Heum|Aug|Sep|Herbstm|Oct|Okt|Weinm|Nov|Winterm|Dec|Dez|Christm)[a-zäöü]*"
+LEAD_DATE = re.compile(rf"^(1[2-8]\d\d(?:\s*[-—–]\s*1[2-8]\d\d)?(?:,\s*(?:\d{{1,2}}\.\s*(?:(?:bis|und|—|-)\s*\d{{1,2}}\.\s*)?)?{_MON}\.?)?"
+                       r"(?:\s*\([^)]{0,80}\))?)[,.]\s+")
+# Bd. 4: "Tag der V Orte. — (Der Abschied fehlt.) …": the kind opens the text when the heading has place and date only
+LEAD_KIND = re.compile(r"^((?:Tag|Conferenz|Konferenz|Jahrrechnung|Gemeine?r?\s+(?:eidg|Tag|Jahr)|Tagleistung|Session|Versammlung|"
+                       r"Zusammenkunft|Sitzung)[^.]{0,100}?)\.(?:\s*[—–-])?\s+")
+# cross-references printed with the envoys: "Man sehe Vogtei Uznach Art. 6 bis 13." / "Landvögte Art. 158; …"
+REF_TAIL = re.compile(r"[.;,]?\s*((?:Man\s+sehe|Siehe|Vgl\.)\s.*)$")
+ART_REF = re.compile(r"^Art\.\s*\d")
 ITEM = re.compile(r"(?:(?<=^)|(?<=[\s(]))(\*\*)?([a-z]{1,2}|\d{1,3})\.(\*\*)?\s+(?=[A-ZÄÖÜ„»(\"]|\(S\.|[a-z]\.)")
 
 
@@ -146,9 +156,14 @@ def parse_heading(lines: list[str]) -> dict:
     return r
 
 
-def parse_envoys(text: str) -> tuple[list[dict], list[str]]:
+def parse_envoys(text: str) -> tuple[list[dict], list[str], list[str]]:
     """"Gesandte: Uri. Heinrich Trösch, Landammann; Melchior Megnet, Alt-Landammann. Schwyz. …" -> persons."""
     t = re.sub(r"^\s*Gesandte\s*:?\s*", "", text.replace("**", ""))
+    refs = []
+    m = REF_TAIL.search(t)
+    if m:
+        refs.append(m.group(1).strip().rstrip("."))
+        t = t[:m.start()]
     cuts = [(m.start(), m.end(), m.group(1)) for m in ENVOY_PLACE.finditer(t)]
     unknown = []
     if not cuts:
@@ -176,7 +191,10 @@ def parse_envoys(text: str) -> tuple[list[dict], list[str]]:
                     names = [a_, b_]
             for nm in names:
                 out.append({"ort": place, "name": nm.strip(), "amt": amt.strip() or None, "sub": sub})
-    return out, unknown
+    if out and sum(bool(ART_REF.match(e["name"])) for e in out) * 2 >= len(out):
+        # not envoys but a list of cross-references into the Herrschaft part ("Landvögte Art. 158; …")
+        return [], [], refs + [text.replace("**", "").strip()]
+    return out, unknown, refs
 
 
 def split_items(text: str, last: str | None) -> tuple[list[tuple[str | None, str]], str | None]:
@@ -284,7 +302,7 @@ def collect(tree, volume: str):
 def record(p: Piece, report: dict) -> dict:
     h = parse_heading(p.head_lines)
     archives = [a.strip() for blk in p.archives for a in ARCHIVE_SPLIT.split(blk) if a.strip()]
-    envoys, unknown = parse_envoys(dehyphen(p.envoys_text)) if p.envoys_text else ([], [])
+    envoys, unknown, refs = parse_envoys(dehyphen(p.envoys_text)) if p.envoys_text else ([], [], [])
     report.setdefault("unknown_envoy_places", []).extend(unknown)
     items, last, source = [], None, []
     for lab, lines, pbid in p.flow:
@@ -301,12 +319,19 @@ def record(p: Piece, report: dict) -> dict:
                     items[-1]["kind"] = "referat+quelle" if items[-1]["kind"] == "referat" else items[-1]["kind"]
             else:
                 items.append({"sig": sig, "kind": kind, "text": x, "pb": pbid})
+    if items and items[0]["sig"] is None:
+        first = items[0]
+        if h["date_text"] is None and (m := LEAD_DATE.match(first["text"])):
+            h["date_text"] = m.group(1).strip()
+            h["date_from"], h["date_to"], h["year"] = parse_date(h["date_text"])
+        if h["kind"] is None and (m := LEAD_KIND.match(first["text"])):
+            h["kind"] = m.group(1).strip()
     if h["no"] is None or not (h["date_text"] or h["kind"]):
         report.setdefault("unparsed_headings", []).append([p.id, p.head_lines[:4]])
     return {"id": p.id, "volume": p.volume, "part": p.part, "no": p.no, "sub": p.sub, "kind": h["kind"],
             "place": h["place"], "date_text": h["date_text"], "date_from": h["date_from"], "date_to": h["date_to"],
             "year": h["year"], "archives": archives, "envoys": envoys, "items": items, "source": source,
-            "notes": [n for n, _ in p.notes], "section": p.section, "pages": sorted(set(p.pages)), "printed": [x for x in p.printed if x],
+            "notes": [n for n, _ in p.notes], "refs": refs, "section": p.section, "pages": sorted(set(p.pages)), "printed": [x for x in p.printed if x],
             "heading": p.head_lines}
 
 

@@ -278,6 +278,24 @@ ab 1.12.2026**, weil die Kosten erst im Dezember anfallen dürfen.
 - Danach: Seiten mit `RECITATION` (erwartet ~170) mit qwen auf tei nachlesen; Gemini-Lesungen in die `pages.db` auf
   tei übernehmen (`variant`/`model` je Seite); Nachkorrektur *2c. → ꝛc.*, Hochzahlen *² → ^{2}*, Labels *FOOTER/FOOTNOTE*.
 
+## Vorbereitung Segmentierung und TEI-Bau (23.11.2026)
+
+Zusammenhängende Entwicklungsseiten mit qwen auf tei gelesen (EA_1 S. 22–49, EA_4_1b 20–79, EA_5_2_I 14–70,
+EA_6_2_II 8–39, EA_8 14–33; 1 Arbeiter wegen Vorrang). `scripts/run_downstream.sh` (TEI → Segmentierung → Site)
+läuft durch: Gemini-Lesung zuerst, qwen füllt.
+
+- Stücknummern in allen fünf Abschnitten lückenlos (EA_1 1–75, EA_4_1b 1–23, EA_5_2_I 1–30, EA_6_2_II 1–15, EA_8 1–15);
+  keine abgelehnten Anker innerhalb der Abschnitte, keine ungeparsten Überschriften mehr.
+- Neu: Anhang-Regesten in Bd. 1 („1250, Verbindung …“) erhalten das Datum aus dem Textanfang (EA_1 jetzt 162/162 datiert);
+  Art des Tages aus dem Textanfang („Tag der V Orte. — …“, Bd. 4); Querverweise bei den Gesandten
+  („Man sehe Vogtei Uznach Art. 6 bis 13“, „Landvögte Art. 158; …“) werden als `refs` abgetrennt statt als Gesandte gelesen.
+- Gesandte: Bd. 5/2 56/66 Stücke; Bd. 4/1b nur 7/43 — dort druckt die Edition für viele kleine Tage keine Gesandtenliste (kein Fehler).
+- Buchstabenfolgen der Verhandlungspunkte: Lücken sind fast immer Druckeigenheiten (kein j; zusammengefasste
+  Verweise „c, d. (S. u. Baden.)“). Offen: solche Sammelverweise in Einzelpunkte auflösen.
+- Offen für die Vollauflage: Herrschaftsteile (Themen statt datierter Abschiede, EA_6_2_II nur 18/39 datiert),
+  Jahresüberschriften „1780.“ in Bd. 8 (werden korrekt verworfen), Register/Superindex.
+- Tests: 7 (Datum, Überschriften, Gesandte, Querverweise, Textanfang-Datum/-Art, Punkte, Normalisierung).
+
 ## 6. Offene Entscheide (für Tobias)
 
 1. **ſ in Fraktur:** Die EA setzen ſ rein typographisch (Fraktursatz, keine diplomatische Absicht). Vorschlag:

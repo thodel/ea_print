@@ -24,7 +24,7 @@ def test_heading_styles():
 
 
 def test_envoys():
-    env, unknown = parse_envoys("Gesandte: Uri. Heinrich Trösch, Landammann; Melchior Megnet, Alt-Landammann und "
+    env, unknown, _ = parse_envoys("Gesandte: Uri. Heinrich Trösch, Landammann; Melchior Megnet, Alt-Landammann und "
                                 "Landshauptmann. Unterwalden. Johann Leu, Landammann, von Nidwalden. Venedig. "
                                 "Antonio Antelmi und Pietro Vico.")
     assert [e["name"] for e in env] == ["Heinrich Trösch", "Melchior Megnet", "Johann Leu", "Antonio Antelmi", "Pietro Vico"]
@@ -42,3 +42,23 @@ def test_items_in_sequence_only():
 def test_norm():
     b = norm.blocks("[FOOTER]\n158 Juni 1442.\n[TEXT]\nkünig 2c., Walt⸗\nhut² fie\n[FOOTNOTE]\n¹) Note")
     assert b == [("HEADER", ["158 Juni 1442."]), ("TEXT", ["künig ꝛc., Walt-", "hut^{2} sie"]), ("NOTES", ["^{1}) Note"])]
+
+
+def test_envoy_cross_references():
+    from ea_print.segment import parse_envoys
+    env, _, refs = parse_envoys("Glarus. Caspar Joseph Hauser, des Rathes und Landvogt zu Gaster. Man sehe Vogtei Uznach Art. 6 bis 13.")
+    assert env[-1]["amt"] == "des Rathes und Landvogt zu Gaster"
+    assert refs == ["Man sehe Vogtei Uznach Art. 6 bis 13"]
+    env, unknown, refs = parse_envoys("Landvögte. Art. 158; Luggaruß und Mainthal. Art. 489; Justizsachen. Art. 507.")
+    assert env == [] and unknown == [] and refs
+
+
+def test_lead_date_and_kind():
+    from ea_print.segment import LEAD_DATE, LEAD_KIND, parse_date
+    m = LEAD_DATE.match("1250, Verbindung der rheinischen Städte unter sich bis Rheinfelden")
+    assert m.group(1) == "1250"
+    m = LEAD_DATE.match("1291, 1. August. Bund der drei Waldstätte")
+    assert parse_date(m.group(1))[0] == "1291-08-01"
+    m = LEAD_KIND.match("Tag der V Orte. — (Der Abschied fehlt.) Daß ungefähr …")
+    assert m.group(1) == "Tag der V Orte"
+    assert LEAD_KIND.match("Botschaften von Zürich und Bern handeln (unter Anderm) in folgenden Geschäften: a. …") is None

@@ -335,6 +335,9 @@ def piece_html(v: dict, r: dict) -> str:
     if r.get("source"):
         body += ('<section class="edition source"><h2>Aktenstück (Wortlaut)</h2>'
                  + "".join(f"<p>{rich(x['text'])}</p>" for x in r["source"]) + "</section>")
+    if r.get("refs"):
+        body += ('<section class="notes"><h2>Verweise</h2>' + "".join(f"<p>{rich(x)}</p>" for x in r["refs"])
+                 + "</section>")
     if r.get("notes"):
         body += ('<section class="notes"><h2>Anmerkungen</h2>' + "".join(f"<p>{rich(n)}</p>" for n in r["notes"])
                  + "</section>")
