@@ -390,7 +390,7 @@ def spent_usd(con, model: str) -> float:
 
 
 def cmd_run(con, volume=None, limit=None, workers=config.WORKERS, retry=False, per_volume=None, max_attempts=3,
-            budget=None):
+            budget=None, pages=None):
     states = ("error", "truncated", "empty") if retry else ("pending",)
     q = f"SELECT volume, page, attempts FROM pages WHERE status IN ({','.join('?' * len(states))}) AND attempts < ?"
     args: list = [*states, max_attempts]
@@ -398,6 +398,10 @@ def cmd_run(con, volume=None, limit=None, workers=config.WORKERS, retry=False, p
         vols = volume.split(",")
         q += f" AND volume IN ({','.join('?' * len(vols))})"
         args += vols
+    if pages:  # "21-80,90" (0-based PDF page indices), with --volume
+        idx = [i for part in pages.split(",") for i in (range(int(part.split("-")[0]), int(part.split("-")[1]) + 1)
+               if "-" in part else [int(part)])]
+        q += f" AND page IN ({','.join(map(str, idx))})"
     q += " ORDER BY volume, page"
     if per_volume:
         q = (f"SELECT volume, page, attempts FROM (SELECT volume, page, attempts, ROW_NUMBER() OVER (PARTITION BY volume "
@@ -475,6 +479,7 @@ def main():
     r.add_argument("--limit", type=int)
     r.add_argument("--workers", type=int, default=6, help="upper bound; the Yield gate sets the actual number")
     r.add_argument("--retry", action="store_true")
+    r.add_argument("--pages", help="with --volume: 0-based page ranges, e.g. 20-79,95")
     r.add_argument("--budget", type=float, help="stop a paid run once the recorded tokens cost this many $")
     a = ap.parse_args()
     con = connect()
@@ -485,7 +490,7 @@ def main():
     elif a.cmd == "trial":
         cmd_trial(con, a.sample, a.variant, a.model, a.workers, a.redo)
     else:
-        cmd_run(con, a.volume, a.limit, a.workers, a.retry, a.per_volume, budget=a.budget)
+        cmd_run(con, a.volume, a.limit, a.workers, a.retry, a.per_volume, budget=a.budget, pages=a.pages)
 
 
 if __name__ == "__main__":
