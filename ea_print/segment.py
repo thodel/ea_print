@@ -55,12 +55,18 @@ ENVOY_PLACES = [
     "Glarus", "Basel", "Freiburg", "Solothurn", "Schaffhausen", "Appenzell", "Appenzell I. Rh.", "Appenzell A. Rh.",
     "Appenzell Inner-Rhoden", "Appenzell Ausser-Rhoden", "Appenzell Innerrhoden", "Appenzell Ausserrhoden",
     "Abt von St. Gallen", "Abt St. Gallen", "Stadt St. Gallen", "St. Gallen", "Biel", "Wallis", "Graubünden", "Bünden",
-    "Drei Bünde", "Mülhausen", "Rotweil", "Rottweil", "Genf", "Neuenburg", "Constanz", "Konstanz", "Savoyen",
+    "Drei Bünde", "III Bünde", "Mülhausen", "Rotweil", "Rottweil", "Genf", "Neuenburg", "Constanz", "Konstanz", "Savoyen",
     "Frankreich", "Oesterreich", "Mailand", "Venedig", "Spanien", "Burgund", "Strassburg", "Straßburg", "Basel-Stadt",
     "Baden", "Thurgau", "Rapperswil", "Rapperschwyl", "Engelberg", "Einsiedeln", "Gersau", "Neuenstadt",
 ]
 _PL = "|".join(re.escape(p) for p in sorted(ENVOY_PLACES, key=len, reverse=True))
-ENVOY_PLACE = re.compile(rf"(?:(?<=^)|(?<=[.;:]\s))({_PL})\.\s+")
+# an Ort opens after a full stop, also after "—" (Ort not represented: "Uri. — Schwyz."), ".)" and a note mark ".*)"
+ENVOY_PLACE = re.compile(rf"(?:(?<=^)|(?<=[.;:)—–*]\s))({_PL})\.(?:\s+|$)")
+# the source after the list: "— E. A. A. fol. 27 b. (Die eingeklammerten Namen aus andern Quellen.)"
+ENVOY_SOURCE = re.compile(r"\s+[—–]\s+(?=(?:[A-ZÄÖÜ][a-zäöü]{0,12}\.\s?){1,4}.{0,40}?\b(?:fol|S|p|Bl|Nr)\.\s*\d).*$")
+OFFICE = re.compile(r"^((?:alt-)?(?:Landammann|Ammann|Vogt|Landvogt|Spitalmeister|Schultheiß|Schultheiss|Burgermeister|"
+                    r"Bürgermeister|Säckelmeister|Seckelmeister|Sackelmeister|Hauptmann|Venner|Benner|Pannerherr|Statthalter|"
+                    r"Landschreiber|Stadtschreiber|Ritter|Junker|Meister|Herr|Doctor|Dr\.))\s+(?=[A-ZÄÖÜ(])")
 GENERIC_PLACE = re.compile(r"(?:(?<=^)|(?<=[.;:]\s))([A-ZÄÖÜ][a-zäöüß]+(?:[ -][A-ZÄÖÜ]?[a-zäöüß.]+){0,2})\.\s+(?=[A-ZÄÖÜ])")
 # Anhang regests (Bd. 1): "1250, Verbindung der rheinischen Städte …" / "1291, 1. August. …" -> date from the text
 _MON = r"(?:Jan|Jän|Jenner|Feb|Hornung|März|Merz|Apr|Mai|May|Jun|Brachm|Jul|Heum|Aug|Sep|Herbstm|Oct|Okt|Weinm|Nov|Winterm|Dec|Dez|Christm)[a-zäöü]*"
@@ -159,8 +165,15 @@ def parse_heading(lines: list[str]) -> dict:
 
 def parse_envoys(text: str) -> tuple[list[dict], list[str], list[str]]:
     """"Gesandte: Uri. Heinrich Trösch, Landammann; Melchior Megnet, Alt-Landammann. Schwyz. …" -> persons."""
-    t = re.sub(r"^\s*Gesandte\s*:?\s*", "", text.replace("**", ""))
+    t = text.replace("**", "").replace("=", "-")
+    t = re.sub(r"(\w)-\n(\w)", lambda m: m.group(1) + (m.group(2) if m.group(2).islower() else "-" + m.group(2)), t)
+    t = re.sub(r"\s+", " ", t)
+    t = re.sub(r"^\s*Gesandte\s*:?\s*", "", t)
     refs = []
+    m = ENVOY_SOURCE.search(t)
+    if m:
+        refs.append(m.group(0).strip(" —–"))
+        t = t[:m.start()]
     m = REF_TAIL.search(t)
     if m:
         refs.append(m.group(1).strip().rstrip("."))
@@ -173,9 +186,19 @@ def parse_envoys(text: str) -> tuple[list[dict], list[str], list[str]]:
     out = []
     for i, (a, b, place) in enumerate(cuts):
         seg = t[b:cuts[i + 1][0] if i + 1 < len(cuts) else len(t)].strip().rstrip(".")
+        seg = re.sub(r"\s*\*\)$", "", seg).strip(" —–-.")   # "—" = no envoy for this Ort; "*)" note mark
+        inbr = False   # a bracketed group may span several persons: "(Hans von Capol, …; Hans Brun, …; …)"
         for person in re.split(r";\s*", seg):
             person = person.strip()
-            if not person:
+            bracket = inbr or person.startswith("(")
+            depth = person.count("(") - person.count(")")
+            inbr = (inbr or person.startswith("(")) and not (person.endswith(")") and depth <= 0) if person.startswith("(") or inbr else False
+            if person.startswith("(") and (")" not in person[:-1] or person.endswith(")")):
+                person = person[1:]   # "(Jörg Schöni, Hofmeister zu Königsfelden.)": name from another source
+            if person.endswith(")") and person.count(")") > person.count("("):
+                person = person[:-1]
+            person = person.strip().rstrip(".")
+            if not person or person in ("—", "-"):
                 continue
             sub = None
             ms = re.search(r",\s*von\s+([A-ZÄÖÜ][\wäöü. -]+)$", person)
@@ -185,13 +208,21 @@ def parse_envoys(text: str) -> tuple[list[dict], list[str], list[str]]:
                 pre, _, person = person.partition(":")
                 sub = sub or pre.strip()
             name, _, amt = person.partition(",")
+            mo = OFFICE.match(name)   # "Ammann (Niklaus) Halter", "Spitalmeister (Peter Toffis)"
+            if mo and len(name[mo.end():].split()) >= 1:
+                amt = ", ".join(x for x in (mo.group(1), amt.strip()) if x)
+                name = name[mo.end():]
+            name = re.sub(r"\(([^)]+?)\??\)", r"\1", name).strip()   # editor's supplied forename
             names = [name]
             if not amt and " und " in name:   # "Antonio Antelmi und Pietro Vico"
                 a_, b_ = name.split(" und ", 1)
                 if all(len(x.split()) >= 2 and x.strip()[:1].isupper() for x in (a_, b_)):
                     names = [a_, b_]
             for nm in names:
-                out.append({"ort": place, "name": nm.strip(), "amt": amt.strip() or None, "sub": sub})
+                e_ = {"ort": place, "name": nm.strip(), "amt": amt.strip() or None, "sub": sub}
+                if bracket:
+                    e_["bracket"] = True   # printed in parentheses: from another source than the Abschied
+                out.append(e_)
     if out and sum(bool(ART_REF.match(e["name"])) for e in out) * 2 >= len(out):
         # not envoys but a list of cross-references into the Herrschaft part ("Landvögte Art. 158; …")
         return [], [], refs + [text.replace("**", "").strip()]

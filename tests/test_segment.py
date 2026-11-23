@@ -98,3 +98,23 @@ def test_resolve_herrschaft():
     assert herrschaft_in("Jahrrechnung der die Vogteien Luggarus und Mainthal regierenden Stände", secs)[0] == "H12"
     assert find_art_refs("bei der Vogtei Uznach Art. 1 bis 5.")[0] == {"herrschaft": "Uznach", "art": 1, "art_to": 5,
                                                                         "topic": None}
+
+
+def test_envoys_ort_after_dash_and_brackets():
+    from ea_print.segment import parse_envoys
+    t = ("Gesandte: Bern. Benedict Schütz, Vogt zu Lenzburg; (Jörg Schöni, Hofmeister zu Königsfelden.) Lucern. Hans "
+         "Golder, Schultheiß. Uri. —\nSchwyz. Martin Zbächi, alt-Ammann. Unterwalden. Ammann (Niklaus) Halter. Glarus. —\n"
+         "Basel. Adalbert Meyer, alt-Burgermeister. Zug. Konrad Bach-\nmann. III Bünde. (Hans von Capol, Landrichter; "
+         "Hans Brun, Burgermeister; Hans Hatz, Zehngerichten=Bund.) Appenzell. Vogt (Konrad) Brüllisauer. —\nE. A. A. fol. 27 b.")
+    env, _, refs = parse_envoys(t)
+    got = [(x["ort"], x["name"], x["amt"], bool(x.get("bracket"))) for x in env]
+    assert ("Bern", "Jörg Schöni", "Hofmeister zu Königsfelden", True) in got
+    assert ("Lucern", "Hans Golder", "Schultheiß", False) in got
+    assert ("Schwyz", "Martin Zbächi", "alt-Ammann", False) in got
+    assert ("Basel", "Adalbert Meyer", "alt-Burgermeister", False) in got
+    assert ("Unterwalden", "Niklaus Halter", "Ammann", False) in got
+    assert ("Zug", "Konrad Bachmann", None, False) in got
+    assert [x[3] for x in got if x[0] == "III Bünde"] == [True, True, True]
+    assert ("Appenzell", "Konrad Brüllisauer", "Vogt", False) in got
+    assert not [x for x in got if x[0] in ("Uri", "Glarus")]
+    assert refs == ["E. A. A. fol. 27 b."]
