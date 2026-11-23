@@ -3,7 +3,7 @@
 # separate, manual step: cd ~/Repos/ea_print_pages && git add -A && git commit && git push).
 # Readings: Gemini first (data/gemini38/pages.db, from this Mac), then qwen (copy of tei's pages.db), so pages
 # that Gemini left empty (RECITATION) are filled by qwen.
-#   scripts/run_downstream.sh [EA_4_1b,EA_5_2_I]
+#   scripts/run_downstream.sh [EA_4_1b,EA_5_2_I]      (EA_REGISTER=1: parse the registers on tei first)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 VOLS="${1:-}"
@@ -13,4 +13,7 @@ ssh -o BatchMode=yes dh@130.92.252.85 'cd /home/dh/ea_print/data && /home/dh/ea_
   && scp -q dh@130.92.252.85:/tmp/ea_pages_copy.db $QWEN || echo "tei not reachable: using the last copy of the qwen readings"
 .venv/bin/python -m ea_print.tei ${VOLS:+--volume $VOLS} --db data/gemini38/pages.db --db $QWEN
 .venv/bin/python -m ea_print.segment ${VOLS:+--volume $VOLS}
+# registers: the model step runs on tei (scripts/run_register.sh); here only the merge of what is in out/index
+[ -n "${EA_REGISTER:-}" ] && scripts/run_register.sh "$VOLS"
+.venv/bin/python -m ea_print.superindex
 .venv/bin/python -m ea_print.site

@@ -1,0 +1,70 @@
+from ea_print.register import chunks_of, finish, parse_refs, section_type, split_years
+from ea_print.superindex import build_clusters, covers, inverted, norm
+
+
+def pages(raw):
+    return [(r["page"], r["to"], r["count"], r["f"], r["indirect"]) for r in parse_refs(raw)]
+
+
+def test_refs_plain():
+    assert pages("39. 92 (2). 357 f. 450 ff. 567—569. (372). 228 u. 692.") == [
+        ("39", None, 1, None, False), ("92", None, 2, None, False), ("357", None, 1, "f", False),
+        ("450", None, 1, "ff", False), ("567", "569", 1, None, False), ("372", None, 1, None, True),
+        ("228", None, 1, None, False), ("692", None, 1, None, False)]
+    assert pages("312(2).") == [("312", None, 2, None, False)]
+    assert pages("1464—67.") == [("1464", "1467", 1, None, False)]
+
+
+def test_refs_person_codes():
+    r = parse_refs("4 G. [1778] 2. M. [1780] 23. G. [1781] 51. L. 394.")
+    assert [(x["page"], x.get("ort_no"), x.get("role"), x.get("year")) for x in r] == [
+        ("2", "4", "G", "1778"), ("23", "4", "M", "1780"), ("51", "4", "G", "1781"), ("394", "4", "L", None)]
+
+
+def test_years_before_pages():
+    raw, years = split_years("(1408. 1410). 468. 472. (1412). 473(2).")
+    assert years == ["1408", "1410", "1412"]
+    assert [r["page"] for r in parse_refs(raw)] == ["468", "472", "473"]
+
+
+def test_section_type():
+    assert section_type("Materien-Register.") == "subject"
+    assert section_type("Orts-Register.") == "place"
+    assert section_type("Personenregister.") == "person"
+    assert section_type("Verzeichnis der Gesandten...") == "envoy"
+    assert section_type("Seite") == "mixed"
+
+
+def test_finish_drops_invented_pages():
+    lines = [("p1", "Abbitte 198. 734."), ("p1", "Abfall vom Glauben, s. Convertiten.")]
+    out = finish([{"lemma": "Abbitte", "type": "subject", "refs": "198. 734. 999."},
+                  {"lemma": "Abfall vom Glauben", "type": "subject", "refs": "", "see": ["Convertiten"]}],
+                 "Materien-Register.", lines)
+    assert [r["page"] for r in out[0]["refs"]] == ["198", "734"]
+    assert out[1]["see"] == ["Convertiten"] and out[1]["refs"] == []
+
+
+def test_chunks_cut_before_entry():
+    run = {"lines": [("p", f"Eintrag {i}. 1{i}.") if i % 3 else ("p", f"{i}0. 2{i}.") for i in range(20)]}
+    ch = chunks_of(run, 8)
+    assert sum(len(c) for c in ch) == 20
+    assert all(not c[0][1][0].isdigit() for c in ch[1:])
+
+
+def test_covers_and_names():
+    assert covers("EA_6_2_II") == ["EA_6_2_I", "EA_6_2_II"]
+    assert covers("EA_8") == ["EA_8"]
+    assert inverted("Hans Rudolf von Erlach") == "Erlach, Hans Rudolf von"
+    assert inverted("Fridolin Blumer") == "Blumer, Fridolin"
+    assert norm("Geßler, Wilhelm") == norm("Gessler Wilhelm")
+
+
+def test_persons_not_merged_across_centuries():
+    def ent(i, vol, lemma, year):
+        return {"id": i, "volume": vol, "type": "person", "lemma": lemma, "parent": None, "description": None,
+                "dates": [str(year)], "see": [], "refs": []}
+    per = {"EA_2": (1421, 1477), "EA_8": (1778, 1798), "EA_3_1": (1478, 1499)}
+    cl = build_clusters([ent("a", "EA_2", "Keller, Hans", 1450), ent("b", "EA_8", "Keller, Hans", 1790),
+                         ent("c", "EA_3_1", "Keller, Hans.", 1480)], per, 92)["person"]
+    assert len(cl) == 2
+    assert sorted(len(c["members"]) for c in cl) == [1, 2]

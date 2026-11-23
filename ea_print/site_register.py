@@ -1,0 +1,244 @@
+"""Site pages of the registers (ea_print.register, ea_print.superindex):
+
+  r/index.html                      super-register: types with counts, Gesandtenregister, search box
+  r/<type>/<L>.html                 entries by type and initial letter, references resolved to pieces
+  r/gesandte/<L>.html               Gesandtenregister (from the piece descriptions) by initial letter
+  v/<VOL>/register.html             the printed register of one volume, parsed, references linked
+  s/documents.html (+ .json)        super-Stückverzeichnis of all volumes
+and, on every piece page, the section "Im Register" (piece_section).
+"""
+from __future__ import annotations
+
+import json
+from collections import defaultdict
+from functools import cache
+from html import escape
+from pathlib import Path
+
+from . import config
+from .superindex import TYPES, norm
+
+TYPE_DE = {"persons": "Personen", "families": "Familien", "places": "Orte", "orgs": "Körperschaften",
+           "subjects": "Sachen", "envoys": "Gesandte"}
+ROLE_DE = {"G": "Gesandter", "M": "M.", "L": "L."}
+PART_DE = {"edition": "Abschiede", "beilagen": "Beilagen", "anhang": "Anhang", "herrschaft": "Herrschaftsangelegenheiten",
+           "schirmort": "Schirmortsangelegenheiten"}
+
+
+def e(s) -> str:
+    return escape(str(s or ""), quote=True)
+
+
+def jsonl(path: Path) -> list[dict]:
+    return [json.loads(x) for x in path.open()] if path.exists() else []
+
+
+def letter(label: str) -> str:
+    n = norm(label)
+    return n[0].upper() if n and n[0].isalpha() else "_"
+
+
+@cache
+def data() -> dict:
+    d = config.OUT_DIR / "superindex"
+    clusters = {}
+    for fname in TYPES.values():
+        for c in jsonl(d / f"{fname}.jsonl"):
+            c["_f"] = fname
+            clusters[c["id"]] = c
+    envoys = {c["id"]: c for c in jsonl(d / "envoys.jsonl")}
+    docs = {x["id"]: x for x in jsonl(d / "documents.jsonl")}
+    return {"clusters": clusters, "envoys": envoys, "docs": docs}
+
+
+def piece_href(pid: str, up: str) -> str:
+    vol, rest = pid.split("-", 1)
+    anchor = ""
+    if "#" in rest:
+        rest, anchor = rest.split("#", 1)
+        anchor = "#" + anchor
+    from .site import slug
+    return f"{up}v/{vol}/d/{slug(rest)}.html{anchor}"
+
+
+def piece_label(pid: str) -> str:
+    d = data()["docs"].get(pid.split("#")[0])
+    vol, rest = pid.split("-", 1)
+    art = f", Art. {pid.split('#art-')[1]}" if "#art-" in pid else ""
+    if d and d.get("no") is not None:
+        return f"{vol_label(vol)} Nr. {d['no']}{d.get('sub') or ''}"
+    if d:
+        return f"{vol_label(vol)} {(d.get('title') or rest).rstrip('. *)')[:40]}{art}"
+    return f"{vol_label(vol)} {rest}"
+
+
+def vol_label(vol: str) -> str:
+    t = vol.split("_")[1:]
+    if t and t[-1] in ("I", "II"):
+        return "EA " + "/".join(t[:-1]) + " " + t[-1]
+    return "EA " + "/".join(t)
+
+
+def refs_html(refs: list[dict], up: str) -> str:
+    """Pages as printed, each linked to the pieces it falls in (or to the page browser)."""
+    out = []
+    for r in refs:
+        lab = r.get("page", "") + (f"–{r['to']}" if r.get("to") else "") + (f" {r['f']}." if r.get("f") else "")
+        lab = f"({lab})" if r.get("indirect") else lab
+        if r.get("count", 1) > 1:
+            lab += f" ({r['count']}×)"
+        pre = ""
+        if r.get("role") or r.get("year"):
+            pre = f'<span class="meta">{e(ROLE_DE.get(r.get("role"), r.get("role") or ""))}{" " + e(r["year"]) if r.get("year") else ""}</span> '
+        targets = (r.get("arts") or [])[:1] or r.get("pieces") or []
+        if targets:
+            links = " ".join(f'<a href="{e(piece_href(p, up))}" title="{e(piece_label(p))}">{e(lab) if i == 0 else "+"}</a>'
+                             for i, p in enumerate(targets[:3]))
+            out.append(pre + links)
+        elif r.get("pb") and r.get("volume"):
+            idx = int(r["pb"].rsplit("_p", 1)[1]) - 1
+            out.append(pre + f'<a href="{up}v/{e(r["volume"])}/p.html#{idx}" class="pg" title="Seite (noch keinem Stück zugeordnet)">{e(lab)}</a>')
+        else:
+            out.append(pre + e(lab))
+    return " · ".join(out)
+
+
+def cluster_li(c: dict, up: str) -> str:
+    var = ", ".join(x for x in c.get("variants", []) if x != c["label"])[:300]
+    desc = "; ".join(c.get("descriptions") or [])[:400]
+    vols = ", ".join(vol_label(v) for v in c.get("volumes") or [])
+    subs = "".join(f'<li>{e(s["label"])} {refs_html(s["refs"], up)}</li>' for s in c.get("subs") or [])
+    see = (' <span class="meta">→ s. ' + ", ".join(e(s) for s in c["see"]) + "</span>") if c.get("see") else ""
+    fam = f' <span class="meta">(Familie {e(c["family"])})</span>' if c.get("family") and c["family"] != c["label"] else ""
+    return (f'<li id="{e(c["id"])}" class="{e(c["_f"])}"><b>{e(c["label"])}</b>{fam}'
+            f'{(" <span class=var>(" + e(var) + ")</span>") if var else ""}{(" — " + e(desc)) if desc else ""}{see}'
+            f' <span class="ty">{e(vols)}</span>'
+            f'<div class="refs">{refs_html(c.get("refs") or [], up)}</div>'
+            f'{("<ul class=subs>" + subs + "</ul>") if subs else ""}</li>')
+
+
+def envoy_li(c: dict, up: str) -> str:
+    yrs = f'{c["years"][0]}–{c["years"][1]}' if c.get("years") and c["years"][0] != c["years"][1] else \
+        str(c["years"][0]) if c.get("years") else ""
+    apps = " · ".join(f'<a href="{e(piece_href(a["piece"], up))}">{e(a.get("year") or "")} {e(a.get("place") or "")}</a>'
+                      for a in c["appearances"])
+    am = "; ".join(c.get("aemter") or [])[:300]
+    var = ", ".join(x for x in c["variants"] if x != c["label"])[:200]
+    return (f'<li id="{e(c["id"])}" class="persons"><b>{e(c["label"])}</b> <span class="ty">{e(c.get("ort") or "")}'
+            f'{" · " + yrs if yrs else ""} · {len(c["appearances"])}×</span>'
+            f'{(" <span class=var>(" + e(var) + ")</span>") if var else ""}{("<div>" + e(am) + "</div>") if am else ""}'
+            f'<div class="refs">{apps}</div></li>')
+
+
+def piece_section(pid: str) -> str:
+    """'Im Register' on a piece page (depth 3)."""
+    d = data()
+    doc = d["docs"].get(pid)
+    if not doc or not doc.get("register"):
+        return ""
+    rows = []
+    for fname in TYPES.values():
+        typ = next(t for t, f in TYPES.items() if f == fname)
+        cids = doc["register"].get(typ) or []
+        lis = [d["clusters"][c] for c in cids if c in d["clusters"]]
+        if lis:
+            rows.append(f'<dt>{TYPE_DE[fname]}</dt><dd>' + " · ".join(
+                f'<a href="../../../r/{fname}/{letter(c["label"])}.html#{e(c["id"])}">{e(c["label"])}</a>' for c in lis) + "</dd>")
+    return f'<section class="register"><h2>Im Register</h2><dl class="sb">{"".join(rows)}</dl></section>' if rows else ""
+
+
+def envoy_href(pid: str, i: int) -> str | None:
+    """Link from the i-th envoy of a piece to the Gesandtenregister (depth 3)."""
+    d = data()
+    doc = d["docs"].get(pid)
+    ids = (doc or {}).get("envoys") or []
+    if i >= len(ids) or ids[i] not in d["envoys"]:
+        return None
+    return f"../../../r/gesandte/{letter(d['envoys'][ids[i]]['label'])}.html#{ids[i]}"
+
+
+def build(out: Path, page, write) -> dict:
+    d = data()
+    counts = {}
+    by_type = defaultdict(list)
+    for c in d["clusters"].values():
+        by_type[c["_f"]].append(c)
+    first = {}
+    for fname, cl in list(by_type.items()) + [("gesandte", list(d["envoys"].values()))]:
+        by = defaultdict(list)
+        for c in cl:
+            by[letter(c["label"])].append(c)
+        letters = sorted(by)
+        if not letters:
+            continue
+        first[fname], counts[fname] = letters[0], len(cl)
+        title = "Gesandte" if fname == "gesandte" else TYPE_DE[fname]
+        nav = " ".join(f'<a href="{L}.html">{L}</a>' for L in letters)
+        intro = ('<p class="meta">Aus den Gesandtenlisten der Abschiede (Stückbeschreibung), nach Name und Ort; '
+                 'mehr als 30 Jahre zwischen zwei Auftritten trennen zwei Personen gleichen Namens.</p>') if fname == "gesandte" else \
+                ('<p class="meta">Aus den gedruckten Registern der Bände (Materien-, Orts- und Personenregister). Die Zahlen sind die '
+                 'gedruckten Seiten; ein Link führt zum Abschied, in dem die Seite steht.</p>')
+        for L in letters:
+            lis = "".join(envoy_li(c, "../../") if fname == "gesandte" else cluster_li(c, "../../")
+                          for c in sorted(by[L], key=lambda c: (norm(c["label"]), c.get("years") or [0])))
+            write(out / "r" / fname / f"{L}.html",
+                  page(f"{title} {L}", f'<h1>{title} — {L}</h1><p class="letters">{nav}</p>{intro}'
+                       f'<input class="filter" placeholder="filtern …" data-target="rl"><ul id="rl" class="reg">{lis}</ul>', 2,
+                       [("Register", "r/index.html"), (title, f"r/{fname}/{letters[0]}.html"), (L, "")]))
+    rep_p = config.OUT_DIR / "superindex" / "report.json"
+    rep = json.loads(rep_p.read_text()) if rep_p.exists() else {}
+    vols = ", ".join(f'<a href="../v/{v}/register.html">{e(vol_label(v))}</a> ({s["entries"]} Einträge, '
+                     f'{round(100 * (s.get("piece_share") or 0))} % der Seitenverweise einem Stück zugeordnet)'
+                     for v, s in (rep.get("volumes") or {}).items())
+    body = ('<h1>Register</h1><p>Die gedruckten Register der Bände, maschinell gegliedert und zu einem Super-Register '
+            'zusammengeführt, nach Typ getrennt. Jede Seitenangabe ist mit dem Abschied verknüpft, in dem sie steht. '
+            'Dazu das Gesandtenregister aus den Stückbeschreibungen: wer wann für welchen Ort an einer Tagsatzung sass.</p>'
+            '<form class="searchbar" action="../s/suche.html"><input class="q" name="q" type="search" '
+            'placeholder="Name, Ort, Begriff suchen …"><button type="submit">Suchen</button></form><ul class="types">'
+            + "".join(f'<li><a href="{f}/{first[f]}.html">{"Gesandte" if f == "gesandte" else TYPE_DE[f]}</a> ({counts[f]})</li>'
+                      for f in ["persons", "families", "places", "orgs", "subjects", "gesandte"] if f in counts) + "</ul>"
+            + (f'<h2>Bandregister</h2><p>{vols}</p>' if vols else "")
+            + '<p class="meta">Stand: Pilot. Die Register werden nach dem vollen Lesedurchgang (ab 1.12.2026) ganz gegliedert.</p>')
+    write(out / "r" / "index.html", page("Register", body, 1, [("Register", "")]))
+
+    # super-Stückverzeichnis (rows for app.js #dtab: id, volume, part, no, year, date, title, "")
+    rows = [[x["id"], x["volume"], x["part"], f'{x["no"]}{x.get("sub") or ""}' if x["no"] is not None else "",
+             x.get("year"), x.get("date") or "", (x.get("title") or "") + (f' ({x["place"]})' if x.get("place") else ""), ""]
+            for x in d["docs"].values()]
+    rows.sort(key=lambda r: (r[4] or 9999, r[1], r[0]))
+    if rows:
+        write(out / "s" / "documents.json", json.dumps(rows, ensure_ascii=False, separators=(",", ":")))
+        write(out / "s" / "documents.html", page("Stückverzeichnis", (
+            '<h1>Stückverzeichnis aller Bände</h1><div class="filters"><input id="dq" class="filter" placeholder="Titel, Ort …">'
+            '<select id="dc"><option value="">alle Teile</option>' +
+            "".join(f'<option value="{k}">{e(n)}</option>' for k, n in PART_DE.items()) +
+            '</select><div class="ctl wide" id="dyears"></div><span id="dn"></span></div>'
+            '<table class="pieces" id="dtab"><thead><tr><th>Band</th><th>Nr.</th><th>Datum</th><th>Titel</th></tr></thead>'
+            '<tbody></tbody></table>'), 1, [("Stückverzeichnis", "")]))
+    return {"clusters": len(d["clusters"]), "envoys": len(d["envoys"]), "documents": len(rows)}
+
+
+def volume_register(out: Path, name: str, label: str, page, write) -> int:
+    ix = jsonl(config.OUT_DIR / "index" / f"{name}.jsonl")
+    if not ix:
+        return 0
+    from .superindex import Resolver
+    res = Resolver(name)
+    items, sec = [], None
+    for x in ix:
+        if x["section"] != sec:
+            sec = x["section"]
+            head = sec.rstrip(".") if sec and sec not in ("Seite",) and not sec.startswith("Register zu") else "Register"
+            items.append(f'<li class="grp"><h3>{e(head)}</h3></li>')
+        depth = len((x.get("parent") or "").split(" > ")) if x.get("parent") else 0
+        refs = refs_html([res.resolve(r) for r in x.get("refs") or []], "../../")
+        see = (' <span class="meta">→ s. ' + ", ".join(e(s) for s in x["see"]) + "</span>") if x.get("see") else ""
+        items.append(f'<li style="margin-left:{min(depth, 3) * 1.5}em" class="{e(TYPES.get(x["type"], "persons"))}">'
+                     f'<b>{e(x["lemma"])}</b>{(" — " + e(x["description"])) if x.get("description") else ""}{see} {refs}</li>')
+    write(out / "v" / name / "register.html", page(f"{label} · Register", (
+        f'<h1>Register {e(label)}</h1><p class="meta">{len(ix)} Einträge aus den gelesenen Registerseiten; Gliederung '
+        'maschinell (Einzüge sind im OCR verloren), Seitenangaben aus dem Druck, verknüpft mit den Stücken.</p>'
+        '<input class="filter" placeholder="filtern …" data-target="reglist">'
+        f'<ul id="reglist" class="reg">{"".join(items)}</ul>'), 2,
+        [("Bände", "index.html"), (label, f"v/{name}/index.html"), ("Register", "")]))
+    return len(ix)

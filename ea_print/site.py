@@ -26,7 +26,7 @@ from pathlib import Path
 
 from lxml import etree
 
-from . import config
+from . import config, site_register
 
 T = "{http://www.tei-c.org/ns/1.0}"
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
@@ -233,6 +233,8 @@ def build(out: Path):
             write(out / "v" / name / "index.html", page(vl(v), head + note + gliederung, 2,
                                                          [("Bände", "index.html"), (vl(v), "")]))
 
+    reg = site_register.build(out, page, write)
+
     # home: hero with search and key figures, volumes as cards by Band (ssrq_print: by canton)
     counted = [v for v in vols if v["volume"] not in excl]
     by_band = defaultdict(list)
@@ -248,8 +250,9 @@ def build(out: Path):
         cards.append(f'<div class="card"><h3>Band {roman.get(b, b)}</h3><ul>{lis}</ul></div>')
     pages = sum(int(v["pages"]) for v in counted)
     kpis = [("Bände verarbeitet", f"{sum(status[v['volume']] for v in counted)} / {len(counted)}", "cat-source"),
-            ("Seiten", num(pages), ""), ("Abschiede", "–", ""), ("Registereinträge", "–", "cat-pers"),
-            ("Gesandte", "–", "cat-ann")]
+            ("Seiten", num(pages), ""), ("Stücke", num(reg["documents"]) if reg["documents"] else "–", ""),
+            ("Registereinträge", num(reg["clusters"]) if reg["clusters"] else "–", "cat-pers"),
+            ("Gesandte", num(reg["envoys"]) if reg["envoys"] else "–", "cat-ann")]
     body = ('<section class="hero"><p class="kicker">Amtliche Sammlung der ältern Eidgenössischen Abschiede · 1245–1798</p>'
             '<h1>Die Eidgenössischen Abschiede, neu gelesen und vernetzt</h1>'
             f'<p class="lead">{len(counted)} Bände und Teilbände mit {num(pages)} Seiten Fraktur, maschinell neu transkribiert '
@@ -359,7 +362,7 @@ def herrschaft_html(v: dict, r: dict) -> str:
     if r.get("notes"):
         body += ('<section class="notes"><h2>Anmerkungen</h2>' + "".join(f"<p>{rich(n)}</p>" for n in r["notes"])
                  + "</section>")
-    return body
+    return body + site_register.piece_section(r["id"])
 
 
 def piece_html(v: dict, r: dict) -> str:
@@ -390,7 +393,7 @@ def piece_html(v: dict, r: dict) -> str:
         body += f'<section class="description"><h2>Stückbeschreibung</h2><dl class="sb">{sb}</dl></section>'
     if r.get("envoys"):
         rows = "".join(f'<tr><td>{e(x["ort"])}{" <span class=meta>(" + e(x["sub"]) + ")</span>" if x.get("sub") else ""}</td>'
-                       f'<td>{e(x["name"])}</td><td>{e(x.get("amt") or "")}</td></tr>' for x in r["envoys"])
+                       f'<td>{envoy_name(r["id"], i, x["name"])}</td><td>{e(x.get("amt") or "")}</td></tr>' for i, x in enumerate(r["envoys"]))
         body += ('<section class="envoys"><h2>Gesandte</h2><table class="pieces"><thead><tr><th>Ort</th><th>Name</th>'
                  f'<th>Amt</th></tr></thead><tbody>{rows}</tbody></table></section>')
     if r.get("items"):
@@ -408,7 +411,12 @@ def piece_html(v: dict, r: dict) -> str:
     if r.get("notes"):
         body += ('<section class="notes"><h2>Anmerkungen</h2>' + "".join(f"<p>{rich(n)}</p>" for n in r["notes"])
                  + "</section>")
-    return body
+    return body + site_register.piece_section(r["id"])
+
+
+def envoy_name(pid: str, i: int, name: str) -> str:
+    h = site_register.envoy_href(pid, i)
+    return f'<a href="{e(h)}">{e(name)}</a>' if h else e(name)
 
 
 def build_volume(out: Path, v: dict, head: str, gliederung: str) -> None:
@@ -439,7 +447,9 @@ def build_volume(out: Path, v: dict, head: str, gliederung: str) -> None:
                     f'<td class="pg"><a href="p.html#{r["pages"][0] if r["pages"] else 0}">{e(pg)}</a></td></tr>')
     rep_p = config.OUT_DIR / "split" / f"{name}.report.json"
     rep = json.loads(rep_p.read_text()) if rep_p.exists() else {}
-    body = (head + f'<p class="links"><a href="p.html#{0}">Seiten (OCR)</a></p>'
+    nreg = site_register.volume_register(out, name, vl(v), page, write)
+    body = (head + f'<p class="links"><a href="p.html#{0}">Seiten (OCR)</a>'
+            f'{" <a href=register.html>Register (" + str(nreg) + " Einträge)</a>" if nreg else ""}</p>'
             f'<p class="meta">{len(recs)} Stücke · {nread} von {v["pages"]} Seiten gelesen'
             f'{" · " + str(rep.get("unread_pages")) + " Seiten noch offen" if rep.get("unread_pages") else ""}</p>'
             '<h2>Stückverzeichnis</h2><div class="ctl wide" data-yslider="ptab"></div>'

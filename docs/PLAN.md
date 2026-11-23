@@ -317,6 +317,48 @@ läuft durch: Gemini-Lesung zuerst, qwen füllt.
   Abschiede verlinken auf den Artikel. Bd. 5/2 II fehlt im Bestand → Verweise dorthin bleiben ohne Link.
 - Tests: 10.
 
+## Register und Super-Register (23.11.2026)
+
+Vorbereitet und am Pilot erprobt (P5); der volle Lauf folgt nach dem Gemini-Lesedurchgang.
+
+- **`ea_print.register`** (Stufe 5a): Registerseiten aus dem TEI (pb/@type=register), getrennt nach den Teilen aus den
+  Lesezeichen (Materien-, Orts-, Personenregister, Bd. 6/2 dazu „Verzeichnis der Gesandten“; Bd. 1–3 ein gemischtes
+  Register). Die Einzüge der Untereinträge sind im OCR verloren → gpt-oss-120b gliedert (Haupteintrag, Untereintrag
+  „Abschiede > Ausfertigung“, Wiederholungszeichen „″“ aufgelöst, „s.“-Verweise). **Die Seitenzahlen kommen nicht vom
+  Modell:** es kopiert den Verweistext, `parse_refs` liest ihn (92 (2), 357 f., 450 ff., 567—569, (372) indirekt,
+  1464—67) und behält nur Zahlen, die im Abschnitt stehen. Bd. 7–8 Personenregister: „17 G. [1786] 112.“ =
+  Ort Nr. 17, Rolle G./M./L., Jahr → `ort_no`, `role`, `year` je Seite (Legende steht auf der ersten Registerseite,
+  noch ungelesen; Nummern noch nicht auf Orte abgebildet). Abschnitt-Cache `data/register_cache.db`.
+- **Lauf auf tei** (`scripts/run_register.sh [vols]`, dort liegt der Schlüssel): Code und TEI hin, `out/index` zurück.
+  Die gpt-oss-Slots werden mit ssrq_print geteilt (`~/ssrq_print/data/llm_slots`, 2 tags / 4 nachts, `ea_print.llm_slots`);
+  läuft ein Vorrangjob (config/priority.tsv), nimmt EA höchstens einen Slot und nur als Erster in der Warteschlange.
+- **`ea_print.superindex`** (Stufe 5b): Register eines _II-Teils decken beide Teile ab (durchgehende Paginierung);
+  Seite → pb und alle Stücke, die die Seite umfassen (bei Herrschaftsteilen auch die Artikel `#art-N`). Cluster je Typ
+  (Personen/Familien/Orte/Körperschaften/Sachen; Untereinträge bleiben im Haupteintrag), normalisiert + rapidfuzz ≥ 92,
+  Personen nicht über > 60 Jahre. **Gesandtenregister** aus den Stückbeschreibungen (Name + Ort, > 30 Jahre Lücke =
+  neue Person, Anzeige „Familienname, Vornamen“). Ausgabe `out/superindex/*.jsonl`, `documents.jsonl`, `report.json`.
+- **Site** (`ea_print.site_register`): r/index.html, r/<typ>/<L>.html, r/gesandte/<L>.html, v/<Band>/register.html,
+  „Im Register“ auf jeder Stückseite, Gesandte auf den Stückseiten verlinkt, Super-Stückverzeichnis s/documents.html.
+- `run_downstream.sh`: superindex vor site; `EA_REGISTER=1` ruft vorher den Registerlauf auf tei auf.
+
+**Pilot (23 Registerseiten aus 5 Bänden, 42 Abschnitte, ~30 min mit einem Slot neben SSRQ `bios`):**
+
+| Band | Einträge | Seitenverweise | davon einem Stück zugeordnet |
+|---|---|---|---|
+| EA_1 | 190 | 461 | 100 % |
+| EA_2 | 234 | 725 | 98 % |
+| EA_4_1b | 223 | 1 516 | 94 % |
+| EA_6_2_II | 641 | 1 609 | 49 % (Verweise in Teil I: EA_6_2_I ist noch nicht gegliedert; Seite → pb stimmt) |
+| EA_8 | 206 | 535 | 92 % |
+
+Super-Register: 510 Personen, 42 Familien, 227 Orte, 6 Körperschaften, 283 Sachen; Gesandtenregister 510 Personen /
+808 Auftritte. Ziel P5 (≥ 95 % Stückzuordnung) ist erreicht, wo der Band gegliedert ist; der Rest sind
+ungelesene oder nicht gegliederte Seiten. Bekannt: an Abschnittsgrenzen verliert ein Untereintrag gelegentlich
+seinen Haupteintrag.
+
+Offen: Legende der Ortsnummern Bd. 7–8; Register Bd. 1 (EA_1_REG) und fehlender Teil Bd. 5/2; Verknüpfung
+Register-Personen ↔ Gesandte und mit HLS/SSRQ/KF/Wikidata (P6); Suche über das Register (s/suche.html).
+
 ## 6. Offene Entscheide (für Tobias)
 
 1. **ſ in Fraktur:** Die EA setzen ſ rein typographisch (Fraktursatz, keine diplomatische Absicht). Vorschlag:
