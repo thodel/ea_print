@@ -33,7 +33,8 @@ T = "{http://www.tei-c.org/ns/1.0}"
 NS = {"t": "http://www.tei-c.org/ns/1.0"}
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 MAX_GAP = 25
-PIECE_PARTS = ("edition", "beilagen", "anhang")
+OVERVIEW = re.compile(r"^(Uebersicht|Übersicht|Herrschaftsangelegenheiten|Schirmortsangelegenheiten)\b")
+PIECE_PARTS = ("edition", "beilagen", "anhang", "herrschaft", "schirmort")
 NUM = re.compile(r"^\s*(?:Nr\.\s*|Nro\.\s*|Beilage\s+)?(\d{1,4})\s*([a-z])?\.\s*(.*)$")
 MONTHS = {"jan": 1, "jän": 1, "jenner": 1, "feb": 2, "hornung": 2, "märz": 3, "mär": 3, "merz": 3, "apr": 4,
           "mai": 5, "may": 5, "jun": 6, "brachm": 6, "jul": 7, "heum": 7, "aug": 8, "sep": 9, "herbstm": 9,
@@ -227,8 +228,23 @@ class Piece:
         self.section: str | None = None
 
 
+def herrschaft_ranges(volume: str) -> list[tuple[int, int, str]]:
+    """PDF page ranges (0-based) of the parts "Herrschaftsangelegenheiten" / "Schirmortsangelegenheiten"."""
+    f = config.ROOT / "config" / "structure" / f"{volume}.json"
+    if not f.exists():
+        return []
+    out = []
+    for p in json.loads(f.read_text())["parts"]:
+        if p["kind"] == "edition" and (m := re.match(r"(Herrschafts|Schirmorts)angelegenheiten", p["title"])):
+            out.append((p["first"], p["last"], "herrschaft" if m.group(1) == "Herrschafts" else "schirmort"))
+    return out
+
+
 def collect(tree, volume: str):
-    """Walk the volume TEI, cut it into pieces at numbered HEADINGs (in sequence per part)."""
+    """Walk the volume TEI, cut it into pieces at numbered HEADINGs (in sequence per part).
+    In the Herrschaft parts the piece is the Herrschaft (bookmark section); its HEADINGs are topics, kept in the flow."""
+    hr = herrschaft_ranges(volume)
+    hsec: dict[str, int] = {}
     pieces, last_no, cur, seq = [], {}, None, 0
     unread, seen_ids, sec_no = {}, set(), {}   # unread pages since the last anchor of each part: each may hide a few numbers
     pb, part, section = None, None, None
@@ -237,6 +253,24 @@ def collect(tree, volume: str):
         tag = etree.QName(el).localname
         if tag == "pb":
             pb, part, section = el, el.get("type"), el.get("subtype")
+            idx = int(el.get("facs").rsplit("=", 1)[1]) - 1
+            hp = next((k for a, b, k in hr if a <= idx <= b), None)
+            if hp:
+                part = hp
+                if el.get("ana") and cur is not None and cur.part in ("herrschaft", "schirmort"):
+                    cur.flow.append(("UNREAD", [], el.get(XML_ID)))
+                if section and not OVERVIEW.match(section) and (cur is None or cur.section != section):
+                    hsec.setdefault(section, len(hsec) + 1)
+                    seq += 1
+                    cur = Piece(volume, part, None, None, seq)
+                    cur.id = f"{volume}-H{hsec[section]:02d}"
+                    cur.section = section
+                    cur.head_lines = [section.rstrip(".*) ")]
+                    pieces.append(cur)
+                elif section and OVERVIEW.match(section):
+                    cur = None
+            elif cur is not None and cur.part in ("herrschaft", "schirmort"):
+                cur = None
             if el.get("ana"):
                 report["unread_pages"] += 1
                 unread[(part, section)] = unread.get((part, section), 0) + 1
@@ -253,6 +287,12 @@ def collect(tree, volume: str):
             continue
         lines = [x for x in "".join(el.itertext()).split("\n") if x.strip()]
         lab = el.get("type")
+        if part in ("herrschaft", "schirmort"):
+            if cur is not None and lab not in ("HEADER", "OTHER", "INDEX"):
+                cur.els.append(el)
+                (cur.notes.append((dehyphen(lines), pb.get(XML_ID))) if lab == "NOTES"
+                 else cur.flow.append((lab, lines, pb.get(XML_ID))))
+            continue
         if lab == "HEADING":
             m = NUM.match(lines[0].replace("**", "")) if lines else None
             if m:
@@ -300,13 +340,34 @@ def collect(tree, volume: str):
 
 
 def record(p: Piece, report: dict) -> dict:
+    if p.part in ("herrschaft", "schirmort"):
+        return record_herrschaft(p)
     h = parse_heading(p.head_lines)
     archives = [a.strip() for blk in p.archives for a in ARCHIVE_SPLIT.split(blk) if a.strip()]
     envoys, unknown, refs = parse_envoys(dehyphen(p.envoys_text)) if p.envoys_text else ([], [], [])
     report.setdefault("unknown_envoy_places", []).extend(unknown)
-    items, last, source = [], None, []
+    items, last, source, xref = [], None, [], False
     for lab, lines, pbid in p.flow:
         text = dehyphen(lines)
+        if xref or XREF_INTRO.search(text):
+            head = XREF_INTRO.split(text, 1)[0].strip() if not xref else ""
+            body = text[len(head):] if head else text
+            if head:
+                parts, last = split_items(expand_groups(head), last)
+                items += [{"sig": sg, "kind": "referat", "text": x, "pb": pbid} for sg, x in parts]
+            new = parse_xref(body)
+            if new or not xref:
+                xref = True
+                for it in new:
+                    it["pb"] = pbid
+                    same = next((i for i in items if i["sig"] == it["sig"]), None)
+                    if same is None:
+                        items.append(it)
+                    elif not (same.get("target") or {}).get("art"):   # "(S. u. Thurgau.)" + table entry: one item
+                        same["target"] = it["target"]
+                continue
+            xref = False
+        text = expand_groups(text)
         if lab == "SOURCE":
             source.append({"text": text, "pb": pbid})
             continue
@@ -317,6 +378,9 @@ def record(p: Piece, report: dict) -> dict:
                 items[-1]["text"] += " " + x       # continues the previous item (new paragraph or page)
                 if kind == "quelle":
                     items[-1]["kind"] = "referat+quelle" if items[-1]["kind"] == "referat" else items[-1]["kind"]
+            elif (ms := SIEHE.match(x)):
+                items.append({"sig": sig, "kind": "verweis", "text": x, "pb": pbid,
+                              "target": {"herrschaft": ms.group("h"), "art": None, "art_to": None, "topic": None}})
             else:
                 items.append({"sig": sig, "kind": kind, "text": x, "pb": pbid})
     if items and items[0]["sig"] is None:
@@ -331,8 +395,236 @@ def record(p: Piece, report: dict) -> dict:
     return {"id": p.id, "volume": p.volume, "part": p.part, "no": p.no, "sub": p.sub, "kind": h["kind"],
             "place": h["place"], "date_text": h["date_text"], "date_from": h["date_from"], "date_to": h["date_to"],
             "year": h["year"], "archives": archives, "envoys": envoys, "items": items, "source": source,
-            "notes": [n for n, _ in p.notes], "refs": refs, "section": p.section, "pages": sorted(set(p.pages)), "printed": [x for x in p.printed if x],
+            "notes": [n for n, _ in p.notes], "refs": refs,
+            "xrefs": [x for t in refs + [i["text"] for i in items if "Art." in i["text"] and "Abschnitt" in i["text"]]
+                      for x in find_art_refs(t)], "section": p.section, "pages": sorted(set(p.pages)), "printed": [x for x in p.printed if x],
             "heading": p.head_lines}
+
+
+# --- Herrschaft parts: topics and numbered articles ------------------------------------------------------------------
+# "Art. 1. (1681). Von den VIII … Absch. 92. n. — 2. (1685). …" (Bd. 4–6) / "Art. 38. Ablegung … § 1. || 39. …" (Bd. 7–8)
+ART = re.compile(r"(?:(?<=^)|(?<=\s))(Art\.\s*)?(\d{1,4})\.\s+(?=[(\[A-ZÄÖÜ„»\"]|1[2-8]\d\d\b|\d{1,2}\.\s)")
+ART_SEP = re.compile(r"(?:\|\||[—–]|^)\s*$")
+ART_SOFT = re.compile(r"(?:Absch\.\s*\d{1,4}\.?\s*[a-z]{0,3}\.?|§\s*\d{1,3}\.)\s*$")   # separator lost in OCR
+# "(1681). …" (Bd. 4–6) / "1778. …" / "1. 1781. …" (Bd. 8: sub-article 1 of the year 1781)
+ART_YEAR = re.compile(r"^(?:\((1[2-8]\d\d)(?:[^)]{0,30})\)\.?|(?:\d{1,2}\.\s+)?(1[2-8]\d\d)(?:\s*(?:u\.|und|[-–—])\s*1[2-8]\d\d)?\.)\s*")
+ABSCH = re.compile(r"Absch\.\s*(\d{1,4})\s*\.?\s*([a-z]{1,3})?\b")
+PARA = re.compile(r"§\s*(\d{1,3})")
+YEAR_HEAD = re.compile(r"^\s*(1[2-8]\d\d)\.?\s*$")
+TOPIC_HEAD = re.compile(r"^\s*(?:([IVX]+|\d{1,2})\.|([a-z]{1,2})\.)?\s*(.+?)\.?\s*$")
+
+
+def split_articles(text: str, last: int | None, gap: bool = False) -> tuple[list[tuple[int | None, str]], int | None]:
+    """Running Herrschaft text -> [(article no, text)]; None for text continuing the previous article.
+    An article starts at the beginning of a block or after a separator ("—", "||"); "Art. N." may restart at 1."""
+    parts, pos, cur = [], 0, None
+    for m in ART.finditer(text):
+        n = int(m.group(2))
+        explicit = bool(m.group(1))
+        sep = bool(ART_SEP.search(text[:m.start()]))
+        if not sep and not (last is not None and n == last + 1 and (explicit or ART_SOFT.search(text[:m.start()]))):
+            continue
+        if last is None:   # after unread pages a block may open with any article number
+            ok = explicit or n == 1 or (gap and m.start() == 0 and n < 1200)
+        else:
+            ok = 0 < n - last <= 3 or (explicit and (0 < n - last <= 25 or n == 1))
+        if not ok:
+            continue
+        if m.start() > pos or cur is not None:
+            parts.append((cur, text[pos:m.start()].strip()))
+        cur, last, pos = n, n, m.end()
+    parts.append((cur, text[pos:].strip()))
+    return [(n, re.sub(r"\s*(?:\|\||[—–])\s*$", "", x)) for n, x in parts if x or n is not None], last
+
+
+def record_herrschaft(p: Piece) -> dict:
+    topic, sub, year, last, gap = None, None, None, None, False
+    arts: list[dict] = []
+    intro: list[dict] = []      # lists before the first article: Landvögte, Landschreiber, …
+    for lab, lines, pbid in p.flow:
+        text = dehyphen(lines).replace("**", "")
+        if lab == "HEADING" and len(text) < 200:
+            if (m := YEAR_HEAD.match(text)):
+                year = int(m.group(1))
+                continue
+            head, art, rest = text.partition("Art.")   # "Ortsstimmen für Beamtungen. Art. 19. (1684). …"
+            # "1. Verwaltung im Allgemeinen. a. Verwaltungs- und Rechnungssachen." -> topic + subtopic
+            for k, seg in enumerate(re.split(r"(?<=\.)\s+(?=[a-z]{1,2}\.\s)", head.strip())):
+                m = TOPIC_HEAD.match(seg)
+                if not m:
+                    continue
+                if m.group(2):
+                    sub = m.group(3)
+                elif k == 0:
+                    topic, sub, year = m.group(3), None, None
+            if not art:
+                continue
+            text = "Art." + rest
+        if lab == "UNREAD":
+            last, gap = None, True
+            continue
+        if lab == "ENVOYS":
+            intro.append({"head": topic, "text": text, "pb": pbid})
+            continue
+        found, _ = split_articles(text, last, gap)
+        gap = False
+        for n, x in found:
+            if n is None:
+                if arts and last is not None:
+                    arts[-1]["text"] += " " + x
+                elif not arts:
+                    intro.append({"head": topic, "text": x, "pb": pbid})
+                continue
+            y = year
+            if (m := ART_YEAR.match(x)):
+                y, x = int(m.group(1) or m.group(2)), x[m.end():]
+            elif y is None and arts and arts[-1]["topic"] == topic:
+                y = arts[-1]["year"]          # the year is printed only when it changes
+            last = n
+            arts.append({"no": n, "topic": topic, "sub": sub, "year": y, "text": x, "pb": pbid})
+    for a in arts:
+        a["absch"] = [{"no": int(m.group(1)), "sig": m.group(2)} for m in ABSCH.finditer(a["text"])]
+        a["par"] = [int(m.group(1)) for m in PARA.finditer(a["text"])]
+    while len(arts) > 1 and arts[0]["no"] > arts[1]["no"]:   # tail of the previous Herrschaft before "Art. 1."
+        a = arts.pop(0)
+        intro.insert(0, {"head": a["topic"], "text": f"{a['no']}. {a['text']}", "pb": a["pb"]})
+    years = [a["year"] for a in arts if a["year"]]
+    return {"id": p.id, "volume": p.volume, "part": p.part, "no": None, "sub": None, "kind": None, "place": None,
+            "date_text": f"{min(years)}–{max(years)}" if years else None,
+            "date_from": str(min(years)) if years else None, "date_to": str(max(years)) if years else None,
+            "year": min(years) if years else None, "archives": [], "envoys": [], "items": [], "source": [],
+            "articles": arts, "intro": intro, "notes": [n for n, _ in p.notes], "refs": [], "section": p.section,
+            "pages": sorted(set(p.pages)), "printed": [x for x in p.printed if x], "heading": p.head_lines}
+
+
+# --- cross-references from the Abschiede into the Herrschaft part ----------------------------------------------------
+# "Man sehe das Verhandelte im Abschnitte Herrschaftsangelegenheiten: Landvogtei Mainthal. a, c, d. Art. 202–204.
+#  Justizsachen. b. Art. 195 Beamte." — „ is the ditto mark (same Herrschaft / "Art.")
+XREF_INTRO = re.compile(r"(?:Man sehe|Das Verhandelte|Siehe)[^:]{0,80}?(?:Herrschafts|Schirmorts)angelegenheiten\s*:?\s*")
+XREF_ENTRY = re.compile(r"(?:(?<=^)|(?<=[\s.„]))(?P<letters>[a-z]{1,3}(?:\s*,\s*[a-z]{1,3})*)\.\s*(?:Art\.|„)\s*"
+                        r"(?P<a>\d{1,4})(?:\s*[–—-]+\s*(?P<b>\d{1,4}))?\.?\s*(?P<topic>[^.]*?)(?=\.|$)")
+SIEHE = re.compile(r"^\(\s*S\.\s*u\.\s*(?P<h>[^)]+?)\.?\s*\)\.?$")
+GROUP_REF = re.compile(r"(?:(?<=^)|(?<=\s))((?:[a-z]{1,2}\s*,\s*)+[a-z]{1,2})\.\s+(\(\s*S\.\s*u\.[^)]*\)\.?)")
+
+
+def expand_groups(text: str) -> str:
+    """"c, d. (S. u. Baden.)" -> "c. (S. u. Baden.) d. (S. u. Baden.)" so that every point is its own item."""
+    return GROUP_REF.sub(lambda m: " ".join(f"{x.strip()}. {m.group(2)}" for x in m.group(1).split(",")), text)
+
+
+def parse_xref(text: str) -> list[dict]:
+    """Table of cross-references -> one item per letter: {sig, kind: "verweis", target: {herrschaft, art, art_to, topic}}."""
+    text = XREF_INTRO.sub("", text.replace("**", ""))
+    out, pos, herr = [], 0, None
+    for m in XREF_ENTRY.finditer(text):
+        gap = text[pos:m.start()].replace("„", " ").strip(" .,;")
+        if gap and gap[:1].isupper():
+            herr = gap
+        pos = m.end() + 1
+        letters = [x.strip() for x in m.group("letters").split(",")]
+        a = int(m.group("a"))
+        b = int(m.group("b")) if m.group("b") else a
+        pair = b - a + 1 == len(letters) and len(letters) > 1
+        for i, sig in enumerate(letters):
+            out.append({"sig": sig, "kind": "verweis", "text": "", "target": {
+                "herrschaft": herr, "art": a + i if pair else a, "art_to": a + i if pair else b,
+                "topic": m.group("topic").strip() or None}})
+    return out
+
+
+# Bd. 7–8: "… ist im zweiten Abschnitte …, und zwar bei der Vogtei Uznach Art. 1 bis 5." / "Luggaruß und Mainthal Art. 489"
+HART = re.compile(r"(?P<h>[A-ZÄÖÜ][\wäöüß]+(?:\s+(?:und|oder)\s+[A-ZÄÖÜ][\wäöüß]+)?)\.?,?\s+Art\.\s*(?P<a>\d{1,4})"
+                  r"(?:\s*(?:bis|[-–—]+)\s*(?P<b>\d{1,4}))?")
+
+
+def find_art_refs(text: str) -> list[dict]:
+    return [{"herrschaft": m.group("h"), "art": int(m.group("a")), "art_to": int(m.group("b") or m.group("a")),
+             "topic": None} for m in HART.finditer(text.replace("**", ""))]
+
+
+def _tokens(name: str) -> set[str]:
+    stop = {"landvogtei", "vogtei", "vogteien", "grafschaft", "graffschaft", "landgrafschaft", "landgraffschaft", "oder",
+            "und", "die", "der", "des", "mit", "überhaupt", "überh", "betreffenden", "herrschaft", "stadt"}
+    name = name.lower().replace("fch", "sch").replace("ß", "ss")
+    return {w[:5] for w in re.findall(r"[a-zäöü]+", name) if w not in stop and len(w) > 2}
+
+
+def resolve_herrschaft(name: str | None, sections: dict[str, str]) -> list[str]:
+    """Herrschaft name as cited ("Lauis", "Freie Aemter", "Bellenz ꝛc.") -> piece ids of matching sections, best first."""
+    if not name:
+        return []
+    t = _tokens(name.replace("Aemter", "ämter").replace("Freie", "frei"))
+    scored = []
+    for sec, pid in sections.items():
+        st = _tokens(sec.replace("Freiämter", "frei ämter").replace("Freiamt", "frei amt"))
+        sc = len(t & st) / max(len(t), 1)
+        if sc >= 0.5:
+            scored.append((-sc, len(sec), pid))
+    return [pid for *_, pid in sorted(scored)]
+
+
+def herrschaft_in(text: str, sections: dict[str, str]) -> list[str]:
+    """Sections named inside a longer text ("Jahrrechnung der die Vogteien Luggaruß und Mainthal regierenden Stände")."""
+    t = _tokens(text)
+    hits = [(-len(st), pid) for sec, pid in sections.items() if (st := _tokens(sec)) and st <= t]
+    return [pid for _, pid in sorted(hits)]
+
+
+def pick(cands: list[str], art: int | None, ranges: dict[str, tuple[int, int]]) -> str | None:
+    """Among matching sections prefer the one whose parsed article numbers cover the cited article."""
+    for pid in cands:
+        lo, hi = ranges.get(pid, (None, None))
+        if art and lo is not None and lo <= art <= hi:
+            return pid
+    return cands[0] if cands else None
+
+
+def herrschaft_volume(vol: str, have: set[str]) -> str:
+    """Bd. 4–6: the Herrschaft part is the second volume (EA_6_2_I -> EA_6_2_II); Bd. 7–8 have it in the same volume."""
+    if vol.endswith("_I") and vol + "I" in have:
+        return vol + "I"
+    return vol
+
+
+def link_all() -> None:
+    """Resolve cross-references between the Abschiede and the Herrschaft parts in all segmented volumes (in place)."""
+    out = config.OUT_DIR / "split"
+    recs = {f.stem: [json.loads(x) for x in f.open()] for f in sorted(out.glob("*.jsonl"))}
+    have = set(recs)
+    secs = {v: {r["section"]: r["id"] for r in rs if r["part"] in ("herrschaft", "schirmort")} for v, rs in recs.items()}
+    eds = {v: {(r["no"], r.get("sub")): r["id"] for r in rs if r["part"] == "edition" and r["no"] is not None}
+           for v, rs in recs.items()}
+    ranges = {r["id"]: (min(a["no"] for a in r["articles"]), max(a["no"] for a in r["articles"]))
+              for rs in recs.values() for r in rs if r.get("articles")}
+    back: dict[str, dict[int, list]] = {}
+    for v, rs in recs.items():
+        hv = herrschaft_volume(v, have)
+        for r in rs:
+            context = herrschaft_in(r.get("kind") or "", secs.get(hv, {}))
+            for it in r.get("items", []) + [{"sig": None, "target": x} for x in r.get("xrefs", [])]:
+                tg = it.get("target")
+                if not tg:
+                    continue
+                tg["volume"] = hv
+                cands = resolve_herrschaft(tg["herrschaft"], secs.get(hv, {}))
+                if cands:
+                    context = cands
+                elif tg.get("art"):        # "Landvögte Art. 158": a topic in the Herrschaft named before
+                    cands = context
+                tg["piece"] = pick(cands, tg.get("art"), ranges)
+                if tg["piece"] and tg.get("art"):
+                    for n in range(tg["art"], (tg.get("art_to") or tg["art"]) + 1):
+                        back.setdefault(tg["piece"], {}).setdefault(n, []).append({"piece": r["id"], "sig": it["sig"]})
+    for v, rs in recs.items():
+        ev = v[:-1] if v.endswith("_II") and v[:-1] in have else v
+        for r in rs:
+            for a in r.get("articles", []):
+                for x in a["absch"]:
+                    x["piece"] = eds.get(ev, {}).get((x["no"], None))
+                a["from"] = back.get(r["id"], {}).get(a["no"], [])
+        with (out / f"{v}.jsonl").open("w") as fh:
+            for r in rs:
+                fh.write(json.dumps(r, ensure_ascii=False) + "\n")
 
 
 def split_tei(vol: dict, pieces: list[Piece], recs: list[dict]) -> etree._ElementTree:
@@ -343,7 +635,8 @@ def split_tei(vol: dict, pieces: list[Piece], recs: list[dict]) -> etree._Elemen
         f"Eidgenössische Abschiede Bd. {vol['band']} ({vol['period']}): Stücke, Stückbeschreibung und Text")
     body = SE(SE(tei, "text"), "body")
     for p, r in zip(pieces, recs):
-        d = SE(body, "div", type="document", n=f"{r['no']}{r['sub'] or ''}" if r["no"] is not None else "")
+        d = SE(body, "div", type="document" if r["part"] not in ("herrschaft", "schirmort") else r["part"],
+               n=f"{r['no']}{r['sub'] or ''}" if r["no"] is not None else "")
         d.set(XML_ID, r["id"])
         d.set("subtype", r["part"])
         md = SE(d, "div", type="metadata")
@@ -377,8 +670,20 @@ def split_tei(vol: dict, pieces: list[Piece], recs: list[dict]) -> etree._Elemen
                 idv.set("n", it["sig"])
                 SE(idv, "label").text = f"{it['sig']}."
             SE(idv, "p", corresp=f"#{it['pb']}").text = it["text"]
+            if it.get("target") and it["target"].get("herrschaft"):
+                tg = it["target"]
+                SE(idv, "ref", type="herrschaft", n=str(tg.get("art") or "")).text = tg["herrschaft"]
         for s in r["source"]:
             SE(SE(tx, "div", type="source"), "p", corresp=f"#{s['pb']}").text = s["text"]
+        for a in r.get("articles", []):
+            ad = SE(tx, "div", type="article", n=str(a["no"]))
+            ad.set(XML_ID, f"{r['id']}-art{a['no']}")
+            if a["topic"]:
+                ad.set("ana", a["topic"] + (f" / {a['sub']}" if a["sub"] else ""))
+            SE(ad, "label").text = f"Art. {a['no']}."
+            if a["year"]:
+                SE(ad, "date", when=str(a["year"]))
+            SE(ad, "p", corresp=f"#{a['pb']}").text = a["text"]
         if r["notes"]:
             nd = SE(d, "div", type="notes")
             for n_ in r["notes"]:
@@ -404,6 +709,9 @@ def run_volume(vol: dict) -> dict | None:
     report["with_date"] = sum(1 for r in recs if r["date_from"])
     report["with_envoys"] = sum(1 for r in recs if r["envoys"])
     report["items"] = sum(len(r["items"]) for r in recs)
+    report["articles"] = sum(len(r.get("articles", [])) for r in recs)
+    report["herrschaften"] = sum(1 for r in recs if r["part"] in ("herrschaft", "schirmort"))
+    report["verweise"] = sum(1 for r in recs for i in r["items"] if i["kind"] == "verweis")
     (out / f"{vol['volume']}.report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1))
     return report
 
@@ -419,9 +727,10 @@ def main():
         rep = run_volume(v)
         if rep:
             print(v["volume"], {k: rep[k] for k in ("pieces", "anchors", "with_date", "with_envoys", "items",
-                                                    "unread_pages")},
+                                                    "herrschaften", "articles", "verweise", "unread_pages")},
                   "rejected", len(rep["rejected_numbers"]), "unparsed", len(rep.get("unparsed_headings", [])),
                   flush=True)
+    link_all()
 
 
 if __name__ == "__main__":

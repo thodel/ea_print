@@ -298,7 +298,73 @@ def build_pages_json(out: Path, v: dict, recs: list[dict]) -> int:
     return len(read)
 
 
+def href(pid: str | None, anchor: str = "") -> str | None:
+    """Link from a piece page (v/<vol>/d/...) to another piece, also in another volume."""
+    if not pid:
+        return None
+    return f"../../{pid.split('-', 1)[0]}/{piece_file(pid)}" + (f"#{anchor}" if anchor else "")
+
+
+def target_html(tg: dict) -> str:
+    art = tg.get("art")
+    lab = tg.get("herrschaft") or "Herrschaftsangelegenheiten"
+    if art:
+        lab += f", Art. {art}" + (f"–{tg['art_to']}" if tg.get("art_to") and tg["art_to"] != art else "")
+    if tg.get("topic"):
+        lab += f" ({tg['topic']})"
+    h = href(tg.get("piece"), f"art-{art}" if art else "")
+    return f'→ <a href="{e(h)}">{e(lab)}</a>' if h else f'→ {e(lab)} <span class="meta">(noch nicht gelesen)</span>'
+
+
+def herrschaft_html(v: dict, r: dict) -> str:
+    arts = r.get("articles") or []
+    pages = "S. " + "–".join(dict.fromkeys([r["printed"][0], r["printed"][-1]])) if r["printed"] else ""
+    part = "Herrschaftsangelegenheiten" if r["part"] == "herrschaft" else "Schirmortsangelegenheiten"
+    meta = " · ".join(x for x in (part, r.get("date_text") or "", pages, f"{len(arts)} Artikel") if x)
+    body = (f'<h1>{e(r["section"].rstrip(". *)"))}</h1><p class="meta">{e(meta)}</p>'
+            f'<p class="links"><a href="../p.html#{r["pages"][0] if r["pages"] else 0}">Seite im OCR</a> '
+            f'<a href="../index.html">Band {e(vl(v))}</a></p>')
+    if r.get("intro"):
+        body += ('<section class="description"><h2>Beamte und Übersichten</h2>'
+                 + "".join(f'<p>{"<b>" + e(i["head"]) + ".</b> " if i.get("head") else ""}{rich(i["text"])}</p>'
+                           for i in r["intro"]) + "</section>")
+    first: dict[str, int] = {}
+    for a in arts:
+        if a["topic"]:
+            first.setdefault(a["topic"], a["no"])
+    if len(first) > 1:
+        body += '<p class="meta">Themen: ' + " · ".join(f'<a href="#art-{n}">{e(t)}</a>' for t, n in first.items()) + "</p>"
+    out, cur_t, cur_s = [], None, None
+    for a in arts:
+        if a["topic"] != cur_t:
+            cur_t, cur_s = a["topic"], None
+            if cur_t:
+                out.append(f"<h3>{e(cur_t)}</h3>")
+        if a["sub"] != cur_s:
+            cur_s = a["sub"]
+            if cur_s:
+                out.append(f"<h4>{e(cur_s)}</h4>")
+        links = []
+        for x in a.get("absch", []):
+            h = href(x.get("piece"))
+            lab = f"Abschied Nr. {x['no']}" + (f" {x['sig']}" if x.get("sig") else "")
+            links.append(f'<a href="{e(h)}">{e(lab)}</a>' if h else e(lab))
+        for x in a.get("from", []):
+            lab = f"Nr. {x['piece'].split('-', 1)[1].lstrip('0')}" + (f" {x['sig']}" if x.get("sig") else "")
+            links.append(f'<a href="{e(href(x["piece"]))}">verhandelt in {e(lab)}</a>')
+        yr = f'<span class="meta">({a["year"]})</span> ' if a.get("year") else ""
+        lk = '<span class="meta"> · ' + " · ".join(links) + "</span>" if links else ""
+        out.append(f'<div class="item referat" id="art-{a["no"]}"><b class="sig">Art. {a["no"]}.</b> {yr}{rich(a["text"])}{lk}</div>')
+    body += f'<section class="edition"><h2>Artikel</h2>{"".join(out)}</section>'
+    if r.get("notes"):
+        body += ('<section class="notes"><h2>Anmerkungen</h2>' + "".join(f"<p>{rich(n)}</p>" for n in r["notes"])
+                 + "</section>")
+    return body
+
+
 def piece_html(v: dict, r: dict) -> str:
+    if r["part"] in ("herrschaft", "schirmort"):
+        return herrschaft_html(v, r)
     no = f"{r['no']}{r['sub'] or ''}" if r["no"] is not None else ""
     title = r.get("kind") or (r.get("heading") or [""])[-1]
     meta = " · ".join(x for x in (r.get("place"), r.get("date_text"), r.get("section") if r["part"] == "edition" and
@@ -329,15 +395,16 @@ def piece_html(v: dict, r: dict) -> str:
                  f'<th>Amt</th></tr></thead><tbody>{rows}</tbody></table></section>')
     if r.get("items"):
         its = "".join(f'<div class="item {e(i["kind"].replace("+", "-"))}" title="{e(ITEM_KIND_DE.get(i["kind"], i["kind"]))}">'
-                      f'{"<b class=sig>" + e(i["sig"]) + ".</b> " if i["sig"] else ""}{rich(i["text"])}</div>'
+                      f'{"<b class=sig>" + e(i["sig"]) + ".</b> " if i["sig"] else ""}{rich(i["text"])}'
+                      f'{" " + target_html(i["target"]) if i.get("target") else ""}</div>'
                       for i in r["items"])
         body += f'<section class="edition"><h2>Verhandlungen</h2>{its}</section>'
     if r.get("source"):
         body += ('<section class="edition source"><h2>Aktenstück (Wortlaut)</h2>'
                  + "".join(f"<p>{rich(x['text'])}</p>" for x in r["source"]) + "</section>")
-    if r.get("refs"):
-        body += ('<section class="notes"><h2>Verweise</h2>' + "".join(f"<p>{rich(x)}</p>" for x in r["refs"])
-                 + "</section>")
+    if r.get("refs") or r.get("xrefs"):
+        body += ('<section class="notes"><h2>Verweise</h2>' + "".join(f"<p>{rich(x)}</p>" for x in r.get("refs", []))
+                 + "".join(f"<p>{target_html(x)}</p>" for x in r.get("xrefs", [])) + "</section>")
     if r.get("notes"):
         body += ('<section class="notes"><h2>Anmerkungen</h2>' + "".join(f"<p>{rich(n)}</p>" for n in r["notes"])
                  + "</section>")
@@ -353,14 +420,18 @@ def build_volume(out: Path, v: dict, head: str, gliederung: str) -> None:
                                 [("Bände", "index.html"), (vl(v), f"v/{name}/index.html"), ("Seiten", "")]))
     rows, group = [], None
     for r in recs:
-        g = {"edition": r.get("section") or "Abschiede", "beilagen": "Beilagen", "anhang": "Anhang"}[r["part"]]
+        g = {"edition": r.get("section") or "Abschiede", "beilagen": "Beilagen", "anhang": "Anhang",
+             "herrschaft": "Herrschaftsangelegenheiten", "schirmort": "Schirmortsangelegenheiten"}[r["part"]]
         if g != group:
             group = g
             rows.append(f'<tr class="grp"><td colspan="5">{e(g)}</td></tr>')
         no = f"{r['no']}{r['sub'] or ''}" if r["no"] is not None else ""
-        write(vdir / piece_file(r["id"]), page(f"{vl(v)} {no}", piece_html(v, r), 3,
-                                               [("Bände", "index.html"), (vl(v), f"v/{name}/index.html"), (f"Nr. {no}", "")]))
+        crumb = f"Nr. {no}" if no else (r.get("section") or "").rstrip(". *)")
+        write(vdir / piece_file(r["id"]), page(f"{vl(v)} {crumb}", piece_html(v, r), 3,
+                                               [("Bände", "index.html"), (vl(v), f"v/{name}/index.html"), (crumb, "")]))
         title = r.get("kind") or " ".join(r.get("heading") or [])[:120]
+        if r["part"] in ("herrschaft", "schirmort"):
+            title = crumb + " · " + str(len(r.get("articles") or [])) + " Artikel"
         pg = r["printed"][0] if r["printed"] else ""
         rows.append(f'<tr data-year="{r.get("year") or ""}"><td class="no">{e(no)}</td><td>{e(r.get("date_text") or "")}</td>'
                     f'<td>{e(r.get("place") or "")}</td><td><a href="{piece_file(r["id"])}">{e(title or "—")}</a>'

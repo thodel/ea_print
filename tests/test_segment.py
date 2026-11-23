@@ -62,3 +62,39 @@ def test_lead_date_and_kind():
     m = LEAD_KIND.match("Tag der V Orte. — (Der Abschied fehlt.) Daß ungefähr …")
     assert m.group(1) == "Tag der V Orte"
     assert LEAD_KIND.match("Botschaften von Zürich und Bern handeln (unter Anderm) in folgenden Geschäften: a. …") is None
+
+
+def test_split_articles_styles():
+    from ea_print.segment import split_articles
+    t = ("Art. 1. (1681). Die Malefizrechnung wird genehmigt. Absch. 6. w. — 2. Die Amtsrechnung wird gutgeheissen. "
+         "Absch. 6. aa. 3. (1682). Die Rechnung wird genehmigt; 1. Keine Obrigkeit soll … Absch. 31. t.")
+    arts, last = split_articles(t, None)
+    assert [n for n, _ in arts] == [1, 2, 3] and last == 3          # "3." after a lost separator, "1." inside text
+    arts, _ = split_articles("Art. 38. Ablegung der Kirchenrechnung. § 1. || 39. 1781 u. 1782. Weil … § 2.", None)
+    assert [n for n, _ in arts] == [38, 39]
+    arts, _ = split_articles("26. Sebastian del Co soll abhelfen. § 9. || 27. Aehnlicher Auftrag. § 10.", None, gap=True)
+    assert [n for n, _ in arts] == [26, 27]
+
+
+def test_parse_xref_table():
+    from ea_print.segment import expand_groups, parse_xref
+    items = parse_xref("Man sehe das Verhandelte im Abschnitte Herrschaftsangelegenheiten: Landvogtei Luggarus. "
+                       "e. Art. 165. Kirchliches. Landvogtei Mainthal. a, c, d. Art. 202–204. Justizsachen. "
+                       "b. Art. 195 Beamte. „ „ f. „ 99. Polizeiliches.")
+    got = [(i["sig"], i["target"]["herrschaft"], i["target"]["art"]) for i in items]
+    assert got == [("e", "Landvogtei Luggarus", 165), ("a", "Landvogtei Mainthal", 202), ("c", "Landvogtei Mainthal", 203),
+                   ("d", "Landvogtei Mainthal", 204), ("b", "Landvogtei Mainthal", 195), ("f", "Landvogtei Mainthal", 99)]
+    assert expand_groups("ab. c, d. (S. u. Baden.) e. Text") == "ab. c. (S. u. Baden.) d. (S. u. Baden.) e. Text"
+
+
+def test_resolve_herrschaft():
+    from ea_print.segment import find_art_refs, herrschaft_in, resolve_herrschaft
+    secs = {"Landgrafschaft Thurgau.": "H02", "Luggarus und Mainthal.": "H12", "Luggarus oder Locarno.": "H13",
+            "Landvogtei Freiämter.": "H06", "Deutsche gemeine Vogteien überhaupt.": "H01"}
+    assert resolve_herrschaft("Thurgau", secs) == ["H02"]
+    assert resolve_herrschaft("Freie Aemter", secs) == ["H06"]
+    assert resolve_herrschaft("Deutfche gemeine Vogteien überh", secs)[0] == "H01"
+    assert resolve_herrschaft("Luggarus", secs)[0] == "H12"
+    assert herrschaft_in("Jahrrechnung der die Vogteien Luggarus und Mainthal regierenden Stände", secs)[0] == "H12"
+    assert find_art_refs("bei der Vogtei Uznach Art. 1 bis 5.")[0] == {"herrschaft": "Uznach", "art": 1, "art_to": 5,
+                                                                        "topic": None}

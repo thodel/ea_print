@@ -291,10 +291,31 @@ läuft durch: Gemini-Lesung zuerst, qwen füllt.
   („Man sehe Vogtei Uznach Art. 6 bis 13“, „Landvögte Art. 158; …“) werden als `refs` abgetrennt statt als Gesandte gelesen.
 - Gesandte: Bd. 5/2 56/66 Stücke; Bd. 4/1b nur 7/43 — dort druckt die Edition für viele kleine Tage keine Gesandtenliste (kein Fehler).
 - Buchstabenfolgen der Verhandlungspunkte: Lücken sind fast immer Druckeigenheiten (kein j; zusammengefasste
-  Verweise „c, d. (S. u. Baden.)“). Offen: solche Sammelverweise in Einzelpunkte auflösen.
+  Verweise „c, d. (S. u. Baden.)“). Sammelverweise: siehe unten.
 - Offen für die Vollauflage: Herrschaftsteile (Themen statt datierter Abschiede, EA_6_2_II nur 18/39 datiert),
   Jahresüberschriften „1780.“ in Bd. 8 (werden korrekt verworfen), Register/Superindex.
 - Tests: 7 (Datum, Überschriften, Gesandte, Querverweise, Textanfang-Datum/-Art, Punkte, Normalisierung).
+
+## Herrschaftsteile und Sammelverweise (23.11.2026)
+
+- **Herrschaftsteile** (Bd. 4/2 II, 5/1 II, 6/1 II, 6/2 II, 7/1, 7/2, 8; Teile „Herrschafts-“ und „Schirmortsangelegenheiten“
+  laut Lesezeichen): ein Stück je Herrschaft (`<vol>-HNN`), darin Themen/Unterthemen (Überschriften), Jahresköpfe
+  (Bd. 8) und fortlaufend nummerierte Artikel `{no, topic, sub, year, text, absch[], par[]}`. Artikelgrenzen:
+  „Art. N.“, Trenner „—“ / „||“, auch wenn der Trenner im OCR fehlt (nach „Absch. 92. n.“ / „§ 9.“); nach ungelesenen
+  Seiten darf ein Block mit beliebiger Nummer beginnen. Jahr: „(1681).“ / „1778.“ / „1. 1781.“, sonst vom Vorgänger
+  geerbt. Beamtenlisten und Übersichten vor Art. 1 → `intro`. EA_6_2_II Gemeine deutsche Vogteien: Art. 1–105 lückenlos;
+  in allen gelesenen Strecken keine Lücke unter 10 Nummern mehr.
+- **Sammelverweise**: Tabellen „Man sehe das Verhandelte im Abschnitte Herrschaftsangelegenheiten: Landvogtei Mainthal.
+  a, c, d. Art. 202–204. Justizsachen …“ (Ditto „„“) → je Buchstabe ein Punkt `kind: verweis` mit Ziel
+  {Herrschaft, Art., Thema}; „c, d. (S. u. Baden.)“ wird in Einzelpunkte zerlegt; Doppelungen (S.-u.-Punkt + Tabelle)
+  werden zusammengeführt. Bd. 7–8: „bei der Vogtei Uznach Art. 1 bis 5“ → `xrefs`.
+- **Verlinkung** (`link_all`, nach der Segmentierung): Herrschaftsname → Abschnitt per Wortstämmen (ſ-Fehler, „Freie Aemter“),
+  bei Themen statt Herrschaften („Landvögte Art. 158“) der zuletzt genannte bzw. im Stücktitel genannte Abschnitt; bei
+  mehreren Kandidaten der, dessen gelesene Artikelnummern passen. Bd. 4–6: Ziel ist der Band II (EA_6_2_I → EA_6_2_II);
+  Rückweg „Absch. 92. n.“ → Abschied Nr. 92 im Band I, dazu Rückverweise „verhandelt in Nr. …“ an jedem Artikel.
+- Website: Herrschaftsseiten mit Themenleiste, Artikeln (Anker `#art-N`), Links zu den Abschieden; Verweis-Punkte der
+  Abschiede verlinken auf den Artikel. Bd. 5/2 II fehlt im Bestand → Verweise dorthin bleiben ohne Link.
+- Tests: 10.
 
 ## 6. Offene Entscheide (für Tobias)
 
