@@ -86,6 +86,7 @@ Vorlagen: Digitalisate der ULB Düsseldorf und der Bayerischen Staatsbibliothek 
 SECTIONS = [
     ("s/suche.html", "Suche", "die Volltextsuche über das Super-Register"),
     ("s/documents.html", "Stückverzeichnis", "das Verzeichnis aller Abschiede aller Bände (Nummer, Ort, Datum, Art der Versammlung)"),
+    ("s/aehnlichkeit.html", "Ähnlichkeit", "die Karte der Abschiede nach inhaltlicher Ähnlichkeit (2D und 3D)"),
     ("r/index.html", "Register", "das Super-Register (Personen, Familien, Orte, Organisationen, Sachen) und das Gesandtenregister"),
     ("k/karte.html", "Karte", "die Karte der Tagungsorte und der Orte aus den Registern"),
     ("k/orte.html", "Orte", "die Ortskarten"),
@@ -234,6 +235,7 @@ def build(out: Path):
                                                          [("Bände", "index.html"), (vl(v), "")]))
 
     reg = site_register.build(out, page, write)
+    build_simmap(out)
 
     # home: hero with search and key figures, volumes as cards by Band (ssrq_print: by canton)
     counted = [v for v in vols if v["volume"] not in excl]
@@ -457,6 +459,32 @@ def build_volume(out: Path, v: dict, head: str, gliederung: str) -> None:
             '<table class="pieces" id="ptab"><thead><tr><th>Nr.</th><th>Datum</th><th>Ort</th><th>Art / Titel</th>'
             f'<th>Seite</th></tr></thead><tbody>{"".join(rows)}</tbody></table>' + gliederung)
     write(vdir / "index.html", page(vl(v), body, 2, [("Bände", "index.html"), (vl(v), "")]))
+
+
+THREE = ('<script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", '
+         '"three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>')
+D3 = '<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>'
+
+
+def build_simmap(out: Path) -> int:
+    """Map of the Abschiede and Herrschaft articles by similarity, 2D and 3D (ea_print.embmap, issue #1)."""
+    src = config.OUT_DIR / "embed" / "map_referat.json"
+    if not src.exists():
+        return 0
+    m = json.loads(src.read_text())
+    write(out / "s" / "map" / "referat.json", json.dumps(m, ensure_ascii=False, separators=(",", ":")))
+    body = ('<h1>Ähnlichkeit der Abschiede</h1>'
+            '<p class="lead">Jeder Punkt ist ein Abschied oder ein Artikel der Herrschaftsangelegenheiten. Nahe beieinander liegen '
+            'Texte mit ähnlichem Inhalt, nach maschinellen Einbettungen des Bearbeitertexts (qwen3-embedding-4b), mit UMAP auf '
+            'zwei bzw. drei Dimensionen gebracht. Die Gruppen sind maschinell gebildet und nach ihren typischen Wörtern benannt. '
+            'Ziehen und Mausrad: verschieben und zoomen; Klick (3D: Doppelklick) auf einen Punkt zeigt das Stück.</p>'
+            '<div id="simmap" data-up="../"></div>'
+            '<p class="meta">Die Achsen haben keine Bedeutung; nur Nähe zählt. «3D mit Zeitachse»: Lage aus der 2D-Karte, '
+            f'Höhe = Jahr. Stand: {len(m["rows"])} Einheiten aus den bisher gegliederten Bänden.</p>')
+    write(out / "s" / "aehnlichkeit.html", page("Ähnlichkeit der Abschiede", body, 1,
+          [("Stückverzeichnis", "s/documents.html"), ("Ähnlichkeit", "")],
+          head=D3 + THREE + f'<script type="module" src="../assets/simmap.js?v={BUILD}"></script>'))
+    return len(m["rows"])
 
 
 def sync(src: Path, dst: Path) -> None:

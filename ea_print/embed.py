@@ -1,0 +1,159 @@
+"""Embeddings of the Abschiede and of the Herrschaft articles (issue #1; as ssrq_print.embed, ssrq #37/#45).
+
+Model: qwen3-embedding-4b on GPUStack (2560 dimensions, multilingual), one request at a time, 32 texts per request;
+each vector is cached by model, instruction and text (data/embed.sqlite), so a rebuild only sends new texts. EA has no
+priority on GPUStack: while an SSRQ / phone-book / Vernetzte-Schweiz job runs (config/priority.tsv), a pause of
+EA_EMBED_YIELD seconds (5) follows every request.
+
+One set, `referat` (the editor's summary, which is most of the EA text). One point per unit:
+  Abschied (edition, Beilage, Anhang)   kind of meeting + place + date, then the negotiated points, up to 4,000 chars
+  Herrschaft article (#art-N)           section, topic, sub-topic, year, article text
+
+  python -m ea_print.embed            # -> out/embed/referat.npy + referat.json  (runs on tei: scripts/run_embed.sh)
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import sqlite3
+import time
+from pathlib import Path
+
+import numpy as np
+
+from . import config
+
+MODEL = "qwen3-embedding-4b"
+DIM = 2560
+BATCH = 32
+INSTRUCT = {"referat": "Instruct: Given the summary of the negotiations of a Swiss federal diet (Tagsatzung) or of an "
+                       "article on a common lordship, find texts on the same matter\nQuery: "}
+OUT = config.OUT_DIR / "embed"
+CACHE = config.DATA_DIR / "embed.sqlite"
+LIMIT = 4000
+
+
+def jsonl(path: Path) -> list[dict]:
+    return [json.loads(x) for x in path.open()] if path.exists() else []
+
+
+def units() -> list[dict]:
+    """{id, volume, part, year, no, title, text} per Abschied and per Herrschaft article."""
+    out = []
+    for path in sorted((config.OUT_DIR / "split").glob("*.jsonl")):
+        for r in jsonl(path):
+            if r["part"] in ("herrschaft", "schirmort"):
+                sec = (r.get("section") or "").rstrip(". *)")
+                for a in r.get("articles") or []:
+                    head = " · ".join(x for x in (sec, a.get("topic"), a.get("sub")) if x)
+                    t = f"{head}. Art. {a['no']}" + (f" ({a['year']})" if a.get("year") else "") + f". {a['text']}"
+                    if len(a["text"]) >= 40:
+                        out.append({"id": f"{r['id']}#art-{a['no']}", "volume": r["volume"], "part": r["part"],
+                                    "year": a.get("year"), "no": f"Art. {a['no']}", "title": f"{sec}, {a.get('topic') or ''}".strip(", ")[:160],
+                                    "text": t[:LIMIT]})
+                continue
+            head = ", ".join(x for x in (r.get("kind"), r.get("place"), r.get("date_text")) if x)
+            body = " ".join(f"{i['sig'] + '. ' if i.get('sig') else ''}{i['text']}" for i in r.get("items") or [])
+            if not body:
+                body = " ".join(x.get("text", "") for x in r.get("source") or [])
+            t = (head + ". " + body).strip(". ")
+            if len(t) >= 40:
+                out.append({"id": r["id"], "volume": r["volume"], "part": r["part"], "year": r.get("year"),
+                            "no": f"{r['no']}{r.get('sub') or ''}" if r["no"] is not None else "",
+                            "title": (r.get("kind") or " ".join(r.get("heading") or []))[:160], "text": t[:LIMIT]})
+    return out
+
+
+def _db() -> sqlite3.Connection:
+    CACHE.parent.mkdir(parents=True, exist_ok=True)
+    db = sqlite3.connect(CACHE)
+    db.execute("CREATE TABLE IF NOT EXISTS emb (key TEXT PRIMARY KEY, vec BLOB)")
+    return db
+
+
+def _key(kind: str, text: str) -> str:
+    return hashlib.sha1(f"{MODEL}\n{INSTRUCT[kind]}\n{text}".encode()).hexdigest()
+
+
+def _request(texts: list[str], client) -> list[list[float]]:
+    import httpx
+    for attempt in range(6):
+        try:
+            r = client.post(f"{config.GPUSTACK_BASE_URL}/embeddings", json={"model": MODEL, "input": texts},
+                            headers={"Authorization": f"Bearer {config.GPUSTACK_API_KEY}"}, timeout=300)
+            r.raise_for_status()
+            return [d["embedding"] for d in sorted(r.json()["data"], key=lambda d: d["index"])]
+        except (httpx.HTTPError, KeyError, ValueError):
+            if attempt == 5:
+                raise
+            time.sleep(10 * (attempt + 1))
+    return []
+
+
+def embed(kind: str = "referat") -> None:
+    import httpx
+    from .llm_slots import priority_busy
+    rows = units()
+    db = _db()
+    keys = [_key(kind, r["text"]) for r in rows]
+    have = set()
+    for i in range(0, len(keys), 900):
+        q = keys[i:i + 900]
+        have.update(k for (k,) in db.execute(f"SELECT key FROM emb WHERE key IN ({','.join('?' * len(q))})", q))
+    todo = list(dict((k, r["text"]) for k, r in zip(keys, rows) if k not in have).items())
+    print(f"{kind}: {len(rows)} texts, {len(rows) - len(todo)} cached, {len(todo)} to embed", flush=True)
+    t0, pause = time.time(), float(os.environ.get("EA_EMBED_YIELD", "5"))
+    with httpx.Client() as client:
+        for i in range(0, len(todo), BATCH):
+            b = todo[i:i + BATCH]
+            vecs = _request([INSTRUCT[kind] + t for _, t in b], client)
+            db.executemany("INSERT OR REPLACE INTO emb VALUES (?, ?)",
+                           [(k, np.asarray(v, dtype=np.float16).tobytes()) for (k, _), v in zip(b, vecs)])
+            db.commit()
+            if (i // BATCH) % 50 == 0:
+                print(f"  {i + len(b)}/{len(todo)} ({time.time() - t0:.0f}s)", flush=True)
+            if priority_busy():
+                time.sleep(pause)
+    OUT.mkdir(parents=True, exist_ok=True)
+    X = np.lib.format.open_memmap(OUT / f"{kind}.npy", mode="w+", dtype=np.float16, shape=(len(rows), DIM))
+    for i in range(0, len(keys), 900):
+        q = keys[i:i + 900]
+        got = dict(db.execute(f"SELECT key, vec FROM emb WHERE key IN ({','.join('?' * len(q))})", q))
+        for j, k in enumerate(q):
+            X[i + j] = np.frombuffer(got[k], dtype=np.float16)
+    X.flush()
+    meta = [{k: r[k] for k in ("id", "volume", "part", "year", "no", "title")} for r in rows]
+    (OUT / f"{kind}.json").write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")))
+    print(f"{kind}: {len(rows)} vectors -> {OUT / (kind + '.npy')} ({time.time() - t0:.0f}s)", flush=True)
+
+
+def reduce(X: np.ndarray, dims: int, block: int = 4096) -> np.ndarray:
+    """PCA to `dims` dimensions in blocks, rows normalised (as ssrq_print.embed.reduce)."""
+    n = X.shape[0]
+    mean = np.zeros(X.shape[1])
+    for i in range(0, n, block):
+        mean += X[i:i + block].astype(np.float64).sum(0)
+    mean /= n
+    cov = np.zeros((X.shape[1], X.shape[1]))
+    for i in range(0, n, block):
+        b = X[i:i + block].astype(np.float64) - mean
+        cov += b.T @ b
+    w, v = np.linalg.eigh(cov)
+    P = v[:, np.argsort(w)[::-1][:dims]].astype(np.float32)
+    Y = np.empty((n, dims), dtype=np.float32)
+    for i in range(0, n, block):
+        Y[i:i + block] = (X[i:i + block].astype(np.float32) - mean.astype(np.float32)) @ P
+    Y /= np.linalg.norm(Y, axis=1, keepdims=True) + 1e-9
+    return Y
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("kind", nargs="?", default="referat", choices=list(INSTRUCT))
+    embed(ap.parse_args().kind)
+
+
+if __name__ == "__main__":
+    main()
