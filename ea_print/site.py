@@ -26,7 +26,7 @@ from pathlib import Path
 
 from lxml import etree
 
-from . import config, site_register
+from . import config, site_extra, site_register
 
 T = "{http://www.tei-c.org/ns/1.0}"
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
@@ -236,6 +236,9 @@ def build(out: Path):
 
     reg = site_register.build(out, page, write)
     build_simmap(out)
+    site_extra.build_sankey(out, page, write)
+    site_extra.build_verweise(out, page, write)
+    site_extra.build_analysis(out, page, write, BUILD)
 
     # home: hero with search and key figures, volumes as cards by Band (ssrq_print: by canton)
     counted = [v for v in vols if v["volume"] not in excl]
@@ -364,7 +367,7 @@ def herrschaft_html(v: dict, r: dict) -> str:
     if r.get("notes"):
         body += ('<section class="notes"><h2>Anmerkungen</h2>' + "".join(f"<p>{rich(n)}</p>" for n in r["notes"])
                  + "</section>")
-    return body + site_register.piece_section(r["id"])
+    return body + site_register.piece_section(r["id"]) + site_extra.cited_section(r["id"])
 
 
 def piece_html(v: dict, r: dict) -> str:
@@ -413,7 +416,7 @@ def piece_html(v: dict, r: dict) -> str:
     if r.get("notes"):
         body += ('<section class="notes"><h2>Anmerkungen</h2>' + "".join(f"<p>{rich(n)}</p>" for n in r["notes"])
                  + "</section>")
-    return body + site_register.piece_section(r["id"])
+    return body + site_register.piece_section(r["id"]) + site_extra.cited_section(r["id"])
 
 
 def envoy_name(pid: str, i: int, name: str) -> str:

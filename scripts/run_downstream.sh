@@ -16,4 +16,6 @@ ssh -o BatchMode=yes dh@130.92.252.85 'cd /home/dh/ea_print/data && /home/dh/ea_
 # registers: the model step runs on tei (scripts/run_register.sh); here only the merge of what is in out/index
 [ -n "${EA_REGISTER:-}" ] && scripts/run_register.sh "$VOLS"
 .venv/bin/python -m ea_print.superindex
+.venv/bin/python -m ea_print.verweise
+.venv/bin/python -m ea_print.analysis
 .venv/bin/python -m ea_print.site
