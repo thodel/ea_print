@@ -5,7 +5,7 @@ auf GPUStack, TEI je Band, Trennung von **Stückbeschreibung/Metadaten** und **T
 Bände, Verknüpfung mit SSRQ, HLS, Königsfelden und Wikidata. Parallelprojekt zu ssrq_print, Website unter
 https://thodel.github.io/ea_print_pages/.
 
-Stand 20.11.2026: P0 erledigt (Repos, Inventar, PDFs auf tei), P2 Pilot abgeschlossen; Vollauf mit gemini-3.8-flash startet am 1.12.2026 (launchd).
+Stand 26.11.2026: P0 erledigt, P2 Pilot abgeschlossen; Vollauf mit gemini-3.8-flash auf Wunsch von Tobias vorgezogen und am 26.11.2026 gestartet (launchd, Kosten ab November akzeptiert).
 
 ---
 
