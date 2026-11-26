@@ -205,7 +205,9 @@ def ocr_gemini(img: bytes, mime: str, model: str) -> dict:
     from google.genai import types
     with _lock:  # one client for all threads: a second one, created in a race, closes the first when collected
         if _gem is None:
-            _gem = genai.Client(api_key=gemini_key())
+            # timeout (ms): after a network change (14:28, 26.11.2026) 4 of 6 workers hung in SSL_read for good
+            _gem = genai.Client(api_key=gemini_key(), http_options=types.HttpOptions(
+                timeout=int(float(os.environ.get("EA_GEMINI_TIMEOUT", "180")) * 1000)))
     cfg = types.GenerateContentConfig(temperature=0, max_output_tokens=16000,
                                       thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel.LOW))
     t0 = time.time()
