@@ -41,7 +41,7 @@ EOF
   rsync -a --delete --exclude __pycache__ ea_print/ $TEI:/home/dh/ea_print/ea_print/ >> $LOG 2>&1
   while IFS=$'\t' read -r vol pages; do
     log "  qwen $vol: $pages"
-    ssh -o BatchMode=yes $TEI "cd /home/dh/ea_print && . scripts/env_tei.sh && \
+    ssh -n -o BatchMode=yes $TEI "cd /home/dh/ea_print && . scripts/env_tei.sh && \
       .venv/bin/python -m ea_print.ocr run --volume $vol --pages $pages --workers 3 && \
       .venv/bin/python -m ea_print.ocr run --retry --volume $vol --pages $pages --workers 2" >> $LOG 2>&1 || log "  qwen $vol failed"
   done < data/qwen_todo.tsv
