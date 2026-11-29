@@ -77,7 +77,27 @@ def structure(doc: pymupdf.Document, volume: str) -> dict:
         m = PAGE_RE.match(title)
         if m and 0 < page <= n and m.group(1):
             page_map[page - 1]["printed"] = m.group(1)
-    return {"volume": volume, "pages": n, "parts": parts, "page_map": page_map}
+    return split_register({"volume": volume, "pages": n, "parts": parts, "page_map": page_map})
+
+
+def split_register(st: dict) -> dict:
+    """A part "Anhang und Register" (Bd. 4/1a) holds the register too: its register sections become register pages,
+    and the part is split where the first of them starts."""
+    reg = re.compile(r"^Register|-Register")
+    parts = []
+    for part in st["parts"]:
+        first = next((p for p in range(part["first"], part["last"] + 1)
+                      if part["kind"] == "anhang" and reg.search(st["page_map"][p]["section"] or "")), None)
+        if first is None:
+            parts.append(part)
+            continue
+        if first > part["first"]:
+            parts.append({**part, "last": first - 1})
+        parts.append({"title": st["page_map"][first]["section"], "kind": "register", "first": first, "last": part["last"]})
+        for p in range(first, part["last"] + 1):
+            st["page_map"][p]["kind"] = "register"
+    st["parts"] = parts
+    return st
 
 
 def main():

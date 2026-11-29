@@ -12,11 +12,15 @@ SSH="ssh -n -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=30"
 TAG="${VOLS:-all}"; TAG="${TAG//,/_}"
 rsync -a --delete --exclude __pycache__ ea_print/ $TEI:/home/dh/ea_print/ea_print/
 rsync -a config/ $TEI:/home/dh/ea_print/config/
-$SSH $TEI "mkdir -p $R/tei $R/index $R/logs && rm -f $R/logs/$TAG.rc"
-rsync -a out/tei/ $TEI:$R/tei/
-$SSH $TEI "cd /home/dh/ea_print && . scripts/env_tei.sh && export EA_OUT_DIR=$R && \
-  nohup sh -c '.venv/bin/python -m ea_print.register ${VOLS:+--volume $VOLS}; echo \$? > $R/logs/$TAG.rc' \
-  > $R/logs/$TAG.log 2>&1 < /dev/null &"
+# a job for the same volume(s) still running on tei (an earlier try whose SSH dropped): wait for it, do not start another
+RUNNING="pgrep -f 'python -m ea_print[.]register ${VOLS:+--volume $VOLS}\$' >/dev/null"
+if ! $SSH $TEI "$RUNNING"; then
+  $SSH $TEI "mkdir -p $R/tei $R/index $R/logs && rm -f $R/logs/$TAG.rc"
+  rsync -a out/tei/ $TEI:$R/tei/
+  $SSH $TEI "cd /home/dh/ea_print && . scripts/env_tei.sh && export EA_OUT_DIR=$R && \
+    setsid nohup sh -c '.venv/bin/python -m ea_print.register ${VOLS:+--volume $VOLS}; echo \$? > $R/logs/$TAG.rc' \
+    > $R/logs/$TAG.log 2>&1 < /dev/null &"
+fi
 while :; do
   rc=$($SSH $TEI "cat $R/logs/$TAG.rc 2>/dev/null || echo running" 2>/dev/null || echo unreachable)
   case "$rc" in running|unreachable) sleep 60 ;; *) break ;; esac
