@@ -86,7 +86,8 @@ REF_TOKEN = (r"(?P<open>\()?\s*(?P<page>\d{1,4})(?:\s*[—–-]\s*(?P<to>\d{1,4}
 # role letter is the Ort (number in the volume's list of Orte), G./M./L. the role (legend on the first register page),
 # [1786] the year of the following pages.
 ORT_NO = re.compile(r"^\s*(\d{1,2})\s+(?=[A-Z]\.\s)")
-REF_SCAN = re.compile(r"\[(?P<year>1[0-8]\d\d)\]|\b(?P<role>[A-Z])\.(?=\s|$)|" + REF_TOKEN)
+# "[1786]", also "[1795.]", "[1797/8]", "[1796—1798]": the first year counts, never a page
+REF_SCAN = re.compile(r"\[(?P<year>1[0-8]\d\d)[^\]\d]{0,3}(?:\d{1,4})?\.?\]|\b(?P<role>[A-Z])\.(?=\s|$)|" + REF_TOKEN)
 
 
 def parse_refs(raw: str) -> list[dict]:

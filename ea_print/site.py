@@ -385,6 +385,11 @@ def piece_html(v: dict, r: dict) -> str:
     sb = ""
     if r.get("heading"):
         sb += f'<dt>Kopf</dt><dd>{"<br>".join(rich(x) for x in r["heading"])}</dd>'
+    if (ab := r.get("about")) and ab.get("piece"):   # Anhang note of Bd. 7–8: the Abschied it belongs to
+        sig = f', {ab["sig"]}' if ab.get("sig") else ""
+        pg = f' (S. {", ".join(ab["pages"])})' if ab.get("pages") else ""
+        sb += (f'<dt>Zu</dt><dd><a href="{site_register.piece_href(ab["piece"], "../../../")}">'
+               f'{e(site_register.piece_label(ab["piece"]))}{e(sig)}</a>{e(pg)}</dd>')
     if r.get("date_from"):
         iso = r["date_from"] + ("" if r["date_to"] == r["date_from"] else f" – {r['date_to']}")
         sb += f'<dt>Datum</dt><dd>{e(r["date_text"])} <span class="meta">({e(iso)})</span></dd>'

@@ -162,7 +162,7 @@
 },
 {
 "pdf": 16,
-"printed": null,
+"printed": "1",
 "kind": "edition",
 "section": "Angelegenheiten der Stände und zugewandten Orte."
 },
@@ -2016,31 +2016,31 @@
 },
 {
 "pdf": 325,
-"printed": null,
+"printed": "307",
 "kind": "edition",
 "section": "Herrschaftsangelegenheiten."
 },
 {
 "pdf": 326,
-"printed": null,
+"printed": "308",
 "kind": "edition",
 "section": "Herrschaftsangelegenheiten."
 },
 {
 "pdf": 327,
-"printed": null,
+"printed": "309",
 "kind": "edition",
 "section": "Uebersicht."
 },
 {
 "pdf": 328,
-"printed": null,
+"printed": "310",
 "kind": "edition",
 "section": "Uebersicht."
 },
 {
 "pdf": 329,
-"printed": null,
+"printed": "311",
 "kind": "edition",
 "section": "Deutsche gemeine Vogteien überhaupt."
 },
@@ -4224,13 +4224,13 @@
 },
 {
 "pdf": 693,
-"printed": null,
+"printed": "675",
 "kind": "edition",
 "section": "Gaster."
 },
 {
 "pdf": 694,
-"printed": null,
+"printed": "676",
 "kind": "edition",
 "section": "Uebersicht."
 },
@@ -4260,19 +4260,19 @@
 },
 {
 "pdf": 699,
-"printed": null,
+"printed": "681",
 "kind": "anhang",
 "section": "Anhang."
 },
 {
 "pdf": 700,
-"printed": null,
+"printed": "682",
 "kind": "anhang",
 "section": "Anhang."
 },
 {
 "pdf": 701,
-"printed": null,
+"printed": "683",
 "kind": "anhang",
 "section": "Anhang."
 },

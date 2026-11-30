@@ -174,7 +174,7 @@
 },
 {
 "pdf": 16,
-"printed": null,
+"printed": "1",
 "kind": "edition",
 "section": "Seite"
 },
@@ -9162,31 +9162,31 @@
 },
 {
 "pdf": 1514,
-"printed": null,
+"printed": "1487",
 "kind": "beilagen",
 "section": "Beilagen."
 },
 {
 "pdf": 1515,
-"printed": null,
+"printed": "1488",
 "kind": "beilagen",
 "section": "Beilagen."
 },
 {
 "pdf": 1516,
-"printed": null,
+"printed": "1489",
 "kind": "beilagen",
 "section": "Beilagen."
 },
 {
 "pdf": 1517,
-"printed": null,
+"printed": "1490",
 "kind": "beilagen",
 "section": "Beilagen."
 },
 {
 "pdf": 1518,
-"printed": null,
+"printed": "1491",
 "kind": "beilagen",
 "section": "Beilagen."
 },
@@ -9414,31 +9414,31 @@
 },
 {
 "pdf": 1556,
-"printed": null,
+"printed": "1527",
 "kind": "anhang",
 "section": "Anhang und Register."
 },
 {
 "pdf": 1557,
-"printed": null,
+"printed": "1528",
 "kind": "anhang",
 "section": "Anhang und Register."
 },
 {
 "pdf": 1558,
-"printed": null,
+"printed": "1529",
 "kind": "anhang",
 "section": "Anhang."
 },
 {
 "pdf": 1559,
-"printed": null,
+"printed": "1530",
 "kind": "anhang",
 "section": "Anhang."
 },
 {
 "pdf": 1560,
-"printed": null,
+"printed": "1531",
 "kind": "anhang",
 "section": "I. Fürstentafel zu diesem Bande."
 },
@@ -9450,7 +9450,7 @@
 },
 {
 "pdf": 1562,
-"printed": null,
+"printed": "1533",
 "kind": "anhang",
 "section": "II. Verzeichniß der Boten, Eidgenossen und Zugewandten auf den in diesem Bande enthaltenen Tagsatzungen, Conferenzen etc."
 },
@@ -9492,7 +9492,7 @@
 },
 {
 "pdf": 1569,
-"printed": null,
+"printed": "1540",
 "kind": "anhang",
 "section": "III. Verzeichniß der Orte, wo die in diesem Lande enthaltenen Tagsatzungen, Conferenzen etc. stattfanden."
 },
@@ -9504,7 +9504,7 @@
 },
 {
 "pdf": 1571,
-"printed": null,
+"printed": "1542",
 "kind": "anhang",
 "section": "IV. Verzeichniß der Landvögte in den gemeinen Herrschaften."
 },
@@ -9516,7 +9516,7 @@
 },
 {
 "pdf": 1573,
-"printed": null,
+"printed": "1544",
 "kind": "anhang",
 "section": "V. Verzeichniß der in den Tagesdaten erwähnten Namen von Heiligen."
 },
@@ -9534,7 +9534,7 @@
 },
 {
 "pdf": 1576,
-"printed": null,
+"printed": "1547",
 "kind": "anhang",
 "section": "VI. Berichtigungen und Zusätze."
 },

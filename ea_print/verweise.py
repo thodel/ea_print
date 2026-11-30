@@ -36,6 +36,7 @@ PAGE = re.compile(r"(?:S\.\s*|^[\s,.]*|\.\s?)(?P<p>\d{1,4})(?:\s*(?:f\.|ff\.))?"
 NR = re.compile(r"\bN(?:r|o|°)?\.?\s*(?P<n>\d{1,4})\s*(?P<l>[a-z]{1,2}\b)?")
 ART = re.compile(r"\bArt\.\s*(?P<a>\d{1,4})")
 BEIL = re.compile(r"\bBeil(?:age)?\.?\s*(?:Nr\.?\s*)?(?P<b>\d{1,3})")
+NO_ABT = re.compile(r"^\s*,?\s*(?:Abt(?:h(?:eilung)?)?\.?\s*|/\s*)?(?:1|I)\s*[.,]?(?=\s*(?:N(?:r|o|°)\.?\s*\d|S\.|[.,]\s*\d))")
 ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8}
 
 
@@ -122,6 +123,8 @@ def parse(raw_band: str, rest: str) -> dict:
         m = ABT.match(r)
         if m:
             abt, sub, r = m["abt"], m["sub"], r[m.end():]
+    elif (m := NO_ABT.match(r)):
+        r = r[m.end():]   # Bd. I, II, VIII have no Abtheilung: "II 1 Nr 2", "II Abt. 1 . 539" — the 1 is no page
     page = None
     m = PAGE.search(r)
     nrm = NR.search(r)
@@ -131,6 +134,8 @@ def parse(raw_band: str, rest: str) -> dict:
         page = None   # "II 1 Nr 2": 1 is the page only when it comes before Nr
         mm = re.match(r"^[\s,.]*(\d{1,4})", r)
         page = int(mm.group(1)) if mm else None
+    if (ms := re.search(r"\bS\.\s*(\d{1,4})", r)):
+        page = int(ms.group(1))   # an explicit "S. 1402" wins over a leading part number ("EA V 2, 1 S. 1402")
     art = ART.search(r)
     beil = BEIL.search(r)
     return {"band": band, "abt": abt, "sub": sub, "page": page, "nr": int(nrm["n"]) if nrm else None,

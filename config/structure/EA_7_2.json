@@ -156,19 +156,19 @@
 },
 {
 "pdf": 14,
-"printed": null,
+"printed": "1",
 "kind": "edition",
 "section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
 },
 {
 "pdf": 15,
-"printed": null,
+"printed": "2",
 "kind": "edition",
 "section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
 },
 {
 "pdf": 16,
-"printed": null,
+"printed": "3",
 "kind": "edition",
 "section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
 },
@@ -3276,31 +3276,31 @@
 },
 {
 "pdf": 534,
-"printed": null,
+"printed": "521",
 "kind": "edition",
 "section": "Herrschaftsangelegenheiten."
 },
 {
 "pdf": 535,
-"printed": null,
+"printed": "522",
 "kind": "edition",
 "section": "Herrschaftsangelegenheiten."
 },
 {
 "pdf": 536,
-"printed": null,
+"printed": "523",
 "kind": "edition",
 "section": "Uebersicht."
 },
 {
 "pdf": 537,
-"printed": null,
+"printed": "524",
 "kind": "edition",
 "section": "Uebersicht."
 },
 {
 "pdf": 538,
-"printed": null,
+"printed": "525",
 "kind": "edition",
 "section": "Deutsche gemeine Vogteien überhaupt."
 },
@@ -3438,7 +3438,7 @@
 },
 {
 "pdf": 561,
-"printed": null,
+"printed": "548",
 "kind": "edition",
 "section": "Landgrafschaft Thurgau und Rheinthal."
 },
@@ -7458,25 +7458,25 @@
 },
 {
 "pdf": 1231,
-"printed": null,
+"printed": "1218",
 "kind": "edition",
 "section": "Gaster."
 },
 {
 "pdf": 1232,
-"printed": null,
+"printed": "1219",
 "kind": "edition",
 "section": "Gaster."
 },
 {
 "pdf": 1233,
-"printed": null,
+"printed": "1220",
 "kind": "edition",
 "section": "Gaster."
 },
 {
 "pdf": 1234,
-"printed": null,
+"printed": "1221",
 "kind": "edition",
 "section": "Stift St. Gallen."
 },
@@ -7536,19 +7536,19 @@
 },
 {
 "pdf": 1244,
-"printed": null,
+"printed": "1231",
 "kind": "anhang",
 "section": "Anhang."
 },
 {
 "pdf": 1245,
-"printed": null,
+"printed": "1232",
 "kind": "anhang",
 "section": "Anhang."
 },
 {
 "pdf": 1246,
-"printed": null,
+"printed": "1233",
 "kind": "anhang",
 "section": "Anhang."
 },
@@ -7632,19 +7632,19 @@
 },
 {
 "pdf": 1260,
-"printed": null,
+"printed": "1247",
 "kind": "beilagen",
 "section": "Beilagen."
 },
 {
 "pdf": 1261,
-"printed": null,
+"printed": "1248",
 "kind": "beilagen",
 "section": "Beilagen."
 },
 {
 "pdf": 1262,
-"printed": null,
+"printed": "1249",
 "kind": "beilagen",
 "section": "Beilagen."
 },

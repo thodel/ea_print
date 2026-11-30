@@ -210,7 +210,7 @@
 },
 {
 "pdf": 24,
-"printed": null,
+"printed": "1",
 "kind": "edition",
 "section": "Seite"
 },
@@ -1614,19 +1614,19 @@
 },
 {
 "pdf": 258,
-"printed": null,
+"printed": "235",
 "kind": "beilagen",
 "section": "Seite"
 },
 {
 "pdf": 259,
-"printed": null,
+"printed": "236",
 "kind": "beilagen",
 "section": "Seite"
 },
 {
 "pdf": 260,
-"printed": null,
+"printed": "237",
 "kind": "beilagen",
 "section": "Seite"
 },
@@ -1650,7 +1650,7 @@
 },
 {
 "pdf": 264,
-"printed": null,
+"printed": "241",
 "kind": "beilagen",
 "section": "Seite"
 },
@@ -2406,19 +2406,19 @@
 },
 {
 "pdf": 390,
-"printed": null,
+"printed": "367",
 "kind": "anhang",
 "section": "Seite"
 },
 {
 "pdf": 391,
-"printed": null,
+"printed": "368",
 "kind": "anhang",
 "section": "Seite"
 },
 {
 "pdf": 392,
-"printed": null,
+"printed": "369",
 "kind": "anhang",
 "section": "Seite"
 },
@@ -3054,7 +3054,7 @@
 },
 {
 "pdf": 498,
-"printed": null,
+"printed": "475",
 "kind": "anhang",
 "section": "Seite"
 },
@@ -3102,7 +3102,7 @@
 },
 {
 "pdf": 506,
-"printed": null,
+"printed": "483",
 "kind": "anhang",
 "section": "Seite"
 },
@@ -3126,7 +3126,7 @@
 },
 {
 "pdf": 510,
-"printed": null,
+"printed": "487",
 "kind": "anhang",
 "section": "Seite"
 },

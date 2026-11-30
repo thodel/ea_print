@@ -118,3 +118,27 @@ def test_envoys_ort_after_dash_and_brackets():
     assert ("Appenzell", "Konrad Brüllisauer", "Vogt", False) in got
     assert not [x for x in got if x[0] in ("Uri", "Glarus")]
     assert refs == ["E. A. A. fol. 27 b."]
+
+
+def test_anhang_notes_link_to_abschied():
+    from ea_print.segment import link_notes
+    recs = [{"id": "EA_8-0005", "part": "edition", "no": 5, "sub": None, "printed": ["2", "3"]},
+            {"id": "EA_8-0006", "part": "edition", "no": 6, "sub": None, "printed": ["6", "7"]},
+            {"id": "EA_8-N001", "part": "anhang", "heading": ["Zu Seite 7."]},
+            {"id": "EA_8-N002", "part": "anhang", "heading": ["Zu Abschied 5. (Seite 2. 3. 5.)"]},
+            {"id": "EA_8-N003", "part": "anhang", "heading": ["Zu Abschied, 6 i. (Seite 16.)"]},
+            {"id": "EA_8-N004", "part": "anhang", "heading": ["F. Großbritannien."]}]
+    link_notes(recs)
+    assert recs[2]["about"] == {"piece": "EA_8-0006", "sig": None, "pages": ["7"]}
+    assert recs[3]["about"] == {"piece": "EA_8-0005", "sig": None, "pages": ["2", "3", "5"]}
+    assert recs[4]["about"]["piece"] == "EA_8-0006" and recs[4]["about"]["sig"] == "i"
+    assert "about" not in recs[5] and recs[5]["kind"] == "F. Großbritannien"
+
+
+def test_fill_printed():
+    from ea_print.inventory import fill_printed
+    pm = [{"pdf": i, "printed": p, "kind": k, "section": None} for i, (p, k) in enumerate(
+        [(None, "front"), (None, "edition"), ("2", "edition"), (None, "edition"), (None, "edition"), ("5", "edition"),
+         (None, "anhang"), ("8", "anhang"), (None, "anhang"), ("12", "anhang")])]
+    st = fill_printed({"parts": [], "page_map": pm})
+    assert [p["printed"] for p in st["page_map"]] == [None, "1", "2", "3", "4", "5", "7", "8", None, "12"]

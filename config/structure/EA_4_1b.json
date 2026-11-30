@@ -210,7 +210,7 @@
 },
 {
 "pdf": 22,
-"printed": null,
+"printed": "1",
 "kind": "edition",
 "section": "Abschiede. (1529-1532.)"
 },
@@ -9042,7 +9042,7 @@
 },
 {
 "pdf": 1494,
-"printed": null,
+"printed": "1461",
 "kind": "beilagen",
 "section": "Beilagen."
 },
@@ -9054,7 +9054,7 @@
 },
 {
 "pdf": 1496,
-"printed": null,
+"printed": "1463",
 "kind": "beilagen",
 "section": "Beilagen."
 },
@@ -9798,19 +9798,19 @@
 },
 {
 "pdf": 1620,
-"printed": null,
+"printed": "1587",
 "kind": "anhang",
 "section": "Anhang."
 },
 {
 "pdf": 1621,
-"printed": null,
+"printed": "1588",
 "kind": "anhang",
 "section": "Anhang."
 },
 {
 "pdf": 1622,
-"printed": null,
+"printed": "1589",
 "kind": "anhang",
 "section": "I. Fürstentafel zu diesem Bande."
 },
@@ -9822,7 +9822,7 @@
 },
 {
 "pdf": 1624,
-"printed": null,
+"printed": "1591",
 "kind": "anhang",
 "section": "II. Verzeichniß der Boten, Eidgenossen und Zugewandten auf den in diesem Bande enthaltenen Tagsatzungen, Conferenzen etc."
 },
@@ -9864,7 +9864,7 @@
 },
 {
 "pdf": 1631,
-"printed": null,
+"printed": "1598",
 "kind": "anhang",
 "section": "III. Verzeichniß der Orte, wo die in diesem Lande enthaltenen Tagsatzungen, Conferenzen etc. stattfanden."
 },
@@ -9882,7 +9882,7 @@
 },
 {
 "pdf": 1634,
-"printed": null,
+"printed": "1601",
 "kind": "anhang",
 "section": "IV. Verzeichniß der Landvögte in den gemeinen Herrschaften."
 },
@@ -9894,7 +9894,7 @@
 },
 {
 "pdf": 1636,
-"printed": null,
+"printed": "1603",
 "kind": "anhang",
 "section": "V. Verzeichniß der in den Tagesdaten erwähnten Namen von Heiligen."
 },
@@ -9906,7 +9906,7 @@
 },
 {
 "pdf": 1638,
-"printed": null,
+"printed": "1605",
 "kind": "anhang",
 "section": "VI. Berichtigungen und Zusätze."
 },

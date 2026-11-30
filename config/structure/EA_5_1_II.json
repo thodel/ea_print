@@ -108,31 +108,31 @@
 },
 {
 "pdf": 8,
-"printed": null,
+"printed": "1309",
 "kind": "edition",
 "section": "Herrschaftsangelegenheiten."
 },
 {
 "pdf": 9,
-"printed": null,
+"printed": "1310",
 "kind": "edition",
 "section": "Herrschaftsangelegenheiten."
 },
 {
 "pdf": 10,
-"printed": null,
+"printed": "1311",
 "kind": "edition",
 "section": "Uebersicht."
 },
 {
 "pdf": 11,
-"printed": null,
+"printed": "1312",
 "kind": "edition",
 "section": "Uebersicht."
 },
 {
 "pdf": 12,
-"printed": null,
+"printed": "1313",
 "kind": "edition",
 "section": "Deutsche gemeinsame Vogteien im Allgemeinen."
 },
@@ -660,7 +660,7 @@
 },
 {
 "pdf": 100,
-"printed": null,
+"printed": "1401",
 "kind": "edition",
 "section": "Landvogtei Rheintal."
 },
@@ -900,7 +900,7 @@
 },
 {
 "pdf": 140,
-"printed": null,
+"printed": "1441",
 "kind": "edition",
 "section": "Grafschaft Baden."
 },
@@ -1086,7 +1086,7 @@
 },
 {
 "pdf": 171,
-"printed": null,
+"printed": "1472",
 "kind": "edition",
 "section": "Freiämter."
 },
@@ -1212,7 +1212,7 @@
 },
 {
 "pdf": 192,
-"printed": null,
+"printed": "1493",
 "kind": "edition",
 "section": "Vier ennetbirgische Vogteien überhaupt."
 },
@@ -1350,7 +1350,7 @@
 },
 {
 "pdf": 215,
-"printed": null,
+"printed": "1516",
 "kind": "edition",
 "section": "Lauis und Mendris."
 },
@@ -1374,7 +1374,7 @@
 },
 {
 "pdf": 219,
-"printed": null,
+"printed": "1520",
 "kind": "edition",
 "section": "Lauis oder Lugano."
 },
@@ -1692,7 +1692,7 @@
 },
 {
 "pdf": 272,
-"printed": null,
+"printed": "1573",
 "kind": "edition",
 "section": "Mendris oder Mendrisio."
 },
@@ -1722,7 +1722,7 @@
 },
 {
 "pdf": 277,
-"printed": null,
+"printed": "1578",
 "kind": "edition",
 "section": "Luggarus und Mainthal."
 },
@@ -1932,7 +1932,7 @@
 },
 {
 "pdf": 312,
-"printed": null,
+"printed": "1613",
 "kind": "edition",
 "section": "Mainthal oder Val Maggia."
 },
@@ -2004,7 +2004,7 @@
 },
 {
 "pdf": 324,
-"printed": null,
+"printed": "1625",
 "kind": "edition",
 "section": "Bellenz oder Bellinzona, Bollenz oder Blegno, Riviera."
 },
@@ -2844,7 +2844,7 @@
 },
 {
 "pdf": 464,
-"printed": null,
+"printed": "1765",
 "kind": "edition",
 "section": "Murten oder Morat."
 },
@@ -2928,7 +2928,7 @@
 },
 {
 "pdf": 478,
-"printed": null,
+"printed": "1779",
 "kind": "edition",
 "section": "Utznach und Gaster."
 },
@@ -2964,19 +2964,19 @@
 },
 {
 "pdf": 484,
-"printed": null,
+"printed": "1785",
 "kind": "edition",
 "section": "Utznach und Gaster."
 },
 {
 "pdf": 485,
-"printed": null,
+"printed": "1786",
 "kind": "edition",
 "section": "Uebersicht."
 },
 {
 "pdf": 486,
-"printed": null,
+"printed": "1787",
 "kind": "edition",
 "section": "Rapperswyl."
 },
@@ -3006,7 +3006,7 @@
 },
 {
 "pdf": 491,
-"printed": null,
+"printed": "1792",
 "kind": "edition",
 "section": "Abtei und Thal Engelberg."
 },
@@ -3204,13 +3204,13 @@
 },
 {
 "pdf": 524,
-"printed": null,
+"printed": "1825",
 "kind": "beilagen",
 "section": "Beilagen."
 },
 {
 "pdf": 525,
-"printed": null,
+"printed": "1826",
 "kind": "beilagen",
 "section": "Beilagen."
 },
@@ -4128,19 +4128,19 @@
 },
 {
 "pdf": 678,
-"printed": null,
+"printed": "1979",
 "kind": "anhang",
 "section": "Anhang."
 },
 {
 "pdf": 679,
-"printed": null,
+"printed": "1980",
 "kind": "anhang",
 "section": "Anhang."
 },
 {
 "pdf": 680,
-"printed": null,
+"printed": "1981",
 "kind": "anhang",
 "section": "Anhang."
 },
@@ -4188,7 +4188,7 @@
 },
 {
 "pdf": 688,
-"printed": null,
+"printed": "1989",
 "kind": "anhang",
 "section": "Anhang."
 },
@@ -4284,19 +4284,19 @@
 },
 {
 "pdf": 704,
-"printed": null,
+"printed": "2005",
 "kind": "register",
 "section": "Register zu Band 5, Abtheilung 1, der Abschiedsammlung."
 },
 {
 "pdf": 705,
-"printed": null,
+"printed": "2006",
 "kind": "register",
 "section": "Register zu Band 5, Abtheilung 1, der Abschiedsammlung."
 },
 {
 "pdf": 706,
-"printed": null,
+"printed": "2007",
 "kind": "register",
 "section": "Materien-Register."
 },
@@ -4548,7 +4548,7 @@
 },
 {
 "pdf": 748,
-"printed": null,
+"printed": "2049",
 "kind": "register",
 "section": "Orts-Register."
 },
@@ -4650,7 +4650,7 @@
 },
 {
 "pdf": 765,
-"printed": null,
+"printed": "2066",
 "kind": "register",
 "section": "Personen-Register."
 },

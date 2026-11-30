@@ -1,0 +1,5792 @@
+{
+"volume": "EA_5_2_II",
+"pages": 954,
+"parts": [
+{
+"title": "Vorderdeckel",
+"kind": "cover",
+"first": 0,
+"last": 5
+},
+{
+"title": "Titel",
+"kind": "front",
+"first": 6,
+"last": 7
+},
+{
+"title": "Herrschaftsangelegenheiten.",
+"kind": "edition",
+"first": 8,
+"last": 535
+},
+{
+"title": "Schirmortsangelegenheiten.",
+"kind": "edition",
+"first": 536,
+"last": 559
+},
+{
+"title": "Beilagen.",
+"kind": "beilagen",
+"first": 560,
+"last": 751
+},
+{
+"title": "Anhang.",
+"kind": "anhang",
+"first": 752,
+"last": 823
+},
+{
+"title": "Register zu Band 5, Abtheilung 2, der Abschiedesammlung.",
+"kind": "register",
+"first": 824,
+"last": 945
+},
+{
+"title": "Corrigenda.",
+"kind": "corrigenda",
+"first": 946,
+"last": 947
+},
+{
+"title": "Nachwort.",
+"kind": "front",
+"first": 948,
+"last": 951
+},
+{
+"title": "Rückdeckel",
+"kind": "cover",
+"first": 952,
+"last": 953
+}
+],
+"page_map": [
+{
+"pdf": 0,
+"printed": null,
+"kind": "cover",
+"section": "Vorderdeckel"
+},
+{
+"pdf": 1,
+"printed": null,
+"kind": "cover",
+"section": "Vorderdeckel"
+},
+{
+"pdf": 2,
+"printed": null,
+"kind": "cover",
+"section": "Vorderdeckel"
+},
+{
+"pdf": 3,
+"printed": null,
+"kind": "cover",
+"section": "Vorderdeckel"
+},
+{
+"pdf": 4,
+"printed": null,
+"kind": "cover",
+"section": "Vorderdeckel"
+},
+{
+"pdf": 5,
+"printed": null,
+"kind": "cover",
+"section": "Vorderdeckel"
+},
+{
+"pdf": 6,
+"printed": null,
+"kind": "front",
+"section": "Titel"
+},
+{
+"pdf": 7,
+"printed": null,
+"kind": "front",
+"section": "Titel"
+},
+{
+"pdf": 8,
+"printed": "1477",
+"kind": "edition",
+"section": "Herrschaftsangelegenheiten."
+},
+{
+"pdf": 9,
+"printed": "1478",
+"kind": "edition",
+"section": "Herrschaftsangelegenheiten."
+},
+{
+"pdf": 10,
+"printed": "1479",
+"kind": "edition",
+"section": "Uebersicht."
+},
+{
+"pdf": 11,
+"printed": "1480",
+"kind": "edition",
+"section": "Uebersicht."
+},
+{
+"pdf": 12,
+"printed": "1481",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 13,
+"printed": "1482",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 14,
+"printed": "1483",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 15,
+"printed": "1484",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 16,
+"printed": "1485",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 17,
+"printed": "1486",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 18,
+"printed": "1487",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 19,
+"printed": "1488",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 20,
+"printed": "1489",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 21,
+"printed": "1490",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 22,
+"printed": "1491",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 23,
+"printed": "1492",
+"kind": "edition",
+"section": "Deutsche gemeine Vogteien überhaupt."
+},
+{
+"pdf": 24,
+"printed": "1493",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 25,
+"printed": "1494",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 26,
+"printed": "1495",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 27,
+"printed": "1496",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 28,
+"printed": "1497",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 29,
+"printed": "1498",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 30,
+"printed": "1499",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 31,
+"printed": "1500",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 32,
+"printed": "1501",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 33,
+"printed": "1502",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 34,
+"printed": "1503",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 35,
+"printed": "1504",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 36,
+"printed": "1505",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 37,
+"printed": "1506",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 38,
+"printed": "1507",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 39,
+"printed": "1508",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 40,
+"printed": "1509",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 41,
+"printed": "1510",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 42,
+"printed": "1511",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 43,
+"printed": "1512",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 44,
+"printed": "1513",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 45,
+"printed": "1514",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 46,
+"printed": "1515",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 47,
+"printed": "1516",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 48,
+"printed": "1517",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 49,
+"printed": "1518",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 50,
+"printed": "1519",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 51,
+"printed": "1520",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 52,
+"printed": "1521",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 53,
+"printed": "1522",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 54,
+"printed": "1523",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 55,
+"printed": "1524",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 56,
+"printed": "1525",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 57,
+"printed": "1526",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 58,
+"printed": "1527",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 59,
+"printed": "1528",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 60,
+"printed": "1529",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 61,
+"printed": "1530",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 62,
+"printed": "1531",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 63,
+"printed": "1532",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 64,
+"printed": "1533",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 65,
+"printed": "1534",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 66,
+"printed": "1535",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 67,
+"printed": "1536",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 68,
+"printed": "1537",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 69,
+"printed": "1538",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 70,
+"printed": "1539",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 71,
+"printed": "1540",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 72,
+"printed": "1541",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 73,
+"printed": "1542",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 74,
+"printed": "1543",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 75,
+"printed": "1544",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 76,
+"printed": "1545",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 77,
+"printed": "1546",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 78,
+"printed": "1547",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 79,
+"printed": "1548",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 80,
+"printed": "1549",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 81,
+"printed": "1550",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 82,
+"printed": "1551",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 83,
+"printed": "1552",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 84,
+"printed": "1553",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 85,
+"printed": "1554",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 86,
+"printed": "1555",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 87,
+"printed": "1556",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 88,
+"printed": "1557",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 89,
+"printed": "1558",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 90,
+"printed": "1559",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 91,
+"printed": "1560",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 92,
+"printed": "1561",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 93,
+"printed": "1562",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 94,
+"printed": "1563",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 95,
+"printed": "1564",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 96,
+"printed": "1565",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 97,
+"printed": "1566",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 98,
+"printed": "1567",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 99,
+"printed": "1568",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 100,
+"printed": "1569",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 101,
+"printed": "1570",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 102,
+"printed": "1571",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 103,
+"printed": "1572",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 104,
+"printed": "1573",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 105,
+"printed": "1574",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 106,
+"printed": "1575",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 107,
+"printed": "1576",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 108,
+"printed": "1577",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 109,
+"printed": "1578",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 110,
+"printed": "1579",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 111,
+"printed": "1580",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 112,
+"printed": "1581",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 113,
+"printed": "1582",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 114,
+"printed": "1583",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 115,
+"printed": "1584",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 116,
+"printed": "1585",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 117,
+"printed": "1586",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 118,
+"printed": "1587",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 119,
+"printed": "1588",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 120,
+"printed": "1589",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 121,
+"printed": "1590",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 122,
+"printed": "1591",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 123,
+"printed": "1592",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 124,
+"printed": "1593",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 125,
+"printed": "1594",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 126,
+"printed": "1595",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 127,
+"printed": "1596",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 128,
+"printed": "1597",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 129,
+"printed": "1598",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 130,
+"printed": "1599",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 131,
+"printed": "1600",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 132,
+"printed": "1601",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 133,
+"printed": "1602",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 134,
+"printed": "1603",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 135,
+"printed": "1604",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 136,
+"printed": "1605",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 137,
+"printed": "1606",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 138,
+"printed": "1607",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 139,
+"printed": "1608",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 140,
+"printed": "1609",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 141,
+"printed": "1610",
+"kind": "edition",
+"section": "Landgrafschaft Thurgau."
+},
+{
+"pdf": 142,
+"printed": "1611",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 143,
+"printed": "1612",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 144,
+"printed": "1613",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 145,
+"printed": "1614",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 146,
+"printed": "1615",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 147,
+"printed": "1616",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 148,
+"printed": "1617",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 149,
+"printed": "1618",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 150,
+"printed": "1619",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 151,
+"printed": "1620",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 152,
+"printed": "1621",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 153,
+"printed": "1622",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 154,
+"printed": "1623",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 155,
+"printed": "1624",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 156,
+"printed": "1625",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 157,
+"printed": "1626",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 158,
+"printed": "1627",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 159,
+"printed": "1628",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 160,
+"printed": "1629",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 161,
+"printed": "1630",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 162,
+"printed": "1631",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 163,
+"printed": "1632",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 164,
+"printed": "1633",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 165,
+"printed": "1634",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 166,
+"printed": "1635",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 167,
+"printed": "1636",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 168,
+"printed": "1637",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 169,
+"printed": "1638",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 170,
+"printed": "1639",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 171,
+"printed": "1640",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 172,
+"printed": "1641",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 173,
+"printed": "1642",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 174,
+"printed": "1643",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 175,
+"printed": "1644",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 176,
+"printed": "1645",
+"kind": "edition",
+"section": "Landvogtei Rheinthal."
+},
+{
+"pdf": 177,
+"printed": "1646",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 178,
+"printed": "1647",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 179,
+"printed": "1648",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 180,
+"printed": "1649",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 181,
+"printed": "1650",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 182,
+"printed": "1651",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 183,
+"printed": "1652",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 184,
+"printed": "1653",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 185,
+"printed": "1654",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 186,
+"printed": "1655",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 187,
+"printed": "1656",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 188,
+"printed": "1657",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 189,
+"printed": "1658",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 190,
+"printed": "1659",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 191,
+"printed": "1660",
+"kind": "edition",
+"section": "Grafschaft Sargans."
+},
+{
+"pdf": 192,
+"printed": "1661",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 193,
+"printed": "1662",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 194,
+"printed": "1663",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 195,
+"printed": "1664",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 196,
+"printed": "1665",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 197,
+"printed": "1666",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 198,
+"printed": "1667",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 199,
+"printed": "1668",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 200,
+"printed": "1669",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 201,
+"printed": "1670",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 202,
+"printed": "1671",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 203,
+"printed": "1672",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 204,
+"printed": "1673",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 205,
+"printed": "1674",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 206,
+"printed": "1675",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 207,
+"printed": "1676",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 208,
+"printed": "1677",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 209,
+"printed": "1678",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 210,
+"printed": "1679",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 211,
+"printed": "1680",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 212,
+"printed": "1681",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 213,
+"printed": "1682",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 214,
+"printed": "1683",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 215,
+"printed": "1684",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 216,
+"printed": "1685",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 217,
+"printed": "1686",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 218,
+"printed": "1687",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 219,
+"printed": "1688",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 220,
+"printed": "1689",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 221,
+"printed": "1690",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 222,
+"printed": "1691",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 223,
+"printed": "1692",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 224,
+"printed": "1693",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 225,
+"printed": "1694",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 226,
+"printed": "1695",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 227,
+"printed": "1696",
+"kind": "edition",
+"section": "Grafschaft Baden."
+},
+{
+"pdf": 228,
+"printed": "1697",
+"kind": "edition",
+"section": "Freie Aemter."
+},
+{
+"pdf": 229,
+"printed": "1698",
+"kind": "edition",
+"section": "Freie Aemter."
+},
+{
+"pdf": 230,
+"printed": "1699",
+"kind": "edition",
+"section": "Freie Aemter."
+},
+{
+"pdf": 231,
+"printed": "1700",
+"kind": "edition",
+"section": "Freie Aemter."
+},
+{
+"pdf": 232,
+"printed": "1701",
+"kind": "edition",
+"section": "Freie Aemter."
+},
+{
+"pdf": 233,
+"printed": "1702",
+"kind": "edition",
+"section": "Freie Aemter."
+},
+{
+"pdf": 234,
+"printed": "1703",
+"kind": "edition",
+"section": "Freie Aemter."
+},
+{
+"pdf": 235,
+"printed": "1704",
+"kind": "edition",
+"section": "Freie Aemter."
+},
+{
+"pdf": 236,
+"printed": "1705",
+"kind": "edition",
+"section": "Freie Aemter."
+},
+{
+"pdf": 237,
+"printed": "1706",
+"kind": "edition",
+"section": "Freie Aemter."
+},
+{
+"pdf": 238,
+"printed": "1707",
+"kind": "edition",
+"section": "Freie Aemter."
+},
+{
+"pdf": 239,
+"printed": "1708",
+"kind": "edition",
+"section": "Freie Aemter."
+},
+{
+"pdf": 240,
+"printed": "1709",
+"kind": "edition",
+"section": "Freie Aemter."
+},
+{
+"pdf": 241,
+"printed": "1710",
+"kind": "edition",
+"section": "Freie Aemter."
+},
+{
+"pdf": 242,
+"printed": "1711",
+"kind": "edition",
+"section": "Freie Aemter."
+},
+{
+"pdf": 243,
+"printed": "1712",
+"kind": "edition",
+"section": "Freie Aemter."
+},
+{
+"pdf": 244,
+"printed": "1713",
+"kind": "edition",
+"section": "Freie Aemter."
+},
+{
+"pdf": 245,
+"printed": "1714",
+"kind": "edition",
+"section": "Freie Aemter."
+},
+{
+"pdf": 246,
+"printed": "1715",
+"kind": "edition",
+"section": "Freie Aemter."
+},
+{
+"pdf": 247,
+"printed": "1716",
+"kind": "edition",
+"section": "Freie Aemter."
+},
+{
+"pdf": 248,
+"printed": "1717",
+"kind": "edition",
+"section": "Freie Aemter."
+},
+{
+"pdf": 249,
+"printed": "1718",
+"kind": "edition",
+"section": "Freie Aemter."
+},
+{
+"pdf": 250,
+"printed": "1719",
+"kind": "edition",
+"section": "Freie Aemter."
+},
+{
+"pdf": 251,
+"printed": "1720",
+"kind": "edition",
+"section": "Freie Aemter."
+},
+{
+"pdf": 252,
+"printed": "1721",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 253,
+"printed": "1722",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 254,
+"printed": "1723",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 255,
+"printed": "1724",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 256,
+"printed": "1725",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 257,
+"printed": "1726",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 258,
+"printed": "1727",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 259,
+"printed": "1728",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 260,
+"printed": "1729",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 261,
+"printed": "1730",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 262,
+"printed": "1731",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 263,
+"printed": "1732",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 264,
+"printed": "1733",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 265,
+"printed": "1734",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 266,
+"printed": "1735",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 267,
+"printed": "1736",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 268,
+"printed": "1737",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 269,
+"printed": "1738",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 270,
+"printed": "1739",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 271,
+"printed": "1740",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 272,
+"printed": "1741",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 273,
+"printed": "1742",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 274,
+"printed": "1743",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 275,
+"printed": "1744",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 276,
+"printed": "1745",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 277,
+"printed": "1746",
+"kind": "edition",
+"section": "Vier ennetbirgische Vogteien überhaupt."
+},
+{
+"pdf": 278,
+"printed": "1747",
+"kind": "edition",
+"section": "Lauis und Mendris."
+},
+{
+"pdf": 279,
+"printed": "1748",
+"kind": "edition",
+"section": "Lauis und Mendris."
+},
+{
+"pdf": 280,
+"printed": "1749",
+"kind": "edition",
+"section": "Lauis und Mendris."
+},
+{
+"pdf": 281,
+"printed": "1750",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 282,
+"printed": "1751",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 283,
+"printed": "1752",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 284,
+"printed": "1753",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 285,
+"printed": "1754",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 286,
+"printed": "1755",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 287,
+"printed": "1756",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 288,
+"printed": "1757",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 289,
+"printed": "1758",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 290,
+"printed": "1759",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 291,
+"printed": "1760",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 292,
+"printed": "1761",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 293,
+"printed": "1762",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 294,
+"printed": "1763",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 295,
+"printed": "1764",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 296,
+"printed": "1765",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 297,
+"printed": "1766",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 298,
+"printed": "1767",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 299,
+"printed": "1768",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 300,
+"printed": "1769",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 301,
+"printed": "1770",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 302,
+"printed": "1771",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 303,
+"printed": "1772",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 304,
+"printed": "1773",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 305,
+"printed": "1774",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 306,
+"printed": "1775",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 307,
+"printed": "1776",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 308,
+"printed": "1777",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 309,
+"printed": "1778",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 310,
+"printed": "1779",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 311,
+"printed": "1780",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 312,
+"printed": "1781",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 313,
+"printed": "1782",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 314,
+"printed": "1783",
+"kind": "edition",
+"section": "Lauis oder Lugano."
+},
+{
+"pdf": 315,
+"printed": "1784",
+"kind": "edition",
+"section": "Mendris oder Mendrisio."
+},
+{
+"pdf": 316,
+"printed": "1785",
+"kind": "edition",
+"section": "Mendris oder Mendrisio."
+},
+{
+"pdf": 317,
+"printed": "1786",
+"kind": "edition",
+"section": "Mendris oder Mendrisio."
+},
+{
+"pdf": 318,
+"printed": "1787",
+"kind": "edition",
+"section": "Mendris oder Mendrisio."
+},
+{
+"pdf": 319,
+"printed": "1788",
+"kind": "edition",
+"section": "Mendris oder Mendrisio."
+},
+{
+"pdf": 320,
+"printed": "1789",
+"kind": "edition",
+"section": "Mendris oder Mendrisio."
+},
+{
+"pdf": 321,
+"printed": "1790",
+"kind": "edition",
+"section": "Mendris oder Mendrisio."
+},
+{
+"pdf": 322,
+"printed": "1791",
+"kind": "edition",
+"section": "Mendris oder Mendrisio."
+},
+{
+"pdf": 323,
+"printed": "1792",
+"kind": "edition",
+"section": "Mendris oder Mendrisio."
+},
+{
+"pdf": 324,
+"printed": "1793",
+"kind": "edition",
+"section": "Luggarus und Mainthal."
+},
+{
+"pdf": 325,
+"printed": "1794",
+"kind": "edition",
+"section": "Luggarus und Mainthal."
+},
+{
+"pdf": 326,
+"printed": "1795",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 327,
+"printed": "1796",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 328,
+"printed": "1797",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 329,
+"printed": "1798",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 330,
+"printed": "1799",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 331,
+"printed": "1800",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 332,
+"printed": "1801",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 333,
+"printed": "1802",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 334,
+"printed": "1803",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 335,
+"printed": "1804",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 336,
+"printed": "1805",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 337,
+"printed": "1806",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 338,
+"printed": "1807",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 339,
+"printed": "1808",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 340,
+"printed": "1809",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 341,
+"printed": "1810",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 342,
+"printed": "1811",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 343,
+"printed": "1812",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 344,
+"printed": "1813",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 345,
+"printed": "1814",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 346,
+"printed": "1815",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 347,
+"printed": "1816",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 348,
+"printed": "1817",
+"kind": "edition",
+"section": "Luggarus oder Locarno."
+},
+{
+"pdf": 349,
+"printed": "1818",
+"kind": "edition",
+"section": "Mainthal oder Val Maggia."
+},
+{
+"pdf": 350,
+"printed": "1819",
+"kind": "edition",
+"section": "Mainthal oder Val Maggia."
+},
+{
+"pdf": 351,
+"printed": "1820",
+"kind": "edition",
+"section": "Mainthal oder Val Maggia."
+},
+{
+"pdf": 352,
+"printed": "1821",
+"kind": "edition",
+"section": "Mainthal oder Val Maggia."
+},
+{
+"pdf": 353,
+"printed": "1822",
+"kind": "edition",
+"section": "Mainthal oder Val Maggia."
+},
+{
+"pdf": 354,
+"printed": "1823",
+"kind": "edition",
+"section": "Mainthal oder Val Maggia."
+},
+{
+"pdf": 355,
+"printed": "1824",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 356,
+"printed": "1825",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 357,
+"printed": "1826",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 358,
+"printed": "1827",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 359,
+"printed": "1828",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 360,
+"printed": "1829",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 361,
+"printed": "1830",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 362,
+"printed": "1831",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 363,
+"printed": "1832",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 364,
+"printed": "1833",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 365,
+"printed": "1834",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 366,
+"printed": "1835",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 367,
+"printed": "1836",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 368,
+"printed": "1837",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 369,
+"printed": "1838",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 370,
+"printed": "1839",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 371,
+"printed": "1840",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 372,
+"printed": "1841",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 373,
+"printed": "1842",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 374,
+"printed": "1843",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 375,
+"printed": "1844",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 376,
+"printed": "1845",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 377,
+"printed": "1846",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 378,
+"printed": "1847",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 379,
+"printed": "1848",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 380,
+"printed": "1849",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 381,
+"printed": "1850",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 382,
+"printed": "1851",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 383,
+"printed": "1852",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 384,
+"printed": "1853",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 385,
+"printed": "1854",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 386,
+"printed": "1855",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 387,
+"printed": "1856",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 388,
+"printed": "1857",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 389,
+"printed": "1858",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 390,
+"printed": "1859",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 391,
+"printed": "1860",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 392,
+"printed": "1861",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 393,
+"printed": "1862",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 394,
+"printed": "1863",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 395,
+"printed": "1864",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 396,
+"printed": "1865",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 397,
+"printed": "1866",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 398,
+"printed": "1867",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 399,
+"printed": "1868",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 400,
+"printed": "1869",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 401,
+"printed": "1870",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 402,
+"printed": "1871",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 403,
+"printed": "1872",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 404,
+"printed": "1873",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 405,
+"printed": "1874",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 406,
+"printed": "1875",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 407,
+"printed": "1876",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 408,
+"printed": "1877",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 409,
+"printed": "1878",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 410,
+"printed": "1879",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 411,
+"printed": "1880",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 412,
+"printed": "1881",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 413,
+"printed": "1882",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 414,
+"printed": "1883",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 415,
+"printed": "1884",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 416,
+"printed": "1885",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 417,
+"printed": "1886",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 418,
+"printed": "1887",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 419,
+"printed": "1888",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 420,
+"printed": "1889",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 421,
+"printed": "1890",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 422,
+"printed": "1891",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 423,
+"printed": "1892",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 424,
+"printed": "1893",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 425,
+"printed": "1894",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 426,
+"printed": "1895",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 427,
+"printed": "1896",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 428,
+"printed": "1897",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 429,
+"printed": "1898",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 430,
+"printed": "1899",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 431,
+"printed": "1900",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 432,
+"printed": "1901",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 433,
+"printed": "1902",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 434,
+"printed": "1903",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 435,
+"printed": "1904",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 436,
+"printed": "1905",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 437,
+"printed": "1906",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 438,
+"printed": "1907",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 439,
+"printed": "1908",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 440,
+"printed": "1909",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 441,
+"printed": "1910",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 442,
+"printed": "1911",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 443,
+"printed": "1912",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 444,
+"printed": "1913",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 445,
+"printed": "1914",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 446,
+"printed": "1915",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 447,
+"printed": "1916",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 448,
+"printed": "1917",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 449,
+"printed": "1918",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 450,
+"printed": "1919",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 451,
+"printed": "1920",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 452,
+"printed": "1921",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 453,
+"printed": "1922",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 454,
+"printed": "1923",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 455,
+"printed": "1924",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 456,
+"printed": "1925",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 457,
+"printed": "1926",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 458,
+"printed": "1927",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 459,
+"printed": "1928",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 460,
+"printed": "1929",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 461,
+"printed": "1930",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 462,
+"printed": "1931",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 463,
+"printed": "1932",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 464,
+"printed": "1933",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 465,
+"printed": "1934",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 466,
+"printed": "1935",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 467,
+"printed": "1936",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 468,
+"printed": "1937",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 469,
+"printed": "1938",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 470,
+"printed": "1939",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 471,
+"printed": "1940",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 472,
+"printed": "1941",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 473,
+"printed": "1942",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 474,
+"printed": "1943",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 475,
+"printed": "1944",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 476,
+"printed": "1945",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 477,
+"printed": "1946",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 478,
+"printed": "1947",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 479,
+"printed": "1948",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 480,
+"printed": "1949",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 481,
+"printed": "1950",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 482,
+"printed": "1951",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 483,
+"printed": "1952",
+"kind": "edition",
+"section": "Bellenz oder Bellinzona, Bollenz oder Blegno und Riviera."
+},
+{
+"pdf": 484,
+"printed": "1953",
+"kind": "edition",
+"section": "Bernisch-freiburgische Vogteien überhaupt."
+},
+{
+"pdf": 485,
+"printed": "1954",
+"kind": "edition",
+"section": "Bernisch-freiburgische Vogteien überhaupt."
+},
+{
+"pdf": 486,
+"printed": "1955",
+"kind": "edition",
+"section": "Bernisch-freiburgische Vogteien überhaupt."
+},
+{
+"pdf": 487,
+"printed": "1956",
+"kind": "edition",
+"section": "Schwarzenburg oder Grasburg."
+},
+{
+"pdf": 488,
+"printed": "1957",
+"kind": "edition",
+"section": "Schwarzenburg oder Grasburg."
+},
+{
+"pdf": 489,
+"printed": "1958",
+"kind": "edition",
+"section": "Schwarzenburg oder Grasburg."
+},
+{
+"pdf": 490,
+"printed": "1959",
+"kind": "edition",
+"section": "Schwarzenburg oder Grasburg."
+},
+{
+"pdf": 491,
+"printed": "1960",
+"kind": "edition",
+"section": "Schwarzenburg oder Grasburg."
+},
+{
+"pdf": 492,
+"printed": "1961",
+"kind": "edition",
+"section": "Schwarzenburg oder Grasburg."
+},
+{
+"pdf": 493,
+"printed": "1962",
+"kind": "edition",
+"section": "Schwarzenburg oder Grasburg."
+},
+{
+"pdf": 494,
+"printed": "1963",
+"kind": "edition",
+"section": "Schwarzenburg oder Grasburg."
+},
+{
+"pdf": 495,
+"printed": "1964",
+"kind": "edition",
+"section": "Schwarzenburg oder Grasburg."
+},
+{
+"pdf": 496,
+"printed": "1965",
+"kind": "edition",
+"section": "Schwarzenburg oder Grasburg."
+},
+{
+"pdf": 497,
+"printed": "1966",
+"kind": "edition",
+"section": "Orbe mit Tscherlitz oder Echallens."
+},
+{
+"pdf": 498,
+"printed": "1967",
+"kind": "edition",
+"section": "Orbe mit Tscherlitz oder Echallens."
+},
+{
+"pdf": 499,
+"printed": "1968",
+"kind": "edition",
+"section": "Orbe mit Tscherlitz oder Echallens."
+},
+{
+"pdf": 500,
+"printed": "1969",
+"kind": "edition",
+"section": "Orbe mit Tscherlitz oder Echallens."
+},
+{
+"pdf": 501,
+"printed": "1970",
+"kind": "edition",
+"section": "Orbe mit Tscherlitz oder Echallens."
+},
+{
+"pdf": 502,
+"printed": "1971",
+"kind": "edition",
+"section": "Orbe mit Tscherlitz oder Echallens."
+},
+{
+"pdf": 503,
+"printed": "1972",
+"kind": "edition",
+"section": "Orbe mit Tscherlitz oder Echallens."
+},
+{
+"pdf": 504,
+"printed": "1973",
+"kind": "edition",
+"section": "Orbe mit Tscherlitz oder Echallens."
+},
+{
+"pdf": 505,
+"printed": "1974",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 506,
+"printed": "1975",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 507,
+"printed": "1976",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 508,
+"printed": "1977",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 509,
+"printed": "1978",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 510,
+"printed": "1979",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 511,
+"printed": "1980",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 512,
+"printed": "1981",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 513,
+"printed": "1982",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 514,
+"printed": "1983",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 515,
+"printed": "1984",
+"kind": "edition",
+"section": "Grandson."
+},
+{
+"pdf": 516,
+"printed": "1985",
+"kind": "edition",
+"section": "Murten."
+},
+{
+"pdf": 517,
+"printed": "1986",
+"kind": "edition",
+"section": "Murten."
+},
+{
+"pdf": 518,
+"printed": "1987",
+"kind": "edition",
+"section": "Murten."
+},
+{
+"pdf": 519,
+"printed": "1988",
+"kind": "edition",
+"section": "Murten."
+},
+{
+"pdf": 520,
+"printed": "1989",
+"kind": "edition",
+"section": "Murten."
+},
+{
+"pdf": 521,
+"printed": "1990",
+"kind": "edition",
+"section": "Murten."
+},
+{
+"pdf": 522,
+"printed": "1991",
+"kind": "edition",
+"section": "Murten."
+},
+{
+"pdf": 523,
+"printed": "1992",
+"kind": "edition",
+"section": "Murten."
+},
+{
+"pdf": 524,
+"printed": "1993",
+"kind": "edition",
+"section": "Murten."
+},
+{
+"pdf": 525,
+"printed": "1994",
+"kind": "edition",
+"section": "Murten."
+},
+{
+"pdf": 526,
+"printed": "1995",
+"kind": "edition",
+"section": "Uznach und Gaster."
+},
+{
+"pdf": 527,
+"printed": "1996",
+"kind": "edition",
+"section": "Uznach und Gaster."
+},
+{
+"pdf": 528,
+"printed": "1997",
+"kind": "edition",
+"section": "Uznach und Gaster."
+},
+{
+"pdf": 529,
+"printed": "1998",
+"kind": "edition",
+"section": "Uznach und Gaster."
+},
+{
+"pdf": 530,
+"printed": "1999",
+"kind": "edition",
+"section": "Uznach und Gaster."
+},
+{
+"pdf": 531,
+"printed": "2000",
+"kind": "edition",
+"section": "Uznach und Gaster."
+},
+{
+"pdf": 532,
+"printed": "2001",
+"kind": "edition",
+"section": "Uznach und Gaster."
+},
+{
+"pdf": 533,
+"printed": "2002",
+"kind": "edition",
+"section": "Uznach und Gaster."
+},
+{
+"pdf": 534,
+"printed": "2003",
+"kind": "edition",
+"section": "Uznach und Gaster."
+},
+{
+"pdf": 535,
+"printed": "2004",
+"kind": "edition",
+"section": "Uznach und Gaster."
+},
+{
+"pdf": 536,
+"printed": "2005",
+"kind": "edition",
+"section": "Uznach und Gaster."
+},
+{
+"pdf": 537,
+"printed": "2006",
+"kind": "edition",
+"section": "Uznach und Gaster."
+},
+{
+"pdf": 538,
+"printed": "2007",
+"kind": "edition",
+"section": "Rapperswyl."
+},
+{
+"pdf": 539,
+"printed": "2008",
+"kind": "edition",
+"section": "Rapperswyl."
+},
+{
+"pdf": 540,
+"printed": "2009",
+"kind": "edition",
+"section": "Rapperswyl."
+},
+{
+"pdf": 541,
+"printed": "2010",
+"kind": "edition",
+"section": "Rapperswyl."
+},
+{
+"pdf": 542,
+"printed": "2011",
+"kind": "edition",
+"section": "Rapperswyl."
+},
+{
+"pdf": 543,
+"printed": "2012",
+"kind": "edition",
+"section": "Rapperswyl."
+},
+{
+"pdf": 544,
+"printed": "2013",
+"kind": "edition",
+"section": "Rapperswyl."
+},
+{
+"pdf": 545,
+"printed": "2014",
+"kind": "edition",
+"section": "Abtei St. Gallen."
+},
+{
+"pdf": 546,
+"printed": "2015",
+"kind": "edition",
+"section": "Abtei St. Gallen."
+},
+{
+"pdf": 547,
+"printed": "2016",
+"kind": "edition",
+"section": "Abtei und Thal Engelberg."
+},
+{
+"pdf": 548,
+"printed": "2017",
+"kind": "edition",
+"section": "Abtei und Thal Engelberg."
+},
+{
+"pdf": 549,
+"printed": "2018",
+"kind": "edition",
+"section": "Abtei und Thal Engelberg."
+},
+{
+"pdf": 550,
+"printed": "2019",
+"kind": "edition",
+"section": "Abtei und Thal Engelberg."
+},
+{
+"pdf": 551,
+"printed": "2020",
+"kind": "edition",
+"section": "Abtei und Thal Engelberg."
+},
+{
+"pdf": 552,
+"printed": "2021",
+"kind": "edition",
+"section": "Abtei und Thal Engelberg."
+},
+{
+"pdf": 553,
+"printed": "2022",
+"kind": "edition",
+"section": "Abtei und Thal Engelberg."
+},
+{
+"pdf": 554,
+"printed": "2023",
+"kind": "edition",
+"section": "Abtei und Thal Engelberg."
+},
+{
+"pdf": 555,
+"printed": "2024",
+"kind": "edition",
+"section": "Abtei und Thal Engelberg."
+},
+{
+"pdf": 556,
+"printed": "2025",
+"kind": "edition",
+"section": "Abtei und Thal Engelberg."
+},
+{
+"pdf": 557,
+"printed": "2026",
+"kind": "edition",
+"section": "Abtei und Thal Engelberg."
+},
+{
+"pdf": 558,
+"printed": "2027",
+"kind": "edition",
+"section": "Abtei und Thal Engelberg."
+},
+{
+"pdf": 559,
+"printed": "2028",
+"kind": "edition",
+"section": "Abtei und Thal Engelberg."
+},
+{
+"pdf": 560,
+"printed": "2029",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 561,
+"printed": "2030",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 562,
+"printed": "2031",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 563,
+"printed": "2032",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 564,
+"printed": "2033",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 565,
+"printed": "2034",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 566,
+"printed": "2035",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 567,
+"printed": "2036",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 568,
+"printed": "2037",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 569,
+"printed": "2038",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 570,
+"printed": "2039",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 571,
+"printed": "2040",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 572,
+"printed": "2041",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 573,
+"printed": "2042",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 574,
+"printed": "2043",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 575,
+"printed": "2044",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 576,
+"printed": "2045",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 577,
+"printed": "2046",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 578,
+"printed": "2047",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 579,
+"printed": "2048",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 580,
+"printed": "2049",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 581,
+"printed": "2050",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 582,
+"printed": "2051",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 583,
+"printed": "2052",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 584,
+"printed": "2053",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 585,
+"printed": "2054",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 586,
+"printed": "2055",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 587,
+"printed": "2056",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 588,
+"printed": "2057",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 589,
+"printed": "2058",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 590,
+"printed": "2059",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 591,
+"printed": "2060",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 592,
+"printed": "2061",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 593,
+"printed": "2062",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 594,
+"printed": "2063",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 595,
+"printed": "2064",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 596,
+"printed": "2065",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 597,
+"printed": "2066",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 598,
+"printed": "2067",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 599,
+"printed": "2068",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 600,
+"printed": "2069",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 601,
+"printed": "2070",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 602,
+"printed": "2071",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 603,
+"printed": "2072",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 604,
+"printed": "2073",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 605,
+"printed": "2074",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 606,
+"printed": "2075",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 607,
+"printed": "2076",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 608,
+"printed": "2077",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 609,
+"printed": "2078",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 610,
+"printed": "2079",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 611,
+"printed": "2080",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 612,
+"printed": "2081",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 613,
+"printed": "2082",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 614,
+"printed": "2083",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 615,
+"printed": "2084",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 616,
+"printed": "2085",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 617,
+"printed": "2086",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 618,
+"printed": "2087",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 619,
+"printed": "2088",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 620,
+"printed": "2089",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 621,
+"printed": "2090",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 622,
+"printed": "2091",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 623,
+"printed": "2092",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 624,
+"printed": "2093",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 625,
+"printed": "2094",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 626,
+"printed": "2095",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 627,
+"printed": "2096",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 628,
+"printed": "2097",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 629,
+"printed": "2098",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 630,
+"printed": "2099",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 631,
+"printed": "2100",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 632,
+"printed": "2101",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 633,
+"printed": "2102",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 634,
+"printed": "2103",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 635,
+"printed": "2104",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 636,
+"printed": "2105",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 637,
+"printed": "2106",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 638,
+"printed": "2107",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 639,
+"printed": "2108",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 640,
+"printed": "2109",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 641,
+"printed": "2110",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 642,
+"printed": "2111",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 643,
+"printed": "2112",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 644,
+"printed": "2113",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 645,
+"printed": "2114",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 646,
+"printed": "2115",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 647,
+"printed": "2116",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 648,
+"printed": "2117",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 649,
+"printed": "2118",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 650,
+"printed": "2119",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 651,
+"printed": "2120",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 652,
+"printed": "2121",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 653,
+"printed": "2122",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 654,
+"printed": "2123",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 655,
+"printed": "2124",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 656,
+"printed": "2125",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 657,
+"printed": "2126",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 658,
+"printed": "2127",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 659,
+"printed": "2128",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 660,
+"printed": "2129",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 661,
+"printed": "2130",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 662,
+"printed": "2131",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 663,
+"printed": "2132",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 664,
+"printed": "2133",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 665,
+"printed": "2134",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 666,
+"printed": "2135",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 667,
+"printed": "2136",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 668,
+"printed": "2137",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 669,
+"printed": "2138",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 670,
+"printed": "2139",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 671,
+"printed": "2140",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 672,
+"printed": "2141",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 673,
+"printed": "2142",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 674,
+"printed": "2143",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 675,
+"printed": "2144",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 676,
+"printed": "2145",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 677,
+"printed": "2146",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 678,
+"printed": "2147",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 679,
+"printed": "2148",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 680,
+"printed": "2149",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 681,
+"printed": "2150",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 682,
+"printed": "2151",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 683,
+"printed": "2152",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 684,
+"printed": "2153",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 685,
+"printed": "2154",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 686,
+"printed": "2155",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 687,
+"printed": "2156",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 688,
+"printed": "2157",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 689,
+"printed": "2158",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 690,
+"printed": "2159",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 691,
+"printed": "2160",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 692,
+"printed": "2161",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 693,
+"printed": "2162",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 694,
+"printed": "2163",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 695,
+"printed": "2164",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 696,
+"printed": "2165",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 697,
+"printed": "2166",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 698,
+"printed": "2167",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 699,
+"printed": "2168",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 700,
+"printed": "2169",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 701,
+"printed": "2170",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 702,
+"printed": "2171",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 703,
+"printed": "2172",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 704,
+"printed": "2173",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 705,
+"printed": "2174",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 706,
+"printed": "2175",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 707,
+"printed": "2176",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 708,
+"printed": "2177",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 709,
+"printed": "2178",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 710,
+"printed": "2179",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 711,
+"printed": "2180",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 712,
+"printed": "2181",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 713,
+"printed": "2182",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 714,
+"printed": "2183",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 715,
+"printed": "2184",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 716,
+"printed": "2185",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 717,
+"printed": "2186",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 718,
+"printed": "2187",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 719,
+"printed": "2188",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 720,
+"printed": "2189",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 721,
+"printed": "2190",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 722,
+"printed": "2191",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 723,
+"printed": "2192",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 724,
+"printed": "2193",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 725,
+"printed": "2194",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 726,
+"printed": "2195",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 727,
+"printed": "2196",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 728,
+"printed": "2197",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 729,
+"printed": "2198",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 730,
+"printed": "2199",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 731,
+"printed": "2200",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 732,
+"printed": "2201",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 733,
+"printed": "2202",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 734,
+"printed": "2203",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 735,
+"printed": "2204",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 736,
+"printed": "2205",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 737,
+"printed": "2206",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 738,
+"printed": "2207",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 739,
+"printed": "2208",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 740,
+"printed": "2209",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 741,
+"printed": "2210",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 742,
+"printed": "2211",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 743,
+"printed": "2212",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 744,
+"printed": "2213",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 745,
+"printed": "2214",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 746,
+"printed": "2215",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 747,
+"printed": "2216",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 748,
+"printed": "2217",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 749,
+"printed": "2218",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 750,
+"printed": "2219",
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 751,
+"printed": null,
+"kind": "beilagen",
+"section": "Beilagen."
+},
+{
+"pdf": 752,
+"printed": "2221",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 753,
+"printed": "2222",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 754,
+"printed": "2223",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 755,
+"printed": "2224",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 756,
+"printed": "2225",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 757,
+"printed": "2226",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 758,
+"printed": "2227",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 759,
+"printed": "2228",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 760,
+"printed": "2229",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 761,
+"printed": "2230",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 762,
+"printed": "2231",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 763,
+"printed": "2232",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 764,
+"printed": "2233",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 765,
+"printed": "2234",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 766,
+"printed": "2235",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 767,
+"printed": "2236",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 768,
+"printed": "2237",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 769,
+"printed": "2238",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 770,
+"printed": "2239",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 771,
+"printed": "2240",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 772,
+"printed": "2241",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 773,
+"printed": "2242",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 774,
+"printed": "2243",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 775,
+"printed": "2244",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 776,
+"printed": "2245",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 777,
+"printed": "2246",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 778,
+"printed": "2247",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 779,
+"printed": "2248",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 780,
+"printed": "2249",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 781,
+"printed": "2250",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 782,
+"printed": "2251",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 783,
+"printed": "2252",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 784,
+"printed": "2253",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 785,
+"printed": "2254",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 786,
+"printed": "2255",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 787,
+"printed": "2256",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 788,
+"printed": "2257",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 789,
+"printed": "2258",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 790,
+"printed": "2259",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 791,
+"printed": "2260",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 792,
+"printed": "2261",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 793,
+"printed": "2262",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 794,
+"printed": "2263",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 795,
+"printed": "2264",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 796,
+"printed": "2265",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 797,
+"printed": "2266",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 798,
+"printed": "2267",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 799,
+"printed": "2268",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 800,
+"printed": "2269",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 801,
+"printed": "2270",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 802,
+"printed": "2271",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 803,
+"printed": "2272",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 804,
+"printed": "2273",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 805,
+"printed": "2274",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 806,
+"printed": "2275",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 807,
+"printed": "2276",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 808,
+"printed": "2277",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 809,
+"printed": "2278",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 810,
+"printed": "2279",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 811,
+"printed": "2280",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 812,
+"printed": "2281",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 813,
+"printed": "2282",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 814,
+"printed": "2283",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 815,
+"printed": "2284",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 816,
+"printed": "2285",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 817,
+"printed": "2286",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 818,
+"printed": "2287",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 819,
+"printed": "2288",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 820,
+"printed": "2289",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 821,
+"printed": "2290",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 822,
+"printed": "2291",
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 823,
+"printed": null,
+"kind": "anhang",
+"section": "Anhang."
+},
+{
+"pdf": 824,
+"printed": null,
+"kind": "register",
+"section": "Register zu Band 5, Abtheilung 2, der Abschiedesammlung."
+},
+{
+"pdf": 825,
+"printed": null,
+"kind": "register",
+"section": "Register zu Band 5, Abtheilung 2, der Abschiedesammlung."
+},
+{
+"pdf": 826,
+"printed": null,
+"kind": "register",
+"section": "Verzeichniß"
+},
+{
+"pdf": 827,
+"printed": null,
+"kind": "register",
+"section": "Verzeichniß"
+},
+{
+"pdf": 828,
+"printed": null,
+"kind": "register",
+"section": "Verzeichniß"
+},
+{
+"pdf": 829,
+"printed": null,
+"kind": "register",
+"section": "Verzeichniß"
+},
+{
+"pdf": 830,
+"printed": null,
+"kind": "register",
+"section": "Verzeichniß"
+},
+{
+"pdf": 831,
+"printed": null,
+"kind": "register",
+"section": "Verzeichniß"
+},
+{
+"pdf": 832,
+"printed": null,
+"kind": "register",
+"section": "Verzeichniß"
+},
+{
+"pdf": 833,
+"printed": null,
+"kind": "register",
+"section": "Verzeichniß"
+},
+{
+"pdf": 834,
+"printed": null,
+"kind": "register",
+"section": "Verzeichniß"
+},
+{
+"pdf": 835,
+"printed": null,
+"kind": "register",
+"section": "Verzeichniß"
+},
+{
+"pdf": 836,
+"printed": null,
+"kind": "register",
+"section": "Verzeichniß"
+},
+{
+"pdf": 837,
+"printed": null,
+"kind": "register",
+"section": "Verzeichniß"
+},
+{
+"pdf": 838,
+"printed": null,
+"kind": "register",
+"section": "Verzeichniß"
+},
+{
+"pdf": 839,
+"printed": null,
+"kind": "register",
+"section": "Verzeichniß"
+},
+{
+"pdf": 840,
+"printed": null,
+"kind": "register",
+"section": "Verzeichniß"
+},
+{
+"pdf": 841,
+"printed": null,
+"kind": "register",
+"section": "Verzeichniß"
+},
+{
+"pdf": 842,
+"printed": null,
+"kind": "register",
+"section": "Verzeichniß"
+},
+{
+"pdf": 843,
+"printed": null,
+"kind": "register",
+"section": "Verzeichniß"
+},
+{
+"pdf": 844,
+"printed": null,
+"kind": "register",
+"section": "Verzeichniß"
+},
+{
+"pdf": 845,
+"printed": null,
+"kind": "register",
+"section": "Verzeichniß"
+},
+{
+"pdf": 846,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 847,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 848,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 849,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 850,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 851,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 852,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 853,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 854,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 855,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 856,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 857,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 858,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 859,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 860,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 861,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 862,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 863,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 864,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 865,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 866,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 867,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 868,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 869,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 870,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 871,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 872,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 873,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 874,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 875,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 876,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 877,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 878,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 879,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 880,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 881,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 882,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 883,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 884,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 885,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 886,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 887,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 888,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 889,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 890,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 891,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 892,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 893,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 894,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 895,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 896,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 897,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 898,
+"printed": null,
+"kind": "register",
+"section": "Materien-Register."
+},
+{
+"pdf": 899,
+"printed": null,
+"kind": "register",
+"section": "Orts-Register."
+},
+{
+"pdf": 900,
+"printed": null,
+"kind": "register",
+"section": "Orts-Register."
+},
+{
+"pdf": 901,
+"printed": null,
+"kind": "register",
+"section": "Orts-Register."
+},
+{
+"pdf": 902,
+"printed": null,
+"kind": "register",
+"section": "Orts-Register."
+},
+{
+"pdf": 903,
+"printed": null,
+"kind": "register",
+"section": "Orts-Register."
+},
+{
+"pdf": 904,
+"printed": null,
+"kind": "register",
+"section": "Orts-Register."
+},
+{
+"pdf": 905,
+"printed": null,
+"kind": "register",
+"section": "Orts-Register."
+},
+{
+"pdf": 906,
+"printed": null,
+"kind": "register",
+"section": "Orts-Register."
+},
+{
+"pdf": 907,
+"printed": null,
+"kind": "register",
+"section": "Orts-Register."
+},
+{
+"pdf": 908,
+"printed": null,
+"kind": "register",
+"section": "Orts-Register."
+},
+{
+"pdf": 909,
+"printed": null,
+"kind": "register",
+"section": "Orts-Register."
+},
+{
+"pdf": 910,
+"printed": null,
+"kind": "register",
+"section": "Orts-Register."
+},
+{
+"pdf": 911,
+"printed": null,
+"kind": "register",
+"section": "Orts-Register."
+},
+{
+"pdf": 912,
+"printed": null,
+"kind": "register",
+"section": "Orts-Register."
+},
+{
+"pdf": 913,
+"printed": null,
+"kind": "register",
+"section": "Orts-Register."
+},
+{
+"pdf": 914,
+"printed": null,
+"kind": "register",
+"section": "Orts-Register."
+},
+{
+"pdf": 915,
+"printed": null,
+"kind": "register",
+"section": "Orts-Register."
+},
+{
+"pdf": 916,
+"printed": null,
+"kind": "register",
+"section": "Orts-Register."
+},
+{
+"pdf": 917,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 918,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 919,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 920,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 921,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 922,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 923,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 924,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 925,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 926,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 927,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 928,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 929,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 930,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 931,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 932,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 933,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 934,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 935,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 936,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 937,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 938,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 939,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 940,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 941,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 942,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 943,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 944,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 945,
+"printed": null,
+"kind": "register",
+"section": "Personen-Register."
+},
+{
+"pdf": 946,
+"printed": null,
+"kind": "corrigenda",
+"section": "Corrigenda."
+},
+{
+"pdf": 947,
+"printed": null,
+"kind": "corrigenda",
+"section": "Corrigenda."
+},
+{
+"pdf": 948,
+"printed": null,
+"kind": "front",
+"section": "Nachwort."
+},
+{
+"pdf": 949,
+"printed": null,
+"kind": "front",
+"section": "Nachwort."
+},
+{
+"pdf": 950,
+"printed": null,
+"kind": "front",
+"section": "Nachwort."
+},
+{
+"pdf": 951,
+"printed": null,
+"kind": "front",
+"section": "Nachwort."
+},
+{
+"pdf": 952,
+"printed": null,
+"kind": "cover",
+"section": "Rückdeckel"
+},
+{
+"pdf": 953,
+"printed": null,
+"kind": "cover",
+"section": "Rückdeckel"
+}
+]
+}

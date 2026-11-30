@@ -150,7 +150,7 @@
 },
 {
 "pdf": 12,
-"printed": null,
+"printed": "1",
 "kind": "edition",
 "section": "Seite"
 },
@@ -8496,31 +8496,31 @@
 },
 {
 "pdf": 1403,
-"printed": null,
+"printed": "1381",
 "kind": "beilagen",
 "section": "Beilagen."
 },
 {
 "pdf": 1404,
-"printed": null,
+"printed": "1382",
 "kind": "beilagen",
 "section": "Beilagen."
 },
 {
 "pdf": 1405,
-"printed": null,
+"printed": "1383",
 "kind": "beilagen",
 "section": "Beilagen."
 },
 {
 "pdf": 1406,
-"printed": null,
+"printed": "1384",
 "kind": "beilagen",
 "section": "Beilagen."
 },
 {
 "pdf": 1407,
-"printed": null,
+"printed": "1385",
 "kind": "beilagen",
 "section": "Beilagen."
 },
@@ -8652,19 +8652,19 @@
 },
 {
 "pdf": 1429,
-"printed": null,
+"printed": "1407",
 "kind": "anhang",
 "section": "Anhang."
 },
 {
 "pdf": 1430,
-"printed": null,
+"printed": "1408",
 "kind": "anhang",
 "section": "Anhang."
 },
 {
 "pdf": 1431,
-"printed": null,
+"printed": "1409",
 "kind": "anhang",
 "section": "I. Fürstentafel zu diesem Bande."
 },
@@ -8754,7 +8754,7 @@
 },
 {
 "pdf": 1446,
-"printed": null,
+"printed": "1424",
 "kind": "anhang",
 "section": "VI. Amtsrechnungen der bernisch-freiburgischen Vogteien."
 },
@@ -8784,7 +8784,7 @@
 },
 {
 "pdf": 1451,
-"printed": null,
+"printed": "1429",
 "kind": "anhang",
 "section": "VII. Nachträge und Verbesserungen."
 },

@@ -68,3 +68,17 @@ def test_persons_not_merged_across_centuries():
                          ent("c", "EA_3_1", "Keller, Hans.", 1480)], per, 92)["person"]
     assert len(cl) == 2
     assert sorted(len(c["members"]) for c in cl) == [1, 2]
+
+
+def test_refs_person_codes_year_variants():
+    r = parse_refs("8 G. [1796] 225. [1797/8] 275. [1795.] 223.")
+    assert [(x["page"], x.get("year")) for x in r] == [("225", "1796"), ("275", "1797"), ("223", "1795")]
+
+
+def test_ssrq_citation_part_numbers():
+    from ea_print.verweise import parse
+    assert (parse("II", " 1 Nr 2 i).")["page"], parse("II", " 1 Nr 2 i).")["nr"]) == (None, 2)
+    assert parse("II", " Abt. 1 . 539 Nr 572 r).")["page"] == 539
+    assert (parse("I", " 327 Nr. 41 und")["page"], parse("I", " 327 Nr. 41 und")["nr"]) == (327, 41)
+    assert parse("V", " 2, 1 S. 1402")["page"] == 1402
+    assert parse("II", " 345")["page"] == 345

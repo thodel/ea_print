@@ -27,7 +27,7 @@ PAGE_RE = re.compile(r"^(?:Seite\s+(\S+)|\[Seite\])$")
 RANGE_RE = re.compile(r"^\d+\s*-\s*\d+$")
 KINDS = [
     (re.compile(r"^(Vorderdeckel|Rückdeckel)"), "cover"),
-    (re.compile(r"^(Titel|Vorwort|Verzeichni|Uebersicht|Inhalt)"), "front"),
+    (re.compile(r"^(Titel|Vorwort|Nachwort|Verzeichni|Uebersicht|Inhalt)"), "front"),
     (re.compile(r"^Beilagen"), "beilagen"),
     (re.compile(r"^(Erster |Zweiter )?Anhang"), "anhang"),
     (re.compile(r"^Register"), "register"),
@@ -77,7 +77,31 @@ def structure(doc: pymupdf.Document, volume: str) -> dict:
         m = PAGE_RE.match(title)
         if m and 0 < page <= n and m.group(1):
             page_map[page - 1]["printed"] = m.group(1)
-    return split_register({"volume": volume, "pages": n, "parts": parts, "page_map": page_map})
+    return fill_printed(split_register({"volume": volume, "pages": n, "parts": parts, "page_map": page_map}))
+
+
+def fill_printed(st: dict, back: int = 5) -> dict:
+    """Page bookmarks missing here and there (Bd. 8 S. 309–311, 681–683): a gap between two numbered pages whose
+    numbers differ by exactly the number of PDF pages between them is filled; at the start of a part, up to `back`
+    pages before its first numbered page are counted back. Never across parts or into covers and front matter."""
+    pm = st["page_map"]
+    num = [(i, int(p["printed"])) for i, p in enumerate(pm) if (p["printed"] or "").isdigit()]
+    ok = lambda i, j: all(pm[k]["kind"] == pm[i]["kind"] and pm[k]["kind"] not in ("cover", "front")  # noqa: E731
+                          for k in range(i, j + 1))
+    for (i, x), (j, y) in zip(num, num[1:]):
+        if j - i > 1 and y - x == j - i and ok(i, j):
+            for k in range(i + 1, j):
+                if not pm[k]["printed"]:
+                    pm[k]["printed"] = str(x + k - i)
+    firsts = {}
+    for i, x in num:
+        firsts.setdefault(pm[i]["kind"], (i, x))
+    for kind, (i, x) in firsts.items():
+        k = i - 1
+        while k >= 0 and i - k <= back and x - (i - k) >= 1 and not pm[k]["printed"] and ok(k, i):
+            pm[k]["printed"] = str(x - (i - k))
+            k -= 1
+    return st
 
 
 def split_register(st: dict) -> dict:

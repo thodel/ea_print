@@ -35,6 +35,11 @@ XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 MAX_GAP = 25
 OVERVIEW = re.compile(r"^(Uebersicht|Übersicht|Herrschaftsangelegenheiten|Schirmortsangelegenheiten)\b")
 PIECE_PARTS = ("edition", "beilagen", "anhang", "herrschaft", "schirmort")
+NOTE_HEAD = re.compile(r"^(?:Zu\s+)?(?:Abschied|Seite)\b[\s,]*(\d{1,4})")
+NOTE_LIST = re.compile(r"^[A-Z]\.\s+[A-ZÄÖÜ]")
+NOTE_NEW = re.compile(r"^(?:Anhang|(?:Urkundliches\s+)?Verzeichni)")
+NOTE_ABSCH = re.compile(r"^(?:Zu\s+)?Abschied\b[\s,]*(\d{1,4})\s*,?\s*([a-z]{1,2})?")
+NOTE_PAGES = re.compile(r"(?:^Zu\s+Seite|\(Seite)\s*([\d.,\s]+)")
 NUM = re.compile(r"^\s*(?:Nr\.\s*|Nro\.\s*|Beilage\s+)?(\d{1,4})\s*([a-z])?\.\s*(.*)$")
 MONTHS = {"jan": 1, "jän": 1, "jenner": 1, "feb": 2, "hornung": 2, "märz": 3, "mär": 3, "merz": 3, "apr": 4,
           "mai": 5, "may": 5, "jun": 6, "brachm": 6, "jul": 7, "heum": 7, "aug": 8, "sep": 9, "herbstm": 9,
@@ -280,6 +285,11 @@ def collect(tree, volume: str):
     unread, seen_ids, sec_no = {}, set(), {}   # unread pages since the last anchor of each part: each may hide a few numbers
     pb, part, section = None, None, None
     report = {"anchors": 0, "rejected_numbers": [], "unread_pages": 0}
+    # Bd. 7–8: the Anhang is a run of notes ("Zu Abschied 5. (Seite 2. 3.)", "Zu Seite 562. Art. 143.") and lists
+    # ("F. Großbritannien."), not numbered pieces: each note / list becomes a piece of its own (id <vol>-N001 …)
+    note_style = sum(1 for el in tree.iterfind(".//t:ab[@type='HEADING']", NS)
+                     if NOTE_HEAD.match("".join(el.itertext()).strip())) >= 3
+    notes_no = 0
     for el in tree.find(".//t:body/t:div", NS):
         tag = etree.QName(el).localname
         if tag == "pb":
@@ -324,6 +334,22 @@ def collect(tree, volume: str):
                 (cur.notes.append((dehyphen(lines), pb.get(XML_ID))) if lab == "NOTES"
                  else cur.flow.append((lab, lines, pb.get(XML_ID))))
             continue
+        if lab == "HEADING" and part == "anhang" and note_style and lines:
+            h0 = lines[0].replace("**", "").strip()
+            if (NOTE_HEAD.match(h0) or NOTE_LIST.match(h0) or NOTE_NEW.match(h0)
+                    or cur is None or cur.part != "anhang") and not NUM.match(h0):
+                seq += 1
+                notes_no += 1
+                cur = Piece(volume, "anhang", None, None, seq)
+                cur.id = f"{volume}-N{notes_no:03d}"
+                cur.section = section
+                pieces.append(cur)
+                idx = int(pb.get("facs").rsplit("=", 1)[1]) - 1
+                cur.pages.append(idx)
+                cur.printed.append(pb.get("n") or "")
+                cur.els += [pb, el]
+                cur.head_lines.extend(lines)
+                continue
         if lab == "HEADING":
             m = NUM.match(lines[0].replace("**", "")) if lines else None
             if m:
@@ -421,7 +447,7 @@ def record(p: Piece, report: dict) -> dict:
             h["date_from"], h["date_to"], h["year"] = parse_date(h["date_text"])
         if h["kind"] is None and (m := LEAD_KIND.match(first["text"])):
             h["kind"] = m.group(1).strip()
-    if h["no"] is None or not (h["date_text"] or h["kind"]):
+    if (h["no"] is None or not (h["date_text"] or h["kind"])) and "-N" not in p.id:
         report.setdefault("unparsed_headings", []).append([p.id, p.head_lines[:4]])
     return {"id": p.id, "volume": p.volume, "part": p.part, "no": p.no, "sub": p.sub, "kind": h["kind"],
             "place": h["place"], "date_text": h["date_text"], "date_from": h["date_from"], "date_to": h["date_to"],
@@ -722,6 +748,29 @@ def split_tei(vol: dict, pieces: list[Piece], recs: list[dict]) -> etree._Elemen
     return etree.ElementTree(tei)
 
 
+def link_notes(recs: list[dict]) -> None:
+    """Anhang notes of Bd. 7–8 ("Zu Abschied 228, b. (Seite 225. 227.)", "Zu Seite 562. Art. 143."): the Abschied they
+    belong to, by number or else by the first printed page named, as {"about": {"piece", "sig", "pages"}}."""
+    byno = {r["no"]: r["id"] for r in recs if r["part"] == "edition" and r["no"] is not None and not r.get("sub")}
+    bypage = {}
+    for r in recs:
+        if r["part"] in ("edition", "herrschaft", "schirmort"):
+            for p in r["printed"]:
+                bypage.setdefault(p, r["id"])
+    for r in recs:
+        if r["part"] != "anhang" or "-N" not in r["id"] or not r.get("heading"):
+            continue
+        h = r["heading"][0].replace("**", "").strip()
+        r["kind"] = h.rstrip(".")[:120]
+        m, mp = NOTE_ABSCH.match(h), NOTE_PAGES.search(h)
+        pages = [x for x in re.findall(r"\d{1,4}", mp.group(1))] if mp else []
+        piece = byno.get(int(m.group(1))) if m else None
+        if piece is None and pages:
+            piece = bypage.get(pages[0])
+        if m or pages:
+            r["about"] = {"piece": piece, "sig": (m.group(2) if m else None), "pages": pages}
+
+
 def run_volume(vol: dict) -> dict | None:
     src = config.OUT_DIR / "tei" / f"{vol['volume']}.xml"
     if not src.exists():
@@ -729,6 +778,7 @@ def run_volume(vol: dict) -> dict | None:
     tree = etree.parse(str(src))
     pieces, report = collect(tree, vol["volume"])
     recs = [record(p, report) for p in pieces]
+    link_notes(recs)
     out = config.OUT_DIR / "split"
     out.mkdir(parents=True, exist_ok=True)
     with (out / f"{vol['volume']}.jsonl").open("w") as fh:

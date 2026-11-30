@@ -138,7 +138,7 @@
 },
 {
 "pdf": 14,
-"printed": null,
+"printed": "1",
 "kind": "edition",
 "section": "Seite"
 },
@@ -6618,31 +6618,31 @@
 },
 {
 "pdf": 1094,
-"printed": null,
+"printed": "1081",
 "kind": "beilagen",
 "section": "Seite"
 },
 {
 "pdf": 1095,
-"printed": null,
+"printed": "1082",
 "kind": "beilagen",
 "section": "Seite"
 },
 {
 "pdf": 1096,
-"printed": null,
+"printed": "1083",
 "kind": "beilagen",
 "section": "Seite"
 },
 {
 "pdf": 1097,
-"printed": null,
+"printed": "1084",
 "kind": "beilagen",
 "section": "Seite"
 },
 {
 "pdf": 1098,
-"printed": null,
+"printed": "1085",
 "kind": "beilagen",
 "section": "Seite"
 },
@@ -6666,19 +6666,19 @@
 },
 {
 "pdf": 1102,
-"printed": null,
+"printed": "1089",
 "kind": "anhang",
 "section": "Seite"
 },
 {
 "pdf": 1103,
-"printed": null,
+"printed": "1090",
 "kind": "anhang",
 "section": "Seite"
 },
 {
 "pdf": 1104,
-"printed": null,
+"printed": "1091",
 "kind": "anhang",
 "section": "Seite"
 },
@@ -6696,7 +6696,7 @@
 },
 {
 "pdf": 1107,
-"printed": null,
+"printed": "1094",
 "kind": "anhang",
 "section": "Seite"
 },
@@ -6726,7 +6726,7 @@
 },
 {
 "pdf": 1112,
-"printed": null,
+"printed": "1099",
 "kind": "anhang",
 "section": "Seite"
 },
@@ -6738,7 +6738,7 @@
 },
 {
 "pdf": 1114,
-"printed": null,
+"printed": "1101",
 "kind": "anhang",
 "section": "Seite"
 },
@@ -6750,7 +6750,7 @@
 },
 {
 "pdf": 1116,
-"printed": null,
+"printed": "1103",
 "kind": "anhang",
 "section": "Seite"
 },

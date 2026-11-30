@@ -174,7 +174,7 @@
 },
 {
 "pdf": 16,
-"printed": null,
+"printed": "1",
 "kind": "edition",
 "section": "Seite"
 },
@@ -7968,31 +7968,31 @@
 },
 {
 "pdf": 1315,
-"printed": null,
+"printed": "1289",
 "kind": "beilagen",
 "section": "Beilagen."
 },
 {
 "pdf": 1316,
-"printed": null,
+"printed": "1290",
 "kind": "beilagen",
 "section": "Beilagen."
 },
 {
 "pdf": 1317,
-"printed": null,
+"printed": "1291",
 "kind": "beilagen",
 "section": "Beilagen."
 },
 {
 "pdf": 1318,
-"printed": null,
+"printed": "1292",
 "kind": "beilagen",
 "section": "Beilagen."
 },
 {
 "pdf": 1319,
-"printed": null,
+"printed": "1293",
 "kind": "beilagen",
 "section": "Beilagen."
 },
@@ -8052,19 +8052,19 @@
 },
 {
 "pdf": 1329,
-"printed": null,
+"printed": "1303",
 "kind": "anhang",
 "section": "Anhang."
 },
 {
 "pdf": 1330,
-"printed": null,
+"printed": "1304",
 "kind": "anhang",
 "section": "Anhang."
 },
 {
 "pdf": 1331,
-"printed": null,
+"printed": "1305",
 "kind": "anhang",
 "section": "I. Fürstentafel zu diesem Bande."
 },
@@ -8076,7 +8076,7 @@
 },
 {
 "pdf": 1333,
-"printed": null,
+"printed": "1307",
 "kind": "anhang",
 "section": "II. Verzeichniß der Boten der Eidgenossen und Zugewandten auf den in diesem Bande enthaltenen Tagsatzungen, Conferenzen etc."
 },
@@ -8118,7 +8118,7 @@
 },
 {
 "pdf": 1340,
-"printed": null,
+"printed": "1314",
 "kind": "anhang",
 "section": "III. Verzeichniß der Orte, wo die in diesem Bande enthaltenen Tagsatzungen, Conferenzen etc. stattfanden."
 },
@@ -8130,7 +8130,7 @@
 },
 {
 "pdf": 1342,
-"printed": null,
+"printed": "1316",
 "kind": "anhang",
 "section": "IV. Verzeichniß der Landvögte in den gemeinen Herrschaften."
 },
@@ -8142,7 +8142,7 @@
 },
 {
 "pdf": 1344,
-"printed": null,
+"printed": "1318",
 "kind": "anhang",
 "section": "V. Verzeichniß der in den Tagesdaten erwähnten Namen von Heiligen etc."
 },
@@ -8154,7 +8154,7 @@
 },
 {
 "pdf": 1346,
-"printed": null,
+"printed": "1320",
 "kind": "anhang",
 "section": "VI. Amtsrechnungen der bernisch-freiburgischen Vogteien."
 },
@@ -8178,7 +8178,7 @@
 },
 {
 "pdf": 1350,
-"printed": null,
+"printed": "1324",
 "kind": "anhang",
 "section": "VII. Nachträge und Verbesserungen."
 },

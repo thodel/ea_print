@@ -156,7 +156,7 @@
 },
 {
 "pdf": 14,
-"printed": null,
+"printed": "1",
 "kind": "edition",
 "section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
 },
@@ -4284,31 +4284,31 @@
 },
 {
 "pdf": 702,
-"printed": null,
+"printed": "689",
 "kind": "edition",
 "section": "Herrschaftsangelegenheiten."
 },
 {
 "pdf": 703,
-"printed": null,
+"printed": "690",
 "kind": "edition",
 "section": "Herrschaftsangelegenheiten."
 },
 {
 "pdf": 704,
-"printed": null,
+"printed": "691",
 "kind": "edition",
 "section": "Uebersicht."
 },
 {
 "pdf": 705,
-"printed": null,
+"printed": "692",
 "kind": "edition",
 "section": "Uebersicht."
 },
 {
 "pdf": 706,
-"printed": null,
+"printed": "693",
 "kind": "edition",
 "section": "Deutsche gemeine Vogteien überhaupt."
 },
@@ -4452,7 +4452,7 @@
 },
 {
 "pdf": 730,
-"printed": null,
+"printed": "717",
 "kind": "edition",
 "section": "Landgrafschaft Thurgau und Rheinthal."
 },
@@ -4500,7 +4500,7 @@
 },
 {
 "pdf": 738,
-"printed": null,
+"printed": "725",
 "kind": "edition",
 "section": "Landgrafschaft Thurgau."
 },
@@ -5178,7 +5178,7 @@
 },
 {
 "pdf": 851,
-"printed": null,
+"printed": "838",
 "kind": "edition",
 "section": "Rheinthal."
 },
@@ -5538,7 +5538,7 @@
 },
 {
 "pdf": 911,
-"printed": null,
+"printed": "898",
 "kind": "edition",
 "section": "Grafschaft Sargans."
 },
@@ -5826,7 +5826,7 @@
 },
 {
 "pdf": 959,
-"printed": null,
+"printed": "946",
 "kind": "edition",
 "section": "Obere freie Aemter."
 },
@@ -5958,7 +5958,7 @@
 },
 {
 "pdf": 981,
-"printed": null,
+"printed": "968",
 "kind": "edition",
 "section": "Grafschaft Baden und untere freie Aemter."
 },
@@ -6042,7 +6042,7 @@
 },
 {
 "pdf": 995,
-"printed": null,
+"printed": "982",
 "kind": "edition",
 "section": "Grafschaft Baden."
 },
@@ -6378,7 +6378,7 @@
 },
 {
 "pdf": 1051,
-"printed": null,
+"printed": "1038",
 "kind": "edition",
 "section": "Untere freie Aemter."
 },
@@ -6492,7 +6492,7 @@
 },
 {
 "pdf": 1070,
-"printed": null,
+"printed": "1057",
 "kind": "edition",
 "section": "Vier ennetbirgische Vogteien überhaupt."
 },
@@ -7158,7 +7158,7 @@
 },
 {
 "pdf": 1181,
-"printed": null,
+"printed": "1168",
 "kind": "edition",
 "section": "Schwarzenburg, Orbe mit Tscherliz, Grandson und Murten überhaupt."
 },
@@ -7920,19 +7920,19 @@
 },
 {
 "pdf": 1308,
-"printed": null,
+"printed": "1295",
 "kind": "edition",
 "section": "Abt-sanctgallische Lande."
 },
 {
 "pdf": 1309,
-"printed": null,
+"printed": "1296",
 "kind": "edition",
 "section": "Abt-sanctgallische Lande."
 },
 {
 "pdf": 1310,
-"printed": null,
+"printed": "1297",
 "kind": "edition",
 "section": "Stift St. Gallen."
 },
@@ -8100,19 +8100,19 @@
 },
 {
 "pdf": 1338,
-"printed": null,
+"printed": "1325",
 "kind": "anhang",
 "section": "Anhang."
 },
 {
 "pdf": 1339,
-"printed": null,
+"printed": "1326",
 "kind": "anhang",
 "section": "Anhang."
 },
 {
 "pdf": 1340,
-"printed": null,
+"printed": "1327",
 "kind": "anhang",
 "section": "Anhang."
 },
@@ -8208,19 +8208,19 @@
 },
 {
 "pdf": 1356,
-"printed": null,
+"printed": "1343",
 "kind": "beilagen",
 "section": "Beilagen."
 },
 {
 "pdf": 1357,
-"printed": null,
+"printed": "1344",
 "kind": "beilagen",
 "section": "Beilagen."
 },
 {
 "pdf": 1358,
-"printed": null,
+"printed": "1345",
 "kind": "beilagen",
 "section": "Beilagen."
 },

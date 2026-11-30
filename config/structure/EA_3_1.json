@@ -150,7 +150,7 @@
 },
 {
 "pdf": 16,
-"printed": null,
+"printed": "1",
 "kind": "edition",
 "section": "Seite"
 },
@@ -4050,13 +4050,13 @@
 },
 {
 "pdf": 666,
-"printed": null,
+"printed": "659",
 "kind": "beilagen",
 "section": "Seite"
 },
 {
 "pdf": 667,
-"printed": null,
+"printed": "660",
 "kind": "beilagen",
 "section": "Seite"
 },
