@@ -421,6 +421,14 @@ Offen: Register Bd. 1 (EA_1_REG, Register zur 1. Ausgabe 1839, mit Konkordanz zu
   Buchstaben (normalisiert wie `superindex.norm`, im JS um th/t, ck/k ergänzt), Facetten Typ, Stand, Band,
   Normdaten (HLS, Wikidata, GND, SSRQ, Königsfelden, Personen ohne), Gesandte; Zeitraum nach den Jahren der
   Abschiede, Sortierung nach Belegen, im Zeitraum, alphabetisch, chronologisch. 20 MB, nichts lädt mehr als nötig.
+- **Typ-Fehler im Register** (`superindex.entry_type`): gpt-oss hatte in den Gesandtenverzeichnissen (Bd. 5/2, 6/1,
+  6/2) 920 Namen als Ort und 408 als „envoy“ typisiert – alle Personen; nur Stand-Überschriften (Bern., St. Gallen,
+  Abtei., Abt von St. Gallen) bleiben Orte. Im Personenregister werden Haupteinträge mit Herrschertitel oder
+  Ordnungszahl Personen (111: Karl V., Constanz, Bischöfe, Frankreich, Könige …), und Unterzeilen unter einer Person
+  (Papst › Wahl, Billanis › Rom; 84) gehören zu dieser Person statt einen Sach- oder Ortseintrag unter ihrem Namen
+  zu bilden. Personen unter einem Ort (Landvögte) und Orte, die ein Seitenwechsel ins Personenregister trägt,
+  waren richtig typisiert. Orte 14 407 → 13 550, Personen 31 851 → 32 401, mit Gesandten verknüpft 4 247 → 4 519,
+  HLS sicher 297 → 336. Offen: zwei Personen als Ortsunterzeile in Bänden ohne Abschnittstitel (Lombard, Molzan).
 - **Bd. 5/2 II** erfasst und publiziert: 954 S., Register 8 017 Einträge, 100 % auf Stück.
 
 ## 6. Offene Entscheide (für Tobias)

@@ -140,20 +140,50 @@ def cid(typ: str, key: str) -> str:
     return typ[:3] + "-" + hashlib.sha1(f"{typ}|{key}".encode()).hexdigest()[:10]
 
 
+def entry_type(e: dict) -> str:
+    """The type of a register entry, where the reading model's type contradicts the register section:
+    in the lists of envoys (Bd. 5/2, 6/1, 6/2: 'Verzeichnis der Gesandten', 'Verzeichniß') every name is a person
+    (the model often typed them 'place' or 'envoy'), only a bare Stand heading stays a place; a top entry of the
+    person register is a person, not a subject ('Karl V.', 'Karl III., Herzog von Savoyen')."""
+    typ = e["type"]
+    sec = (e.get("section") or "").lower()
+    lab = clean(e["lemma"])
+    if typ == "envoy":
+        return "person"
+    if "gesandt" in sec or sec.startswith("verzeichni"):
+        if typ == "place" and (STAND_HEAD.fullmatch(lab) or (stand_of(lab) and "," not in lab and len(lab.split()) <= 3)):
+            return "place"                                 # 'Bern.', 'St. Gallen, Abtei.', 'Abt von St. Gallen'
+        return "person" if typ in ("place", "subject") else typ
+    if "person" in sec and typ == "subject" and not e.get("parent") and PERSON_FORM.match(lab):
+        return "person"
+    return typ if typ in TYPES else "subject"
+
+
+STAND_HEAD = re.compile(r"(?i)(?:abt|bischof|stadt|landschaft) (?:von|zu) [\w. ]+|[\w. ]+, (?:abtei|stadt|bischof|"
+                        r"landschaft|stift|gotteshaus)\.?")
+TITLES = (r"(?:Herzog|Herzoge|Herzöge|Herzogin|König|Könige|Königin|Kaiser|Kaiserin|Päpste|Papst|Graf|Grafen|Gräfin|"
+          r"Markgraf|Markgrafen|Erzherzog|Erzherzoge|Fürst|Fürsten|Kurfürst|Kurfürsten|Pfalzgrafen|Freiherr|Bischof|"
+          r"Bischöfe|Abt|Äbte|Aebte|Äbtissin|Aebtissin|Priore?|Pröpste|Nuntien|Dr\.)")
+# a person in the person register: 'Karl V.', 'Karl III., Herzog von Savoyen', 'Constanz, Bischöfe',
+# 'Reichenbach, Dr. Wilhelm'; not 'Verhältniß zu …', 'Band 7, Abth. I.', 'Meyer, Geschlecht.', 'Türken'
+PERSON_FORM = re.compile(rf"(?!Krieg|Verh|Bezieh)[A-ZÄÖÜ][\wäöüß'-]+ [IVX]+\.(?:,.*)?|[A-ZÄÖÜ][\wäöüß.' -]+, (?:St\., )?{TITLES}\b.*")
+
+
 def build_clusters(entries: list[dict], per: dict, thresh: int) -> dict[str, list[dict]]:
     """entries carry resolved refs; returns {type: [cluster]}."""
     groups: dict[tuple, dict] = {}
     order: list[tuple] = []
     for e in entries:
-        typ = e["type"]
-        if typ == "envoy":
-            typ = "person"
-        if typ not in TYPES:
-            typ = "subject"
+        typ = entry_type(e)
         lab = clean(e["lemma"])
         if not lab or re.fullmatch(r"[A-ZÄÖÜ]", lab):
             continue
-        if typ == "person":
+        # a sub-line under a person heading of the person register ('Papst > Wahl', 'Billanis, Jakob > Rom'):
+        # a sub-entry of that person, whatever its own type
+        psub = typ != "person" and bool(e.get("parent")) and "person" in (e.get("section") or "").lower()
+        if psub:
+            typ = "person"
+        if typ == "person" and not psub:
             root, sub = lab, None
             # the family heading of the person register; under a place ("Thurgau > Landvögte") it is not a family
             fam = clean((e.get("parent") or "").split(" > ")[0]) or None if "Person" in (e.get("section") or "") else None
