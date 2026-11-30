@@ -145,3 +145,21 @@ def test_merge_via_envoys():
     ab = next(c for c in out if c["id"] == "a")
     assert ab["merged"] == ["b"] and ab["volumes"] == ["EA_7_2", "EA_8"] and len(ab["refs"]) == 2
     assert envoys[0]["persons"] == ["a"] and envoys[2]["persons"] == ["f", "h"]
+
+
+def test_merge_same_name():
+    from ea_print.superindex import merge_same_name
+    per = lambda i, label, vols, ys, sec="P": {"id": i, "label": label, "volumes": vols, "years": ys,  # noqa: E731
+                                               "refs": [{"page": "1"}], "subs": [], "variants": [label],
+                                               "descriptions": [], "members": [i + "m"], "see": [], "_sec": sec}
+    ps = [per("a", "Hässi, Melchior", ["EA_5_1_II"], [1587, 1617]), per("b", "Hässi, Melchior, von Glarus", ["EA_4_2_II"], [1556, 1586]),
+          per("c", "Falk, Hans, Baden", ["EA_3_2"], [1500, 1520]), per("d", "Falk, Hans, Freiburg", ["EA_4_1c"], [1533, 1540]),
+          per("e", "Hager, Ludwig", ["EA_4_1c"], [1533, 1540]), per("f", "Hager, Ludwig, Zürich", ["EA_4_1c"], [1533, 1540]),
+          per("g", "Ambauen, Jacob", ["EA_4_1e"], [1549, 1555], "M"), per("h", "Ambauen, Jacob, Unterwalden", ["EA_4_1e"], [1549, 1555]),
+          per("i", "Schilter, Jost", ["EA_4_1e"], [1549, 1555]), per("j", "Schilter, Jost, Landammann", ["EA_5_2_II"], [1618, 1648]),
+          per("k", "Socin, Benedict", ["EA_5_2_II"], [1618, 1648]), per("l", "Socin, Benedict", ["EA_7_1"], [1719, 1719])]
+    sections = {p["id"] + "m": (p["volumes"][0], p["_sec"]) for p in ps}
+    out, n = merge_same_name(ps, sections)
+    heads = {c["id"]: c.get("merged", []) for c in out}
+    assert n == 2 and heads["a"] == ["b"] and heads["g"] == ["h"]          # different section of one volume merges
+    assert "d" in heads and "f" in heads and "j" in heads and "l" in heads  # place, same list, life span, generation

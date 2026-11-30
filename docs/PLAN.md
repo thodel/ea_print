@@ -378,8 +378,17 @@ Offen: Register Bd. 1 (EA_1_REG); Verknüpfung mit HLS/SSRQ/KF/Wikidata (P6); Su
   *sicher* mit demselben Gesandten verknüpft sind, werden eine Person, wenn die Vornamen übereinstimmen, keiner als
   der Ältere/Jüngere markiert ist, die Bandperioden ≤ 15 Jahre auseinanderliegen und die Gesandten-Auftritte beider
   zusammen ≤ 50 Jahre umfassen (sonst andere Generation: Orell, Pfister, Brand, Imhof getrennt gelassen); im selben
-  Band nur bei identischen Vornamen. 81 Einträge eingegangen (z. B. Abegg, Joseph Franz Fidel Bd. 7/2 + Joseph Fidel
+  Band nur bei identischen Vornamen. 48 Einträge eingegangen (nach der Namensbereinigung; z. B. Abegg, Joseph Franz Fidel Bd. 7/2 + Joseph Fidel
   Bd. 8); alte Anker bleiben gültig.
+- **Allgemeine Bereinigung der Registerpersonen** (`superindex.merge_same_name`, vor der Gesandten-Verknüpfung):
+  gleicher Nachname + gleiche Vornamen, nur durch die Beschreibung getrennt („Schilter, Jost“ / „…, Landammann, von
+  Schwyz“), werden eine Person — wenn keiner der Ältere/Jüngere ist, der Stand und ein blosser Ort nach dem Namen
+  nicht widersprechen („Falk, Hans, Baden“ ≠ „…, Freiburg“), die Bandperioden ≤ 15 Jahre auseinander und zusammen
+  ≤ 70 Jahre liegen, und im selben Band nur aus verschiedenen Registerteilen (Personen- vs. Orts-/Materienregister,
+  Verzeichnis; innerhalb einer Liste trennt das Register absichtlich). Häufige Namen (≥ 20 Vornamen unter dem
+  Nachnamen: Meyer, Müller …) nur bei gleichem Stand. 720 Einträge eingegangen, dazu 48 über Gesandte; Personen
+  32 619 → 31 851. Keine zusammengeführte Person mit zwei Ständen. Grenzfall: Väter/Söhne gleichen Namens innerhalb
+  von 70 Jahren ohne „der Ältere“ (z. B. Bubenberg, Adrian von) bleiben möglich.
 - **Bd. 5/2 II** erfasst und publiziert: 954 S., Register 8 017 Einträge, 100 % auf Stück.
 
 ## 6. Offene Entscheide (für Tobias)

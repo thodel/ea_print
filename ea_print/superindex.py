@@ -381,7 +381,7 @@ def link_envoys(persons: list[dict], envoys: list[dict], slack: int = 5) -> int:
 ELDER = re.compile(r"(?i)\b(der\s+)?(ä|ae)ltere?|\bj(ü|ue)ngere?|\bsohn\b|\bvater\b|\bsenior|\bjunior")
 
 
-def merge_via_envoys(persons: list[dict], envoys: list[dict], gap: int = 15, career: int = 50) -> tuple[list[dict], int]:
+def merge_via_envoys(persons: list[dict], envoys: list[dict], gap: int = 15, career: int = 50, life: int = 70) -> tuple[list[dict], int]:
     """Register persons of different volumes (or the same volume with a differing description) that are linked
     'sicher' to the same envoy become one person: "Abegg, Joseph Franz Fidel" (Bd. 7/2) + "Abegg, Joseph Fidel"
     (Bd. 8). Two entries join only if their forenames agree; within one volume only if they are identical and neither
@@ -399,7 +399,7 @@ def merge_via_envoys(persons: list[dict], envoys: list[dict], gap: int = 15, car
         if ELDER.search(a["label"]) or ELDER.search(b["label"]):          # der Ältere / Jüngere: father and son
             return False
         ya, yb = a.get("years"), b.get("years")
-        if ya and yb and max(ya[0], yb[0]) - min(ya[1], yb[1]) > gap:
+        if ya and yb and (max(ya[0], yb[0]) - min(ya[1], yb[1]) > gap or max(ya[1], yb[1]) - min(ya[0], yb[0]) > life):
             return False                                                   # another generation of the same name
         ys = seen_in[a["id"]] + seen_in[b["id"]]
         if ys and max(ys) - min(ys) > career:                              # as envoys, together longer than a career
@@ -422,6 +422,17 @@ def merge_via_envoys(persons: list[dict], envoys: list[dict], gap: int = 15, car
                 gi.extend(gj)
                 for x in gj:
                     group[x] = gi
+    out, merged = _fold(persons, group, fn)
+    alias = {m: c["id"] for c in out for m in c.get("merged") or []}
+    for en in envoys:
+        if en.get("persons"):
+            en["persons"] = list(dict.fromkeys(alias.get(i, i) for i in en["persons"]))
+    return out, merged
+
+
+def _fold(persons: list[dict], group: dict[str, list[str]], fn: dict[str, list[str]]) -> tuple[list[dict], int]:
+    """Turn groups of person ids into merged persons; the head is the entry with the fullest forenames."""
+    by_id = {p["id"]: p for p in persons}
     out, merged, seen = [], 0, set()
     for p in persons:
         g = group[p["id"]]
@@ -445,15 +456,82 @@ def merge_via_envoys(persons: list[dict], envoys: list[dict], gap: int = 15, car
             for x in c.get("envoys") or []:
                 if x["id"] not in envs or (x["conf"] == "sicher" and envs[x["id"]]["conf"] != "sicher"):
                     envs[x["id"]] = dict(x, shared=x["shared"] + envs.get(x["id"], {}).get("shared", 0))
-        head["envoys"] = sorted(envs.values(), key=lambda x: (x["conf"] != "sicher", -x["shared"]))
-        head["merged"] = [c["id"] for c in ms[1:]]
+        if envs:
+            head["envoys"] = sorted(envs.values(), key=lambda x: (x["conf"] != "sicher", -x["shared"]))
+        head["merged"] = list(dict.fromkeys(i for c in ms for i in [c["id"]] + (c.get("merged") or []) if i != head["id"]))
         out.append(head)
         merged += len(g) - 1
-    alias = {m: c["id"] for c in out for m in c.get("merged") or []}
-    for en in envoys:
-        if en.get("persons"):
-            en["persons"] = list(dict.fromkeys(alias.get(i, i) for i in en["persons"]))
     return out, merged
+
+
+def _tail(label: str) -> str:
+    """What follows surname and forenames: 'Mülinen, von, Bat Ludwig, Burgdorf' -> 'Burgdorf'."""
+    part = {norm(x) for x in PARTICLES}
+    segs = [x for x in label.split(",")[1:] if [t for t in norm(x).split() if t not in part]]
+    return ",".join(segs[1:])
+
+
+def merge_same_name(persons: list[dict], sections: dict[str, tuple[str, str]], gap: int = 15, life: int = 70,
+                    common: int = 20) -> tuple[list[dict], int]:
+    """General clean-up: register entries with the same surname and the same forenames that the register split only by
+    the description ("Hässi, Melchior" / "Hässi, Melchior, von Glarus", "Reding, Heinrich (Landammann)") become one
+    person, if
+      - neither is marked der Ältere/Jüngere, and their Stand does not contradict (label tail, Bd. 8 ort numbers);
+      - their volumes' periods are at most `gap` years apart and `life` years in all (else another generation);
+      - a bare place after the name does not differ ("Falk, Hans, Baden" / "Falk, Hans, Freiburg");
+      - in a volume both occur in, they come from different register sections (Personen- vs. Orts-/Materienregister,
+        Verzeichnis): within one list the register separates them on purpose;
+      - for frequent surnames (>= `common` different forenames: Meyer, Müller, Schmid …) both name the same Stand.
+    Every pair inside a group is checked."""
+    by_id = {p["id"]: p for p in persons}
+    fn = {p["id"]: _name_parts(p["label"])[1] for p in persons}
+    sur = {p["id"]: _name_parts(p["label"])[0] for p in persons}
+    variety = Counter(s_ for s_, f in {(sur[i], tuple(fn[i])) for i in by_id})
+
+    def stands(p: dict) -> set:
+        st = {stand_of(_tail(p["label"]))} | {stand_of(r["ort"]) for r in p["refs"] if r.get("ort")}
+        return st - {None}
+
+    st = {p["id"]: stands(p) for p in persons}
+
+    def place(p: dict) -> str | None:
+        """A bare place after the forenames ('Falk, Hans, Baden', ', von Freiburg', ', (Lucern)'); offices give None."""
+        tail = _tail(p["label"])
+        t = re.sub(r"^\s*(von|aus|v\.|zu)\s+|[()\[\].;]|\bs\.\s*Anh.*$", " ", tail).strip()
+        return norm(t) if t and t[0].isupper() and len(t.split()) <= 2 else None
+
+    pl = {p["id"]: place(p) for p in persons}
+    secs = {p["id"]: {sections.get(m) for m in p["members"]} - {None} for p in persons}
+
+    def ok(a: dict, b: dict) -> bool:
+        if ELDER.search(a["label"]) or ELDER.search(b["label"]):
+            return False
+        if st[a["id"]] and st[b["id"]] and not st[a["id"]] & st[b["id"]]:
+            return False
+        if variety[sur[a["id"]]] >= common and not st[a["id"]] & st[b["id"]]:
+            return False
+        if pl[a["id"]] and pl[b["id"]] and pl[a["id"]] != pl[b["id"]] and not st[a["id"]] & st[b["id"]]:
+            return False                                                   # 'Falk, Hans, Baden' / '…, Freiburg'
+        ya, yb = a.get("years"), b.get("years")
+        if ya and yb and (max(ya[0], yb[0]) - min(ya[1], yb[1]) > gap or max(ya[1], yb[1]) - min(ya[0], yb[0]) > life):
+            return False
+        return not secs[a["id"]] & secs[b["id"]]
+
+    keys = defaultdict(list)
+    for p in persons:
+        if "," in p["label"] and sur[p["id"]] and fn[p["id"]]:
+            keys[(sur[p["id"]], tuple(fn[p["id"]]))].append(p["id"])
+    group = {p["id"]: [p["id"]] for p in persons}
+    for ids in keys.values():
+        for i in ids:
+            for j in ids:
+                gi, gj = group[i], group[j]
+                if gi is gj or not all(ok(by_id[x], by_id[y]) for x in gi for y in gj):
+                    continue
+                gi.extend(gj)
+                for x in gj:
+                    group[x] = gi
+    return _fold(persons, group, fn)
 
 
 def main():
@@ -479,7 +557,9 @@ def main():
     clusters = build_clusters(entries, per, a.thresh)
 
     envoys = envoy_register(per)
-    linked = link_envoys(clusters.get("person", []), envoys)
+    sections = {e["id"]: (e["volume"], e.get("section") or "") for e in entries}
+    clusters["person"], same_name = merge_same_name(clusters.get("person", []), sections)
+    linked = link_envoys(clusters["person"], envoys)
     clusters["person"], merged = merge_via_envoys(clusters.get("person", []), envoys)
     cited = defaultdict(lambda: defaultdict(list))
     for typ, cl in clusters.items():
@@ -519,7 +599,7 @@ def main():
     rep = {"volumes": {v: dict(s, piece_share=round(s["piece"] / s["refs"], 3) if s["refs"] else None)
                        for v, s in stats.items()},
            "clusters": {TYPES[t]: len(c) for t, c in clusters.items()},
-           "envoys": len(envoys), "persons_linked_to_envoys": linked, "persons_merged_via_envoys": merged, "envoy_appearances": sum(len(c["appearances"]) for c in envoys), "documents": ndocs}
+           "envoys": len(envoys), "persons_linked_to_envoys": linked, "persons_merged_via_envoys": merged, "persons_merged_same_name": same_name, "envoy_appearances": sum(len(c["appearances"]) for c in envoys), "documents": ndocs}
     (dst / "report.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1))
     print(json.dumps(rep, ensure_ascii=False))
 
