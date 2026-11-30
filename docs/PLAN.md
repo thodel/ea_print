@@ -31,6 +31,7 @@ in den Gesandtenlisten) → Neulesung ist nötig.
 | EA_5_1_I | 5/1, Allg. Teil | 1587–1617 | 1 350 | `…1587 bis 1617.pdf` (**ohne Textlayer**) |
 | EA_5_1_II | 5/1, Herrschaftsang. + Register | 1587–1617 | 806 | `…1587 bis 1617-1.pdf` |
 | EA_5_2_I | 5/2, Allg. Teil (Nr. 1–1160) | 1618–1648 | 1 515 | `…1618 bis 1648.pdf` |
+| EA_5_2_II | 5/2, Herrschafts-/Schirmortsang., Beilagen, Anhang, Register | 1618–1648 | 954 | `…1618 bis 1648-1.pdf` (seit 20.11. vorhanden, erst 30.11. erfasst) |
 | EA_6_1_I | 6/1, Allg. Teil | 1649–1680 | 1 163 | `…1649 bis 1680.pdf` |
 | EA_6_1_II | 6/1, Herrschaftsang. + Register | 1649–1680 | 814 | `…1649 bis 1680-1.pdf` |
 | EA_6_2_I | 6/2, Allg. Teil | 1681–1712 | 1 743 | `…1681 bis 1712.pdf` |
@@ -314,7 +315,7 @@ läuft durch: Gemini-Lesung zuerst, qwen füllt.
   mehreren Kandidaten der, dessen gelesene Artikelnummern passen. Bd. 4–6: Ziel ist der Band II (EA_6_2_I → EA_6_2_II);
   Rückweg „Absch. 92. n.“ → Abschied Nr. 92 im Band I, dazu Rückverweise „verhandelt in Nr. …“ an jedem Artikel.
 - Website: Herrschaftsseiten mit Themenleiste, Artikeln (Anker `#art-N`), Links zu den Abschieden; Verweis-Punkte der
-  Abschiede verlinken auf den Artikel. Bd. 5/2 II fehlt im Bestand → Verweise dorthin bleiben ohne Link.
+  Abschiede verlinken auf den Artikel. Bd. 5/2 II ist seit 30.11. im Bestand (vorher ohne Link).
 - Tests: 10.
 
 ## Register und Super-Register (23.11.2026)
@@ -356,8 +357,18 @@ Super-Register: 510 Personen, 42 Familien, 227 Orte, 6 Körperschaften, 283 Sach
 ungelesene oder nicht gegliederte Seiten. Bekannt: an Abschnittsgrenzen verliert ein Untereintrag gelegentlich
 seinen Haupteintrag.
 
-Offen: Legende der Ortsnummern Bd. 7–8; Register Bd. 1 (EA_1_REG) und fehlender Teil Bd. 5/2; Verknüpfung
+Offen: Legende der Ortsnummern Bd. 7–8; Register Bd. 1 (EA_1_REG); Verknüpfung
 Register-Personen ↔ Gesandte und mit HLS/SSRQ/KF/Wikidata (P6); Suche über das Register (s/suche.html).
+
+## Nachträge 30.11.2026
+
+- **Bd. 7–8 Anhang:** Noten („Zu Abschied N. (Seite …)“, „Zu Seite N.“) und Listen sind eigene Stücke `<vol>-N###`
+  mit Link „Zu“ auf den Abschied (EA_7_1 71/58, EA_7_2 64/49, EA_8 61/50 verknüpft). Register EA_8 87,8 % → 99,7 %.
+- **Seitenzahlen:** `inventory.fill_printed` ergänzt fehlende Seiten-Lesezeichen zwischen konsistenten Nachbarn;
+  `split_register` trennt „Anhang und Register“ (EA_4_1a).
+- **Register:** Jahrescodes „[1797/8]“, „[1795.]“ werden nicht mehr als Seiten gelesen.
+- **SSRQ→EA:** „1“/„Abt. 1“ vor der Nummer übersprungen, explizites „S.“ gewinnt: 1 086 → 1 196 auf Stück.
+- **Bd. 5/2 II** erfasst und publiziert: 954 S., Register 8 017 Einträge, 100 % auf Stück.
 
 ## 6. Offene Entscheide (für Tobias)
 
@@ -365,7 +376,7 @@ Register-Personen ↔ Gesandte und mit HLS/SSRQ/KF/Wikidata (P6); Suche über da
    als `s` normalisieren, rund-s/lang-s nicht unterscheiden. Bei der SSRQ war es umgekehrt (ſ nur, wo die Edition es setzt).
 2. **Code-Repo:** Fork `thodel/ea_print` (privat) neben `ea_print_pages` (öffentlich) wie bei der SSRQ — oder alles in einem öffentlichen Repo, da gemeinfrei?
 3. **Bildquelle:** ULB-Hochauflösung nachladen (falls verfügbar) oder mit ×2 auf den vorhandenen PDFs arbeiten (Entscheid nach P1).
-4. **Bd. 5/2, zweiter Teil:** fehlt; nachbeschaffen (ULB Düsseldorf / e-rara / Google Books)?
+4. ~~**Bd. 5/2, zweiter Teil**~~ erledigt 30.11.: lag als `…1618 bis 1648-1.pdf` vor, Gemini 5,80 $, publiziert.
 5. **Daten (Liste) nach P4:** EA-Daten nach altem Stil belassen (Vorschlag, wie zentraleserien) und nur kennzeichnen.
 
 ## 7. Risiken
