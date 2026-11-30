@@ -374,6 +374,12 @@ Offen: Register Bd. 1 (EA_1_REG); Verknüpfung mit HLS/SSRQ/KF/Wikidata (P6); Su
   einseitig (einziger Kandidat) oder kein gemeinsamer Abschied, aber einziger gleichnamiger Gesandter der Zeit.
   Verschmolzene Gesandtenlisten („… und …“, „Schenklin. Toggenburg.“) ausgeschlossen. 4 407 Personen verknüpft
   (2 842 sicher, 1 565 wahrscheinlich), 4 766 von 12 265 Gesandten mit 39 133 von 62 662 Auftritten.
+- **Registerpersonen zusammengeführt über Gesandte** (`superindex.merge_via_envoys`): zwei Registereinträge, die
+  *sicher* mit demselben Gesandten verknüpft sind, werden eine Person, wenn die Vornamen übereinstimmen, keiner als
+  der Ältere/Jüngere markiert ist, die Bandperioden ≤ 15 Jahre auseinanderliegen und die Gesandten-Auftritte beider
+  zusammen ≤ 50 Jahre umfassen (sonst andere Generation: Orell, Pfister, Brand, Imhof getrennt gelassen); im selben
+  Band nur bei identischen Vornamen. 81 Einträge eingegangen (z. B. Abegg, Joseph Franz Fidel Bd. 7/2 + Joseph Fidel
+  Bd. 8); alte Anker bleiben gültig.
 - **Bd. 5/2 II** erfasst und publiziert: 954 S., Register 8 017 Einträge, 100 % auf Stück.
 
 ## 6. Offene Entscheide (für Tobias)

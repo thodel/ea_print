@@ -114,6 +114,7 @@ def cluster_li(c: dict, up: str) -> str:
     fam = f' <span class="meta">(Familie {e(c["family"])})</span>' if c.get("family") and c["family"] != c["label"] else ""
     orte = list(dict.fromkeys(r["ort"] for r in c.get("refs") or [] if r.get("ort")))
     fam += f' <span class="meta">[{e(", ".join(orte))}]</span>' if orte else ""
+    fam += "".join(f'<span id="{e(m)}"></span>' for m in c.get("merged") or [])   # old anchors of merged entries
     return (f'<li id="{e(c["id"])}" class="{e(c["_f"])}"><b>{e(c["label"])}</b>{fam}'
             f'{(" <span class=var>(" + e(var) + ")</span>") if var else ""}{(" — " + e(desc)) if desc else ""}{see}'
             f' <span class="ty">{e(vols)}</span>'

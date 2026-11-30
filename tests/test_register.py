@@ -123,3 +123,25 @@ def test_name_parts_particles():
     assert _forenames_agree(_name_parts("Bonstetten, Karl von")[1], ["andreas"]) is False
     assert _name_parts("Stäffis, Der Herr von")[1] == []
     assert _name_parts("Hirzel, N., Secretarius")[1] == []
+
+
+def test_merge_via_envoys():
+    from ea_print.superindex import merge_via_envoys
+    sure = lambda e: [{"id": e, "conf": "sicher", "shared": 1}]  # noqa: E731
+    per = lambda i, label, vols, e: {"id": i, "label": label, "volumes": vols, "refs": [{"page": "1"}], "subs": [],  # noqa: E731
+                                     "variants": [label], "descriptions": [], "members": [i], "see": [],
+                                     "years": [1700, 1720], "envoys": sure(e)}
+    persons = [per("a", "Abegg, Joseph Franz Fidel", ["EA_7_2"], "e1"), per("b", "Abegg, Joseph Fidel", ["EA_8"], "e1"),
+               per("c", "Iselin, Hans Lukas, der Aeltere", ["EA_5_2_II"], "e2"), per("d", "Iselin, Lukas", ["EA_5_2_II"], "e2"),
+               per("f", "Tschudi, Joseph Anton", ["EA_7_1"], "e3"), per("g", "Tschudi, Joseph Anton, Marschall", ["EA_7_1"], "e3"),
+               per("h", "Tschudi, Fridolin", ["EA_7_2"], "e3"),
+               dict(per("i", "Lussi, Joh. Ludwig", ["EA_6_1_II"], "e4"), years=[1649, 1680]),
+               dict(per("j", "Lussi, Johann Ludwig Aloys", ["EA_7_1"], "e4"), years=[1712, 1743]),
+               per("k", "Keller, Felix", ["EA_2"], "e5"), per("l", "Keller, Felix, der ältere", ["EA_3_1"], "e5")]
+    envoys = [{"id": e, "persons": ps, "years": [1700, 1720]} for e, ps in
+              [("e1", ["a", "b"]), ("e2", ["c", "d"]), ("e3", ["f", "g", "h"]), ("e4", ["i", "j"]), ("e5", ["k", "l"])]]
+    out, n = merge_via_envoys(persons, envoys)
+    assert n == 2 and len(out) == 9
+    ab = next(c for c in out if c["id"] == "a")
+    assert ab["merged"] == ["b"] and ab["volumes"] == ["EA_7_2", "EA_8"] and len(ab["refs"]) == 2
+    assert envoys[0]["persons"] == ["a"] and envoys[2]["persons"] == ["f", "h"]

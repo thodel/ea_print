@@ -378,6 +378,84 @@ def link_envoys(persons: list[dict], envoys: list[dict], slack: int = 5) -> int:
     return n
 
 
+ELDER = re.compile(r"(?i)\b(der\s+)?(ä|ae)ltere?|\bj(ü|ue)ngere?|\bsohn\b|\bvater\b|\bsenior|\bjunior")
+
+
+def merge_via_envoys(persons: list[dict], envoys: list[dict], gap: int = 15, career: int = 50) -> tuple[list[dict], int]:
+    """Register persons of different volumes (or the same volume with a differing description) that are linked
+    'sicher' to the same envoy become one person: "Abegg, Joseph Franz Fidel" (Bd. 7/2) + "Abegg, Joseph Fidel"
+    (Bd. 8). Two entries join only if their forenames agree; within one volume only if they are identical and neither
+    is marked der Ältere/Jüngere; their volumes' periods at most `gap` years apart, and only if their envoy appearances
+    together span at most `career` years (else another generation of the same name). Every pair inside a merged group is checked, so no chains through an envoy."""
+    by_id = {p["id"]: p for p in persons}
+    fn = {p["id"]: _name_parts(p["label"])[1] for p in persons}
+    env_years = {en["id"]: en.get("years") for en in envoys}
+    seen_in = {p["id"]: [y for x in p.get("envoys") or [] if x["conf"] == "sicher" and env_years.get(x["id"])
+                         for y in env_years[x["id"]]] for p in persons}
+
+    def ok(a: dict, b: dict) -> bool:
+        if not fn[a["id"]] or not fn[b["id"]] or _forenames_agree(fn[a["id"]], fn[b["id"]]) is not True:
+            return False
+        if ELDER.search(a["label"]) or ELDER.search(b["label"]):          # der Ältere / Jüngere: father and son
+            return False
+        ya, yb = a.get("years"), b.get("years")
+        if ya and yb and max(ya[0], yb[0]) - min(ya[1], yb[1]) > gap:
+            return False                                                   # another generation of the same name
+        ys = seen_in[a["id"]] + seen_in[b["id"]]
+        if ys and max(ys) - min(ys) > career:                              # as envoys, together longer than a career
+            return False
+        if set(a["volumes"]) & set(b["volumes"]):
+            return fn[a["id"]] == fn[b["id"]]
+        return True
+
+    group = {p["id"]: [p["id"]] for p in persons}
+    for en in envoys:
+        if not en.get("years") or en["years"][1] - en["years"][0] > career:   # envoy entry chained across generations
+            continue
+        ps = [i for i in en.get("persons") or []
+              if any(x["id"] == en["id"] and x["conf"] == "sicher" for x in by_id[i].get("envoys") or [])]
+        for i in ps:
+            for j in ps:
+                gi, gj = group[i], group[j]
+                if gi is gj or not all(ok(by_id[x], by_id[y]) for x in gi for y in gj):
+                    continue
+                gi.extend(gj)
+                for x in gj:
+                    group[x] = gi
+    out, merged, seen = [], 0, set()
+    for p in persons:
+        g = group[p["id"]]
+        if id(g) in seen:
+            continue
+        seen.add(id(g))
+        if len(g) == 1:
+            out.append(p)
+            continue
+        ms = sorted((by_id[i] for i in g), key=lambda c: (";" in c["label"], -len(fn[c["id"]]), -len(c["refs"]), len(c["label"])))
+        head = dict(ms[0])
+        for k in ("variants", "descriptions", "volumes", "members", "see"):
+            head[k] = list(dict.fromkeys(x for c in ms for x in c.get(k) or []))
+        head["volumes"] = sorted(head["volumes"])
+        head["refs"] = [r for c in ms for r in c["refs"]]
+        head["subs"] = [s_ for c in ms for s_ in c.get("subs") or []]
+        ys = [y for c in ms for y in c.get("years") or []]
+        head["years"] = [min(ys), max(ys)] if ys else None
+        envs = {}
+        for c in ms:
+            for x in c.get("envoys") or []:
+                if x["id"] not in envs or (x["conf"] == "sicher" and envs[x["id"]]["conf"] != "sicher"):
+                    envs[x["id"]] = dict(x, shared=x["shared"] + envs.get(x["id"], {}).get("shared", 0))
+        head["envoys"] = sorted(envs.values(), key=lambda x: (x["conf"] != "sicher", -x["shared"]))
+        head["merged"] = [c["id"] for c in ms[1:]]
+        out.append(head)
+        merged += len(g) - 1
+    alias = {m: c["id"] for c in out for m in c.get("merged") or []}
+    for en in envoys:
+        if en.get("persons"):
+            en["persons"] = list(dict.fromkeys(alias.get(i, i) for i in en["persons"]))
+    return out, merged
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--thresh", type=int, default=92)
@@ -402,6 +480,7 @@ def main():
 
     envoys = envoy_register(per)
     linked = link_envoys(clusters.get("person", []), envoys)
+    clusters["person"], merged = merge_via_envoys(clusters.get("person", []), envoys)
     cited = defaultdict(lambda: defaultdict(list))
     for typ, cl in clusters.items():
         for c in cl:
@@ -440,7 +519,7 @@ def main():
     rep = {"volumes": {v: dict(s, piece_share=round(s["piece"] / s["refs"], 3) if s["refs"] else None)
                        for v, s in stats.items()},
            "clusters": {TYPES[t]: len(c) for t, c in clusters.items()},
-           "envoys": len(envoys), "persons_linked_to_envoys": linked, "envoy_appearances": sum(len(c["appearances"]) for c in envoys), "documents": ndocs}
+           "envoys": len(envoys), "persons_linked_to_envoys": linked, "persons_merged_via_envoys": merged, "envoy_appearances": sum(len(c["appearances"]) for c in envoys), "documents": ndocs}
     (dst / "report.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1))
     print(json.dumps(rep, ensure_ascii=False))
 
