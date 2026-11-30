@@ -182,7 +182,7 @@ def test_authority_link():
           per("c", "Högger, Sebastian, Decan", [1712, 1743])]
     ssrq = ({}, {"1": [{"id": "s1", "per": "per1", "url": "u", "name": "Erlach, Franz Ludwig von", "years": [1620, 1640],
                         "hls": "1", "fn": nf("Franz Ludwig"), "stand": None}]})
-    link(ps, envoys, hls, ssrq, wd={})
+    link(ps, envoys, hls, ssrq, wd={}, kf=({}, {}))
     assert ps[0]["authority"]["hls"]["conf"] == "sicher" and ps[0]["authority"]["wikidata"] == "Q1"
     assert ps[0]["authority"]["ssrq"][0]["per"] == "per1"
     assert "authority" not in ps[1] and "authority" not in ps[2]      # Stand Wallis ≠ Schaffhausen; Decan ≠ Offizier
@@ -205,7 +205,27 @@ def test_authority_wikidata(tmp_path):
     ps = [{"id": "a", "label": "Lavater, Hans Rudolf", "years": [1600, 1630], "refs": [],
            "envoys": [{"id": "e1", "conf": "sicher", "shared": 1}]},
           {"id": "b", "label": "Lussi, Melchior, Ritter", "years": [1550, 1600], "refs": [], "envoys": []}]
-    link(ps, envoys, {}, ({}, {}), wd=wd)
+    link(ps, envoys, {}, ({}, {}), wd=wd, kf=({}, {}))
     a, b = ps[0]["authority"], ps[1]["authority"]
     assert a["wd"]["id"] == "Q10" and a["wd"]["conf"] == "sicher" and a["gnd"] == "123" and "hls" not in a
     assert b["wd"]["conf"] == "wahrscheinlich" and b["hls"] == {**b["hls"], "id": "042", "via": "wikidata"}
+
+
+def test_authority_kf():
+    from ea_print.authority import link
+    k = lambda i, name, fn, ys, d=None: {"id": i, "name": name, "years": ys, "fn": fn, "birth": None, "death": d}  # noqa: E731
+    recs = [k("per1", "Walter von Hallwyl", ["ualter"], [1351, 1356], 1380), k("per2", "Hans Hug", ["hans"], [1523, 1523]),
+            k("per3", "Ulrich Klingelfuss", ["ulrich"], [1420, 1500])]
+    from ea_print.superindex import _name_parts, inverted
+    by_sur = {}
+    for r in recs:
+        sur, r["fn"] = _name_parts(inverted(r["name"]))
+        by_sur.setdefault(sur, []).append(r)
+    kf = (by_sur, {r["id"]: r for r in recs})
+    per = lambda i, label, ys: {"id": i, "label": label, "years": ys, "refs": [], "envoys": []}  # noqa: E731
+    ps = [per("a", "Hallwyl, Walter von", [1340, 1370]), per("b", "Hug, Hans, St. Gallen", [1500, 1530]),
+          per("c", "Hug, Hans, Lucern", [1486, 1555]), per("d", "Klingelfuß, Ulrich", [1421, 1477])]
+    link(ps, [], {}, ({}, {}), wd={}, kf=kf)
+    assert ps[0]["authority"]["kf"][0]["url"].endswith("ref=per1")
+    assert "authority" not in ps[1] and "authority" not in ps[2]       # one KF Hans Hug for two EA persons
+    assert "authority" not in ps[3]                                     # KF span 80 years: several people

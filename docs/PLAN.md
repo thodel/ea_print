@@ -357,7 +357,7 @@ Super-Register: 510 Personen, 42 Familien, 227 Orte, 6 Körperschaften, 283 Sach
 ungelesene oder nicht gegliederte Seiten. Bekannt: an Abschnittsgrenzen verliert ein Untereintrag gelegentlich
 seinen Haupteintrag.
 
-Offen: Register Bd. 1 (EA_1_REG); Verknüpfung mit KF; Suche über das Register (s/suche.html).
+Offen: Register Bd. 1 (EA_1_REG); Suche über das Register (s/suche.html).
 
 ## Nachträge 30.11.2026
 
@@ -410,6 +410,12 @@ Offen: Register Bd. 1 (EA_1_REG); Verknüpfung mit KF; Suche über das Register 
   häufigen Namen als Stand, verwirft aber nie (in Zürich geboren, Stadtschreiber in Bern: Megander, Cyro).
   Ergebnis: HLS 676 (297 sicher), Wikidata ohne eigenen HLS-Treffer 143 (49 sicher; 99 davon mit HLS-Id),
   1 071 Personen mit Normdaten.
+- **Königsfelden** (`authority`, `EA_KF_PERSONS` = `vernetzte-vormoderne/data/norm/kf/persons.jsonl`, 5 260 Personen,
+  Ids = SSRQ `per…`; Link `koenigsfelden.sources-online.org/detail.html?ref=per…`): über die gefundene SSRQ-Person
+  (deren Stufe), sonst wie SSRQ nach Name (Name umgekehrt, gleiche Vornamen, Dokumentjahre ± 10, Lebensdaten falls
+  bekannt). Ein im EA-Register häufiger Nachname braucht KF-Lebensdaten; eine KF-Spanne über 60 Jahre (mehrere
+  Personen unter einem Namen) zählt nicht; eine KF-Person für zwei EA-Personen (Hans Hug, St. Gallen / Luzern) für
+  keine. Ergebnis: 83 KF-Links (1 sicher), 1 125 Personen mit Normdaten.
 - **Bd. 5/2 II** erfasst und publiziert: 954 S., Register 8 017 Einträge, 100 % auf Stück.
 
 ## 6. Offene Entscheide (für Tobias)

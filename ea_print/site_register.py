@@ -161,6 +161,9 @@ def authority_links(c: dict) -> str:
     for x in a.get("ssrq") or []:
         q = "" if x["conf"] == "sicher" else " ?"
         xs.append(f'<a href="{e(x["url"])}" title="{e(x["conf"])}">SSRQ{(" " + e(x["per"])) if x.get("per") else ""}{q}</a>')
+    for x in a.get("kf") or []:
+        q = "" if x["conf"] == "sicher" else " ?"
+        xs.append(f'<a href="{e(x["url"])}" title="{e(x["conf"])}">Königsfelden{q}</a>')
     return f'<div class="meta">Normdaten: {" · ".join(xs)}</div>' if xs else ""
 
 
@@ -236,7 +239,7 @@ def build(out: Path, page, write) -> dict:
                  'als einziger Gesandter der Zeit (im Personenregister mit „?“ markiert).</p>') if fname == "gesandte" else \
                 ('<p class="meta">Aus den gedruckten Registern der Bände (Materien-, Orts- und Personenregister). Die Zahlen sind die '
                  'gedruckten Seiten; ein Link führt zum Abschied, in dem die Seite steht. „Normdaten“: HLS (mit Wikidata '
-                 'und GND), für Personen ohne HLS-Artikel Wikidata, und SSRQ, maschinell über Name, Lebensdaten und Stand zugeordnet; „?“ heisst wahrscheinlich, '
+                 'und GND), für Personen ohne HLS-Artikel Wikidata, SSRQ und Königsfelden, maschinell über Name, Lebensdaten und Stand zugeordnet; „?“ heisst wahrscheinlich, '
                  'ohne „?“ belegt durch die Gesandtenlisten bzw. die HLS-Id im SSRQ-Register.</p>')
         for L in letters:
             lis = "".join(envoy_li(c, "../../") if fname == "gesandte" else cluster_li(c, "../../")

@@ -20,6 +20,11 @@ A name never merges anything here; it gives a link with its confidence (as in ve
   SSRQ   'sicher' when the SSRQ person carries the same HLS id; otherwise identical forenames, document years
          within the activity (± 10), not a frequent surname, and exactly one candidate: 'wahrscheinlich'.
          The SSRQ canton is that of the edition, not of the person, and is not used to reject.
+  KF     Königsfelden (EA_KF_PERSONS, vernetzte-vormoderne data/norm/kf/persons.jsonl, ids = SSRQ per…): through
+         the SSRQ person found above (its confidence), else as SSRQ by name; life dates where known must hold the
+         activity, a document span over 60 years (several people under one name) is not used.
+         By name a surname frequent in the EA register needs KF life dates, and a KF person found for two EA
+         persons is given to neither.
 """
 from __future__ import annotations
 
@@ -36,6 +41,9 @@ from .superindex import _forenames_agree, _name_parts, _tail, norm, stand_of
 HLS_CSV = Path(os.environ.get("EA_HLS_CSV", "~/Repos/eos_persons/hls_bios_wikidata.csv")).expanduser()
 SSRQ_PERSONS = Path(os.environ.get("EA_SSRQ_PERSONS",
                                    "~/Repos/vernetzte-vormoderne/data/norm/ssrq/persons.jsonl")).expanduser()
+KF_PERSONS = Path(os.environ.get("EA_KF_PERSONS",
+                                 "~/Repos/vernetzte-vormoderne/data/norm/kf/persons.jsonl")).expanduser()
+KF_URL = "https://koenigsfelden.sources-online.org/detail.html?ref={}"
 HLS_URL = "https://hls-dhs-dss.ch/de/articles/{}/"
 WD_URL = "https://www.wikidata.org/wiki/{}"
 GND_URL = "https://d-nb.info/gnd/{}"
@@ -144,6 +152,25 @@ def load_ssrq(path: Path = SSRQ_PERSONS) -> tuple[dict[str, list[dict]], dict[st
     return by_sur, by_hls
 
 
+def load_kf(path: Path = KF_PERSONS) -> tuple[dict[str, list[dict]], dict[str, dict]]:
+    """Königsfelden persons (vernetzte-vormoderne norm): 'Rudolf von Aarburg' -> by surname 'aarburg'; their ids are
+    the SSRQ person ids (per…), by which an SSRQ person found for the EA leads straight to KF."""
+    from .superindex import inverted
+    by_sur, by_per = defaultdict(list), {}
+    if not path.exists():
+        return by_sur, by_per
+    for line in path.open():
+        k = json.loads(line)
+        per = (k.get("ids") or {}).get("ssrq") or k["local_id"]
+        sur, fn = _name_parts(inverted(k["name"]))
+        rec = {"id": per, "name": k["name"], "years": k.get("years"), "fn": fn,
+               "birth": _year((k.get("birth") or "")[-4:]), "death": _year((k.get("death") or "")[-4:])}
+        by_per[per] = rec
+        if sur and fn:
+            by_sur[sur].append(rec)
+    return by_sur, by_per
+
+
 def _active(p: dict, envoys: dict) -> tuple[list[int] | None, bool]:
     """Years the person is seen: from the envoy lists (exact) if linked 'sicher', else the volumes' period."""
     ys = [y for x in p.get("envoys") or [] if x["conf"] == "sicher" and (envoys.get(x["id"]) or {}).get("years")
@@ -215,12 +242,16 @@ def load_wd(path: Path | None = None) -> dict[str, list[dict]]:
 
 
 def link(persons: list[dict], envoys: list[dict], hls: dict | None = None, ssrq: tuple | None = None,
-         common: int = 8, wd: dict | None = None) -> Counter:
+         common: int = 8, wd: dict | None = None, kf: tuple | None = None) -> Counter:
     """Sets person["authority"] = {"hls": {id, conf, title, birth, death}, "wikidata", "gnd",
     "ssrq": [{id, per, url, conf}]} where found. Returns counts."""
     hls = load_hls() if hls is None else hls
     s_sur, s_hls = load_ssrq() if ssrq is None else ssrq
     wd = load_wd() if wd is None else wd
+    k_sur, k_per = load_kf() if kf is None else kf
+    k_variety = Counter(s for s, f in {(s, tuple(r["fn"])) for s, rs in k_sur.items() for r in rs})
+    ea_sur = Counter(_name_parts(p["label"])[0] for p in persons if "," in p["label"])
+    kf_by_name = defaultdict(list)                        # KF id -> EA persons it was found for by name
     envs = {e["id"]: e for e in envoys}
     wd_born = {w["hls"].lstrip("0"): w["born"] for ws in wd.values() for w in ws if w.get("hls") and w["born"]}
     wd_qborn = {w["id"]: w["born"] for ws in wd.values() for w in ws if w["born"]}
@@ -282,7 +313,32 @@ def link(persons: list[dict], envoys: list[dict], hls: dict | None = None, ssrq:
         if found:
             auth["ssrq"] = found
             n["ssrq_" + found[0]["conf"]] += 1
+        # Königsfelden: the SSRQ person id, else the name
+        def kf_fits(k: dict, slack: int) -> bool:
+            if k["death"] and act and act[0] > k["death"] + 2 or k["birth"] and act and act[1] < k["birth"] + 15:
+                return False
+            return not k["years"] or not act or (k["years"][0] >= act[0] - slack and k["years"][1] <= act[1] + slack)
+
+        kfs = [dict(id=k["id"], url=KF_URL.format(k["id"]), conf=x["conf"]) for x in found
+               if (k := k_per.get(x.get("per") or "")) and kf_fits(k, 30)]
+        if not kfs and act and k_variety[sur] < 20:
+            kc = [k for k in k_sur.get(sur, []) if _strict(fn, k["fn"]) and k["years"] and kf_fits(k, 10)
+                  and k["years"][1] - k["years"][0] <= 60             # a span longer than a life: several people
+                  and (ea_sur[sur] < common or k["birth"] or k["death"])]   # frequent in the EA: life dates
+            if len({k["id"] for k in kc}) == 1:
+                kfs = [{"id": kc[0]["id"], "url": KF_URL.format(kc[0]["id"]), "conf": "wahrscheinlich"}]
+                kf_by_name[kc[0]["id"]].append(p)
+        if kfs:
+            auth["kf"] = kfs
+            n["kf_" + kfs[0]["conf"]] += 1
         if auth:
             p["authority"] = auth
-            n["persons"] += 1
+    for ps_ in kf_by_name.values():                       # one KF person for two EA persons: neither
+        if len(ps_) > 1:
+            for p in ps_:
+                del p["authority"]["kf"]
+                n["kf_wahrscheinlich"] -= 1
+                if not p["authority"]:
+                    del p["authority"]
+    n["persons"] = sum(1 for p in persons if p.get("authority"))
     return n
