@@ -124,6 +124,14 @@ def parse_refs(raw: str) -> list[dict]:
     return out
 
 
+# Bd. 8, Register, "Bemerkungen" 5: the small number after a forename names the Stand or Ort the envoy belonged to.
+# Only Bd. 8 prints it; Bd. 7 has the same register without the numbers.
+ORT_LEGEND = {"1": "Zürich", "2": "Bern", "3": "Lucern", "4": "Uri", "5": "Schwyz", "6": "Obwalden", "7": "Nidwalden",
+              "8": "Zug", "9": "Glarus", "10": "Basel", "11": "Freiburg", "12": "Solothurn", "13": "Schaffhausen",
+              "14": "Innerrhoden", "15": "Außerrhoden", "16": "Abt von St. Gallen", "17": "Stadt St. Gallen", "18": "Biel",
+              "19": "Mühlhausen", "20": "Wallis"}
+
+
 YEARS_IN_PARENS = re.compile(r"\((1[0-8]\d\d)(?:[.,]\s*1[0-8]\d\d)*\)")
 
 

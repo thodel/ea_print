@@ -88,8 +88,10 @@ def refs_html(refs: list[dict], up: str) -> str:
         if r.get("count", 1) > 1:
             lab += f" ({r['count']}×)"
         pre = ""
-        if r.get("role") or r.get("year"):
-            pre = f'<span class="meta">{e(ROLE_DE.get(r.get("role"), r.get("role") or ""))}{" " + e(r["year"]) if r.get("year") else ""}</span> '
+        if r.get("role") or r.get("year") or r.get("ort"):
+            role = ROLE_DE.get(r.get("role"), r.get("role") or "")
+            ort = f" ({r['ort']})" if r.get("ort") else ""
+            pre = f'<span class="meta">{e((role + ort).strip())}{" " + e(r["year"]) if r.get("year") else ""}</span> '
         targets = (r.get("arts") or [])[:1] or r.get("pieces") or []
         if targets:
             links = " ".join(f'<a href="{e(piece_href(p, up))}" title="{e(piece_label(p))}">{e(lab) if i == 0 else "+"}</a>'
@@ -110,6 +112,8 @@ def cluster_li(c: dict, up: str) -> str:
     subs = "".join(f'<li>{e(s["label"])} {refs_html(s["refs"], up)}</li>' for s in c.get("subs") or [])
     see = (' <span class="meta">→ s. ' + ", ".join(e(s) for s in c["see"]) + "</span>") if c.get("see") else ""
     fam = f' <span class="meta">(Familie {e(c["family"])})</span>' if c.get("family") and c["family"] != c["label"] else ""
+    orte = list(dict.fromkeys(r["ort"] for r in c.get("refs") or [] if r.get("ort")))
+    fam += f' <span class="meta">[{e(", ".join(orte))}]</span>' if orte else ""
     return (f'<li id="{e(c["id"])}" class="{e(c["_f"])}"><b>{e(c["label"])}</b>{fam}'
             f'{(" <span class=var>(" + e(var) + ")</span>") if var else ""}{(" — " + e(desc)) if desc else ""}{see}'
             f' <span class="ty">{e(vols)}</span>'

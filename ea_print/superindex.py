@@ -15,7 +15,7 @@ the Gesandtenregister from the piece descriptions.
 
 Output: out/superindex/{persons,families,places,orgs,subjects}.jsonl
           {"id", "type", "label", "variants", "descriptions", "family", "volumes", "years",
-           "refs": [{"volume", "page", "pb", "pieces", "arts", "count", "indirect", "role", "year", "ort_no", "from"}],
+           "refs": [{"volume", "page", "pb", "pieces", "arts", "count", "indirect", "role", "year", "ort_no", "ort", "from"}],
            "subs": [{"label", "refs"}], "see": [...], "members": [register entry ids], "links": {}}
         out/superindex/envoys.jsonl
           {"id", "label", "ort", "variants", "aemter", "years", "appearances": [{"piece", "volume", "year", "date", "amt", "place"}]}
@@ -38,6 +38,7 @@ from pathlib import Path
 from rapidfuzz import fuzz
 
 from . import config
+from .register import ORT_LEGEND
 
 TYPES = {"person": "persons", "family": "families", "place": "places", "org": "orgs", "subject": "subjects"}
 YEAR = re.compile(r"\b(1[0-8]\d\d)\b")
@@ -124,6 +125,8 @@ class Resolver:
         for k in ("page", "to", "f", "count", "indirect", "role", "year", "ort_no"):
             if ref.get(k):
                 out[k] = ref[k]
+        if ref.get("ort_no") in ORT_LEGEND:
+            out["ort"] = ORT_LEGEND[ref["ort_no"]]
         return out
 
 

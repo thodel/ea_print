@@ -82,3 +82,14 @@ def test_ssrq_citation_part_numbers():
     assert (parse("I", " 327 Nr. 41 und")["page"], parse("I", " 327 Nr. 41 und")["nr"]) == (327, 41)
     assert parse("V", " 2, 1 S. 1402")["page"] == 1402
     assert parse("II", " 345")["page"] == 345
+
+
+def test_ort_legend_bd8():
+    from ea_print.register import ORT_LEGEND, parse_refs
+    from ea_print.superindex import Resolver
+    r = parse_refs("3 G. [1786] 112.")[0]
+    assert r["ort_no"] == "3" and ORT_LEGEND[r["ort_no"]] == "Lucern"
+    assert len(ORT_LEGEND) == 20 and ORT_LEGEND["20"] == "Wallis"
+    res = Resolver.__new__(Resolver)
+    res.pages = {}
+    assert res.resolve(r)["ort"] == "Lucern"

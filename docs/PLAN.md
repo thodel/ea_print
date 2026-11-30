@@ -328,8 +328,8 @@ Vorbereitet und am Pilot erprobt (P5); der volle Lauf folgt nach dem Gemini-Lese
   „Abschiede > Ausfertigung“, Wiederholungszeichen „″“ aufgelöst, „s.“-Verweise). **Die Seitenzahlen kommen nicht vom
   Modell:** es kopiert den Verweistext, `parse_refs` liest ihn (92 (2), 357 f., 450 ff., 567—569, (372) indirekt,
   1464—67) und behält nur Zahlen, die im Abschnitt stehen. Bd. 7–8 Personenregister: „17 G. [1786] 112.“ =
-  Ort Nr. 17, Rolle G./M./L., Jahr → `ort_no`, `role`, `year` je Seite (Legende steht auf der ersten Registerseite,
-  noch ungelesen; Nummern noch nicht auf Orte abgebildet). Abschnitt-Cache `data/register_cache.db`.
+  Ort Nr. 17, Rolle G./M./L., Jahr → `ort_no`, `role`, `year` je Seite (Legende nur in Bd. 8, „Bemerkungen“ 5: 1 Zürich … 20 Wallis →
+  `register.ORT_LEGEND`, Feld `ort`; Bd. 7 druckt keine Nummern). Abschnitt-Cache `data/register_cache.db`.
 - **Lauf auf tei** (`scripts/run_register.sh [vols]`, dort liegt der Schlüssel): Code und TEI hin, `out/index` zurück.
   Die gpt-oss-Slots werden mit ssrq_print geteilt (`~/ssrq_print/data/llm_slots`, 2 tags / 4 nachts, `ea_print.llm_slots`);
   läuft ein Vorrangjob (config/priority.tsv), nimmt EA höchstens einen Slot und nur als Erster in der Warteschlange.
@@ -357,7 +357,7 @@ Super-Register: 510 Personen, 42 Familien, 227 Orte, 6 Körperschaften, 283 Sach
 ungelesene oder nicht gegliederte Seiten. Bekannt: an Abschnittsgrenzen verliert ein Untereintrag gelegentlich
 seinen Haupteintrag.
 
-Offen: Legende der Ortsnummern Bd. 7–8; Register Bd. 1 (EA_1_REG); Verknüpfung
+Offen: Register Bd. 1 (EA_1_REG); Verknüpfung
 Register-Personen ↔ Gesandte und mit HLS/SSRQ/KF/Wikidata (P6); Suche über das Register (s/suche.html).
 
 ## Nachträge 30.11.2026
@@ -368,6 +368,7 @@ Register-Personen ↔ Gesandte und mit HLS/SSRQ/KF/Wikidata (P6); Suche über da
   `split_register` trennt „Anhang und Register“ (EA_4_1a).
 - **Register:** Jahrescodes „[1797/8]“, „[1795.]“ werden nicht mehr als Seiten gelesen.
 - **SSRQ→EA:** „1“/„Abt. 1“ vor der Nummer übersprungen, explizites „S.“ gewinnt: 1 086 → 1 196 auf Stück.
+- **Ortsnummern Bd. 8:** Legende abgebildet, 1 860 Verweise mit Stand („Gesandter (Schwyz) 1782“), 410 Personen.
 - **Bd. 5/2 II** erfasst und publiziert: 954 S., Register 8 017 Einträge, 100 % auf Stück.
 
 ## 6. Offene Entscheide (für Tobias)
