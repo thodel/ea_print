@@ -357,7 +357,7 @@ Super-Register: 510 Personen, 42 Familien, 227 Orte, 6 Körperschaften, 283 Sach
 ungelesene oder nicht gegliederte Seiten. Bekannt: an Abschnittsgrenzen verliert ein Untereintrag gelegentlich
 seinen Haupteintrag.
 
-Offen: Register Bd. 1 (EA_1_REG); Verknüpfung mit KF und Wikidata ohne HLS-Artikel; Suche über das Register (s/suche.html).
+Offen: Register Bd. 1 (EA_1_REG); Verknüpfung mit KF; Suche über das Register (s/suche.html).
 
 ## Nachträge 30.11.2026
 
@@ -401,6 +401,15 @@ Offen: Register Bd. 1 (EA_1_REG); Verknüpfung mit KF und Wikidata ohne HLS-Arti
   Kandidat. Ergebnis: 637 HLS (258 sicher, 379 wahrscheinlich, alle mit Wikidata), 299 SSRQ, 894 Personen.
   Stichproben-Fehler behoben: Im Thurn (Schaffhausen) ≠ zum Thurn (Wallis), Högger Decan ≠ Offizier, Frey/Keller
   (häufige Namen), Blumer (zu jung), SSRQ-Brücken mit fremder HLS-Id.
+- **Wikidata ohne HLS-Artikel** (`ea_print.wikidata`, einmal `python -m ea_print.wikidata fetch`, Cache
+  `data/wikidata_persons.jsonl`, Blöcke in `data/wikidata_blocks/` – ein abgebrochener Abruf setzt fort; WDQS drosselt
+  auf 1 Anfrage/min): 9 561 Menschen, gestorben 1300–1830, mit Schweizer/eidgenössischer/Genfer Staatsangehörigkeit,
+  Geburtsort in der Schweiz oder HLS-Id; Label und Aliase (de/fr/it/en) umgekehrt, Familienname (P734) muss passen.
+  Für Registerpersonen ohne HLS-Link dieselben Regeln; trägt das Wikidata-Item eine HLS-Id, wird sie übernommen
+  („HLS ?“ über Wikidata). Der Kanton des Geburtsorts (auch für HLS-Personen, über HLS-Id bzw. QID) zählt beim
+  häufigen Namen als Stand, verwirft aber nie (in Zürich geboren, Stadtschreiber in Bern: Megander, Cyro).
+  Ergebnis: HLS 676 (297 sicher), Wikidata ohne eigenen HLS-Treffer 143 (49 sicher; 99 davon mit HLS-Id),
+  1 071 Personen mit Normdaten.
 - **Bd. 5/2 II** erfasst und publiziert: 954 S., Register 8 017 Einträge, 100 % auf Stück.
 
 ## 6. Offene Entscheide (für Tobias)

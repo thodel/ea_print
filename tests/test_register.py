@@ -182,7 +182,30 @@ def test_authority_link():
           per("c", "Högger, Sebastian, Decan", [1712, 1743])]
     ssrq = ({}, {"1": [{"id": "s1", "per": "per1", "url": "u", "name": "Erlach, Franz Ludwig von", "years": [1620, 1640],
                         "hls": "1", "fn": nf("Franz Ludwig"), "stand": None}]})
-    link(ps, envoys, hls, ssrq)
+    link(ps, envoys, hls, ssrq, wd={})
     assert ps[0]["authority"]["hls"]["conf"] == "sicher" and ps[0]["authority"]["wikidata"] == "Q1"
     assert ps[0]["authority"]["ssrq"][0]["per"] == "per1"
     assert "authority" not in ps[1] and "authority" not in ps[2]      # Stand Wallis ≠ Schaffhausen; Decan ≠ Offizier
+
+
+def test_authority_wikidata(tmp_path):
+    import json
+    from ea_print.authority import link, load_wd
+    rows = [{"qid": "Q10", "label": "Hans Rudolf Lavater", "aliases": [], "family": ["Lavater"], "birth": 1579,
+             "death": 1625, "canton": "Kanton Zürich", "hls": None, "gnd": "123", "desc": "Zürcher Ratsherr"},
+            {"qid": "Q11", "label": "Melchior Lussi", "aliases": ["Lussi Melchior"], "family": ["Lussi"], "birth": 1529,
+             "death": 1606, "canton": None, "hls": "042", "gnd": None, "desc": "Nidwaldner Landammann"},
+            {"qid": "Q12", "label": "Peter Bern", "aliases": [], "family": ["Müller"], "birth": 1500, "death": 1560,
+             "canton": None, "hls": None, "gnd": None, "desc": ""}]
+    f = tmp_path / "wd.jsonl"
+    f.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    wd = load_wd(f)
+    assert "lauater" in wd and "lussi" in wd and "bern" not in wd   # 'Bern' is not the family name Müller
+    envoys = [{"id": "e1", "years": [1610, 1620], "ort": "Zürich"}]
+    ps = [{"id": "a", "label": "Lavater, Hans Rudolf", "years": [1600, 1630], "refs": [],
+           "envoys": [{"id": "e1", "conf": "sicher", "shared": 1}]},
+          {"id": "b", "label": "Lussi, Melchior, Ritter", "years": [1550, 1600], "refs": [], "envoys": []}]
+    link(ps, envoys, {}, ({}, {}), wd=wd)
+    a, b = ps[0]["authority"], ps[1]["authority"]
+    assert a["wd"]["id"] == "Q10" and a["wd"]["conf"] == "sicher" and a["gnd"] == "123" and "hls" not in a
+    assert b["wd"]["conf"] == "wahrscheinlich" and b["hls"] == {**b["hls"], "id": "042", "via": "wikidata"}

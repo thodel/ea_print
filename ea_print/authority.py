@@ -12,7 +12,11 @@ A name never merges anything here; it gives a link with its confidence (as in ve
          adult life), no Stand contradicting the HLS short description (adjective, town, canton code), no cleric
          against a secular office, a frequent surname only with envoy years and the same Stand, and exactly one
          such HLS person. 'sicher' with envoy years and identical forenames, else 'wahrscheinlich'.
-         Wikidata and GND come with the HLS article.
+         Wikidata and GND come with the HLS article. The canton of the place of birth (from Wikidata) may stand in
+         for the Stand of a frequent surname, but never rejects (born in Zürich, Stadtschreiber of Bern).
+  Wikidata  for persons without an HLS link: the same rules against the Wikidata pool (ea_print.wikidata: died
+         1300–1830, Swiss citizenship, place of birth or HLS id), canton of birth as above;
+         a HLS id on the Wikidata item is taken over ('via': 'wikidata').
   SSRQ   'sicher' when the SSRQ person carries the same HLS id; otherwise identical forenames, document years
          within the activity (± 10), not a frequent surname, and exactly one candidate: 'wahrscheinlich'.
          The SSRQ canton is that of the edition, not of the person, and is not used to reject.
@@ -156,13 +160,73 @@ def _stand(p: dict, envoys: dict) -> set:
     return st - {None}
 
 
+def _match(label: str, fn: list[str], act, exact: bool, st: set, is_envoy: bool, pool: list[dict],
+           common: int) -> list[dict]:
+    """Candidates of one name pool (HLS or Wikidata records: id, fn, birth, death, stand, desc) for a register person."""
+    size = len({x["id"] for x in pool})
+    out = []
+    for h in pool:
+        if not (_strict(fn, h["fn"]) or (size <= 3 and _in_order(fn, h["fn"]))):
+            continue                                       # same forenames; more or fewer only for a rare surname
+        if size > common and not (exact and ({h["stand"], h.get("born")} & st)):
+            continue                                       # frequent surname: envoy years and the same Stand
+                                                           # (the canton of birth counts here, but never rejects)
+        if _roles_clash(label, h["desc"], is_envoy):
+            continue
+        if h["stand"] and st and h["stand"] not in st:
+            continue
+        lo = h["birth"] + 15 if h["birth"] else (h["death"] - 60 if h["death"] else None)
+        hi = h["death"] + 2 if h["death"] else (h["birth"] + 90 if h["birth"] else None)
+        if not act or not lo or not hi:
+            continue
+        if exact and not (lo <= act[0] and act[1] <= hi):
+            continue
+        if not exact and min(act[1], hi) - max(act[0], lo + 5) < 5:
+            continue                                       # a volume period: at least 5 years of adult life in it
+        out.append(h)
+    return out
+
+
+def load_wd(path: Path | None = None) -> dict[str, list[dict]]:
+    """Wikidata pool (ea_print.wikidata cache) by surname: label and aliases inverted ('Franz Ludwig von Erlach' ->
+    'Erlach, Franz Ludwig von'), double names also under each part; Stand from the canton of the place of birth."""
+    from . import wikidata
+    from .superindex import inverted
+    by_sur = defaultdict(list)
+    for w in wikidata.load(path or wikidata.CACHE):
+        if not (w.get("birth") or w.get("death")):
+            continue
+        rec = {"id": w["qid"], "title": w.get("label") or w["qid"], "birth": w.get("birth"), "death": w.get("death"),
+               "gnd": w.get("gnd"), "hls": w.get("hls"), "desc": w.get("desc") or "",
+               "stand": hls_stand(w.get("desc") or ""), "born": stand_of(w.get("canton") or "")}
+        fams = {norm(f) for f in w.get("family") or []}
+        seen = set()
+        for name in [w.get("label")] + list(w.get("aliases") or []):
+            if not name or len(name.split()) < 2 or "," in name:
+                continue
+            sur, fn = _name_parts(inverted(name))
+            if not sur or not fn or (fams and not any(f.replace("-", " ") in sur or sur in f for f in fams)):
+                continue                                   # the label's last word is not the family name
+            for s_ in _surnames(sur):
+                if (s_, tuple(fn)) not in seen:
+                    seen.add((s_, tuple(fn)))
+                    by_sur[s_].append(dict(rec, fn=fn, title=w.get("label") or name))
+    return by_sur
+
+
 def link(persons: list[dict], envoys: list[dict], hls: dict | None = None, ssrq: tuple | None = None,
-         common: int = 8) -> Counter:
+         common: int = 8, wd: dict | None = None) -> Counter:
     """Sets person["authority"] = {"hls": {id, conf, title, birth, death}, "wikidata", "gnd",
     "ssrq": [{id, per, url, conf}]} where found. Returns counts."""
     hls = load_hls() if hls is None else hls
     s_sur, s_hls = load_ssrq() if ssrq is None else ssrq
+    wd = load_wd() if wd is None else wd
     envs = {e["id"]: e for e in envoys}
+    wd_born = {w["hls"].lstrip("0"): w["born"] for ws in wd.values() for w in ws if w.get("hls") and w["born"]}
+    wd_qborn = {w["id"]: w["born"] for ws in wd.values() for w in ws if w["born"]}
+    for hs in hls.values():                               # the canton of birth, from Wikidata
+        for h in hs:
+            h["born"] = wd_born.get(str(h["id"]).lstrip("0")) or wd_qborn.get(h.get("qid"))
     variety = Counter(s for s, f in {(s, tuple(r["fn"])) for s, rs in s_sur.items() for r in rs})
     n = Counter()
     for p in persons:
@@ -175,29 +239,8 @@ def link(persons: list[dict], envoys: list[dict], hls: dict | None = None, ssrq:
         st = _stand(p, envs)
         auth = {}
         # HLS
-        cands = []
-        pool = hls.get(sur, [])
-        size = len({x["id"] for x in pool})
         is_envoy = bool(p.get("envoys"))
-        for h in pool:
-            if not (_strict(fn, h["fn"]) or (size <= 3 and _in_order(fn, h["fn"]))):
-                continue                                   # same forenames; more or fewer only for a rare surname
-            if size > common and not (exact and h["stand"] and h["stand"] in st):
-                continue                                   # frequent surname: envoy years and the same Stand
-            if _roles_clash(p["label"], h["desc"], is_envoy):
-                continue
-            if h["stand"] and st and h["stand"] not in st:
-                continue
-            lo = h["birth"] + 15 if h["birth"] else (h["death"] - 60 if h["death"] else None)
-            hi = h["death"] + 2 if h["death"] else (h["birth"] + 90 if h["birth"] else None)
-            if act and lo and hi:
-                if exact and not (lo <= act[0] and act[1] <= hi):
-                    continue
-                if not exact and min(act[1], hi) - max(act[0], lo + 5) < 5:
-                    continue                               # a volume period: at least 5 years of adult life in it
-            elif not act:
-                continue
-            cands.append(h)
+        cands = _match(p["label"], fn, act, exact, st, is_envoy, hls.get(sur, []), common)
         if len({h["id"] for h in cands}) == 1:
             h = cands[0]
             conf = "sicher" if exact and _strict(fn, h["fn"]) else "wahrscheinlich"
@@ -207,6 +250,20 @@ def link(persons: list[dict], envoys: list[dict], hls: dict | None = None, ssrq:
             if h["gnd"]:
                 auth["gnd"] = h["gnd"]
             n["hls_" + conf] += 1
+        # Wikidata without an HLS article
+        if not auth.get("hls") and wd:
+            wc = _match(p["label"], fn, act, exact, st, is_envoy, wd.get(sur, []), common)
+            if len({w["id"] for w in wc}) == 1:
+                w = wc[0]
+                conf = "sicher" if exact and _strict(fn, w["fn"]) else "wahrscheinlich"
+                auth["wd"] = {"id": w["id"], "conf": conf, "title": w["title"], "birth": w["birth"], "death": w["death"]}
+                auth["wikidata"] = w["id"]
+                if w.get("gnd"):
+                    auth["gnd"] = w["gnd"]
+                if w.get("hls"):                           # Wikidata knows an HLS article our rules missed
+                    auth["hls"] = {"id": w["hls"], "conf": conf, "title": w["title"], "birth": w["birth"],
+                                   "death": w["death"], "via": "wikidata"}
+                n["wd_" + conf] += 1
         # SSRQ
         found = []
         def fits(s_: dict, slack: int) -> bool:

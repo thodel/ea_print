@@ -144,12 +144,20 @@ def authority_links(c: dict) -> str:
     if h := a.get("hls"):
         q = "" if h["conf"] == "sicher" else " ?"
         life = f' ({h.get("birth") or "?"}–{h.get("death") or "?"})'
-        xs.append(f'<a href="https://hls-dhs-dss.ch/de/articles/{e(h["id"])}/" title="{e(h["conf"])}">HLS: '
-                  f'{e(h.get("title") or h["id"])}{e(life)}{q}</a>')
-        if a.get("wikidata"):
-            xs.append(f'<a href="https://www.wikidata.org/wiki/{e(a["wikidata"])}">Wikidata {e(a["wikidata"])}</a>')
-        if a.get("gnd"):
-            xs.append(f'<a href="https://d-nb.info/gnd/{e(a["gnd"])}">GND</a>')
+        if h.get("via") == "wikidata":
+            xs.append(f'<a href="https://hls-dhs-dss.ch/de/articles/{e(h["id"])}/" title="über Wikidata">HLS{q}</a>')
+        else:
+            xs.append(f'<a href="https://hls-dhs-dss.ch/de/articles/{e(h["id"])}/" title="{e(h["conf"])}">HLS: '
+                      f'{e(h.get("title") or h["id"])}{e(life)}{q}</a>')
+    if w := a.get("wd"):                                  # Wikidata without an HLS article of our own match
+        q = "" if w["conf"] == "sicher" else " ?"
+        life = f' ({w.get("birth") or "?"}–{w.get("death") or "?"})'
+        xs.append(f'<a href="https://www.wikidata.org/wiki/{e(w["id"])}" title="{e(w["conf"])}">Wikidata: '
+                  f'{e(w.get("title") or w["id"])}{e(life)}{q}</a>')
+    elif a.get("wikidata"):
+        xs.append(f'<a href="https://www.wikidata.org/wiki/{e(a["wikidata"])}">Wikidata {e(a["wikidata"])}</a>')
+    if a.get("gnd"):
+        xs.append(f'<a href="https://d-nb.info/gnd/{e(a["gnd"])}">GND</a>')
     for x in a.get("ssrq") or []:
         q = "" if x["conf"] == "sicher" else " ?"
         xs.append(f'<a href="{e(x["url"])}" title="{e(x["conf"])}">SSRQ{(" " + e(x["per"])) if x.get("per") else ""}{q}</a>')
@@ -228,7 +236,7 @@ def build(out: Path, page, write) -> dict:
                  'als einziger Gesandter der Zeit (im Personenregister mit „?“ markiert).</p>') if fname == "gesandte" else \
                 ('<p class="meta">Aus den gedruckten Registern der Bände (Materien-, Orts- und Personenregister). Die Zahlen sind die '
                  'gedruckten Seiten; ein Link führt zum Abschied, in dem die Seite steht. „Normdaten“: HLS (mit Wikidata '
-                 'und GND) und SSRQ, maschinell über Name, Lebensdaten und Stand zugeordnet; „?“ heisst wahrscheinlich, '
+                 'und GND), für Personen ohne HLS-Artikel Wikidata, und SSRQ, maschinell über Name, Lebensdaten und Stand zugeordnet; „?“ heisst wahrscheinlich, '
                  'ohne „?“ belegt durch die Gesandtenlisten bzw. die HLS-Id im SSRQ-Register.</p>')
         for L in letters:
             lis = "".join(envoy_li(c, "../../") if fname == "gesandte" else cluster_li(c, "../../")
