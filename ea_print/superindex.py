@@ -274,6 +274,110 @@ def envoy_register(per: dict) -> list[dict]:
     return out
 
 
+NAME_SKIP = {norm(x) for x in PARTICLES | {"der", "die", "herr", "junker", "ritter", "major", "hauptmann", "lieutenant",
+                                            "landammann", "schultheiß", "statthalter", "seckelmeister", "alt", "n"}}
+
+
+def _name_parts(label: str) -> tuple[str, list[str]]:
+    """'Mülinen, von, Johann Albrecht' -> ('mulinen', ['iohann', 'albrecht']); particles, titles and N. dropped."""
+    sur, _, rest = (label or "").partition(",")
+    toks = lambda x: [t for t in norm(x).split() if t not in NAME_SKIP]  # noqa: E731
+    part = {norm(x) for x in PARTICLES}
+    segs = [x for x in rest.split(",") if [t for t in norm(x).split() if t not in part]]   # 'N.' stays: forename unknown
+    fn = toks(segs[0]) if segs else []
+    return " ".join(toks(sur)), fn
+
+
+def _forenames_agree(a: list[str], b: list[str]) -> bool | None:
+    """True if every forename of the shorter list matches one of the other (abbreviations by prefix), None if one
+    side has none."""
+    if not a or not b:
+        return None
+    m = lambda x, y: x == y or (len(x) >= 2 and len(y) >= 2 and (x.startswith(y) or y.startswith(x)))  # noqa: E731
+    short, long_ = (a, b) if len(a) <= len(b) else (b, a)
+    return all(any(m(x, y) for y in long_) for x in short)
+
+
+STAND_GROUPS = [("unterwalden", ("Unterwalden", "Nidwalden", "Obwalden", "nid dem Wald", "ob dem Wald")),
+                ("appenzell", ("Appenzell", "Innerrhoden", "Außerrhoden", "Ausserrhoden")),
+                ("lucern", ("Lucern", "Luzern")), ("zurich", ("Zürich",)), ("bern", ("Bern",)), ("uri", ("Uri",)),
+                ("schwyz", ("Schwyz",)), ("zug", ("Zug",)), ("glarus", ("Glarus",)), ("basel", ("Basel",)),
+                ("freiburg", ("Freiburg", "Fribourg")), ("solothurn", ("Solothurn",)), ("schaffhausen", ("Schaffhausen",)),
+                ("st gallen", ("St. Gallen", "Sanct Gallen")), ("biel", ("Biel",)), ("mulhausen", ("Mühlhausen", "Mülhausen")),
+                ("wallis", ("Wallis",)), ("genf", ("Genf",)), ("neuenburg", ("Neuenburg",)), ("bunde", ("Bünde", "Bünden")),
+                ("rottweil", ("Rottweil", "Rotweil"))]
+
+
+def stand_of(text: str) -> str | None:
+    """Canonical Stand named in a place or label tail ('aus Wallis', 'von Luzern', 'Nidwalden'), else None."""
+    t = f" {norm(text)} "
+    for key, forms in STAND_GROUPS:
+        if any(f" {norm(f)} " in t for f in forms):
+            return key
+    return None
+
+
+def link_envoys(persons: list[dict], envoys: list[dict], slack: int = 5) -> int:
+    """Register persons <-> Gesandtenregister. Same surname and forenames that agree, Stand not contradicting
+    (Bd. 8 ort numbers), and
+      sicher          the register cites a page of an Abschied in which the envoy is listed;
+      wahrscheinlich  same, but one side lacks the forename and there is only one such envoy; or no shared Abschied,
+                      the full name agrees and exactly one envoy of that name sits within the volume's period.
+    Envoy entries that fused two names ("Beat Zurlauben und Jakob Andermatt") are left out.
+    Sets person["envoys"] = [{id, conf, shared}] and envoy["persons"] = [person ids]."""
+    by_sur = defaultdict(list)
+    for en in envoys:
+        if any(re.search(r"\bu(nd|\.)\s", v) for v in en["variants"] + [en["label"]]):
+            continue
+        sur, fn = _name_parts(en["label"])
+        if len(fn) > 5 or stand_of(" ".join(fn)) or re.search(r"[a-zäöü]{3,}\.\s+[A-ZÄÖÜ]", en["label"]):
+            # several envoys read as one name ("Gyger, Heinrich Schenklin. Toggenburg. H")
+            continue
+        if sur:
+            by_sur[sur].append((en, fn, {a["piece"] for a in en["appearances"]}))
+    n = 0
+    for p in persons:
+        if "," not in p["label"]:          # forename or surname alone ("Ulrich")
+            continue
+        sur, fn = _name_parts(p["label"])
+        cands = by_sur.get(sur) or []
+        if not cands:
+            continue
+        refs = p["refs"] + [r for s in p.get("subs") or [] for r in s["refs"]]
+        pieces = {x for r in refs for x in r.get("pieces") or []}
+        orte = {stand_of(r["ort"]) for r in refs if r.get("ort")} - {None}
+        tail = stand_of(p["label"].partition(",")[2].partition(",")[2] or "")   # 'Meyer, Anton Jakob, aus Wallis'
+        py = p.get("years") or [0, 9999]
+        scored = []
+        for en, efn, eps in cands:
+            agree = _forenames_agree(fn, efn)
+            est = stand_of(en.get("ort") or "")
+            ey = en.get("years")
+            if agree is False or (orte and est and est not in orte):
+                continue
+            if ey and (ey[1] < py[0] - slack or ey[0] > py[1] + slack):    # not in the volume's period
+                continue
+            clash = bool(tail and est and est != tail)
+            scored.append((len(pieces & eps), agree, en, clash))
+        hit = [(sh, "wahrscheinlich" if cl else "sicher", en) for sh, ag, en, cl in scored if sh and ag]
+        if not hit:
+            weak = [(sh, en) for sh, ag, en, cl in scored if sh]
+            if len(weak) == 1:
+                hit = [(weak[0][0], "wahrscheinlich", weak[0][1])]
+            elif not weak and fn:
+                near = [en for sh, ag, en, cl in scored if ag and not cl and en.get("years")
+                        and py[0] - slack <= en["years"][0] and en["years"][1] <= py[1] + slack]
+                if len(near) == 1:
+                    hit = [(0, "wahrscheinlich", near[0])]
+        if hit:
+            hit.sort(key=lambda x: -x[0])
+            p["envoys"] = [{"id": en["id"], "conf": conf, "shared": sh} for sh, conf, en in hit]
+            for sh, conf, en in hit:
+                en.setdefault("persons", []).append(p["id"])
+            n += 1
+    return n
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--thresh", type=int, default=92)
@@ -296,6 +400,8 @@ def main():
             stats[path.stem]["entries"] += 1
     clusters = build_clusters(entries, per, a.thresh)
 
+    envoys = envoy_register(per)
+    linked = link_envoys(clusters.get("person", []), envoys)
     cited = defaultdict(lambda: defaultdict(list))
     for typ, cl in clusters.items():
         for c in cl:
@@ -310,7 +416,6 @@ def main():
         if typ not in clusters:
             (dst / f"{fname}.jsonl").write_text("")
 
-    envoys = envoy_register(per)
     by_piece_env: dict[str, dict[int, str]] = defaultdict(dict)
     with (dst / "envoys.jsonl").open("w") as fh:
         for c in envoys:
@@ -335,7 +440,7 @@ def main():
     rep = {"volumes": {v: dict(s, piece_share=round(s["piece"] / s["refs"], 3) if s["refs"] else None)
                        for v, s in stats.items()},
            "clusters": {TYPES[t]: len(c) for t, c in clusters.items()},
-           "envoys": len(envoys), "envoy_appearances": sum(len(c["appearances"]) for c in envoys), "documents": ndocs}
+           "envoys": len(envoys), "persons_linked_to_envoys": linked, "envoy_appearances": sum(len(c["appearances"]) for c in envoys), "documents": ndocs}
     (dst / "report.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1))
     print(json.dumps(rep, ensure_ascii=False))
 

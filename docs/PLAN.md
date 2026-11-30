@@ -357,8 +357,7 @@ Super-Register: 510 Personen, 42 Familien, 227 Orte, 6 Körperschaften, 283 Sach
 ungelesene oder nicht gegliederte Seiten. Bekannt: an Abschnittsgrenzen verliert ein Untereintrag gelegentlich
 seinen Haupteintrag.
 
-Offen: Register Bd. 1 (EA_1_REG); Verknüpfung
-Register-Personen ↔ Gesandte und mit HLS/SSRQ/KF/Wikidata (P6); Suche über das Register (s/suche.html).
+Offen: Register Bd. 1 (EA_1_REG); Verknüpfung mit HLS/SSRQ/KF/Wikidata (P6); Suche über das Register (s/suche.html).
 
 ## Nachträge 30.11.2026
 
@@ -369,6 +368,12 @@ Register-Personen ↔ Gesandte und mit HLS/SSRQ/KF/Wikidata (P6); Suche über da
 - **Register:** Jahrescodes „[1797/8]“, „[1795.]“ werden nicht mehr als Seiten gelesen.
 - **SSRQ→EA:** „1“/„Abt. 1“ vor der Nummer übersprungen, explizites „S.“ gewinnt: 1 086 → 1 196 auf Stück.
 - **Ortsnummern Bd. 8:** Legende abgebildet, 1 888 Verweise mit Stand („Gesandter (Schwyz) 1782“), 410 Personen.
+- **Register-Personen ↔ Gesandte** (`superindex.link_envoys`): gleicher Nachname, Vornamen verträglich (Abkürzungen per
+  Präfix), Stand nicht widersprüchlich (Bd. 8 Ortsnummer, „aus Wallis“ im Lemma), Zeit passt. *sicher* = Register
+  zitiert eine Seite eines Abschieds, in dessen Gesandtenliste die Person steht; *wahrscheinlich* = Vorname fehlt
+  einseitig (einziger Kandidat) oder kein gemeinsamer Abschied, aber einziger gleichnamiger Gesandter der Zeit.
+  Verschmolzene Gesandtenlisten („… und …“, „Schenklin. Toggenburg.“) ausgeschlossen. 4 407 Personen verknüpft
+  (2 842 sicher, 1 565 wahrscheinlich), 4 766 von 12 265 Gesandten mit 39 133 von 62 662 Auftritten.
 - **Bd. 5/2 II** erfasst und publiziert: 954 S., Register 8 017 Einträge, 100 % auf Stück.
 
 ## 6. Offene Entscheide (für Tobias)

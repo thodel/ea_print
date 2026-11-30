@@ -117,8 +117,32 @@ def cluster_li(c: dict, up: str) -> str:
     return (f'<li id="{e(c["id"])}" class="{e(c["_f"])}"><b>{e(c["label"])}</b>{fam}'
             f'{(" <span class=var>(" + e(var) + ")</span>") if var else ""}{(" — " + e(desc)) if desc else ""}{see}'
             f' <span class="ty">{e(vols)}</span>'
-            f'<div class="refs">{refs_html(c.get("refs") or [], up)}</div>'
+            f'{envoy_links(c, up)}<div class="refs">{refs_html(c.get("refs") or [], up)}</div>'
             f'{("<ul class=subs>" + subs + "</ul>") if subs else ""}</li>')
+
+
+def envoy_links(c: dict, up: str) -> str:
+    """Register person -> Gesandtenregister ('wahrscheinlich' marked with ?)."""
+    envs = data()["envoys"]
+    xs = []
+    for x in c.get("envoys") or []:
+        en = envs.get(x["id"])
+        if not en:
+            continue
+        yrs = f' {en["years"][0]}' + (f'–{en["years"][1]}' if en["years"][1] != en["years"][0] else "") if en.get("years") else ""
+        q = "" if x["conf"] == "sicher" else " ?"
+        xs.append(f'<a href="{up}r/gesandte/{letter(en["label"])}.html#{e(en["id"])}" title="{e(x["conf"])}">'
+                  f'{e(en["label"])} ({e(en.get("ort") or "")}{e(yrs)}, {len(en["appearances"])}×){q}</a>')
+    return f'<div class="meta">Gesandter: {" · ".join(xs)}</div>' if xs else ""
+
+
+def person_links(c: dict, up: str) -> str:
+    """Gesandtenregister -> register persons."""
+    cl = data()["clusters"]
+    xs = [f'<a href="{up}r/persons/{letter(cl[i]["label"])}.html#{e(i)}">{e(cl[i]["label"])}</a> '
+          f'<span class="ty">{e(", ".join(vol_label(v) for v in cl[i].get("volumes") or []))}</span>'
+          for i in c.get("persons") or [] if i in cl]
+    return f'<div class="meta">Im Register: {" · ".join(xs)}</div>' if xs else ""
 
 
 def envoy_li(c: dict, up: str) -> str:
@@ -131,7 +155,7 @@ def envoy_li(c: dict, up: str) -> str:
     return (f'<li id="{e(c["id"])}" class="persons"><b>{e(c["label"])}</b> <span class="ty">{e(c.get("ort") or "")}'
             f'{" · " + yrs if yrs else ""} · {len(c["appearances"])}×</span>'
             f'{(" <span class=var>(" + e(var) + ")</span>") if var else ""}{("<div>" + e(am) + "</div>") if am else ""}'
-            f'<div class="refs">{apps}</div></li>')
+            f'{person_links(c, up)}<div class="refs">{apps}</div></li>')
 
 
 def piece_section(pid: str) -> str:
@@ -179,7 +203,9 @@ def build(out: Path, page, write) -> dict:
         title = "Gesandte" if fname == "gesandte" else TYPE_DE[fname]
         nav = " ".join(f'<a href="{L}.html">{L}</a>' for L in letters)
         intro = ('<p class="meta">Aus den Gesandtenlisten der Abschiede (Stückbeschreibung), nach Name und Ort; '
-                 'mehr als 30 Jahre zwischen zwei Auftritten trennen zwei Personen gleichen Namens.</p>') if fname == "gesandte" else \
+                 'mehr als 30 Jahre zwischen zwei Auftritten trennen zwei Personen gleichen Namens. „Im Register“ verknüpft mit '
+                 'dem Personenregister der Bände: gleicher Name und dieselbe Abschiedsseite, sonst gleicher voller Name '
+                 'als einziger Gesandter der Zeit (im Personenregister mit „?“ markiert).</p>') if fname == "gesandte" else \
                 ('<p class="meta">Aus den gedruckten Registern der Bände (Materien-, Orts- und Personenregister). Die Zahlen sind die '
                  'gedruckten Seiten; ein Link führt zum Abschied, in dem die Seite steht.</p>')
         for L in letters:

@@ -93,3 +93,33 @@ def test_ort_legend_bd8():
     res = Resolver.__new__(Resolver)
     res.pages = {}
     assert res.resolve(r)["ort"] == "Lucern"
+
+
+def test_link_envoys():
+    from ea_print.superindex import link_envoys
+    env = lambda i, label, ort, ys, pieces: {"id": i, "label": label, "ort": ort, "variants": [label],  # noqa: E731
+                                            "years": ys, "appearances": [{"piece": p} for p in pieces]}
+    envoys = [env("e1", "Andermatt, Jakob", "Zug", [1636, 1681], ["A-1", "A-2"]),
+              env("e2", "Andermatt, Beat Zurlauben und Jakob", "Zug", [1662, 1662], ["A-1"]),
+              env("e3", "Andermatt, Peter", "Zug", [1640, 1650], ["A-1"]),
+              env("e4", "Abegg, Adam", "Schwyz", [1652, 1675], ["B-9"]),
+              env("e5", "Reding, Joseph", "Uri", [1780, 1790], ["C-1"])]
+    per = lambda i, label, ys, refs: {"id": i, "label": label, "years": ys, "refs": refs, "subs": []}  # noqa: E731
+    persons = [per("p1", "Andermatt, Jakob", [1618, 1648], [{"pieces": ["A-1"]}]),
+               per("p2", "Abegg, Adam, Commis. zu Bellenz", [1649, 1680], [{"pieces": ["X-1"]}]),
+               per("p3", "Reding, Joseph", [1778, 1798], [{"pieces": ["C-1"], "ort": "Schwyz"}]),
+               per("p4", "Andermatt, N.", [1618, 1648], [{"pieces": ["A-2"]}])]
+    assert link_envoys(persons, envoys) == 3
+    assert persons[0]["envoys"] == [{"id": "e1", "conf": "sicher", "shared": 1}]       # e2 fused, e3 other forename
+    assert persons[1]["envoys"] == [{"id": "e4", "conf": "wahrscheinlich", "shared": 0}]
+    assert "envoys" not in persons[2]                                                    # Stand Schwyz vs Uri
+    assert persons[3]["envoys"][0]["conf"] == "wahrscheinlich"
+    assert envoys[0]["persons"] == ["p1", "p4"]
+
+
+def test_name_parts_particles():
+    from ea_print.superindex import _name_parts, _forenames_agree
+    assert _name_parts("Bonstetten, von, Andreas, Landvogt zu Baden") == ("bonstetten", ["andreas"])
+    assert _forenames_agree(_name_parts("Bonstetten, Karl von")[1], ["andreas"]) is False
+    assert _name_parts("Stäffis, Der Herr von")[1] == []
+    assert _name_parts("Hirzel, N., Secretarius")[1] == []
