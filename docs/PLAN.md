@@ -428,7 +428,9 @@ Offen: Register Bd. 1 (EA_1_REG, Register zur 1. Ausgabe 1839, mit Konkordanz zu
   (Papst › Wahl, Billanis › Rom; 84) gehören zu dieser Person statt einen Sach- oder Ortseintrag unter ihrem Namen
   zu bilden. Personen unter einem Ort (Landvögte) und Orte, die ein Seitenwechsel ins Personenregister trägt,
   waren richtig typisiert. Orte 14 407 → 13 550, Personen 31 851 → 32 401, mit Gesandten verknüpft 4 247 → 4 519,
-  HLS sicher 297 → 336. Offen: zwei Personen als Ortsunterzeile in Bänden ohne Abschnittstitel (Lombard, Molzan).
+  HLS sicher 297 → 336. Von Hand (`config/register_fixes.tsv`: Id → Lemma, Typ, Oberbegriff, angewandt in
+  `superindex.register_fixes`): Bd. 3/2 S. 199 und 201, Gänsefüsschen als Unterzeile gelesen – „ „ Bern. → Lombard,
+  Hans, Bern; „ Niclaus, Freiburg. → Lombard, Niclaus, Freiburg; „ „ Kämmerer. → Molzan, Joachim, Kämmerer.
 - **Bd. 5/2 II** erfasst und publiziert: 954 S., Register 8 017 Einträge, 100 % auf Stück.
 
 ## 6. Offene Entscheide (für Tobias)

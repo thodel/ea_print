@@ -169,6 +169,20 @@ TITLES = (r"(?:Herzog|Herzoge|Herzöge|Herzogin|König|Könige|Königin|Kaiser|K
 PERSON_FORM = re.compile(rf"(?!Krieg|Verh|Bezieh)[A-ZÄÖÜ][\wäöüß'-]+ [IVX]+\.(?:,.*)?|[A-ZÄÖÜ][\wäöüß.' -]+, (?:St\., )?{TITLES}\b.*")
 
 
+def register_fixes(path: Path | None = None) -> dict[str, dict]:
+    """Corrections by hand (config/register_fixes.tsv): entry id -> lemma, type, parent (empty: none). For lines
+    the reading model got wrong, e.g. ditto marks ('„ „ Bern.' under 'Lombard, Hans, Basel.') taken as sub-entries."""
+    path = path or config.CONFIG_DIR / "register_fixes.tsv"
+    if not path.exists():
+        return {}
+    out = {}
+    for r in csv.DictReader(path.open(), delimiter="\t"):
+        fx = {k: r[k] for k in ("lemma", "type") if r.get(k)}
+        fx["parent"] = r.get("parent") or None
+        out[r["id"]] = fx
+    return out
+
+
 def build_clusters(entries: list[dict], per: dict, thresh: int) -> dict[str, list[dict]]:
     """entries carry resolved refs; returns {type: [cluster]}."""
     groups: dict[tuple, dict] = {}
@@ -572,9 +586,12 @@ def main():
     dst = config.OUT_DIR / "superindex"
     dst.mkdir(parents=True, exist_ok=True)
     entries, stats = [], defaultdict(Counter)
+    fixes = register_fixes()
     for path in sorted((config.OUT_DIR / "index").glob("*.jsonl")):
         res = Resolver(path.stem)
         for e in jsonl(path):
+            if e["id"] in fixes:
+                e = dict(e, **fixes[e["id"]])
             rr = []
             for r in e.get("refs") or []:
                 x = res.resolve(r)
