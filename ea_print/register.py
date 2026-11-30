@@ -94,6 +94,7 @@ def parse_refs(raw: str) -> list[dict]:
     """'39. 92 (2). 357 f. 567—569. (372). 228 u. 692' -> page references (see module docstring)."""
     out = []
     raw = (raw or "").replace("ꝛc.", " ").replace("∥", " ")
+    raw = re.sub(r"\(?\^\{?\(?(\d{1,2})\)?\}?\)?", r" (\1)", raw)     # superscript count: "35^{2}", "61(^{2})" -> "35 (2)"
     ort = None
     m0 = ORT_NO.match(raw)
     if m0:
@@ -133,6 +134,31 @@ ORT_LEGEND = {"1": "Zürich", "2": "Bern", "3": "Lucern", "4": "Uri", "5": "Schw
 
 
 YEARS_IN_PARENS = re.compile(r"\((1[0-8]\d\d)(?:[.,]\s*1[0-8]\d\d)*\)")
+
+
+# Register zu Bd. 1 (1864, for the first edition of 1839): Roman numerals are pages of the Beilagen ("XXV. LIV.");
+# kept as page "R:XXV" (resolved through ea_print.edition1839), only for the volumes in ROMAN_VOLUMES
+ROMAN_VOLUMES = {"EA_1_REG"}
+ROMAN_REFS = False
+ROMAN_TOKEN = re.compile(r"(?<![\w.])(?P<r>[IVXL]{1,7})(?:\s*\(?\^?\{?\(?(?P<count>\d)\)?\}?\)?)?\.(?=\s|$|;|,)")
+
+
+def roman_value(r: str) -> int | None:
+    vals, total = {"I": 1, "V": 5, "X": 10, "L": 50}, 0
+    for a, b in zip(r, r[1:] + " "):
+        v = vals[a]
+        total += -v if b != " " and vals.get(b, 0) > v else v
+    return total if 1 <= total <= 80 else None
+
+
+def roman_refs(raw: str) -> tuple[str, list[dict]]:
+    """'13. V. XXV(^{2}). 40' -> ('13.    40', [{"page": "R:V"}, {"page": "R:XXV", "count": 2}])"""
+    out = []
+    for m in ROMAN_TOKEN.finditer(raw or ""):
+        if roman_value(m["r"]):
+            out.append({"page": "R:" + m["r"], "to": None, "count": int(m["count"] or 1), "f": None,
+                        "indirect": False, "raw": m.group(0).strip()})
+    return ROMAN_TOKEN.sub(" ", raw or ""), out
 
 
 def split_years(raw: str) -> tuple[str, list[str]]:
@@ -191,6 +217,9 @@ def parse_chunk(section: str, lines: list[tuple[str, str]], depth: int = 0) -> l
     import httpx
     typ = section_type(section)
     prompt = PROMPT.format(section=section or "Register", hint=HINT[typ])
+    if ROMAN_REFS:
+        prompt += ('\nIn this register Roman numerals ("V. XXV. LIV.") are pages of the Beilagen: copy them into "refs" '
+                   'like the Arabic pages. "G." before pages marks the person as envoy (Gesandter): keep it in "refs".')
     payload = "\n".join(ln for _, ln in lines)
     key = hashlib.sha1((config.TEXT_MODEL + prompt + payload).encode()).hexdigest()
     with _lock:
@@ -240,7 +269,12 @@ def finish(entries: list[dict], section: str, lines: list[tuple[str, str]]) -> l
     out = []
     for x in entries:
         raw, years = split_years(str(x.get("refs") or ""))
-        refs = [r for r in parse_refs(raw) if r["page"] in present]
+        rom = []
+        if ROMAN_REFS:
+            raw, rom = roman_refs(raw)
+            text = "\n".join(ln for _, ln in lines)
+            rom = [r for r in rom if re.search(rf"(?<![\w.]){r['page'][2:]}\b", text)]
+        refs = [r for r in parse_refs(raw) if r["page"] in present] + rom
         t = x.get("type") if x.get("type") in TYPES else "subject"
         if typ in ("subject", "place") and t not in ("person", "family", "org"):
             t = typ
@@ -299,6 +333,8 @@ def main():
         vol = path.stem
         if want and vol not in want:
             continue
+        global ROMAN_REFS
+        ROMAN_REFS = vol in ROMAN_VOLUMES
         runs = register_runs(etree.parse(str(path)))
         jobs = [(r["section"], c) for r in runs for c in chunks_of(r, a.chunk)]
         if not jobs:

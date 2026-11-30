@@ -6,7 +6,8 @@ const slug = s => String(s).replace(/[^A-Za-z0-9._-]+/g, "_").replace(/^_+|_+$/g
 const VOL_SPECIAL = {AR_AI_1: "AR/AI 1", BE_I_1_und_2: "BE I/1–2", GR_B_III_1_12: "GR B III/1.1–2",
   GR_B_III_1_34: "GR B III/1.3–4", Bischofszell_Teil_1: "TG II/2.1", Bischofszell_Teil_2: "TG II/2.2",
   Bischofszell_Teil_3: "TG II/2.3", Entlebuch_mit_Links: "LU II/3", Hinterrhein_mit_Links: "GR B III/2",
-  Rheintal_mit_Links: "SG III/3", Sargans_mit_Links: "SG III/2", Registrum_Lombardorum: "FR I/3/7"};
+  Rheintal_mit_Links: "SG III/3", Sargans_mit_Links: "SG III/2", Registrum_Lombardorum: "FR I/3/7",
+  EA_1_REG: "EA 1 (Register 1864)", EA_1_1839: "EA 1 (1. Ausg. 1839)"};
 const volLabel = v => {
   if (!v) return "";
   if (VOL_SPECIAL[v]) return VOL_SPECIAL[v];

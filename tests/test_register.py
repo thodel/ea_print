@@ -244,3 +244,17 @@ def test_sub_person_label():
     assert sub_person_label(e("Schaffhausen", "Hans"), fore) is None             # a Stand heading
     assert sub_person_label(e("Dietrich", "Dietrich, Maria"), fore) is None      # names its own family
     assert sub_person_label(e("Zug", "Hasler, Hans."), fore) is None             # not a forename
+
+
+def test_edition1839():
+    from ea_print.edition1839 import abschiede, beilagen, month_no
+    from ea_print.register import roman_refs
+    assert [month_no(m) for m in ("Auguftmonat", "Sornung", "Feumonat", "Chriftmonat", "Weimm")] == [8, 2, 7, 12, 10]
+    texts = {12: "1. 1291. Auguftmonat 1. Die Landleute von Uri …\n2. 1291. Weinmonat 16. Zürich.",
+             13: "1386.\n3.\nSornung 22.\nText\n46. 1400. Mai 1."}           # 46: not the next number
+    assert [(x["no"], x["date"], x["page"]) for x in abschiede(texts)] == \
+        [(1, "1291-08-01", "1"), (2, "1291-10-16", "1"), (3, "1386-02-22", "2")]
+    texts = {190: "Seite\n1. 1291, 1 Augustm. Erster Bund … III.\n15. 1351, 12 Weinm. Spruch der Schiedleute\nden Eidgenossen … XX."}
+    assert [(x["no"], x["date"], x["page"]) for x in beilagen(texts)] == [(1, "1291-08-01", "R:III"), (15, "1351-10-12", "R:XX")]
+    raw, rom = roman_refs("13. V. XXV(^{2}). 40.")
+    assert [(r["page"], r["count"]) for r in rom] == [("R:V", 1), ("R:XXV", 2)]

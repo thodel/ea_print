@@ -1,169 +1,206 @@
 {
 "volume": "EA_1_REG",
 "pages": 27,
-"parts": [],
+"parts": [
+{
+"title": "Titel",
+"kind": "front",
+"first": 0,
+"last": 3
+},
+{
+"title": "Materien-Register.",
+"kind": "register",
+"first": 4,
+"last": 11
+},
+{
+"title": "Orts-Register.",
+"kind": "register",
+"first": 12,
+"last": 17
+},
+{
+"title": "Personen-Register.",
+"kind": "register",
+"first": 18,
+"last": 23
+},
+{
+"title": "Doppelscan von S. 23",
+"kind": "cover",
+"first": 24,
+"last": 24
+},
+{
+"title": "Rückdeckel",
+"kind": "cover",
+"first": 25,
+"last": 26
+}
+],
 "page_map": [
 {
 "pdf": 0,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "front",
+"section": "Seite"
 },
 {
 "pdf": 1,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "front",
+"section": "Seite"
 },
 {
 "pdf": 2,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "front",
+"section": "Seite"
 },
 {
 "pdf": 3,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "front",
+"section": "Seite"
 },
 {
 "pdf": 4,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "register",
+"section": "Materien-Register."
 },
 {
 "pdf": 5,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "register",
+"section": "Materien-Register."
 },
 {
 "pdf": 6,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "register",
+"section": "Materien-Register."
 },
 {
 "pdf": 7,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "register",
+"section": "Materien-Register."
 },
 {
 "pdf": 8,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "register",
+"section": "Materien-Register."
 },
 {
 "pdf": 9,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "register",
+"section": "Materien-Register."
 },
 {
 "pdf": 10,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "register",
+"section": "Materien-Register."
 },
 {
 "pdf": 11,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "register",
+"section": "Materien-Register."
 },
 {
 "pdf": 12,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "register",
+"section": "Orts-Register."
 },
 {
 "pdf": 13,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "register",
+"section": "Orts-Register."
 },
 {
 "pdf": 14,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "register",
+"section": "Orts-Register."
 },
 {
 "pdf": 15,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "register",
+"section": "Orts-Register."
 },
 {
 "pdf": 16,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "register",
+"section": "Orts-Register."
 },
 {
 "pdf": 17,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "register",
+"section": "Orts-Register."
 },
 {
 "pdf": 18,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "register",
+"section": "Personen-Register."
 },
 {
 "pdf": 19,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "register",
+"section": "Personen-Register."
 },
 {
 "pdf": 20,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "register",
+"section": "Personen-Register."
 },
 {
 "pdf": 21,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "register",
+"section": "Personen-Register."
 },
 {
 "pdf": 22,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "register",
+"section": "Personen-Register."
 },
 {
 "pdf": 23,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "register",
+"section": "Personen-Register."
 },
 {
 "pdf": 24,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "cover",
+"section": "Seite"
 },
 {
 "pdf": 25,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "cover",
+"section": "Seite"
 },
 {
 "pdf": 26,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "cover",
+"section": "Seite"
 }
 ]
 }

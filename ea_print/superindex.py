@@ -83,6 +83,9 @@ class Resolver:
 
     def __init__(self, volume: str):
         self.pages: dict[str, list[dict]] = defaultdict(list)
+        if volume == "EA_1_REG":                         # the register of 1864 cites the first edition (1839)
+            self._concordance()
+            return
         for vol in covers(volume):
             sp = config.STRUCTURE_DIR / f"{vol}.json"
             if not sp.exists():
@@ -109,7 +112,25 @@ class Resolver:
                         if slot["volume"] == vol:
                             slot["arts"].append(f"{r['id']}#art-{a['no']}")
 
+    def _concordance(self):
+        """1839 page ('17', 'R:XX') -> the EA_1 pieces of the Abschiede and Beilagen on it (ea_print.edition1839);
+        the page break given is the first page of the first piece in Bd. 1 of 1874."""
+        from . import edition1839
+        first = {r["id"]: r["pages"][0] for r in jsonl(config.OUT_DIR / "split" / "EA_1.jsonl") if r.get("pages")}
+        for page, pieces in edition1839.load()["pages"].items():
+            if pieces:
+                self.pages[page].append({"volume": "EA_1", "pb": f"EA_1_p{first.get(pieces[0], 0) + 1:04d}",
+                                         "pieces": list(pieces), "arts": []})
+
     def resolve(self, ref: dict) -> dict:
+        if str(ref["page"]).startswith("R:"):           # a Roman page: the Beilagen of 1839
+            slot = (self.pages.get(ref["page"]) or [{}])[0]
+            out = {"volume": slot.get("volume"), "pb": slot.get("pb"), "pieces": list(slot.get("pieces") or []),
+                   "arts": []}
+            for k in ("page", "count", "role", "year"):
+                if ref.get(k):
+                    out[k] = ref[k]
+            return out
         page = int(ref["page"])
         last = int(ref["to"]) if ref.get("to") else page + (1 if ref.get("f") == "f" else 2 if ref.get("f") == "ff" else 0)
         last = min(last, page + 30)
@@ -653,12 +674,18 @@ def main():
     fixes = register_fixes()
     for path in sorted((config.OUT_DIR / "index").glob("*.jsonl")):
         res = Resolver(path.stem)
-        for e in jsonl(path):
+        rows = jsonl(path)
+        if path.stem == "EA_1_REG":
+            from .edition1839 import fix_entries
+            rows = fix_entries(rows)
+        for e in rows:
             if e["id"] in fixes:
                 e = dict(e, **fixes[e["id"]])
             rr = []
             for r in e.get("refs") or []:
                 x = res.resolve(r)
+                if path.stem == "EA_1_REG":
+                    x["ed"] = "1839"                     # a page of the first edition, not of Bd. 1 (1874)
                 rr.append(x)
                 stats[path.stem]["refs"] += 1
                 stats[path.stem]["page"] += bool(x["volume"])

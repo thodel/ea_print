@@ -198,6 +198,18 @@ KIND_DE = {"front": "Titelei und Verzeichnisse", "edition": "Abschiede", "beilag
            "register": "Register", "corrigenda": "Berichtigungen", "cover": "Einband"}
 
 
+# the first edition of Bd. 1 and its register: read, but shown through Bd. 1 of 1874 (ea_print.edition1839)
+FIRST_EDITION = {
+    "EA_1_1839": "<p class='meta'>Erste Ausgabe von Bd. 1 (Kopp, Lucern 1839), gelesen mit qwen. Sie wird nicht als "
+                 "eigener Band gegliedert: ihre 194 Abschiede und 32 Beilagen sind über das Datum den Stücken von "
+                 "<a href='../EA_1/index.html'>Bd. 1 (1874)</a> zugeordnet (186 bzw. 31), damit das Register von 1864 "
+                 "auf diese verweist.</p>",
+    "EA_1_REG": "<p class='meta'>Register zu Band 1 (Lucern 1864) — zur ersten Ausgabe von 1839: arabische Zahlen "
+                "sind deren Textseiten, römische die Seiten der Beilagen. Seine Einträge stehen im "
+                "<a href='../../r/index.html'>Register</a> mit „1839:“ vor der Seitenzahl; der Link führt zum Stück "
+                "in <a href='../EA_1/index.html'>Bd. 1 (1874)</a>, das an jenem Tag steht.</p>"}
+
+
 def build(out: Path):
     vols = list(csv.DictReader(config.VOLUMES_TSV.open(), delimiter="\t"))
     excl = {r["volume"]: r for r in csv.DictReader((config.CONFIG_DIR / "exclude.tsv").open(), delimiter="\t")}
@@ -225,7 +237,7 @@ def build(out: Path):
         head = (f'<h1>{e(title_of(v))}</h1><p class="meta">{e(vl(v))} · {e(v["period"].replace("-", "–"))}'
                 f' · {e(v["pages"])} PDF-Seiten · Fraktur</p>')
         note = ("<p class='todo'>Zurückgestellt: " + e(excl[name]["note"]) + "</p>") if name in excl else \
-               "<p class='todo'>Noch nicht verarbeitet (OCR läuft oder steht aus).</p>"
+               FIRST_EDITION.get(name) or "<p class='todo'>Noch nicht verarbeitet (OCR läuft oder steht aus).</p>"
         gliederung = ('<h2>Gliederung (aus dem Digitalisat)</h2><table class="pieces"><thead><tr><th>Teil</th>'
                       f'<th>Art</th><th>PDF-Seiten</th></tr></thead><tbody>{parts}</tbody></table>')
         if status[name]:

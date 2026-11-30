@@ -73,6 +73,9 @@ def piece_label(pid: str) -> str:
 
 
 def vol_label(vol: str) -> str:
+    special = {"EA_1_REG": "EA 1 (Register 1864)", "EA_1_1839": "EA 1 (1. Ausg. 1839)"}
+    if vol in special:
+        return special[vol]
     t = vol.split("_")[1:]
     if t and t[-1] in ("I", "II"):
         return "EA " + "/".join(t[:-1]) + " " + t[-1]
@@ -83,8 +86,10 @@ def refs_html(refs: list[dict], up: str) -> str:
     """Pages as printed, each linked to the pieces it falls in (or to the page browser)."""
     out = []
     for r in refs:
-        lab = r.get("page", "") + (f"–{r['to']}" if r.get("to") else "") + (f" {r['f']}." if r.get("f") else "")
+        lab = r.get("page", "").removeprefix("R:") + (f"–{r['to']}" if r.get("to") else "") + (f" {r['f']}." if r.get("f") else "")
         lab = f"({lab})" if r.get("indirect") else lab
+        if r.get("ed"):                                   # Register 1864: pages of the first edition (1839)
+            lab = f"{r['ed']}: {lab}"
         if r.get("count", 1) > 1:
             lab += f" ({r['count']}×)"
         pre = ""

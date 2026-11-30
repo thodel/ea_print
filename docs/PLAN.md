@@ -357,7 +357,7 @@ Super-Register: 510 Personen, 42 Familien, 227 Orte, 6 Körperschaften, 283 Sach
 ungelesene oder nicht gegliederte Seiten. Bekannt: an Abschnittsgrenzen verliert ein Untereintrag gelegentlich
 seinen Haupteintrag.
 
-Offen: Register Bd. 1 (EA_1_REG, Register zur 1. Ausgabe 1839, mit Konkordanz zu Bd. 1 von 1874; qwen liest auf tei).
+Offen: –
 
 ## Nachträge 30.11.2026
 
@@ -440,6 +440,18 @@ Offen: Register Bd. 1 (EA_1_REG, Register zur 1. Ausgabe 1839, mit Konkordanz zu
   Johann“ (≈ 80). Nicht ergänzt: Stand- und Sammelüberschriften (Schaffhausen, Landvögte, Einzelne), Lemmata mit
   eigenem Namen. Personen 32 403 → 32 724 (Vornamen allein fassen nicht mehr Verschiedene zusammen), mit Gesandten
   verknüpft 4 519 → 4 553, mit Normdaten 1 167 → 1 188.
+- **Register zu Bd. 1 (1864)** und **erste Ausgabe (1839)** (`ea_print.edition1839`): beide mit qwen auf tei
+  gelesen (27 + 195 S., kostenlos). Das Register gehört zur 1. Ausgabe (Kopp, Lucern 1839): arabische Zahlen deren
+  Textseiten (1–112), römische die Seiten der Beilagen (III–LXVI). Konkordanz: 194 numerierte Abschiede (Nummer,
+  Datum aus Kopfzeilen; OCR „Feumonat“, „Chriftmonat“, „Sornung“ angeglichen) und 32 Beilagen (aus dem Verzeichniß)
+  → Stück von Bd. 1 (1874) am selben Tag (Abschiede, Anhang, Beilagen): 186 bzw. 31, vier davon über ± 7 Tage
+  (1874 umdatiert, z. B. Nr. 102: 22. → 17. Juli 1414). Seite → Stücke, die auf ihr beginnen, und das von der
+  Vorseite fortlaufende. Register mit gpt-oss (`register.py`: römische Seiten als „R:XXV“ nur für EA_1_REG,
+  hochgestellte Zahlen „35^{2}“ jetzt überall als Anzahl), 1 593 Einträge, 4 447 Seitenverweise (872 römisch,
+  602 mit G. = Gesandter); bei Laden (`edition1839.fix_entries`): „622“ → S. 62 zweimal (219), elternlose
+  Unterzeilen unter den Haupteintrag davor. 98,5 % der Verweise treffen ein Stück; auf der Site „1839: 51“ mit Link
+  ins Stück von 1874; 315 Einträge mit Bd.-1-Einträgen von 1874 zusammengeführt, 720 nur 1864 (andere Schreibung,
+  qwen-Lesefehler). Bandseiten EA_1_1839 und EA_1_REG erklären das.
 - **Bd. 5/2 II** erfasst und publiziert: 954 S., Register 8 017 Einträge, 100 % auf Stück.
 
 ## 6. Offene Entscheide (für Tobias)

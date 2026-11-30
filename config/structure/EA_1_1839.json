@@ -1,1177 +1,1214 @@
 {
 "volume": "EA_1_1839",
 "pages": 195,
-"parts": [],
+"parts": [
+{
+"title": "Vorderdeckel",
+"kind": "cover",
+"first": 0,
+"last": 5
+},
+{
+"title": "Vorwort.",
+"kind": "front",
+"first": 6,
+"last": 9
+},
+{
+"title": "Abschiede. (1291 — 1420.)",
+"kind": "edition",
+"first": 10,
+"last": 123
+},
+{
+"title": "Beilagen.",
+"kind": "beilagen",
+"first": 124,
+"last": 189
+},
+{
+"title": "Verzeichniß der Beilagen.",
+"kind": "front",
+"first": 190,
+"last": 192
+},
+{
+"title": "Rückdeckel",
+"kind": "cover",
+"first": 193,
+"last": 194
+}
+],
 "page_map": [
 {
 "pdf": 0,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "cover",
+"section": "Seite"
 },
 {
 "pdf": 1,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "cover",
+"section": "Seite"
 },
 {
 "pdf": 2,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "cover",
+"section": "Seite"
 },
 {
 "pdf": 3,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "cover",
+"section": "Seite"
 },
 {
 "pdf": 4,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "cover",
+"section": "Seite"
 },
 {
 "pdf": 5,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "cover",
+"section": "Seite"
 },
 {
 "pdf": 6,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "front",
+"section": "Seite"
 },
 {
 "pdf": 7,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "front",
+"section": "Seite"
 },
 {
 "pdf": 8,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "front",
+"section": "Seite"
 },
 {
 "pdf": 9,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "front",
+"section": "Seite"
 },
 {
 "pdf": 10,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 11,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 12,
 "printed": "1",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 13,
 "printed": "2",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 14,
 "printed": "3",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 15,
 "printed": "4",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 16,
 "printed": "5",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 17,
 "printed": "6",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 18,
 "printed": "7",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 19,
 "printed": "8",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 20,
 "printed": "9",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 21,
 "printed": "10",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 22,
 "printed": "11",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 23,
 "printed": "12",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 24,
 "printed": "13",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 25,
 "printed": "14",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 26,
 "printed": "15",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 27,
 "printed": "16",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 28,
 "printed": "17",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 29,
 "printed": "18",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 30,
 "printed": "19",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 31,
 "printed": "20",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 32,
 "printed": "21",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 33,
 "printed": "22",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 34,
 "printed": "23",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 35,
 "printed": "24",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 36,
 "printed": "25",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 37,
 "printed": "26",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 38,
 "printed": "27",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 39,
 "printed": "28",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 40,
 "printed": "29",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 41,
 "printed": "30",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 42,
 "printed": "31",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 43,
 "printed": "32",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 44,
 "printed": "33",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 45,
 "printed": "34",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 46,
 "printed": "35",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 47,
 "printed": "36",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 48,
 "printed": "37",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 49,
 "printed": "38",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 50,
 "printed": "39",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 51,
 "printed": "40",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 52,
 "printed": "41",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 53,
 "printed": "42",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 54,
 "printed": "43",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 55,
 "printed": "44",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 56,
 "printed": "45",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 57,
 "printed": "46",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 58,
 "printed": "47",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 59,
 "printed": "48",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 60,
 "printed": "49",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 61,
 "printed": "50",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 62,
 "printed": "51",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 63,
 "printed": "52",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 64,
 "printed": "53",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 65,
 "printed": "54",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 66,
 "printed": "55",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 67,
 "printed": "56",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 68,
 "printed": "57",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 69,
 "printed": "58",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 70,
 "printed": "59",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 71,
 "printed": "60",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 72,
 "printed": "61",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 73,
 "printed": "62",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 74,
 "printed": "63",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 75,
 "printed": "64",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 76,
 "printed": "65",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 77,
 "printed": "66",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 78,
 "printed": "67",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 79,
 "printed": "68",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 80,
 "printed": "69",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 81,
 "printed": "70",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 82,
 "printed": "71",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 83,
 "printed": "72",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 84,
 "printed": "73",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 85,
 "printed": "74",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 86,
 "printed": "75",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 87,
 "printed": "76",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 88,
 "printed": "77",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 89,
 "printed": "78",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 90,
 "printed": "79",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 91,
 "printed": "80",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 92,
 "printed": "81",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 93,
 "printed": "82",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 94,
 "printed": "83",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 95,
 "printed": "84",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 96,
 "printed": "85",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 97,
 "printed": "86",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 98,
 "printed": "87",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 99,
 "printed": "88",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 100,
 "printed": "89",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 101,
 "printed": "90",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 102,
 "printed": "91",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 103,
 "printed": "92",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 104,
 "printed": "93",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 105,
 "printed": "94",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 106,
 "printed": "95",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 107,
 "printed": "96",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 108,
 "printed": "97",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 109,
 "printed": "98",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 110,
 "printed": "99",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 111,
 "printed": "100",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 112,
 "printed": "101",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 113,
 "printed": "102",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 114,
 "printed": "103",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 115,
 "printed": "104",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 116,
 "printed": "105",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 117,
 "printed": "106",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 118,
 "printed": "107",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 119,
 "printed": "108",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 120,
 "printed": "109",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 121,
 "printed": "110",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 122,
 "printed": "111",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 123,
 "printed": "112",
-"kind": null,
-"section": null
+"kind": "edition",
+"section": "Seite"
 },
 {
 "pdf": 124,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 125,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 126,
-"printed": null,
-"kind": null,
-"section": null
+"printed": "III",
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 127,
 "printed": "IV",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 128,
 "printed": "V",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 129,
 "printed": "VI",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 130,
 "printed": "VII",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 131,
 "printed": "VIII",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 132,
 "printed": "IX",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 133,
 "printed": "X",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 134,
 "printed": "XI",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 135,
 "printed": "XII",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 136,
 "printed": "XIII",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 137,
 "printed": "XIV",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 138,
 "printed": "XV",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 139,
 "printed": "XVI",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 140,
 "printed": "XVII",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 141,
 "printed": "XVIII",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 142,
 "printed": "XIX",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 143,
 "printed": "XX",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 144,
 "printed": "XXI",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 145,
 "printed": "XXII",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 146,
 "printed": "XXIII",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 147,
 "printed": "XXIV",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 148,
 "printed": "XXV",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 149,
 "printed": "XXVI",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 150,
 "printed": "XXVII",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 151,
 "printed": "XXVIII",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 152,
 "printed": "XXIX",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 153,
 "printed": "XXX",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 154,
 "printed": "XXXI",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 155,
 "printed": "XXXII",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 156,
 "printed": "XXXIII",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 157,
 "printed": "XXXIV",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 158,
 "printed": "XXXV",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 159,
 "printed": "XXXVI",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 160,
 "printed": "XXXVII",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 161,
 "printed": "XXXVIII",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 162,
 "printed": "XXXIX",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 163,
 "printed": "XL",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 164,
 "printed": "XLI",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 165,
 "printed": "XLII",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 166,
 "printed": "XLIII",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 167,
 "printed": "XLIV",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 168,
 "printed": "XLV",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 169,
 "printed": "XLVI",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 170,
 "printed": "XLVII",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 171,
 "printed": "XLVIII",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 172,
 "printed": "XLIX",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 173,
 "printed": "L",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 174,
 "printed": "LI",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 175,
 "printed": "LII",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 176,
 "printed": "LIII",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 177,
 "printed": "LIV",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 178,
 "printed": "LV",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 179,
 "printed": "LVI",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 180,
 "printed": "LVII",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 181,
 "printed": "LVIII",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 182,
 "printed": "LIX",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 183,
 "printed": "LX",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 184,
 "printed": "LXI",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 185,
 "printed": "LXII",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 186,
 "printed": "LXIII",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 187,
 "printed": "LXIV",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 188,
 "printed": "LXV",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 189,
 "printed": "LXVI",
-"kind": null,
-"section": null
+"kind": "beilagen",
+"section": "Seite"
 },
 {
 "pdf": 190,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "front",
+"section": "Seite"
 },
 {
 "pdf": 191,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "front",
+"section": "Seite"
 },
 {
 "pdf": 192,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "front",
+"section": "Seite"
 },
 {
 "pdf": 193,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "cover",
+"section": "Seite"
 },
 {
 "pdf": 194,
 "printed": null,
-"kind": null,
-"section": null
+"kind": "cover",
+"section": "Seite"
 }
 ]
 }
