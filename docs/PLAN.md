@@ -368,7 +368,7 @@ Register-Personen ↔ Gesandte und mit HLS/SSRQ/KF/Wikidata (P6); Suche über da
   `split_register` trennt „Anhang und Register“ (EA_4_1a).
 - **Register:** Jahrescodes „[1797/8]“, „[1795.]“ werden nicht mehr als Seiten gelesen.
 - **SSRQ→EA:** „1“/„Abt. 1“ vor der Nummer übersprungen, explizites „S.“ gewinnt: 1 086 → 1 196 auf Stück.
-- **Ortsnummern Bd. 8:** Legende abgebildet, 1 860 Verweise mit Stand („Gesandter (Schwyz) 1782“), 410 Personen.
+- **Ortsnummern Bd. 8:** Legende abgebildet, 1 888 Verweise mit Stand („Gesandter (Schwyz) 1782“), 410 Personen.
 - **Bd. 5/2 II** erfasst und publiziert: 954 S., Register 8 017 Einträge, 100 % auf Stück.
 
 ## 6. Offene Entscheide (für Tobias)
