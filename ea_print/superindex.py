@@ -183,8 +183,71 @@ def register_fixes(path: Path | None = None) -> dict[str, dict]:
     return out
 
 
+# ---- sub-lines that name a person by forename only, under a family, an office or (ditto marks) a person
+NAME_STOP = {"n", "a", "abt", "ammann", "bischof", "bern", "cardinal", "del", "dgl", "graf", "herr", "herzog", "konig",
+             "stadt", "landuogt", "uogt", "hauptmann", "schultheiss", "zurich", "lucern", "basel", "freiburg", "st", "de",
+             "uon", "der", "die", "meister", "ritter", "junker", "doctor", "dr"}
+FAMILY_HEAD = re.compile(r"^[A-ZÄÖÜ][\w'-]+(?:[- ][A-ZÄÖÜ][\w'-]+)?(?:,? (?:von|vom|de|zum|zur|am)?)?"
+                         r"(?:, (?:die )?(?:Grafen|Freiherren|Herren|Edle|Ritter|Junker)(?: von| zu)?)?:?$")
+OFFICE_HEAD = re.compile(rf"\b{TITLES}|Pröpste|Bischof|\bAbt\b|Äbte|Aebte|Rheingrafen", re.I)
+GROUP_HEAD = re.compile(r"(?i)^(?:von |die |der )|(?:vögte|einzelne|genannte|unbenannte|räthe|boten|gesandte|könige|"
+                        r"kaiser|herzoge|landvögte|schaffner|hauptleute|ammänner|schreiber)\b")
+
+
+def forenames(entries: list[dict]) -> set[str]:
+    """Normalised forenames of the person registers (first forename of 'Surname, Forename …', at least 8 times)."""
+    fc = Counter()
+    for e in entries:
+        if e["type"] == "person" and "," in e["lemma"]:
+            f = _name_parts(e["lemma"])[1]
+            if f:
+                fc[f[0]] += 1
+    return {k for k, v in fc.items() if v >= 8} - NAME_STOP
+
+
+def sub_person_label(e: dict, fore: set[str]) -> str | None:
+    """The full name of a person sub-line that the register gives by forename only:
+    'Werdenberg, Grafen von' > 'Hugo' -> 'Werdenberg, Hugo von'; 'Nägeli' > 'Sebastian' -> 'Nägeli, Sebastian';
+    'Rheinau, Äbte von' > 'Bernhard' -> 'Bernhard (Rheinau, Äbte von)'; and the ditto marks of the print read as a
+    sub-line: 'Lombard, Hans, Basel.' > 'Niclaus, Freiburg.' (for „ Niclaus) -> 'Lombard, Niclaus, Freiburg'."""
+    if not e.get("parent"):
+        return None
+    lab = clean(e["lemma"])
+    top = clean(e["parent"].split(" > ")[-1]).rstrip(":").strip()
+    first = lambda x: (norm(x).split() or [""])[0]  # noqa: E731
+    if first(lab) not in fore or re.match(r"^\d", lab):
+        return None
+
+    def own_surname(x: str) -> bool:                 # a word that is no forename, numeral or particle
+        words = [w.strip(".?") for w in re.sub(r"\([^)]*\)", " ", x.split(",")[0].split(";")[0]).split()]
+        return any(w[:1].isupper() and norm(w) not in fore and norm(w) not in NAME_STOP
+                   and not re.fullmatch(r"[IVX]+", w) for w in words)
+
+    noble = bool(re.search(r", (?:die )?(?:Grafen|Freiherren|Herren|Edle)\b", top))
+    if (FAMILY_HEAD.match(top) and not stand_of(top) and not GROUP_HEAD.search(top)
+            and (noble or not OFFICE_HEAD.search(top))
+            and (noble or "," not in top or re.search(r", ?(?:von|vom|de)$", top))):
+        sur = re.sub(r",.*", "", top).strip()
+        if first(lab) == first(sur) or own_surname(lab):
+            return None
+        part = " von" if re.search(r"\bvon\b", top) and " von" not in lab else ""
+        return f"{sur.replace(' von', '')}, {lab}{part}"
+    if OFFICE_HEAD.search(top):
+        return None if own_surname(lab) else f"{lab} ({top})"
+    if ("," in top and first(top.split(",", 1)[1]) in fore) or len(top.split(",")[0].split()) > 1:
+        words = top.split(",")[0].split()
+        while len(words) > 1 and norm(words[-1].strip(".")) in fore:   # 'Carli (Carlino) Alexander' -> 'Carli (Carlino)'
+            words.pop()
+        sur = " ".join(words)
+        if ("," not in top and len(words) == len(top.split())) or first(lab) == first(sur) or own_surname(lab):
+            return None
+        return f"{sur}, {lab}"
+    return None
+
+
 def build_clusters(entries: list[dict], per: dict, thresh: int) -> dict[str, list[dict]]:
     """entries carry resolved refs; returns {type: [cluster]}."""
+    fore = forenames(entries)
     groups: dict[tuple, dict] = {}
     order: list[tuple] = []
     for e in entries:
@@ -198,7 +261,8 @@ def build_clusters(entries: list[dict], per: dict, thresh: int) -> dict[str, lis
         if psub:
             typ = "person"
         if typ == "person" and not psub:
-            root, sub = lab, None
+            full = sub_person_label(e, fore)
+            root, sub = full or lab, None
             # the family heading of the person register; under a place ("Thurgau > Landvögte") it is not a family
             fam = clean((e.get("parent") or "").split(" > ")[0]) or None if "Person" in (e.get("section") or "") else None
         else:

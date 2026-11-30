@@ -229,3 +229,18 @@ def test_authority_kf():
     assert ps[0]["authority"]["kf"][0]["url"].endswith("ref=per1")
     assert "authority" not in ps[1] and "authority" not in ps[2]       # one KF Hans Hug for two EA persons
     assert "authority" not in ps[3]                                     # KF span 80 years: several people
+
+
+def test_sub_person_label():
+    from ea_print.superindex import sub_person_label, norm
+    fore = {norm(x) for x in ("Hugo", "Sebastian", "Niclaus", "Bernhard", "Hans", "Melchior", "Anton", "Alexander",
+                              "Johann", "Maria", "Dietrich", "Philipp")}
+    e = lambda parent, lemma: {"parent": parent, "lemma": lemma}  # noqa: E731
+    assert sub_person_label(e("Werdenberg, Grafen von", "Hugo"), fore) == "Werdenberg, Hugo von"
+    assert sub_person_label(e("Nägeli", "Sebastian"), fore) == "Nägeli, Sebastian"
+    assert sub_person_label(e("Rheinau, Äbte von", "Bernhard"), fore) == "Bernhard (Rheinau, Äbte von)"
+    assert sub_person_label(e("Lombard, Hans, Basel.", "Niclaus, Freiburg."), fore) == "Lombard, Niclaus, Freiburg"
+    assert sub_person_label(e("Carli (Carlino) Alexander, Lauis", "Johann, Lauis"), fore) == "Carli (Carlino), Johann, Lauis"
+    assert sub_person_label(e("Schaffhausen", "Hans"), fore) is None             # a Stand heading
+    assert sub_person_label(e("Dietrich", "Dietrich, Maria"), fore) is None      # names its own family
+    assert sub_person_label(e("Zug", "Hasler, Hans."), fore) is None             # not a forename

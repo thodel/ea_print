@@ -431,6 +431,15 @@ Offen: Register Bd. 1 (EA_1_REG, Register zur 1. Ausgabe 1839, mit Konkordanz zu
   HLS sicher 297 → 336. Von Hand (`config/register_fixes.tsv`: Id → Lemma, Typ, Oberbegriff, angewandt in
   `superindex.register_fixes`): Bd. 3/2 S. 199 und 201, Gänsefüsschen als Unterzeile gelesen – „ „ Bern. → Lombard,
   Hans, Bern; „ Niclaus, Freiburg. → Lombard, Niclaus, Freiburg; „ „ Kämmerer. → Molzan, Joachim, Kämmerer.
+- **Gänsefüsschen und Vornamen-Unterzeilen** (`superindex.sub_person_label`): 4 826 Zeilen mit „ in den
+  Registerseiten; der Abgleich Zeile ↔ Eintrag über die Seitenzahlen trägt nicht (Formate, Referenzen), geprüft wird
+  daher das Ergebnis: Personen, deren Lemma den Namen der Kopfzeile nicht enthält (3 657). Ergänzt wird nur, wo das
+  Lemma mit einem Vornamen beginnt (Vornamen ≥ 8× im Index) und keinen eigenen Familiennamen trägt: Familie oder
+  Adel › Vorname → „Werdenberg, Hugo von“, „Nägeli, Sebastian“ (≈ 430); Amt › Vorname → „Bernhard (Rheinau, Äbte
+  von)“ (≈ 500); Person › Gänsefüsschenzeile → „Lombard, Niclaus, Freiburg“, Bd. 6/2 ohne Komma „Carli (Carlino),
+  Johann“ (≈ 80). Nicht ergänzt: Stand- und Sammelüberschriften (Schaffhausen, Landvögte, Einzelne), Lemmata mit
+  eigenem Namen. Personen 32 403 → 32 724 (Vornamen allein fassen nicht mehr Verschiedene zusammen), mit Gesandten
+  verknüpft 4 519 → 4 553, mit Normdaten 1 167 → 1 188.
 - **Bd. 5/2 II** erfasst und publiziert: 954 S., Register 8 017 Einträge, 100 % auf Stück.
 
 ## 6. Offene Entscheide (für Tobias)
