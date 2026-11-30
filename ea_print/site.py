@@ -235,6 +235,8 @@ def build(out: Path):
                                                          [("Bände", "index.html"), (vl(v), "")]))
 
     reg = site_register.build(out, page, write)
+    from . import site_search
+    site_search.build_search(out, page, write)
     build_simmap(out)
     site_extra.build_sankey(out, page, write)
     site_extra.build_verweise(out, page, write)

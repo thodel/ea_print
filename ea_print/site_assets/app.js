@@ -112,8 +112,8 @@ const UP = document.body.dataset.up || "";
 // same normalisation as ssrq_print.superindex.norm
 const norm = s => String(s || "").replace(/ſ/g, "s").replace(/ß/g, "ss").normalize("NFKD").toLowerCase()
   .replace(/[̀-ͯ]/g, "").replace(/v/g, "u").replace(/j/g, "i").replace(/y/g, "i").replace(/w/g, "u")
-  .replace(/(ae|oe|ue)/g, m => m[0]).replace(/[^a-z ]/g, " ").replace(/\s+/g, " ").trim();
-const TYPE = {persons: "Personen", families: "Familien", places: "Orte", orgs: "Organisationen", subjects: "Sachen", glossary: "Glossar"};
+  .replace(/(ae|oe|ue)/g, m => m[0]).replace(/th/g, "t").replace(/ck/g, "k").replace(/[^a-z ]/g, " ").replace(/\s+/g, " ").trim();
+const TYPE = {persons: "Personen", families: "Familien", places: "Orte", orgs: "Körperschaften", subjects: "Sachen", envoys: "Gesandte", glossary: "Glossar"};
 const getJSON = (() => { const c = {}; return u => c[u] || (c[u] = fetch(u).then(r => r.ok ? r.json() : null)); })();
 
 // ---------------------------------------------------------------- faceted search (s/suche.html, #16)
@@ -126,11 +126,10 @@ if (sform) (async () => {
   const base = "search/", meta = await getJSON(base + "meta.json"), N = meta.n;
   const params = new URLSearchParams(location.search + "&" + location.hash.slice(1));
   const list = k => (params.get(k) || "").split(",").filter(Boolean);
-  const FAC = [["t", "Typ", "typ"], ["k", "Kanton", "kanton"], ["b", "Band", "band"], ["a", "Normdaten", "normdaten"],
-               ["p", "Ortsart", "ort"], ["o", "Amt, Beruf", "amt"]];
+  const FAC = [["t", "Typ", "typ"], ["k", "Stand", "stand"], ["b", "Band", "band"], ["a", "Normdaten", "normdaten"]];
   const SRC = {hls: "HLS", ssrq: "SSRQ-Personen", kf: "Königsfelden", idiotikon: "Idiotikon", lexer: "Lexer", dwb: "Grimm (DWB)",
     dwb2: "Grimm (DWB2)", drw: "Rechtswörterbuch (DRW)", fwb: "Frühnhd. Wörterbuch (FWB)", findeb: "Findebuch", bmz: "BMZ",
-    loci: "SSRQ-Orte", wikidata: "Wikidata", amb: "mehrdeutig", none: "ohne Normdaten"};
+    loci: "SSRQ-Orte", wikidata: "Wikidata", gnd: "GND", amb: "mehrdeutig", none: "Personen ohne Normdaten"};
   const label = (f, v) => f === "t" ? (TYPE[v] || v) : f === "k" ? (meta.cantons[v] || v) : f === "b" ? volLabel(v)
     : f === "a" ? (SRC[v] || v.toUpperCase()) : f === "o" ? v.replace(/^./, c => c.toUpperCase()) : v;
   const S = {q: params.get("q") || "", sel: {}, y0: null, y1: null, undated: params.get("ohne") !== "0",
@@ -213,11 +212,11 @@ if (sform) (async () => {
           `<label><input type="checkbox" value="${esc(v)}"${S.sel[f].has(v) ? " checked" : ""}> ${esc(label(f, v))} <span class="meta">${c.toLocaleString("de-CH")}</span></label>`).join("")}</div></fieldset>`;
     }).join("") + `<fieldset class="ff wide"><legend>Zeitraum der Belege</legend><svg id="sh-hist" viewBox="0 0 300 44" preserveAspectRatio="none"></svg>
         <div class="ctl wide" id="f-years"></div><label><input type="checkbox" id="f-undated"${S.undated ? " checked" : ""}> auch Einträge ohne datierte Belege</label></fieldset>
-      <fieldset class="ff"><legend>Weitere</legend><label><input type="checkbox" id="f-karte"${S.karte ? " checked" : ""}> auf der Karte</label>
-        <label><input type="checkbox" id="f-neu"${S.neu ? " checked" : ""}> in den TEI-Bänden</label></fieldset>
+      <fieldset class="ff"><legend>Weitere</legend>
+        <label><input type="checkbox" id="f-neu"${S.neu ? " checked" : ""}> Gesandte (in den Gesandtenlisten)</label></fieldset>
       <fieldset class="ff"><legend>Sortierung</legend><select id="f-sort">${[["rel", "meiste Belege"], ["range", "Belege im Zeitraum"],
         ["alpha", "alphabetisch"], ["chrono", "chronologisch"]].map(([k, t]) => `<option value="${k}"${S.sort === k ? " selected" : ""}>${t}</option>`).join("")}</select></fieldset>`;
-    const st = dateSlider($("#f-years"), 1000, 1909, s2 => { S.y0 = s2.active ? s2.lo : null; S.y1 = s2.active ? s2.hi : null; S.page = 1; schedule(); }, "");
+    const st = dateSlider($("#f-years"), meta.years ? meta.years[0] : 1000, meta.years ? meta.years[1] : 1909, s2 => { S.y0 = s2.active ? s2.lo : null; S.y1 = s2.active ? s2.hi : null; S.page = 1; schedule(); }, "");
     if (st && S.y0 != null) { const [a, b] = $("#f-years").querySelectorAll("input"); a.value = S.y0; b.value = S.y1; a.dispatchEvent(new Event("input")); }
     box.querySelectorAll(".ffq").forEach(q => q.addEventListener("input", () => {
       const t = fold(q.value); q.nextElementSibling.querySelectorAll("label").forEach(l => { l.hidden = t && !fold(l.textContent).includes(t); });
@@ -280,11 +279,11 @@ if (sform) (async () => {
       .map(([t, n]) => `<a href="#" data-typ="${t}">${TYPE[t]} ${n.toLocaleString("de-CH")}</a>`).join(", ") : "");
     const shown = await Promise.all(hits.slice((S.page - 1) * PER, S.page * PER).map(rec));
     const hl = s => { let h = esc(s); words.forEach(w => { h = h.replace(new RegExp(`(^|[^\\p{L}])(${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "giu"), "$1<mark>$2</mark>"); }); return h; };
-    $("#shits").innerHTML = shown.filter(Boolean).map(r => `<li class="${r.t}"><a href="../r/eintrag.html#${r.i}"><b>${hl(r.l)}</b></a>
+    $("#shits").innerHTML = shown.filter(Boolean).map(r => `<li class="${r.t}"><a href="${r.u || "../r/eintrag.html#" + r.i}"><b>${hl(r.l)}</b></a>
       ${r.v.length ? `<span class="var">(${hl(r.v.join(", "))})</span>` : ""} ${r.d ? "— " + hl(r.d) : ""}
       ${r.g ? `<span class="partof">→ <a href="../r/eintrag.html#${esc(r.g[0])}">${esc(r.g[1])}</a> (${esc(REL[r.g[2]] || r.g[2])})</span>` : ""}${r.s ? ` <span class="ty">${r.s} zugeordnete Einträge</span>` : ""}
-      <div class="refs">${TYPE[r.t]} · ${r.n} Stücke${r.y && r.y.length ? ` · ${r.y[0]}–${r.y[1]}` : ""} · ${esc(r.b.map(volLabel).join(", "))}${r.m ? ` · <a href="../k/o/${r.i}.html">Ortskarte</a>` : ""}${r.e ? ` · ${r.e} in neuen Bänden` : ""}
-      ${Object.entries(r.a || {}).filter(([, v]) => v === "match").map(([k]) => `<span class="ty">${k.toUpperCase()} ✓</span>`).join(" ")}</div></li>`).join("");
+      <div class="refs">${TYPE[r.t]} · ${r.n} ${r.n === 1 ? "Abschied" : "Abschiede"}${r.k && r.k.length ? ` · ${esc(r.k.map(k => meta.cantons[k] || k).join(", "))}` : ""}${r.y && r.y.length ? ` · ${r.y[0]}–${r.y[1]}` : ""} · ${esc(r.b.map(volLabel).join(", "))}${r.m ? ` · <a href="../k/o/${r.i}.html">Ortskarte</a>` : ""}${r.e && r.t !== "envoys" ? " · Gesandter" : ""}
+      ${Object.entries(r.a || {}).filter(([, v]) => v === "match").map(([k]) => `<span class="ty">${esc(SRC[k] || k.toUpperCase())} ✓</span>`).join(" ")}</div></li>`).join("");
     $("#spages").innerHTML = pages > 1 ? `${S.page > 1 ? `<a href="#" data-p="${S.page - 1}">‹ zurück</a>` : ""} Seite ${S.page} von ${pages}
       ${S.page < pages ? `<a href="#" data-p="${S.page + 1}">weiter ›</a>` : ""}` : "";
   }

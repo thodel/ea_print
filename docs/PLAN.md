@@ -357,7 +357,7 @@ Super-Register: 510 Personen, 42 Familien, 227 Orte, 6 Körperschaften, 283 Sach
 ungelesene oder nicht gegliederte Seiten. Bekannt: an Abschnittsgrenzen verliert ein Untereintrag gelegentlich
 seinen Haupteintrag.
 
-Offen: Register Bd. 1 (EA_1_REG); Suche über das Register (s/suche.html).
+Offen: Register Bd. 1 (EA_1_REG, Register zur 1. Ausgabe 1839, mit Konkordanz zu Bd. 1 von 1874; qwen liest auf tei).
 
 ## Nachträge 30.11.2026
 
@@ -416,6 +416,11 @@ Offen: Register Bd. 1 (EA_1_REG); Suche über das Register (s/suche.html).
   bekannt). Ein im EA-Register häufiger Nachname braucht KF-Lebensdaten; eine KF-Spanne über 60 Jahre (mehrere
   Personen unter einem Namen) zählt nicht; eine KF-Person für zwei EA-Personen (Hans Hug, St. Gallen / Luzern) für
   keine. Ergebnis: 83 KF-Links (1 sicher), 1 125 Personen mit Normdaten.
+- **Suche über das Register** (`ea_print.site_search`, `s/suche.html`, Facettensuche aus ssrq_print): 81 186
+  Einträge (Register aller Bände und Gesandtenregister) in Blöcken zu 2 000, invertierter Index nach den ersten zwei
+  Buchstaben (normalisiert wie `superindex.norm`, im JS um th/t, ck/k ergänzt), Facetten Typ, Stand, Band,
+  Normdaten (HLS, Wikidata, GND, SSRQ, Königsfelden, Personen ohne), Gesandte; Zeitraum nach den Jahren der
+  Abschiede, Sortierung nach Belegen, im Zeitraum, alphabetisch, chronologisch. 20 MB, nichts lädt mehr als nötig.
 - **Bd. 5/2 II** erfasst und publiziert: 954 S., Register 8 017 Einträge, 100 % auf Stück.
 
 ## 6. Offene Entscheide (für Tobias)
