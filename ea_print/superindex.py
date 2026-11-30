@@ -561,6 +561,8 @@ def main():
     clusters["person"], same_name = merge_same_name(clusters.get("person", []), sections)
     linked = link_envoys(clusters["person"], envoys)
     clusters["person"], merged = merge_via_envoys(clusters.get("person", []), envoys)
+    from . import authority
+    auth = authority.link(clusters["person"], envoys)
     cited = defaultdict(lambda: defaultdict(list))
     for typ, cl in clusters.items():
         for c in cl:
@@ -599,7 +601,7 @@ def main():
     rep = {"volumes": {v: dict(s, piece_share=round(s["piece"] / s["refs"], 3) if s["refs"] else None)
                        for v, s in stats.items()},
            "clusters": {TYPES[t]: len(c) for t, c in clusters.items()},
-           "envoys": len(envoys), "persons_linked_to_envoys": linked, "persons_merged_via_envoys": merged, "persons_merged_same_name": same_name, "envoy_appearances": sum(len(c["appearances"]) for c in envoys), "documents": ndocs}
+           "envoys": len(envoys), "persons_linked_to_envoys": linked, "persons_merged_via_envoys": merged, "persons_merged_same_name": same_name, "authority": dict(auth), "envoy_appearances": sum(len(c["appearances"]) for c in envoys), "documents": ndocs}
     (dst / "report.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1))
     print(json.dumps(rep, ensure_ascii=False))
 

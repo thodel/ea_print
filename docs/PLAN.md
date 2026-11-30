@@ -357,7 +357,7 @@ Super-Register: 510 Personen, 42 Familien, 227 Orte, 6 Körperschaften, 283 Sach
 ungelesene oder nicht gegliederte Seiten. Bekannt: an Abschnittsgrenzen verliert ein Untereintrag gelegentlich
 seinen Haupteintrag.
 
-Offen: Register Bd. 1 (EA_1_REG); Verknüpfung mit HLS/SSRQ/KF/Wikidata (P6); Suche über das Register (s/suche.html).
+Offen: Register Bd. 1 (EA_1_REG); Verknüpfung mit KF und Wikidata ohne HLS-Artikel; Suche über das Register (s/suche.html).
 
 ## Nachträge 30.11.2026
 
@@ -389,6 +389,18 @@ Offen: Register Bd. 1 (EA_1_REG); Verknüpfung mit HLS/SSRQ/KF/Wikidata (P6); Su
   Nachnamen: Meyer, Müller …) nur bei gleichem Stand. 720 Einträge eingegangen, dazu 48 über Gesandte; Personen
   32 619 → 31 851. Keine zusammengeführte Person mit zwei Ständen. Grenzfall: Väter/Söhne gleichen Namens innerhalb
   von 70 Jahren ohne „der Ältere“ (z. B. Bubenberg, Adrian von) bleiben möglich.
+- **Normdaten** (`ea_print.authority`, in `superindex` nach den Zusammenführungen): Registerpersonen → HLS (mit
+  Wikidata-QID und GND aus `eos_persons/hls_bios_wikidata.csv`, 8 005 Personen vor 1800) und SSRQ (48 481 Personen,
+  `vernetzte-vormoderne/data/norm/ssrq/persons.jsonl`; Pfade über `EA_HLS_CSV`, `EA_SSRQ_PERSONS`). Ein Name
+  führt nie etwas zusammen, er gibt einen Link mit Stufe. HLS: gleicher Nachname, gleiche Vornamen in Folge (mehr
+  oder weniger nur bei seltenem Namen), Tätigkeit im Leben (Gesandtenjahre in Geburt + 15 … Tod + 2; Bandperiode
+  mit ≥ 5 Jahren Erwachsenenleben), Stand nicht widersprüchlich zur HLS-Kurzbeschreibung (Adjektiv, Hauptort,
+  Kantonskürzel), kein Geistlicher gegen weltliches Amt, häufiger Name nur mit Gesandtenjahren und gleichem Stand,
+  genau ein Kandidat. *sicher* = Gesandtenjahre + gleiche Vornamen. SSRQ: *sicher* über die HLS-Id im SSRQ-Register
+  (Nachname, Vornamen, Jahre ± 30 geprüft), sonst gleiche Vornamen, Jahre ± 10, Stand aus der SSRQ-Notiz, einziger
+  Kandidat. Ergebnis: 637 HLS (258 sicher, 379 wahrscheinlich, alle mit Wikidata), 299 SSRQ, 894 Personen.
+  Stichproben-Fehler behoben: Im Thurn (Schaffhausen) ≠ zum Thurn (Wallis), Högger Decan ≠ Offizier, Frey/Keller
+  (häufige Namen), Blumer (zu jung), SSRQ-Brücken mit fremder HLS-Id.
 - **Bd. 5/2 II** erfasst und publiziert: 954 S., Register 8 017 Einträge, 100 % auf Stück.
 
 ## 6. Offene Entscheide (für Tobias)

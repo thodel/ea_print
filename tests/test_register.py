@@ -163,3 +163,26 @@ def test_merge_same_name():
     heads = {c["id"]: c.get("merged", []) for c in out}
     assert n == 2 and heads["a"] == ["b"] and heads["g"] == ["h"]          # different section of one volume merges
     assert "d" in heads and "f" in heads and "j" in heads and "l" in heads  # place, same list, life span, generation
+
+
+def test_authority_link():
+    from ea_print.authority import hls_stand, link
+    from ea_print.superindex import _name_parts
+    nf = lambda x: _name_parts("x, " + x)[1]  # noqa: E731
+    assert hls_stand("Schaffhauser Ratsherr") == "schaffhausen" and hls_stand("1590 Stans, kath., von Stans.") == "unterwalden"
+    h = lambda i, fn, b, d, st=None, desc="": {"id": i, "title": i, "birth": b, "death": d, "fn": fn, "qid": "Q" + i,  # noqa: E731
+                                               "gnd": None, "stand": st, "desc": desc}
+    hls = {"erlach": [h("1", nf("Franz Ludwig"), 1575, 1651, "bern")],
+           "thurn": [h("2", nf("Hans"), 1535, 1611, "schaffhausen")],
+           "hogger": [h("3", nf("Sebastian"), 1686, 1737, None, "Schweizer Offizier")]}
+    envoys = [{"id": "e1", "years": [1612, 1648], "ort": "Bern"}, {"id": "e2", "years": [1564, 1565], "ort": "Wallis"}]
+    per = lambda i, label, ys, env=None: {"id": i, "label": label, "years": ys, "refs": [],  # noqa: E731
+                                          "envoys": [{"id": env, "conf": "sicher", "shared": 1}] if env else []}
+    ps = [per("a", "Erlach, von, Franz Ludwig", [1587, 1648], "e1"), per("b", "Thurn, Hans zum, aus Wallis", [1556, 1586], "e2"),
+          per("c", "Högger, Sebastian, Decan", [1712, 1743])]
+    ssrq = ({}, {"1": [{"id": "s1", "per": "per1", "url": "u", "name": "Erlach, Franz Ludwig von", "years": [1620, 1640],
+                        "hls": "1", "fn": nf("Franz Ludwig"), "stand": None}]})
+    link(ps, envoys, hls, ssrq)
+    assert ps[0]["authority"]["hls"]["conf"] == "sicher" and ps[0]["authority"]["wikidata"] == "Q1"
+    assert ps[0]["authority"]["ssrq"][0]["per"] == "per1"
+    assert "authority" not in ps[1] and "authority" not in ps[2]      # Stand Wallis ≠ Schaffhausen; Decan ≠ Offizier

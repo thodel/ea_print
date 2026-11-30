@@ -118,7 +118,7 @@ def cluster_li(c: dict, up: str) -> str:
     return (f'<li id="{e(c["id"])}" class="{e(c["_f"])}"><b>{e(c["label"])}</b>{fam}'
             f'{(" <span class=var>(" + e(var) + ")</span>") if var else ""}{(" — " + e(desc)) if desc else ""}{see}'
             f' <span class="ty">{e(vols)}</span>'
-            f'{envoy_links(c, up)}<div class="refs">{refs_html(c.get("refs") or [], up)}</div>'
+            f'{envoy_links(c, up)}{authority_links(c)}<div class="refs">{refs_html(c.get("refs") or [], up)}</div>'
             f'{("<ul class=subs>" + subs + "</ul>") if subs else ""}</li>')
 
 
@@ -135,6 +135,25 @@ def envoy_links(c: dict, up: str) -> str:
         xs.append(f'<a href="{up}r/gesandte/{letter(en["label"])}.html#{e(en["id"])}" title="{e(x["conf"])}">'
                   f'{e(en["label"])} ({e(en.get("ort") or "")}{e(yrs)}, {len(en["appearances"])}×){q}</a>')
     return f'<div class="meta">Gesandter: {" · ".join(xs)}</div>' if xs else ""
+
+
+def authority_links(c: dict) -> str:
+    """HLS, Wikidata, GND, SSRQ of a register person ('?' = wahrscheinlich, by name, dates and Stand only)."""
+    a = c.get("authority") or {}
+    xs = []
+    if h := a.get("hls"):
+        q = "" if h["conf"] == "sicher" else " ?"
+        life = f' ({h.get("birth") or "?"}–{h.get("death") or "?"})'
+        xs.append(f'<a href="https://hls-dhs-dss.ch/de/articles/{e(h["id"])}/" title="{e(h["conf"])}">HLS: '
+                  f'{e(h.get("title") or h["id"])}{e(life)}{q}</a>')
+        if a.get("wikidata"):
+            xs.append(f'<a href="https://www.wikidata.org/wiki/{e(a["wikidata"])}">Wikidata {e(a["wikidata"])}</a>')
+        if a.get("gnd"):
+            xs.append(f'<a href="https://d-nb.info/gnd/{e(a["gnd"])}">GND</a>')
+    for x in a.get("ssrq") or []:
+        q = "" if x["conf"] == "sicher" else " ?"
+        xs.append(f'<a href="{e(x["url"])}" title="{e(x["conf"])}">SSRQ{(" " + e(x["per"])) if x.get("per") else ""}{q}</a>')
+    return f'<div class="meta">Normdaten: {" · ".join(xs)}</div>' if xs else ""
 
 
 def person_links(c: dict, up: str) -> str:
@@ -208,7 +227,9 @@ def build(out: Path, page, write) -> dict:
                  'dem Personenregister der Bände: gleicher Name und dieselbe Abschiedsseite, sonst gleicher voller Name '
                  'als einziger Gesandter der Zeit (im Personenregister mit „?“ markiert).</p>') if fname == "gesandte" else \
                 ('<p class="meta">Aus den gedruckten Registern der Bände (Materien-, Orts- und Personenregister). Die Zahlen sind die '
-                 'gedruckten Seiten; ein Link führt zum Abschied, in dem die Seite steht.</p>')
+                 'gedruckten Seiten; ein Link führt zum Abschied, in dem die Seite steht. „Normdaten“: HLS (mit Wikidata '
+                 'und GND) und SSRQ, maschinell über Name, Lebensdaten und Stand zugeordnet; „?“ heisst wahrscheinlich, '
+                 'ohne „?“ belegt durch die Gesandtenlisten bzw. die HLS-Id im SSRQ-Register.</p>')
         for L in letters:
             lis = "".join(envoy_li(c, "../../") if fname == "gesandte" else cluster_li(c, "../../")
                           for c in sorted(by[L], key=lambda c: (norm(c["label"]), c.get("years") or [0])))
