@@ -816,6 +816,93 @@ def gist(r: dict, n: int = 110) -> str:
         t = t[:n].rsplit(" ", 1)[0] + " …"
     return t
 
+# ---------------------------------------------------------------- orphaned sub-lines of the place registers
+
+# a sub-line of a place heading («Verhältnisse zu Savoyen», «Zollsachen», «zu Aarberg»), not a place; French and
+# Italian field names start lowercase too («en Ochetaz», «la Coudraz») and stay places
+TOPIC = re.compile(
+    r"^[\d(]|^(?!(?:en|es|ès|la|le|les|l'|l’|aux?|sur|sous|il|lo|al|ai|alla|dei|del|des|du|de)\b)[a-zäöü]|"
+    r"Verhältni|Angelegenheit|Bündni|Beziehung|Stellung|Verschiedenes|Kirchlich|sachen\b|Zusammenkunft|"
+    r"Verhandlung|Betheiligung|Partei|Einfluß|Mannschaft|Streit|Schiedspr|Briefe\b|Geistliche|Bischöfe|"
+    r"Reformation|Krieg|Contingent|Gesandt|Boten\b|Burgrecht|Erbeinung|Unruhen|Vermittl|Klagen|Märkte|"
+    r"Stifte und|^Orte\.?$|Schirm|Besatzung|Disputation|Grundlasten|Sold|^Gebiet|Landesfagung|Bundesverh|"
+    r"Vertheidigung|überhaupt|Thätigkeit|Allgemeines|Anstände|Verkehr\b|Beitritt|Bewerbung|Theilnahme|"
+    r"Feindseligkeit|Rechnungen|Verträge|Practicir|wesen\b|Schifffahrt|Schule\b|taxen\b|Hülfe|Gesuch|"
+    r"Ansprache|Forderung|Beschwerde|Anschlag|Zölle|Zoll\b|Steuer|Münz|Salz|Handel\b|Frage\b")
+ORT_SECTION = re.compile(r"(?i)ort|seite")
+
+
+def _first(label: str) -> str:
+    return re.split(r"[\s,.;]+", label.strip())[0]
+
+
+PLACE_PARTICLE = {"von", "vom", "zu", "zum", "am", "im", "an", "auf", "ob", "bei", "der", "die", "das", "und", "u", "in", "en", "es", "ès", "la", "le", "les", "sur", "sous", "de", "du", "di", "del",
+                  "della", "s", "st", "l", "d", "oder", "od", "resp"}
+# a sub-line that is one word: «Rüstungen», «Hauptmannschaft», «Münzwesen», «Zollsachen», «Bündnisse»
+TOPIC_WORD = re.compile(r"(?:ungen|ung|schaften|wesen|sachen|handel|steuern?|zölle|rechte|rechten|nisse|niß|"
+                        r"ereien|ationen|ation|heiten|keiten|leute|ität|täten|ismus|zusagen|anträge|schaden|meister|"
+                        r"läufer|prediger|strafen|gefahr|hülfe|hilfe|gelder|sold|bote|boten|schreiben|klöster)$")
+_GAZ: set[str] | None = None
+
+
+def _gazetteer_names() -> set[str]:
+    """Names of the Wikidata gazetteer and of config/tagungsorte.tsv (ea_print.places), for place_like."""
+    global _GAZ
+    if _GAZ is None:
+        from .places import GAZ_PATH, load_tagungsorte, name_key
+        _GAZ = set()
+        if GAZ_PATH.exists():
+            _GAZ = {name_key(nm) for it in json.loads(GAZ_PATH.read_text()) for nm in it["names"]}
+        _GAZ |= {name_key(k) for k in load_tagungsorte()}
+    return _GAZ
+
+
+def place_like(label: str) -> bool:
+    """A heading of the place register: before the first comma only capitalised words and place particles
+    ('Stein am Rhein', 'Rheinthal, Landvogtei der eidg. Orte', 'la Coudraz'), at most four words, no topic."""
+    head = re.sub(r"\s+", " ", re.sub(r"\([^)]*\)?", " ", label).split(",")[0]).strip()
+    from .places import name_key
+    if name_key(head) in _gazetteer_names():
+        return True
+    if TOPIC.search(label) and not re.match(r"(?:en|es|ès|la|le|les|l'|aux?|sur|sous|il|lo|al|de|du|des)\b|"
+                                            r"(?:an|auf|bei|in|ob|unter|ze) (?:der|dem|den) ", label):
+        return False
+    words = [w for w in re.split(r"[\s\-/]+", head) if w.strip(".'’")]
+    if not words or len(words) > 4:
+        return False
+    if TOPIC_WORD.search(words[0].lower().strip(".'’")):
+        return False
+    return all(w[0].isupper() or w[0].isdigit() or w.strip(".'’").lower() in PLACE_PARTICLE
+               or (i == 0 and w.lower() in ("des", "dei", "degli")) for i, w in enumerate(words))  # «des Croisettes»
+
+
+def reattach_orphans(entries: list[dict], reach: int = 80, keep: set | frozenset = frozenset()) -> Counter:
+    """The reading model at times lost the heading of the sub-lines in the place registers (Bd. 4/1a–e, 6/2 II):
+    «Verhandlungen wegen Genf» came out as a place of its own. A top line that does not look like a place goes back
+    under the last place heading above it, as in print; with none within `reach` lines it becomes a subject."""
+    n: Counter = Counter()
+    last: dict[tuple, tuple[int, str]] = {}
+    for i, e in enumerate(entries):
+        key = (e["volume"], e.get("section") or "")
+        if e["type"] != "place" or not ORT_SECTION.search(key[1]) or e.get("parent"):
+            continue
+        lab = clean(e["lemma"])
+        if m := re.fullmatch(r"\(?(.+?),?\s*Forts\.?\)?", lab):   # «(Zürich, Forts.)»: the heading goes on
+            last[key] = (i, m.group(1).strip(" ,"))
+            continue
+        if e["id"] in keep or place_like(lab):
+            last[key] = (i, lab)
+            continue
+        head = last.get(key)
+        if head and i - head[0] <= reach:
+            e["parent"] = head[1]
+            e["reattached"] = True
+            n["reattached"] += 1
+        else:
+            e["type"] = "subject"
+            n["subject"] += 1
+    return n
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--thresh", type=int, default=92)
@@ -845,6 +932,7 @@ def main():
                 stats[path.stem]["piece"] += bool(x["pieces"])
             entries.append(dict(e, refs=rr))
             stats[path.stem]["entries"] += 1
+    print("superindex: orphaned register sub-lines", dict(reattach_orphans(entries, keep=set(fixes))))
     piece_year = {r["id"]: r["year"] for path in sorted((config.OUT_DIR / "split").glob("*.jsonl"))
                   for r in jsonl(path) if r.get("year")}
     clusters = build_clusters(entries, per, a.thresh, piece_year)

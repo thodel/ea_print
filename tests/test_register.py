@@ -374,3 +374,18 @@ def test_ea_head_and_refine():
     assert rows[0]["lat"] == 47.2266 and rows[0]["confidence"] == "wahrscheinlich"
     assert rows[1]["note"].startswith("Sachstichwort") and rows[2]["note"].startswith("Land")
     assert n == {"prior": 1, "topic": 1, "land": 1}
+
+
+def test_reattach_orphans():
+    from ea_print.superindex import place_like, reattach_orphans
+    assert place_like("Stein am Rhein") and place_like("en Ochetaz") and place_like("an der Treib")
+    assert place_like("Plagne (Plaigne, Blentsch)") and place_like("des Croisettes")
+    assert not place_like("Verhandlungen wegen Genf") and not place_like("Gefährdung des Besitzes")
+    assert not place_like("Rüstungen") and not place_like("an Zürich")
+    sec = "Orts-Register."
+    rows = [{"id": str(i), "volume": "X", "section": sec, "type": "place", "lemma": lab, "parent": None}
+            for i, lab in enumerate(["Bern.", "Verhandlungen wegen Genf.", "Bündnisse", "(Bern, Forts.)",
+                                     "Schreiben an den Herzog", "Biel."])]
+    n = reattach_orphans(rows)
+    assert [r["parent"] for r in rows] == [None, "Bern", "Bern", None, "Bern", None]
+    assert n == {"reattached": 3}
