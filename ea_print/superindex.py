@@ -14,7 +14,7 @@ the Gesandtenregister from the piece descriptions.
    a gap of more than 30 years between two appearances starts a new person.
 
 Output: out/superindex/{persons,families,places,orgs,subjects}.jsonl
-          {"id", "type", "label", "variants", "descriptions", "family", "volumes", "years",
+          {"id", "type", "label", "variants", "descriptions", "family", "volumes", "years", "cited" (persons),
            "refs": [{"volume", "page", "pb", "pieces", "arts", "count", "indirect", "role", "year", "ort_no", "ort", "from"}],
            "subs": [{"label", "refs"}], "see": [...], "members": [register entry ids], "links": {}}
         out/superindex/envoys.jsonl
@@ -204,6 +204,18 @@ def register_fixes(path: Path | None = None) -> dict[str, dict]:
     return out
 
 
+def register_same(path: Path | None = None) -> dict[tuple[str, str], tuple[str, str]]:
+    """Register entries that are one and the same, by hand (config/register_same.tsv): (type, label) ->
+    (type, label) of the entry they join, e.g. 'Werdenberg, Grafschaft' / 'Landvogtei Werdenberg' -> place
+    'Werdenberg'. Their own label stays among the variants. Not a general rule: 'Baden, Grafschaft' and the town of
+    Baden are different places."""
+    path = path or config.CONFIG_DIR / "register_same.tsv"
+    if not path.exists():
+        return {}
+    return {(r["type"], norm(r["label"])): (r["to_type"] or r["type"], r["to_label"])
+            for r in csv.DictReader(path.open(), delimiter="\t")}
+
+
 # ---- sub-lines that name a person by forename only, under a family, an office or (ditto marks) a person
 NAME_STOP = {"n", "a", "abt", "ammann", "bischof", "bern", "cardinal", "del", "dgl", "graf", "herr", "herzog", "konig",
              "stadt", "landuogt", "uogt", "hauptmann", "schultheiss", "zurich", "lucern", "basel", "freiburg", "st", "de",
@@ -269,6 +281,7 @@ def sub_person_label(e: dict, fore: set[str]) -> str | None:
 def build_clusters(entries: list[dict], per: dict, thresh: int) -> dict[str, list[dict]]:
     """entries carry resolved refs; returns {type: [cluster]}."""
     fore = forenames(entries)
+    same = register_same()
     groups: dict[tuple, dict] = {}
     order: list[tuple] = []
     for e in entries:
@@ -291,6 +304,9 @@ def build_clusters(entries: list[dict], per: dict, thresh: int) -> dict[str, lis
             root = chain[0] if chain else lab
             sub = " › ".join(chain[1:] + [lab]) if chain else None
             fam = None
+        orig = root
+        if to := same.get((typ, norm(root))):
+            typ, root = to
         ys = ref_years(e)
         a, b = per.get(e["volume"].replace("_REG", ""), (0, 9999))
         span = (min(ys), max(ys)) if ys else (a, b)
@@ -302,6 +318,7 @@ def build_clusters(entries: list[dict], per: dict, thresh: int) -> dict[str, lis
                                "members": []}
             order.append(key)
         g["members"].append(e["id"])
+        g["variants"].add(orig)
         g["see"] += [s for s in e.get("see") or [] if s and s not in g["see"]]
         if sub:
             g["subs"].setdefault(sub, []).extend(e["refs"])
@@ -407,14 +424,25 @@ NAME_SKIP = {norm(x) for x in PARTICLES | {"der", "die", "herr", "junker", "ritt
                                             "landammann", "schultheiß", "statthalter", "seckelmeister", "alt", "n"}}
 
 
+# titles of the nobility, skipped among the forenames ('Werdenberg, Jörg Graf von', 'Werdenberg, Grafen von, Felix'),
+# not in the surname ('Graf, Hans' is a family of Zürich)
+NOBLE = {norm(x) for x in ("Graf", "Grafen", "Gräfin", "Freiherr", "Freiherren", "Freiin", "Landgraf", "Markgraf",
+                           "Pfalzgraf", "Herzog", "Herzogin", "Fürst")}
+NOBLE_HOUSE = re.compile(r"^(\w+(?:\s\w+)?) und \w+")
+
+
 def _name_parts(label: str) -> tuple[str, list[str]]:
-    """'Mülinen, von, Johann Albrecht' -> ('mulinen', ['iohann', 'albrecht']); particles, titles and N. dropped."""
+    """'Mülinen, von, Johann Albrecht' -> ('mulinen', ['iohann', 'albrecht']); particles, titles and N. dropped.
+    A count of a double house is one of the first ('Werdenberg und Sargans, Georg Graf von' -> 'urdenberg')."""
     sur, _, rest = (label or "").partition(",")
-    toks = lambda x: [t for t in norm(x).split() if t not in NAME_SKIP]  # noqa: E731
-    part = {norm(x) for x in PARTICLES}
+    toks = lambda x: [t for t in norm(x).split() if t not in NAME_SKIP and t not in NOBLE]  # noqa: E731
+    part = {norm(x) for x in PARTICLES} | NOBLE
     segs = [x for x in rest.split(",") if [t for t in norm(x).split() if t not in part]]   # 'N.' stays: forename unknown
     fn = toks(segs[0]) if segs else []
-    return " ".join(toks(sur)), fn
+    s = " ".join(t for t in norm(sur).split() if t not in NAME_SKIP)
+    if (m := NOBLE_HOUSE.match(s)) and NOBLE & set(norm(rest).split()):
+        s = m.group(1)
+    return s, fn
 
 
 def _forenames_agree(a: list[str], b: list[str]) -> bool | None:
@@ -578,8 +606,9 @@ def _fold(persons: list[dict], group: dict[str, list[str]], fn: dict[str, list[s
         head["volumes"] = sorted(head["volumes"])
         head["refs"] = [r for c in ms for r in c["refs"]]
         head["subs"] = [s_ for c in ms for s_ in c.get("subs") or []]
-        ys = [y for c in ms for y in c.get("years") or []]
-        head["years"] = [min(ys), max(ys)] if ys else None
+        for k in ("years", "cited"):
+            ys = [y for c in ms for y in c.get(k) or []]
+            head[k] = [min(ys), max(ys)] if ys else None
         envs = {}
         for c in ms:
             for x in c.get("envoys") or []:
@@ -595,22 +624,24 @@ def _fold(persons: list[dict], group: dict[str, list[str]], fn: dict[str, list[s
 
 def _tail(label: str) -> str:
     """What follows surname and forenames: 'Mülinen, von, Bat Ludwig, Burgdorf' -> 'Burgdorf'."""
-    part = {norm(x) for x in PARTICLES}
+    part = {norm(x) for x in PARTICLES} | NOBLE
     segs = [x for x in label.split(",")[1:] if [t for t in norm(x).split() if t not in part]]
     return ",".join(segs[1:])
 
 
 def merge_same_name(persons: list[dict], sections: dict[str, tuple[str, str]], gap: int = 15, life: int = 70,
-                    common: int = 20) -> tuple[list[dict], int]:
+                    common: int = 20, cited_gap: int = 30, cited_life: int = 60) -> tuple[list[dict], int]:
     """General clean-up: register entries with the same surname and the same forenames that the register split only by
     the description ("Hässi, Melchior" / "Hässi, Melchior, von Glarus", "Reding, Heinrich (Landammann)") become one
     person, if
       - neither is marked der Ältere/Jüngere, and their Stand does not contradict (label tail, Bd. 8 ort numbers);
-      - their volumes' periods are at most `gap` years apart and `life` years in all (else another generation);
+      - the years of the pieces citing them are at most `cited_gap` years apart and `cited_life` years in all (else
+        another generation); without those, their volumes' periods are at most `gap` years apart;
       - a bare place after the name does not differ ("Falk, Hans, Baden" / "Falk, Hans, Freiburg");
       - in a volume both occur in, they come from different register sections (Personen- vs. Orts-/Materienregister,
         Verzeichnis): within one list the register separates them on purpose;
-      - for frequent surnames (>= `common` different forenames: Meyer, Müller, Schmid …) both name the same Stand.
+      - for frequent surnames (>= `common` different forenames: Meyer, Müller, Schmid …) both name the same Stand,
+        unless both are of a noble house (Graf, Freiherr … in label or family heading).
     Every pair inside a group is checked."""
     by_id = {p["id"]: p for p in persons}
     fn = {p["id"]: _name_parts(p["label"])[1] for p in persons}
@@ -630,6 +661,10 @@ def merge_same_name(persons: list[dict], sections: dict[str, tuple[str, str]], g
         return norm(t) if t and t[0].isupper() and len(t.split()) <= 2 else None
 
     pl = {p["id"]: place(p) for p in persons}
+    # counts and lords ('Werdenberg, Grafen von' > 'Hugo', 'Werdenberg und Sargans, Georg Graf von'): a house, not a
+    # frequent name; many forenames do not make it one of Meyer and Müller
+    noble = {p["id"]: bool(NOBLE & set(norm(f"{p['label']} {' '.join(p.get('variants') or [])} {p.get('family') or ''}").split()))
+             for p in persons}
     secs = {p["id"]: {sections.get(m) for m in p["members"]} - {None} for p in persons}
 
     def ok(a: dict, b: dict) -> bool:
@@ -637,13 +672,18 @@ def merge_same_name(persons: list[dict], sections: dict[str, tuple[str, str]], g
             return False
         if st[a["id"]] and st[b["id"]] and not st[a["id"]] & st[b["id"]]:
             return False
-        if variety[sur[a["id"]]] >= common and not st[a["id"]] & st[b["id"]]:
+        if variety[sur[a["id"]]] >= common and not st[a["id"]] & st[b["id"]] and not (noble[a["id"]] and noble[b["id"]]):
             return False
         if pl[a["id"]] and pl[b["id"]] and pl[a["id"]] != pl[b["id"]] and not st[a["id"]] & st[b["id"]]:
             return False                                                   # 'Falk, Hans, Baden' / '…, Freiburg'
-        ya, yb = a.get("years"), b.get("years")
-        if ya and yb and (max(ya[0], yb[0]) - min(ya[1], yb[1]) > gap or max(ya[1], yb[1]) - min(ya[0], yb[0]) > life):
-            return False
+        ca, cb = a.get("cited"), b.get("cited")
+        if ca and cb:                                                      # years of the cited pieces
+            if max(ca[0], cb[0]) - min(ca[1], cb[1]) > cited_gap or max(ca[1], cb[1]) - min(ca[0], cb[0]) > cited_life:
+                return False
+        else:
+            ya, yb = a.get("years"), b.get("years")
+            if ya and yb and (max(ya[0], yb[0]) - min(ya[1], yb[1]) > gap or max(ya[1], yb[1]) - min(ya[0], yb[0]) > life):
+                return False
         return not secs[a["id"]] & secs[b["id"]]
 
     keys = defaultdict(list)
@@ -693,6 +733,12 @@ def main():
             entries.append(dict(e, refs=rr))
             stats[path.stem]["entries"] += 1
     clusters = build_clusters(entries, per, a.thresh)
+    piece_year = {r["id"]: r["year"] for path in sorted((config.OUT_DIR / "split").glob("*.jsonl"))
+                  for r in jsonl(path) if r.get("year")}
+    for c in clusters.get("person", []):
+        ys = [piece_year[p.split("#")[0]] for r in c["refs"] + [r for s in c["subs"] for r in s["refs"]]
+              for p in r.get("pieces") or [] if p.split("#")[0] in piece_year]
+        c["cited"] = [min(ys), max(ys)] if ys else None
 
     envoys = envoy_register(per)
     sections = {e["id"]: (e["volume"], e.get("section") or "") for e in entries}

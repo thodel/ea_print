@@ -452,6 +452,17 @@ Offen: –
   Unterzeilen unter den Haupteintrag davor. 98,5 % der Verweise treffen ein Stück; auf der Site „1839: 51“ mit Link
   ins Stück von 1874; 315 Einträge mit Bd.-1-Einträgen von 1874 zusammengeführt, 720 nur 1864 (andere Schreibung,
   qwen-Lesefehler). Bandseiten EA_1_1839 und EA_1_REG erklären das.
+- **Werdenberg-Varianten zusammengeführt** (2026-12-01): Ort „Werdenberg“ mit „Werdenberg, Grafschaft/Herrschaft/
+  Landvogtei“ und Sache „Landvogtei Werdenberg“ (Bd. 5/2), Familie „Werdenberg, Grafen von“ mit „Grafen“, „Grafen
+  und Gräfinnen von“, „Werdenberg und Sargans, Grafen von“ – von Hand in `config/register_same.tsv`
+  (`superindex.register_same`; kein allgemeiner Rang-Abstrich, sonst fielen Stadt und Grafschaft Baden zusammen).
+  Allgemein: Adelstitel (Graf, Grafen, Freiherr, Markgraf, Herzog …) zählen nicht als Vorname; Doppelhaus „A und
+  B, X Graf von“ → Familienname A; Adelshäuser fallen nicht unter die Regel für häufige Familiennamen (Meyer, Müller);
+  `merge_same_name` prüft die Generation an den Jahren der zitierten Stücke (`cited`: ≤ 30 J. Lücke, ≤ 60 J.
+  gesamt) statt an den Bandzeiträumen. Ergebnis: „Werdenberg und Sargans, Georg Graf von“ mit „Werdenberg, Georg“
+  (Bd. 2) und „Graf Jörg von Werdenberg“ (98 Verweise), „Werdenberg, Felix“ aus Bd. 3/2, 4/1a, 4/1b; sonst
+  ≈ 110 weitere Personen über Bandgrenzen (Zelger, Ziegler, Tschudi Meinrad, Bubenberg Adrian …); Personen
+  33 033 → 32 993, gleichnamig zusammengeführt 756 → 808, mit Normdaten 1 193 → 1 204.
 - **Bd. 5/2 II** erfasst und publiziert: 954 S., Register 8 017 Einträge, 100 % auf Stück.
 
 ## 6. Offene Entscheide (für Tobias)

@@ -258,3 +258,13 @@ def test_edition1839():
     assert [(x["no"], x["date"], x["page"]) for x in beilagen(texts)] == [(1, "1291-08-01", "R:III"), (15, "1351-10-12", "R:XX")]
     raw, rom = roman_refs("13. V. XXV(^{2}). 40.")
     assert [(r["page"], r["count"]) for r in rom] == [("R:V", 1), ("R:XXV", 2)]
+
+
+def test_noble_names_and_same():
+    from ea_print.superindex import _name_parts, register_same
+    assert _name_parts("Werdenberg und Sargans, Georg Graf von") == ("urdenberg", ["georg"])
+    assert _name_parts("Werdenberg, Grafen von, Felix") == ("urdenberg", ["felix"])
+    assert _name_parts("Graf, Hans") == ("graf", ["hans"])                 # a family name, not a title
+    assert _name_parts("Meyer und Hans, Ulrich")[0] == "meier und hans"    # no title: not a double house
+    same = register_same()
+    assert same[("subject", "landuogtei urdenberg")] == ("place", "Werdenberg")
