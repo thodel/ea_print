@@ -89,7 +89,7 @@ SECTIONS = [
     ("s/aehnlichkeit.html", "Ähnlichkeit", "die Karte der Abschiede nach inhaltlicher Ähnlichkeit (2D und 3D)"),
     ("r/index.html", "Register", "das Super-Register (Personen, Familien, Orte, Organisationen, Sachen) und das Gesandtenregister"),
     ("k/karte.html", "Karte", "die Karte der Tagungsorte und der Orte aus den Registern"),
-    ("k/orte.html", "Orte", "die Ortskarten"),
+    ("k/orte.html", "Orte", "die Liste der Tagungsorte mit Zeitverlauf"),
     ("r/sankey.html", "Verflechtung", "die Verflechtung von Orten, Gesandten und Registertypen"),
     ("s/verweise.html", "Verweise", "die Verweise zwischen den Abschieden und von den SSRQ-Druckbänden auf die Abschiede"),
     ("a/index.html", "Auswertung", "die Auswertung des Korpus"),
@@ -259,6 +259,7 @@ def build(out: Path):
     site_extra.build_analysis(out, page, write, BUILD)
     sections = site_sections.build(out, page, write)
     karte = site_map.build(out, page, write)
+    orte = site_map.build_orte(out, page, write)
 
     # home: hero with search and key figures, volumes as cards by Band (ssrq_print: by canton)
     counted = [v for v in vols if v["volume"] not in excl]

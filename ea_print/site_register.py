@@ -10,7 +10,7 @@ and, on every piece page, the section "Im Register" (piece_section).
 from __future__ import annotations
 
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
 from functools import cache
 from html import escape
 from pathlib import Path
@@ -271,8 +271,11 @@ def build(out: Path, page, write) -> dict:
     write(out / "r" / "index.html", page("Register", body, 1, [("Register", "")]))
 
     # super-Stückverzeichnis (rows for app.js #dtab: id, volume, part, no, year, date, title, "")
+    from .site_map import piece_place
+    ort = piece_place()  # the normalised meeting place, for the Ort facet (k/orte.html links here with #ort=…)
     rows = [[x["id"], x["volume"], x["part"], f'{x["no"]}{x.get("sub") or ""}' if x["no"] is not None else "",
-             x.get("year"), x.get("date") or "", (x.get("title") or "") + (f' ({x["place"]})' if x.get("place") else ""), ""]
+             x.get("year"), x.get("date") or "", (x.get("title") or "") + (f' ({x["place"]})' if x.get("place") else ""), "",
+             ort.get(x["id"], "")]
             for x in d["docs"].values()]
     rows.sort(key=lambda r: (r[4] or 9999, r[1], r[0]))
     if rows:
@@ -281,6 +284,8 @@ def build(out: Path, page, write) -> dict:
             '<h1>Stückverzeichnis aller Bände</h1><div class="filters"><input id="dq" class="filter" placeholder="Titel, Ort …">'
             '<select id="dc"><option value="">alle Teile</option>' +
             "".join(f'<option value="{k}">{e(n)}</option>' for k, n in PART_DE.items()) +
+            '</select><select id="do"><option value="">alle Tagungsorte</option>' +
+            "".join(f'<option>{e(o)}</option>' for o, _ in Counter(r[8] for r in rows if r[8]).most_common()) +
             '</select><div class="ctl wide" id="dyears"></div><span id="dn"></span></div>'
             '<table class="pieces" id="dtab"><thead><tr><th>Band</th><th>Nr.</th><th>Datum</th><th>Titel</th></tr></thead>'
             '<tbody></tbody></table>'), 1, [("Stückverzeichnis", "")]))

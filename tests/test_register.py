@@ -389,3 +389,12 @@ def test_reattach_orphans():
     n = reattach_orphans(rows)
     assert [r["parent"] for r in rows] == [None, "Bern", "Bern", None, "Bern", None]
     assert n == {"reattached": 3}
+
+
+def test_art_of():
+    from ea_print.site_map import art_of
+    assert art_of({"kind": "Gemeineidgenössische Tagsatzung"}) == "Tagsatzung"
+    assert art_of({"kind": "Conferenz der V katholischen Orte"}) == "Conferenz"
+    assert art_of({"kind": "Jahrrechnung der die IV ennetbirgischen Vogteien regierenden XII Orte zu"}) == "Jahrrechnung"
+    assert art_of({"heading": ["81.", "Rechtstag.", "Kloster St. Gallen. 1559"]}) == "Rechtstag"
+    assert art_of({"heading": ["5.", "Lucern. 1450, 3. März."]}) == "Tag"
