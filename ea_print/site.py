@@ -26,7 +26,7 @@ from pathlib import Path
 
 from lxml import etree
 
-from . import config, site_extra, site_map, site_register, site_sections
+from . import config, piecelinks, site_extra, site_map, site_register, site_sections
 
 T = "{http://www.tei-c.org/ns/1.0}"
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
@@ -396,7 +396,8 @@ def herrschaft_html(v: dict, r: dict) -> str:
     if r.get("notes"):
         body += ('<section class="notes"><h2>Anmerkungen</h2>' + "".join(f"<p>{rich(n)}</p>" for n in r["notes"])
                  + "</section>")
-    return body + site_register.piece_section(r["id"]) + site_extra.cited_section(r["id"])
+    return (body + piecelinks.related_section(r["id"]) + site_register.piece_section(r["id"])
+            + site_extra.cited_section(r["id"]))
 
 
 def piece_html(v: dict, r: dict) -> str:
@@ -450,7 +451,8 @@ def piece_html(v: dict, r: dict) -> str:
     if r.get("notes"):
         body += ('<section class="notes"><h2>Anmerkungen</h2>' + "".join(f"<p>{rich(n)}</p>" for n in r["notes"])
                  + "</section>")
-    return body + site_register.piece_section(r["id"]) + site_extra.cited_section(r["id"])
+    return (body + piecelinks.related_section(r["id"]) + site_register.piece_section(r["id"])
+            + site_extra.cited_section(r["id"]))
 
 
 def envoy_name(pid: str, i: int, name: str) -> str:

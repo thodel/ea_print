@@ -50,7 +50,7 @@ td.no, td.pg { white-space: nowrap; font-variant-numeric: tabular-nums; }
   font: .85rem var(--font-nav); color: var(--muted); }
 .pb a { margin-left: .7rem; }
 section.edition, section.heading, section.regest, section.description, section.apparatus, section.notes,
-section.commentary, section.register { background: var(--panel); border: 1px solid var(--border); padding: 6px 22px 14px; margin: 14px 0; }
+section.commentary, section.register, section.related { background: var(--panel); border: 1px solid var(--border); padding: 6px 22px 14px; margin: 14px 0; }
 section.edition { border-left: 6px solid var(--cat-source); }
 
 /* register terms in the text */
@@ -291,3 +291,10 @@ table.heat th { font-weight: 400; text-align: right; padding-right: 6px; white-s
 table.heat thead th { text-align: left; padding: 0; font-size: .75rem; color: var(--muted); }
 table.heat td { width: 13px; height: 16px; padding: 0;
   background: color-mix(in srgb, var(--accent) calc(var(--v) * 100%), var(--panel)); }
+
+/* Verwandte Abschiede (piece pages) */
+ol.rel li { margin: 0 0 8px; }
+details.weights { display: inline-block; margin-left: 8px; }
+details.weights label { display: inline-flex; align-items: center; gap: 4px; margin: 4px 12px 0 0; font: .9rem var(--font-nav); }
+details.weights input { width: 90px; }
+section.related button.more { font: .9rem var(--font-nav); }

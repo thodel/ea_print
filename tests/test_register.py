@@ -398,3 +398,10 @@ def test_art_of():
     assert art_of({"kind": "Jahrrechnung der die IV ennetbirgischen Vogteien regierenden XII Orte zu"}) == "Jahrrechnung"
     assert art_of({"heading": ["81.", "Rechtstag.", "Kloster St. Gallen. 1559"]}) == "Rechtstag"
     assert art_of({"heading": ["5.", "Lucern. 1450, 3. März."]}) == "Tag"
+
+
+def test_piecelinks_reason():
+    from ea_print.piecelinks import reason
+    assert reason([0.84, 0.3, 0.5, 1.0, 1.0, 1.0, 4, 3]) == \
+        "Verweis · Referat 0.84 · 4 gemeinsame Registereinträge · 3 gemeinsame Gesandte · gleicher Tagungsort"
+    assert reason([0.0, 0.1, 0.0, 0.5, 0.0, 0.0, 1, 0]) == "1 gemeinsamer Registereintrag"

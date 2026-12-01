@@ -742,3 +742,19 @@ if (kinds) {
   window.addEventListener("hashchange", fromHash);
   fromHash();
 }
+
+// related Abschiede on a piece page: re-rank by the reader's weights; show the first N
+document.querySelectorAll("section.related").forEach(sec => {
+  const ol = sec.querySelector("ol.rel"), n = +ol.dataset.show || 10, more = sec.querySelector("button.more");
+  let all = false;
+  const cut = () => [...ol.children].forEach((li, i) => { li.hidden = !all && i >= n; });
+  const rank = () => {
+    const w = [...sec.querySelectorAll("input[data-k]")].map(x => +x.value);
+    const sc = li => li.dataset.s.split(",").reduce((a, v, i) => a + (+v) * (w[i] || 0), 0);
+    ol.append(...[...ol.children].sort((a, b) => sc(b) - sc(a)));
+    cut();
+  };
+  sec.querySelectorAll("input[data-k]").forEach(x => x.addEventListener("input", rank));
+  if (more) more.addEventListener("click", () => { all = !all; more.textContent = all ? "weniger zeigen" : `alle ${ol.children.length} zeigen`; cut(); });
+  cut();
+});

@@ -1,0 +1,16 @@
+# Weights of the document comparison (issue #1; ea_print.piecelinks, after ssrq_print#40).
+# Each signal is scaled to 0–1; the score of a pair is the weighted sum. The site uses these as the default and
+# lets the reader change them (piece pages, «Gewichte»). An explicit reference (verweis) always lists the pair.
+
+[weights]
+referat = 0.50   # embedding of the editor's summary (qwen3-embedding-4b), rescaled: corpus median → 0, top → 1
+register = 0.25  # shared register entries (persons, places, subjects), IDF-weighted cosine
+gesandte = 0.15  # shared envoys (Gesandtenregister), overlap
+zeit = 0.05      # closeness in time: exp(-years / 5)
+ort = 0.05       # same meeting place
+verweis = 0.30   # explicit reference between the two (Sammelverweis, «Abschied Nr. …»), added on top
+
+[limits]
+neighbours = 40  # embedding neighbours considered per unit
+keep = 24        # links kept per unit (by the default score; explicit references always)
+register_df = 150  # a register entry cited by more pieces than this does not propose pairs (Zürich, Bern …)
