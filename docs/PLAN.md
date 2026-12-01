@@ -500,6 +500,12 @@ Offen: –
   und am Ortsverzeichnis. Ortscluster 13 558 → 10 925, verbleibende Sachstichworte 340. Grenzfälle: Sachlemmata
   aus einem Wort («Manifeste», «Klöster») gelten noch als Ort und nehmen dann die folgenden Unterpunkte auf.
   Offen: kleine deutsche Orte (Kolonien in Bd. 6/2), Gebiete als Flächen.
+- **Orte** (2026-12-01, Issue #5; `site_map.build_orte`): `k/orte.html` Tabelle der Tagungsorte (Schreibungen am
+  selben Punkt zu einem Ort zusammengefasst; 459 Orte, 10 200 Abschiede), sortierbar, mit Zeitraum,
+  Jahrzehnt-Sparkline, Art der Versammlung (`art_of`: Tagsatzung, Jahrrechnung, Conferenz, Rechtstag, Vertrag, Tag),
+  Schreibungen, Link ins Register und ins Stückverzeichnis; Heatmap der 20 häufigsten Orte × Jahrzehnt; Anteil
+  ohne Ort je Band. `k/orte_pruefung.html` alle Schreibungen, unsichere zuerst. Stückverzeichnis: Filter
+  «Tagungsort» (`#ort=Baden`).
 - **Bd. 5/2 II** erfasst und publiziert: 954 S., Register 8 017 Einträge, 100 % auf Stück.
 
 ## 6. Offene Entscheide (für Tobias)
