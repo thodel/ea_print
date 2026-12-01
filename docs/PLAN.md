@@ -44,8 +44,9 @@ in den Gesandtenlisten) → Neulesung ist nötig.
 
 Nach Teilen (aus den Lesezeichen): Edition 21 690 · Beilagen/Anhang 2 452 · Register 1 261 · Titelei/Verzeichnisse 513.
 
-**Lücken:** Zu Bd. 5/2 fehlt der zweite Teil (Herrschafts- und Schirmortsangelegenheiten + Register). EA_1_1839 und
-EA_1_REG doppeln Bd. 1 weitgehend → niedrige Priorität, am Schluss.
+**Lücken:** keine mehr. Bd. 5/2 Teil II liegt seit 30.11. vor und ist erfasst. EA_1_1839 und EA_1_REG doppeln Bd. 1:
+gelesen und ins Register eingearbeitet (Konkordanz über das Datum), nicht als eigene Bände gegliedert; die Site
+zählt sie als verarbeitet („ins Register eingearbeitet“, 2026-12-01).
 
 **Was es leichter macht als bei der SSRQ:**
 - Die **Lesezeichen** der PDFs enthalten Gliederung (Titelei / Abschiede / Beilagen / Anhang / Register / Berichtigungen),

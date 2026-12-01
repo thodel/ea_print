@@ -210,6 +210,10 @@ FIRST_EDITION = {
                 "in <a href='../EA_1/index.html'>Bd. 1 (1874)</a>, das an jenem Tag steht.</p>"}
 
 
+# read and worked into the register, but not split into pieces: they double Bd. 1 (1874), whose pieces the site shows
+FOLDED = set(FIRST_EDITION)
+
+
 def build(out: Path):
     vols = list(csv.DictReader(config.VOLUMES_TSV.open(), delimiter="\t"))
     excl = {r["volume"]: r for r in csv.DictReader((config.CONFIG_DIR / "exclude.tsv").open(), delimiter="\t")}
@@ -259,16 +263,22 @@ def build(out: Path):
     by_band = defaultdict(list)
     for v in vols:
         by_band[v["band"].split(" ")[0].split("/")[0]].append(v)
+    def done(v: dict) -> bool:
+        return status[v["volume"]] or v["volume"] in FOLDED
+
+    def pill(v: dict) -> str:
+        return "ins Register eingearbeitet" if v["volume"] in FOLDED else "1. Aufl." if v["volume"] in excl else "Druck"
+
     roman = {"1": "I", "2": "II", "3": "III", "4": "IV", "5": "V", "6": "VI", "7": "VII", "8": "VIII"}
     cards = []
     for b in sorted(by_band, key=int):
-        lis = "".join(f'<li class="{"done" if status[v["volume"]] else "todo"}" data-kind="druck">'
+        lis = "".join(f'<li class="{"done" if done(v) else "todo"}" data-kind="druck">'
                       f'<a href="v/{v["volume"]}/index.html">{e(title_of(v))}</a> <span class="vol">{e(vl(v))}</span> '
-                      f'<span class="pill druck">{"1. Aufl." if v["volume"] in excl else "Druck"}</span></li>'
+                      f'<span class="pill druck">{pill(v)}</span></li>'
                       for v in by_band[b])
         cards.append(f'<div class="card"><h3>Band {roman.get(b, b)}</h3><ul>{lis}</ul></div>')
     pages = sum(int(v["pages"]) for v in counted)
-    kpis = [("Bände verarbeitet", f"{sum(status[v['volume']] for v in counted)} / {len(counted)}", "cat-source"),
+    kpis = [("Bände verarbeitet", f"{sum(done(v) for v in counted)} / {len(counted)}", "cat-source"),
             ("Seiten", num(pages), ""), ("Stücke", num(reg["documents"]) if reg["documents"] else "–", ""),
             ("Registereinträge", num(reg["clusters"]) if reg["clusters"] else "–", "cat-pers"),
             ("Gesandte", num(reg["envoys"]) if reg["envoys"] else "–", "cat-ann")]
@@ -283,10 +293,12 @@ def build(out: Path):
             '<dl class="kpis">' + "".join(f'<div class="{c}"><dt>{e(t)}</dt><dd>{e(x)}</dd></div>' for t, x, c in kpis) +
             '</dl></section><section><h2>Bände</h2>'
             '<p class="meta">Vorlagen: Digitalisate der ULB Düsseldorf (alle Bände) und der Bayerischen Staatsbibliothek. '
-            'Die 1. Auflage von Band I (1839) und ein Registerdruck sind zurückgestellt.</p>'
+            'Die 1. Auflage von Band I (1839) und ihr Register (1864) sind gelesen und ins Register eingearbeitet; '
+            'die Abschiede selbst zeigt die Site nach der 2. Auflage (1874).</p>'
             '<div class="cantons">' + "".join(cards) + "</div></section>")
     write(out / "index.html", page("Bände", body, 0))
-    print(f"site: {sum(status.values())}/{len(vols)} volumes processed -> {out}")
+    print(f"site: {sum(done(v) for v in vols)}/{len(vols)} volumes processed "
+          f"({sum(status.values())} split, {len(FOLDED & set(status))} in the register) -> {out}")
 
 
 def build_pages_json(out: Path, v: dict, recs: list[dict]) -> int:
