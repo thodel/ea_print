@@ -506,6 +506,15 @@ Offen: –
   Schreibungen, Link ins Register und ins Stückverzeichnis; Heatmap der 20 häufigsten Orte × Jahrzehnt; Anteil
   ohne Ort je Band. `k/orte_pruefung.html` alle Schreibungen, unsichere zuerst. Stückverzeichnis: Filter
   «Tagungsort» (`#ort=Baden`).
+- **Dokumentenvergleich, erste Stufe** (2026-12-01, Issue #1; `ea_print/piecelinks.py`, `config/piecelinks.toml`):
+  für 34 034 Einheiten (Abschiede, Beilagen, Anhang, Herrschafts- und Schirmortsartikel) bis zu 24 verwandte, aus
+  Referat-Einbettung (je Einheit skaliert: nächster Nachbar 1, 40. Nachbar 0), Register (IDF-Kosinus), Gesandten,
+  Zeit, Tagungsort und expliziten Verweisen (immer gelistet); `out/superindex/piecelinks.jsonl` (823 666 Paare,
+  38 317 Verweise). Stückseiten: «Verwandte Abschiede» mit Begründung, Gewichte im Browser umstellbar. Geprüft:
+  erster/zweiter Landfriede 1529/1531, Friede 1656; Sammelverweise auf Herrschaftsartikel. Lauf:
+  `python -m ea_print.piecelinks` nach `superindex` und `places`, vor `site`. Offen: Verhandlungspunkte als
+  eigene Einheit (neuer Einbettungslauf, GPU-Vorrang beachten), Wortlaut-Einbettung, Ketten als Zeitlinie,
+  ~100 von Hand bewertete Paare für die Gewichte, SSRQ→EA und Missiven.
 - **Bd. 5/2 II** erfasst und publiziert: 954 S., Register 8 017 Einträge, 100 % auf Stück.
 
 ## 6. Offene Entscheide (für Tobias)
