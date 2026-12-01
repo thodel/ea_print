@@ -334,7 +334,10 @@ if (sk && window.d3 && d3.sankey) getJSON("sankey.json").then(data => {
   const flows = data.flows, heads = data.heads;
   const names = [...new Set(flows.flatMap(f => [f[0], f[1]]))];
   const W = Math.max(760, sk.clientWidth), H = Math.max(420, names.length * 22);
-  const graph = d3.sankey().nodeId(d => d.name).nodeWidth(14).nodePadding(10).extent([[1, 26], [W - 230, H - 6]])({
+  // centuries top to bottom in order ("ohne Jahr" last); the other columns by size, the grouped rest last
+  const rank = d => /Jh\./.test(d.name) ? parseInt(d.name) : /ohne |andere/.test(d.name) ? 1e6 : 0;
+  const graph = d3.sankey().nodeId(d => d.name).nodeWidth(14).nodePadding(10).extent([[1, 26], [W - 230, H - 6]])
+    .nodeSort((a, b) => rank(a) - rank(b) || b.value - a.value)({
     nodes: names.map(name => ({name})), links: flows.map(([s, t, v]) => ({source: s, target: t, value: v}))});
   const svg = d3.select(sk).append("svg").attr("viewBox", `0 0 ${W} ${H}`);
   const firsts = new Set(flows.map(f => f[0])), seconds = new Set(flows.map(f => f[1]));

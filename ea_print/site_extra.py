@@ -77,7 +77,7 @@ def build_sankey(out: Path, page, write) -> int:
         "flows": [[a, b, n] for (a, b), n in flows.items()]}, ensure_ascii=False))
     write(out / "r" / "sankey.html", page("Verflechtung", (
         '<h1>Verflechtung: Gesandte, Tagungsorte, Jahrhunderte</h1><p class="intro">Wer schickte Gesandte wohin, und wann? '
-        f'Jede Linie zählt Auftritte von Gesandten ({len(rows):,}'.replace(",", "'") + ' aus den Gesandtenlisten der Abschiede), vom Ort, den sie '
+        'Jede Linie zählt Auftritte von Gesandten (' + f'{len(rows):,}'.replace(",", "'") + ' aus den Gesandtenlisten der Abschiede), vom Ort, den sie '
         'vertraten, zum Tagungsort und weiter zum Jahrhundert. Die kleineren Orte und Tagungsorte sind zusammengefasst. '
         'Ein Klick auf einen Strom öffnet das Gesandtenregister.</p><div id="sankey"></div>'
         '<p class="meta">Grundlage: Stückbeschreibungen (maschinell gegliedert); Ob- und Nidwalden als Unterwalden, '
@@ -169,7 +169,7 @@ def build_analysis(out: Path, page, write, build_stamp: str) -> int:
     n = len(json.loads((src / "docs.json").read_text()))
     write(out / "a" / "index.html", page("Auswertung", (
         '<h1>Auswertung der Texte</h1><p class="intro">Häufigkeiten, Zeitverlauf, Kontexte und Umfeld von Wörtern in allen '
-        f'{n:,}'.replace(",", "'") + ' Abschieden und Herrschaftsteilen. Die Facetten links schränken alle Ansichten ein (Abschiede oder '
+        + f'{n:,}'.replace(",", "'") + ' Abschieden und Herrschaftsteilen. Die Facetten links schränken alle Ansichten ein (Abschiede oder '
         'Herrschaftsartikel, Hauptband, Teilband, Zeitraum, Textteil); ein Klick auf ein Wort übernimmt es in die anderen '
         'Ansichten. Textteile: «Bericht der Bearbeiter» (das Referat), «Wortlaut der Quelle» (Zitate und Aktenstücke), Kopf, '
         'Gesandte, Anmerkungen. Grundlage ist der maschinell gelesene Text (Fehler möglich); «normalisiert» gleicht '
