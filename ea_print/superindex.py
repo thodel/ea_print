@@ -757,16 +757,50 @@ def merge_by_hand(persons: list[dict], path: Path | None = None) -> tuple[list[d
 
 
 BARE_TITLE = re.compile(r"\s*(?:\d+[a-z]?\.?)?\s*")
-LEAD_DATE = re.compile(r"^(?:1[2-8]\d\d\b|\d{1,2}(?:/\d{1,2})?\.|bis\b|und\b|vor\b|nach\b|um\b|gegen\b|zwischen\b|"
-                       r"\(\?\)|[-–—])[,.]?\s*")
+LEAD_DATE = re.compile(r"^(?:1[2-8]\d\d\b|\d{1,2}(?:/\d{1,2})?\.|bis\b|und\b|vor\b|nach\b|um\b|gegen\b|zwischen\b|im\b|"
+                       r"c\.|ca\.|[IVX]+\.(?=\s)|\((?:für\s+)?[^)]{0,30}\)|[-–—:])[,.:]?\s*")
 MONTHWORD = re.compile(r"^(?:J[aä]n|Feb|Hor|M[aä]r|Apr|Mai|Brach|Jun|Heu|Jul|Aug|Herb|Sep|Wein|O[ck]t|Winter|Nov|Chri|De[cz])")
 LEAD_WORD = re.compile(r"^[A-ZÄÖÜ][\wäöü]+\.\s+(?=[A-ZÄÖÜ(])")
 
 
+YEAR_IN = re.compile(r"\b1[2-8]\d\d\b")
+NUM_ONLY = re.compile(r"\s*\d+[a-z]?\.?\*?\s*")
+
+
+def piece_title(r: dict) -> str:
+    """What a piece is, without its number, place and date (the list has columns for those): the descriptive lines of
+    the heading ('Conferenz der V katholischen Orte', 'Abschluß des christlichen Burgrechts …'), else the start of its
+    first item, else its number. Anhang notes keep their heading ('Zu Seite 562. Art. 143')."""
+    if r["part"] in ("herrschaft", "schirmort") and r.get("section"):
+        return r["section"]
+    place = norm(r.get("place") or "")
+    k = (r.get("kind") or "").strip(" .")
+    if k and not YEAR_IN.search(k) and (r["part"] == "anhang" or (" " in k and norm(k) != place)):
+        return k                                      # 'Conferenz der V katholischen Orte', 'Der Lucerner Bund'
+
+    keep = []
+    hs = [h.replace("**", "").strip() for h in r.get("heading") or []]
+    for k, h in enumerate(hs):
+        if len(h) < 4 or NUM_ONLY.fullmatch(h) or YEAR_IN.search(h):
+            continue                                  # the number; the line with place and date; fragments
+        nxt = hs[k + 1] if k + 1 < len(hs) else ""
+        if norm(h.strip(" .()")) == place or (len(h.split()) == 1 and re.match(r"\s*\(?1[2-8]\d\d", nxt)):
+            continue                                  # the place alone ('Einsiedeln.' before '1498, 22. October')
+        keep.append(h)
+    t = re.sub(r"(\w)- (?=[a-zäöü])", r"\1", " ".join(keep)).strip(" .")
+    return t or gist(r) or (f'{r["no"]}{r.get("sub") or ""}.' if r.get("no") is not None else "")
+
 def gist(r: dict, n: int = 110) -> str:
     """a title for a piece whose heading is only its number (Anhang of Bd. 1: '5.'): the start of its first item,
     without the date and place the list shows anyway, cut at a word"""
-    t = next((i.get("text") or "" for i in r.get("items") or [] if (i.get("text") or "").strip()), "")
+    texts = [i.get("text") or "" for i in r.get("items") or [] if (i.get("text") or "").strip()
+             and i.get("kind") not in ("verweis", "index", "heading")]
+    # an item starting in lower case is the tail of something else (an envoy list): the next one
+    def bare(x: str) -> str:
+        for _ in range(4):
+            x = LEAD_DATE.sub("", x.strip(" .,"))
+        return x
+    t = next((x for x in texts if bare(x)[:1].isupper()), texts[0] if texts else "")
     t = re.sub(r"\s+", " ", t).strip()
     for _ in range(8):                       # '1244, 8. Juli. Lucern. Vergleich …' -> 'Vergleich …'
         t2 = LEAD_DATE.sub("", t)
@@ -850,10 +884,7 @@ def main():
     with (dst / "documents.jsonl").open("w") as fh:
         for path in sorted((config.OUT_DIR / "split").glob("*.jsonl")):
             for r in jsonl(path):
-                title = r.get("kind") or (r.get("section") if r["part"] in ("herrschaft", "schirmort") else None) \
-                    or " ".join(r.get("heading") or [])[:160]
-                if BARE_TITLE.fullmatch(title or ""):
-                    title = gist(r) or title
+                title = piece_title(r)
                 fh.write(json.dumps({"id": r["id"], "volume": r["volume"], "part": r["part"], "no": r["no"],
                                      "sub": r.get("sub"), "year": r.get("year"), "date": r.get("date_text"),
                                      "place": r.get("place"), "title": title, "printed": (r.get("printed") or [None])[0],

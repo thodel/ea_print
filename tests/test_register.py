@@ -344,3 +344,17 @@ def test_gist_for_bare_titles():
     assert gist(r).startswith("Herzog Leopold")
     r = {"items": [{"text": "1250, Verbindung der rheinischen Städte unter sich bis Rheinfelden und mit Solothurn"}]}
     assert gist(r).startswith("Verbindung")
+
+
+def test_piece_title_without_number_place_date():
+    from ea_print.superindex import piece_title
+    r = {"part": "edition", "no": 51, "place": "Sarnen", "heading": ["51.", "Sarnen. 1332, 22. August (Samstag nach Mitte Ougsten)."],
+         "items": [{"kind": "referat", "text": "Rudolf von Dedisried, Landammann, und die Landleute von Unterwalden"}]}
+    assert piece_title(r).startswith("Rudolf von Dedisried")
+    r = {"part": "edition", "no": 229, "place": "Lucern", "heading": ["229.", "Conferenz der V katholischen Orte.", "Lucern. 1593, 11. Mai."],
+         "items": []}
+    assert piece_title(r) == "Conferenz der V katholischen Orte"
+    r = {"part": "edition", "no": 624, "place": None, "heading": ["624.", "Einsiedeln.", "1498, 22. October (Montag post Galli)."],
+         "items": [{"kind": "referat", "text": "Da allerlei Gerüchte ausgehen"}]}
+    assert piece_title(r) == "Da allerlei Gerüchte ausgehen"
+    assert piece_title({"part": "anhang", "no": 7, "heading": ["7."], "items": []}) == "7."
