@@ -279,3 +279,18 @@ def test_cross_volume_generations():
     es = [e("x1", "EA_2", "31", "a"), e("x2", "EA_2", "460", "b"), e("x3", "EA_3_2", "259", "c")]
     assert len(build_clusters(es, per, 92, py)["person"]) == 2      # cited 1424–1504: two generations
     assert len(build_clusters(es, per, 92)["person"]) == 1          # without piece years: volume periods only
+
+
+def test_merge_by_hand(tmp_path):
+    from ea_print.superindex import merge_by_hand
+    f = tmp_path / "join.tsv"
+    f.write_text("label\tvolume\tto_label\tto_volume\tnote\n"
+                 "Werdenberg, Jörg Graf von\tEA_8\tWerdenberg, Georg\tEA_2\t\n")
+    mk = lambda i, label, vol, var=(): {"id": i, "label": label, "variants": [label, *var], "volumes": [vol],  # noqa: E731
+                                         "refs": [{"page": "1"}], "members": [i], "subs": []}
+    ps = [mk("a", "Werdenberg und Sargans, Georg Graf von", "EA_2", ["Werdenberg, Georg"]),
+          mk("b", "Werdenberg, Jörg Graf von", "EA_8"), mk("c", "Werdenberg, Georg", "EA_1")]
+    out, n = merge_by_hand(ps, f)
+    assert n == 1 and len(out) == 2
+    head = next(p for p in out if "EA_8" in p["volumes"])
+    assert head["volumes"] == ["EA_2", "EA_8"]

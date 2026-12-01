@@ -726,6 +726,36 @@ def merge_same_name(persons: list[dict], sections: dict[str, tuple[str, str]], g
     return _fold(persons, group, fn)
 
 
+def merge_by_hand(persons: list[dict], path: Path | None = None) -> tuple[list[dict], int]:
+    """Register persons that are one and the same although the rules keep them apart, by hand
+    (config/register_join.tsv: label, volume -> label, volume): 'Werdenberg, Jörg Graf von' (Bd. 8, cited for the sale
+    of Sargans in 1483) is 'Werdenberg und Sargans, Georg Graf von' (Bd. 2, 3/1). A person is found by its label or a
+    variant and one of its volumes."""
+    path = path or config.CONFIG_DIR / "register_join.tsv"
+    if not path.exists():
+        return persons, 0
+
+    def find(label: str, vol: str) -> dict | None:
+        n = norm(label)
+        hits = [p for p in persons if vol in (p.get("volumes") or [])
+                and n in {norm(x) for x in [p["label"], *(p.get("variants") or [])]}]
+        return hits[0] if len(hits) == 1 else None
+
+    group = {p["id"]: [p["id"]] for p in persons}
+    for r in csv.DictReader(path.open(), delimiter="\t"):
+        a, b = find(r["label"], r["volume"]), find(r["to_label"], r["to_volume"])
+        if not a or not b:
+            print(f"register_join: not found {r['label']} ({r['volume']}) / {r['to_label']} ({r['to_volume']})")
+            continue
+        ga, gb = group[a["id"]], group[b["id"]]
+        if ga is not gb:
+            gb.extend(ga)
+            for x in ga:
+                group[x] = gb
+    fn = {p["id"]: _name_parts(p["label"])[1] for p in persons}
+    return _fold(persons, group, fn)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--thresh", type=int, default=92)
@@ -764,6 +794,7 @@ def main():
     envoys = envoy_register(per)
     sections = {e["id"]: (e["volume"], e.get("section") or "") for e in entries}
     clusters["person"], same_name = merge_same_name(clusters.get("person", []), sections)
+    clusters["person"], by_hand = merge_by_hand(clusters["person"])
     linked = link_envoys(clusters["person"], envoys)
     clusters["person"], merged = merge_via_envoys(clusters.get("person", []), envoys)
     from . import authority
