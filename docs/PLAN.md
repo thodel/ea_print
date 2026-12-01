@@ -492,9 +492,14 @@ Offen: –
   nachgeladen (45 529 Einträge); `ea_refine`: bei Namensgleichheit entscheiden die Tagungsorte und die Tabelle
   (Rapperswil SG, Biel BE, Freiburg i. Ü., Brunnen SZ), Stände beim Hauptort (Uri → Altdorf, Unterwalden →
   Sarnen), 2 004 Sachstichworte (Register-Unterpunkte als «Orte») und 178 Länder/Landschaften markiert. Jetzt
-  3 682 von 11 763 Ortseinträgen verortet, 62 % der Ortsverweise. Offen: Sachstichworte im Superregister aus den
-  Orten lösen; kleine deutsche Orte (Waldenser-/Hugenottenkolonien in Bd. 6/2, Neureuth, Friedrichsthal);
-  Gebiete als Flächen.
+  3 682 von 11 763 Ortseinträgen verortet, 62 % der Ortsverweise.
+- **Unterpunkte der Ortsregister** (2026-12-01, `superindex.reattach_orphans`): in Bd. 4/1a–e, 5/1 II, 6/2 II hatte
+  das Lesemodell oft das Ortslemma über den Unterpunkten verloren («Verhandlungen wegen Genf» als eigener Ort).
+  3 281 solche Zeilen hängen wieder unter dem vorangehenden Ortslemma (Bern jetzt mit 117 Unterpunkten);
+  `place_like` erkennt ein Ortslemma an der Form (vor dem Komma nur Grosswörter und Ortspartikeln, keine Sachendung)
+  und am Ortsverzeichnis. Ortscluster 13 558 → 10 925, verbleibende Sachstichworte 340. Grenzfälle: Sachlemmata
+  aus einem Wort («Manifeste», «Klöster») gelten noch als Ort und nehmen dann die folgenden Unterpunkte auf.
+  Offen: kleine deutsche Orte (Kolonien in Bd. 6/2), Gebiete als Flächen.
 - **Bd. 5/2 II** erfasst und publiziert: 954 S., Register 8 017 Einträge, 100 % auf Stück.
 
 ## 6. Offene Entscheide (für Tobias)
