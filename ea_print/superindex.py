@@ -278,8 +278,21 @@ def sub_person_label(e: dict, fore: set[str]) -> str | None:
     return None
 
 
-def build_clusters(entries: list[dict], per: dict, thresh: int) -> dict[str, list[dict]]:
-    """entries carry resolved refs; returns {type: [cluster]}."""
+REGNAL = re.compile(r"^[A-ZÄÖÜ]\w+(?: \w+)? [IVX]+\.?(?:$|[ ,])")   # 'Ludwig XV', 'Karl X., Gustav': one ruler however long
+
+
+def _cited(refs: list[dict], piece_year: dict[str, int]) -> list[int]:
+    """[first, last] year of the pieces the refs cite, or []."""
+    ys = [piece_year[q] for r in refs for p in r.get("pieces") or [] if (q := p.split("#")[0]) in piece_year]
+    return [min(ys), max(ys)] if ys else []
+
+
+def build_clusters(entries: list[dict], per: dict, thresh: int, piece_year: dict[str, int] | None = None,
+                   life: int = 60) -> dict[str, list[dict]]:
+    """entries carry resolved refs; returns {type: [cluster]}. Persons of the same name in several volumes become
+    one if their volumes' periods are at most 60 years apart and, across volumes, the pieces citing them
+    (`piece_year`) span at most `life` years: 'Werdenberg, Hugo' of Bd. 2 (1424–1475) and of Bd. 3/2 (1504) are two."""
+    piece_year = piece_year or {}
     fore = forenames(entries)
     same = register_same()
     groups: dict[tuple, dict] = {}
@@ -339,15 +352,24 @@ def build_clusters(entries: list[dict], per: dict, thresh: int) -> dict[str, lis
             if c["_n"] == n or fuzz.token_sort_ratio(c["_n"], n) >= thresh:
                 if g["type"] == "person" and (g["span"][0] - c["span"][1] > 60 or c["span"][0] - g["span"][1] > 60):
                     continue
+                if g["type"] == "person" and (cg := _cited(g["refs"] + [r for v in g["subs"].values() for r in v],
+                                                           piece_year)) and c["_cy"] \
+                        and not g["volumes"] & c["volumes"] and not REGNAL.search(g["label"]) \
+                        and max(cg[1], c["_cy"][1]) - min(cg[0], c["_cy"][0]) > life:
+                    continue
                 hit = c
                 break
         if hit is None:
             hit = dict(g, _n=n, variants=set(g["variants"]), volumes=set(g["volumes"]),
-                       subs={k: list(v) for k, v in g["subs"].items()})
+                       subs={k: list(v) for k, v in g["subs"].items()},
+                       _cy=_cited(g["refs"] + [r for v in g["subs"].values() for r in v], piece_year))
             hit["id"] = cid(g["type"], f"{n}|{g['span'][0]}" if g["type"] == "person" else n)
             blocks[(g["type"], n[:3])].append(hit)
             out[g["type"]].append(hit)
             continue
+        cg = _cited(g["refs"] + [r for v in g["subs"].values() for r in v], piece_year)
+        if cg:
+            hit["_cy"] = [min(cg[0], hit["_cy"][0]), max(cg[1], hit["_cy"][1])] if hit["_cy"] else cg
         hit["variants"] |= g["variants"]
         hit["volumes"] |= g["volumes"]
         hit["refs"] += g["refs"]
@@ -360,6 +382,7 @@ def build_clusters(entries: list[dict], per: dict, thresh: int) -> dict[str, lis
     for typ, cl in out.items():
         for c in cl:
             c.pop("_n", None)
+            c.pop("_cy", None)
             c["variants"] = sorted(c["variants"])
             c["volumes"] = sorted(c["volumes"])
             c["years"] = c.pop("span")
@@ -732,13 +755,11 @@ def main():
                 stats[path.stem]["piece"] += bool(x["pieces"])
             entries.append(dict(e, refs=rr))
             stats[path.stem]["entries"] += 1
-    clusters = build_clusters(entries, per, a.thresh)
     piece_year = {r["id"]: r["year"] for path in sorted((config.OUT_DIR / "split").glob("*.jsonl"))
                   for r in jsonl(path) if r.get("year")}
+    clusters = build_clusters(entries, per, a.thresh, piece_year)
     for c in clusters.get("person", []):
-        ys = [piece_year[p.split("#")[0]] for r in c["refs"] + [r for s in c["subs"] for r in s["refs"]]
-              for p in r.get("pieces") or [] if p.split("#")[0] in piece_year]
-        c["cited"] = [min(ys), max(ys)] if ys else None
+        c["cited"] = _cited(c["refs"] + [r for s in c["subs"] for r in s["refs"]], piece_year) or None
 
     envoys = envoy_register(per)
     sections = {e["id"]: (e["volume"], e.get("section") or "") for e in entries}

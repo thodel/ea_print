@@ -463,6 +463,13 @@ Offen: –
   (Bd. 2) und „Graf Jörg von Werdenberg“ (98 Verweise), „Werdenberg, Felix“ aus Bd. 3/2, 4/1a, 4/1b; sonst
   ≈ 110 weitere Personen über Bandgrenzen (Zelger, Ziegler, Tschudi Meinrad, Bubenberg Adrian …); Personen
   33 033 → 32 993, gleichnamig zusammengeführt 756 → 808, mit Normdaten 1 193 → 1 204.
+- **Generationen über Bandgrenzen getrennt** (2026-12-01): `build_clusters` führte gleichnamige Personen
+  verschiedener Bände zusammen, wenn die Bandzeiträume ≤ 60 J. auseinander lagen („Werdenberg, Hugo“ Bd. 2 und
+  Bd. 3/2). Jetzt zusätzlich: die zitierten Stücke dürfen über Bandgrenzen höchstens 60 J. umspannen (Hugo:
+  1424–1475 und 1504 → zwei Personen); Herrscher mit Ordnungszahl (Ludwig XV, Philipp IV) ausgenommen, innerhalb
+  eines Bandes unverändert. 443 bisherige Einträge getrennt (Hirzel, Salomon über 180 J.; Erlach, Hans Rudolf
+  1478/1544/1601 …); Personen 32 993 → 33 435, mit Gesandten verknüpft 4 564 → 4 670, mit Normdaten 1 204 → 1 236
+  (HLS sicher 343 → 361).
 - **Bd. 5/2 II** erfasst und publiziert: 954 S., Register 8 017 Einträge, 100 % auf Stück.
 
 ## 6. Offene Entscheide (für Tobias)

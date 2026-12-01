@@ -268,3 +268,14 @@ def test_noble_names_and_same():
     assert _name_parts("Meyer und Hans, Ulrich")[0] == "meier und hans"    # no title: not a double house
     same = register_same()
     assert same[("subject", "landuogtei urdenberg")] == ("place", "Werdenberg")
+
+
+def test_cross_volume_generations():
+    def e(i, vol, page, piece):
+        return {"id": i, "volume": vol, "lemma": "Werdenberg, Hugo", "type": "person", "section": "Personen-Register",
+                "refs": [{"volume": vol, "page": page, "pieces": [piece]}]}
+    per = {"EA_2": (1421, 1477), "EA_3_2": (1500, 1520)}
+    py = {"a": 1424, "b": 1475, "c": 1504}
+    es = [e("x1", "EA_2", "31", "a"), e("x2", "EA_2", "460", "b"), e("x3", "EA_3_2", "259", "c")]
+    assert len(build_clusters(es, per, 92, py)["person"]) == 2      # cited 1424–1504: two generations
+    assert len(build_clusters(es, per, 92)["person"]) == 1          # without piece years: volume periods only
