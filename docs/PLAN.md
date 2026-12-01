@@ -487,8 +487,14 @@ Offen: –
   Cache `data/wikidata_raw/`). Tagungsorte aus den Stücken (`meeting_place` ergänzt «St.» aus der Kopfzeile),
   alte Schreibungen und Fehlgriffe gleichnamiger Orte (Wil, Biel, Brugg, Romont, Freiburg) in
   `config/tagungsorte.tsv`: 349 Orte, 10 074 von 10 200 Abschieden (99 %). Registerorte: 2 810 von 13 767 Clustern
-  verortet (20 %). `k/karte.html` mit zwei Ebenen und Zeitregler. Offen: Registerorte nachbessern (Klöster/Täler,
-  Italien nachladen, `place_fix.tsv`), Gebiete (Wallis, Gaster …) als Flächen.
+  verortet (20 %). `k/karte.html` mit zwei Ebenen und Zeitregler.
+  Nachbesserung (gleicher Tag): Klöster, Täler, Italien und Städte Europas über 15 000 Einw. (12 Länder, `wide_*`)
+  nachgeladen (45 529 Einträge); `ea_refine`: bei Namensgleichheit entscheiden die Tagungsorte und die Tabelle
+  (Rapperswil SG, Biel BE, Freiburg i. Ü., Brunnen SZ), Stände beim Hauptort (Uri → Altdorf, Unterwalden →
+  Sarnen), 2 004 Sachstichworte (Register-Unterpunkte als «Orte») und 178 Länder/Landschaften markiert. Jetzt
+  3 682 von 11 763 Ortseinträgen verortet, 62 % der Ortsverweise. Offen: Sachstichworte im Superregister aus den
+  Orten lösen; kleine deutsche Orte (Waldenser-/Hugenottenkolonien in Bd. 6/2, Neureuth, Friedrichsthal);
+  Gebiete als Flächen.
 - **Bd. 5/2 II** erfasst und publiziert: 954 S., Register 8 017 Einträge, 100 % auf Stück.
 
 ## 6. Offene Entscheide (für Tobias)
