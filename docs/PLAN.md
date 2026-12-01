@@ -482,6 +482,13 @@ Offen: –
   Personen (nach Titeln) und Archive; `s/verzeichnisse.html` Abgleich der Verzeichnisse der Tagsatzungen (Bd. 4/2 I
   bis 6/2 I) mit den Stücken nach Nummer, Ort und Tag: 97–99 % stimmen, Rest als Prüfliste (z. B. Bd. 4/2 I
   Nr. 43–46 fehlen als Stücke). Offen: Meta-Einleitung (Schritt 3, LLM-Lauf).
+- **Karte** (2026-12-01, Issue #3; `ea_print/places.py`, `ea_print/site_map.py`): Wikidata-Ortsverzeichnis wie in
+  ssrq_print (Abfrage je Klasse und Grenzland, Fehlschläge übersprungen: Klöster, Täler, Italien; 39 300 Einträge,
+  Cache `data/wikidata_raw/`). Tagungsorte aus den Stücken (`meeting_place` ergänzt «St.» aus der Kopfzeile),
+  alte Schreibungen und Fehlgriffe gleichnamiger Orte (Wil, Biel, Brugg, Romont, Freiburg) in
+  `config/tagungsorte.tsv`: 349 Orte, 10 074 von 10 200 Abschieden (99 %). Registerorte: 2 810 von 13 767 Clustern
+  verortet (20 %). `k/karte.html` mit zwei Ebenen und Zeitregler. Offen: Registerorte nachbessern (Klöster/Täler,
+  Italien nachladen, `place_fix.tsv`), Gebiete (Wallis, Gaster …) als Flächen.
 - **Bd. 5/2 II** erfasst und publiziert: 954 S., Register 8 017 Einträge, 100 % auf Stück.
 
 ## 6. Offene Entscheide (für Tobias)
