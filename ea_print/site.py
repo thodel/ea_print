@@ -26,7 +26,7 @@ from pathlib import Path
 
 from lxml import etree
 
-from . import config, site_extra, site_register
+from . import config, site_extra, site_register, site_sections
 
 T = "{http://www.tei-c.org/ns/1.0}"
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
@@ -257,6 +257,7 @@ def build(out: Path):
     site_extra.build_sankey(out, page, write)
     site_extra.build_verweise(out, page, write)
     site_extra.build_analysis(out, page, write, BUILD)
+    sections = site_sections.build(out, page, write)
 
     # home: hero with search and key figures, volumes as cards by Band (ssrq_print: by canton)
     counted = [v for v in vols if v["volume"] not in excl]
@@ -485,7 +486,8 @@ def build_volume(out: Path, v: dict, head: str, gliederung: str) -> None:
     rep = json.loads(rep_p.read_text()) if rep_p.exists() else {}
     nreg = site_register.volume_register(out, name, vl(v), page, write)
     body = (head + f'<p class="links"><a href="p.html#{0}">Seiten (OCR)</a>'
-            f'{" <a href=register.html>Register (" + str(nreg) + " Einträge)</a>" if nreg else ""}</p>'
+            f'{" <a href=register.html>Register (" + str(nreg) + " Einträge)</a>" if nreg else ""}'
+            f'{" <a href=../../s/vorwort/" + name + ".html>Vorwort</a>" if site_sections.prefaces(name) else ""}</p>'
             f'<p class="meta">{len(recs)} Stücke · {nread} von {v["pages"]} Seiten gelesen'
             f'{" · " + str(rep.get("unread_pages")) + " Seiten noch offen" if rep.get("unread_pages") else ""}</p>'
             '<h2>Stückverzeichnis</h2><div class="ctl wide" data-yslider="ptab"></div>'

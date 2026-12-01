@@ -475,6 +475,13 @@ Offen: –
   `merge_by_hand` nach `merge_same_name`, auch gegen die Zeitspannen-Regel: Hugo von Werdenberg Bd. 2 (Trier 1473, Neuss
   1475) + Bd. 3/1 + 3/2 (Beleg 1424 bleibt im selben Registereintrag); Graf Jörg Bd. 8 (Verkauf Sargans 1483) =
   Werdenberg und Sargans, Georg.
+- **Einleitungen** (2026-12-01, Issue #4 Schritte 1, 2, 4, 5; `ea_print/site_sections.py`): `s/sections.html`
+  Tabelle aller Vorspann-, Register- und Berichtigungsteile (24 Bände, Druckjahr aus den Titelseiten);
+  `s/vorwort/<Band>.html` die Vorworte als Text (19 Bände, Absätze aus kurzen Schlusszeilen, Seitenwechsel
+  verlinkt), Link auf jeder Bandseite; `s/vorworte.html` Umfang Vorwort gegen Band (SVG) und Matrizen der genannten
+  Personen (nach Titeln) und Archive; `s/verzeichnisse.html` Abgleich der Verzeichnisse der Tagsatzungen (Bd. 4/2 I
+  bis 6/2 I) mit den Stücken nach Nummer, Ort und Tag: 97–99 % stimmen, Rest als Prüfliste (z. B. Bd. 4/2 I
+  Nr. 43–46 fehlen als Stücke). Offen: Meta-Einleitung (Schritt 3, LLM-Lauf).
 - **Bd. 5/2 II** erfasst und publiziert: 954 S., Register 8 017 Einträge, 100 % auf Stück.
 
 ## 6. Offene Entscheide (für Tobias)

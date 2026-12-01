@@ -294,3 +294,32 @@ def test_merge_by_hand(tmp_path):
     assert n == 1 and len(out) == 2
     head = next(p for p in out if "EA_8" in p["volumes"])
     assert head["volumes"] == ["EA_2", "EA_8"]
+
+
+def test_tagsatzung_list_rows():
+    from ea_print.site_sections import compare, flow, parse_row, same_place  # noqa: F401
+    r = parse_row("36. | September 18. | Aarau. | IV evangelische Städte. | 1. 2. 11. 12.")
+    assert (r["no"], r["date"], r["place"]) == (36, "September 18.", "Aarau")
+    r = parse_row("1. Januar 9. | Brunnen. | Schwyz und Nidwalden. | 4. 6.")
+    assert (r["no"], r["place"]) == (1, "Brunnen") and r["date"].startswith("Januar 9")
+    r = parse_row("132. April 10. Lucern. V katholische Orte. 3. 6. 8.")
+    assert (r["no"], r["place"]) == (132, "Lucern")
+    r = parse_row("150. nach 17. September. Altorf. — 6.")
+    assert (r["no"], r["place"]) == (150, "Altorf")
+    r = parse_row("9. | nach 24. Juni. | Luggarus. | XII Orte [Jahrrechnung]. | 1. 8.")
+    assert r["place"] == "Luggarus"
+    assert parse_row("2 Bern, 3 Lucern, 4 Schwyz") is None and parse_row("1618.") is None
+    assert same_place("Petterlingen", "Patterlingen") and same_place("Paradies", "Kloster Paradies")
+    assert not same_place("Brunnen", "Lucern")
+
+
+def test_preface_paragraphs():
+    from ea_print.site_sections import flow
+    t = ("Als im Jahr 1852 die Fortsetzung der schon im Jahr 1839 begonnenen Samm-\n"
+         "lung angeordnet wurde, übernahm Hr. Meyer von Knonau die Bearbeitung des\n"
+         "Bandes, kam aber kaum dazu.\n"
+         "In dem Nachlasse des Hrn. Meyer fand sich nur sehr Weniges vor, was für\n"
+         "die Arbeit hätte verwendet werden können; die Aufgabe mußte daher so\n"
+         "aufgefaßt werden.")
+    ps = flow(t)
+    assert len(ps) == 2 and "Sammlung" in ps[0]
