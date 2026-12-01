@@ -40,6 +40,7 @@ NOTE_LIST = re.compile(r"^[A-Z]\.\s+[A-ZÄÖÜ]")
 NOTE_NEW = re.compile(r"^(?:Anhang|(?:Urkundliches\s+)?Verzeichni)")
 NOTE_ABSCH = re.compile(r"^(?:Zu\s+)?Abschied\b[\s,]*(\d{1,4})\s*,?\s*([a-z]{1,2})?")
 NOTE_PAGES = re.compile(r"(?:^Zu\s+Seite|\(Seite)\s*([\d.,\s]+)")
+NOTE_PAGE_HEAD = re.compile(r"^\s*(?:\d+\.\s*)?Zu\s+(?:S\.|Seite)\s*\d")
 NUM = re.compile(r"^\s*(?:Nr\.\s*|Nro\.\s*|Beilage\s+)?(\d{1,4})\s*([a-z])?\.\s*(.*)$")
 MONTHS = {"jan": 1, "jän": 1, "jenner": 1, "feb": 2, "hornung": 2, "märz": 3, "mär": 3, "merz": 3, "apr": 4,
           "mai": 5, "may": 5, "jun": 6, "brachm": 6, "jul": 7, "heum": 7, "aug": 8, "sep": 9, "herbstm": 9,
@@ -769,6 +770,22 @@ def link_notes(recs: list[dict]) -> None:
             piece = bypage.get(pages[0])
         if m or pages:
             r["about"] = {"piece": piece, "sig": (m.group(2) if m else None), "pages": pages}
+    # a note "Zu Seite 1202, Art. 57" / "Zu S. 1632. Art. 110" names a page, not a year: no date of its own; it takes
+    # the date of the Abschied it belongs to
+    byid = {r["id"]: r for r in recs}
+    for r in recs:
+        if r["part"] != "anhang" or not NOTE_PAGE_HEAD.match(" ".join(r.get("heading") or [])):
+            continue
+        if not r.get("about"):
+            mp = NOTE_PAGES.search(re.sub(r"^\s*\d+\.\s*", "", " ".join(r["heading"])).replace("Zu S.", "Zu Seite"))
+            pages = re.findall(r"\d{1,4}", mp.group(1)) if mp else []
+            if pages:
+                r["about"] = {"piece": bypage.get(pages[0]), "sig": None, "pages": pages}
+        tgt = byid.get((r.get("about") or {}).get("piece") or "")
+        if tgt and tgt["part"] != "edition":
+            tgt = None                         # a Herrschaft section spans decades: no date rather than its first year
+        r["date_text"] = ""
+        r["date_from"], r["date_to"], r["year"] = (tgt.get("date_from"), tgt.get("date_to"), tgt.get("year")) if tgt else (None, None, None)
 
 
 def run_volume(vol: dict) -> dict | None:

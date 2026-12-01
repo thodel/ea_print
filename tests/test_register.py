@@ -323,3 +323,24 @@ def test_preface_paragraphs():
          "aufgefaßt werden.")
     ps = flow(t)
     assert len(ps) == 2 and "Sammlung" in ps[0]
+
+
+def test_meeting_place():
+    from ea_print.places import clean_place, meeting_place
+    assert meeting_place({"place": "St", "heading": ["395.", "St. Gallen. 1452, 12. October (Donstag vor Sant Gallentag)."]}) == "St. Gallen"
+    assert meeting_place({"place": "Kloster St", "heading": ["5.", "Kloster St. Urban. 1520, 3. Mai."]}) == "Kloster St. Urban"
+    assert meeting_place({"place": "Baden", "heading": ["1.", "Baden. 1500, 1. Mai."]}) == "Baden"
+    assert clean_place("Greyerz (?)") == "Greyerz"
+    assert clean_place("Bern und Freiburg") == "Bern"
+    assert clean_place("Zürich (zu den Predigern)") == "Zürich"
+    assert clean_place("Lichtensteig und Wattwyl") == "Lichtensteig"
+
+
+def test_gist_for_bare_titles():
+    from ea_print.superindex import gist
+    r = {"items": [{"text": "1244, 8. Juli. Lucern. Vergleich über unbekannte Streitigkeiten zwischen den Burgern"}]}
+    assert gist(r).startswith("Vergleich über")
+    r = {"items": [{"text": "1383, 5/6. April. Brugg. Herzog Leopold von Oesterreich nimmt die Stadt Basel auf"}]}
+    assert gist(r).startswith("Herzog Leopold")
+    r = {"items": [{"text": "1250, Verbindung der rheinischen Städte unter sich bis Rheinfelden und mit Solothurn"}]}
+    assert gist(r).startswith("Verbindung")

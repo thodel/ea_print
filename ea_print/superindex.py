@@ -756,6 +756,32 @@ def merge_by_hand(persons: list[dict], path: Path | None = None) -> tuple[list[d
     return _fold(persons, group, fn)
 
 
+BARE_TITLE = re.compile(r"\s*(?:\d+[a-z]?\.?)?\s*")
+LEAD_DATE = re.compile(r"^(?:1[2-8]\d\d\b|\d{1,2}(?:/\d{1,2})?\.|bis\b|und\b|vor\b|nach\b|um\b|gegen\b|zwischen\b|"
+                       r"\(\?\)|[-–—])[,.]?\s*")
+MONTHWORD = re.compile(r"^(?:J[aä]n|Feb|Hor|M[aä]r|Apr|Mai|Brach|Jun|Heu|Jul|Aug|Herb|Sep|Wein|O[ck]t|Winter|Nov|Chri|De[cz])")
+LEAD_WORD = re.compile(r"^[A-ZÄÖÜ][\wäöü]+\.\s+(?=[A-ZÄÖÜ(])")
+
+
+def gist(r: dict, n: int = 110) -> str:
+    """a title for a piece whose heading is only its number (Anhang of Bd. 1: '5.'): the start of its first item,
+    without the date and place the list shows anyway, cut at a word"""
+    t = next((i.get("text") or "" for i in r.get("items") or [] if (i.get("text") or "").strip()), "")
+    t = re.sub(r"\s+", " ", t).strip()
+    for _ in range(8):                       # '1244, 8. Juli. Lucern. Vergleich …' -> 'Vergleich …'
+        t2 = LEAD_DATE.sub("", t)
+        if t2 == t and len(t) > 30 and MONTHWORD.match(t):
+            t2 = re.sub(r"^\w+\.?\s*", "", t, count=1)
+        elif t2 == t and t[:1].isupper() and len(t) > 30:
+            t2 = LEAD_WORD.sub("", t, count=1) if (MONTHWORD.match(t) or LEAD_WORD.match(t) and len(t.split(". ", 1)[0]) <= 14) else t
+        if t2 == t:
+            break
+        t = t2
+    t = t.strip(" ,.")
+    if len(t) > n:
+        t = t[:n].rsplit(" ", 1)[0] + " …"
+    return t
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--thresh", type=int, default=92)
@@ -826,6 +852,8 @@ def main():
             for r in jsonl(path):
                 title = r.get("kind") or (r.get("section") if r["part"] in ("herrschaft", "schirmort") else None) \
                     or " ".join(r.get("heading") or [])[:160]
+                if BARE_TITLE.fullmatch(title or ""):
+                    title = gist(r) or title
                 fh.write(json.dumps({"id": r["id"], "volume": r["volume"], "part": r["part"], "no": r["no"],
                                      "sub": r.get("sub"), "year": r.get("year"), "date": r.get("date_text"),
                                      "place": r.get("place"), "title": title, "printed": (r.get("printed") or [None])[0],

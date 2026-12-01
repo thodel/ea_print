@@ -266,7 +266,8 @@ def build(out: Path, page, write) -> dict:
             + "".join(f'<li><a href="{f}/{first[f]}.html">{"Gesandte" if f == "gesandte" else TYPE_DE[f]}</a> ({counts[f]})</li>'
                       for f in ["persons", "families", "places", "orgs", "subjects", "gesandte"] if f in counts) + "</ul>"
             + (f'<h2>Bandregister</h2><p>{vols}</p>' if vols else "")
-            + '<p class="meta">Stand: Pilot. Die Register werden nach dem vollen Lesedurchgang (ab 1.12.2026) ganz gegliedert.</p>')
+            + '<p class="meta">Stand: alle Bände nach dem vollen Lesedurchgang (Gemini, November 2026) gegliedert; '
+              'Zusammenführungen und Korrekturen von Hand laufend.</p>')
     write(out / "r" / "index.html", page("Register", body, 1, [("Register", "")]))
 
     # super-Stückverzeichnis (rows for app.js #dtab: id, volume, part, no, year, date, title, "")
