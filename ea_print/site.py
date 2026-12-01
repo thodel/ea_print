@@ -26,7 +26,7 @@ from pathlib import Path
 
 from lxml import etree
 
-from . import config, site_extra, site_register, site_sections
+from . import config, site_extra, site_map, site_register, site_sections
 
 T = "{http://www.tei-c.org/ns/1.0}"
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
@@ -258,6 +258,7 @@ def build(out: Path):
     site_extra.build_verweise(out, page, write)
     site_extra.build_analysis(out, page, write, BUILD)
     sections = site_sections.build(out, page, write)
+    karte = site_map.build(out, page, write)
 
     # home: hero with search and key figures, volumes as cards by Band (ssrq_print: by canton)
     counted = [v for v in vols if v["volume"] not in excl]

@@ -100,7 +100,7 @@ if (dtab) fetch("documents.json").then(r => r.json()).then(rows => {
     const hit = rows.filter(r => (!c || r[2] === c) && (!q || fold(r[6]).includes(q)) && inRange(yst, r[4]));
     $("#dn").textContent = `${hit.length} Stücke${hit.length > 1000 ? " (erste 1000 angezeigt)" : ""}`;
     dtab.tBodies[0].innerHTML = hit.slice(0, 1000).map(r =>
-      `<tr><td><a href="../${r[7] === "e" ? "e" : "v"}/${esc(r[1])}/index.html">${esc(r[1])}</a></td><td class="no">${esc(r[3])}</td><td>${esc(r[5])}</td>
+      `<tr><td><a href="../${r[7] === "e" ? "e" : "v"}/${esc(r[1])}/index.html">${esc(volLabel(r[1]))}</a></td><td class="no">${esc(r[3])}</td><td>${esc(r[5])}</td>
        <td><a href="${r[7] === "e" ? `../e/${esc(r[1])}/d/${slug(r[0])}.html` : `../v/${esc(r[1])}/d/${slug(r[0].split("-").slice(1).join("-"))}.html`}">${esc(r[6])}</a>${r[7] === "e" ? ' <span class="pill tei">TEI</span>' : ""}</td></tr>`).join("");
   };
   yst = dateSlider($("#dyears"), Math.min(...ys), Math.max(...ys), draw);
@@ -300,25 +300,40 @@ if (sform) (async () => {
   run();
 })();
 
-// ---------------------------------------------------------------- map (k/karte.html) and place cards
+// ---------------------------------------------------------------- map (k/karte.html): meeting places and register places
 const bigmap = $("#bigmap");
-if (bigmap && window.L) getJSON("places.json").then(pts => {
+if (bigmap && window.L) Promise.all([getJSON("tagungsorte.json"), getJSON("places.json")]).then(([tag, reg]) => {
+  tag = tag || []; reg = reg || [];
   const map = L.map(bigmap).setView([46.8, 8.2], 8);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 17, attribution: "© OpenStreetMap"}).addTo(map);
-  const layer = L.featureGroup().addTo(map);
-  const marks = pts.map(([id, lab, lat, lon, n, vols, conf, span]) => [span, L.circleMarker([lat, lon], {
-      radius: 4 + Math.sqrt(n) * 1.6, color: "#175b5b", weight: 1, fillColor: "#64c8c8", fillOpacity: conf === "möglich" ? .35 : .75})
-    .bindPopup(`<b><a href="o/${id}.html">${esc(lab)}</a></b><br>${n} Stücke${span && span.length ? ` (${span[0]}–${span[1]})` : ""}<br>${esc(vols.map(volLabel).join(", "))}`)]);
-  marks.forEach(([, m]) => m.addTo(layer));
-  // focus on the core: the middle 90 % of the points (a few register places lie far away, e.g. Ungarn)
-  if (pts.length) {
-    const q = (arr, f) => arr.slice().sort((x, y) => x - y)[Math.floor((arr.length - 1) * f)];
-    const la = pts.map(p => p[2]), lo = pts.map(p => p[3]);
-    map.fitBounds([[q(la, .05), q(lo, .05)], [q(la, .95), q(lo, .95)]], {padding: [20, 20]});
-  }
-  const spans = pts.map(p => p[7]).filter(s => s && s.length);
-  if (spans.length) dateSlider($("#myears"), Math.min(...spans.map(s => s[0])), Math.max(...spans.map(s => s[1])), st =>
-    marks.forEach(([span, m]) => (inRange(st, span && span[0], span && span[1]) ? m.addTo(layer) : layer.removeLayer(m))));
+  map.createPane("reg").style.zIndex = 410; map.createPane("tag").style.zIndex = 420;  // meeting places on top
+  const lt = L.featureGroup().addTo(map), lr = L.featureGroup();
+  let st = null;
+  // meeting places: the area shows the Abschiede in the chosen years (from the counts per decade)
+  const inYears = dec => !st || !st.active ? Object.values(dec).reduce((a, b) => a + b, 0)
+    : Object.entries(dec).reduce((a, [d, n]) => a + (+d + 9 >= st.lo && +d <= st.hi ? n : 0), 0);
+  const tm = tag.map(([name, lat, lon, n, span, conf, spell, link, dec]) => {
+    const m = L.circleMarker([lat, lon], {pane: "tag", color: "#8a2f36", weight: 1, fillColor: "#dc878c", fillOpacity: conf === "möglich" ? .35 : .7});
+    m.bindPopup(() => `<b>${link ? `<a href="../${link}">${esc(name)}</a>` : esc(name)}</b><br>${inYears(dec)} Abschiede` +
+      (span.length ? ` (${span[0]}–${span[1]})` : "") +
+      (spell.length > 1 || spell[0] !== name ? `<br><span class="meta">${esc(spell.slice(0, 6).join(", "))}</span>` : ""));
+    return [m, dec];
+  });
+  const rm = reg.map(([id, lab, lat, lon, n, vols, conf, span, link]) => [L.circleMarker([lat, lon], {pane: "reg",
+      radius: Math.min(22, 3 + Math.sqrt(n) * 1.2), color: "#175b5b", weight: 1, fillColor: "#64c8c8",
+      fillOpacity: conf === "möglich" ? .25 : .6})
+    .bindPopup(`<b><a href="../${link}">${esc(lab)}</a></b><br>${n} Stücke${span.length ? ` (${span[0]}–${span[1]})` : ""}<br>${esc(vols.map(volLabel).join(", "))}`), span]);
+  const draw = () => {
+    tm.forEach(([m, dec]) => { const n = inYears(dec); if (n) { m.setRadius(Math.min(34, 3 + Math.sqrt(n) * .9)); m.addTo(lt); } else lt.removeLayer(m); });
+    rm.forEach(([m, span]) => (inRange(st, span[0], span[1]) ? m.addTo(lr) : lr.removeLayer(m)));
+  };
+  draw();
+  map.fitBounds([[45.85, 5.95], [47.8, 10.5]]);  // the Confederation and its subject lands
+  const ys = tag.flatMap(p => p[4]).concat(reg.flatMap(p => p[7]));
+  if (ys.length) st = dateSlider($("#myears"), Math.min(...ys), Math.max(...ys), () => draw());
+  const tog = (id, layer) => { const c = $(id); if (c) c.addEventListener("change", () => (c.checked ? layer.addTo(map) : map.removeLayer(layer))); };
+  tog("#mt-tag", lt); tog("#mt-reg", lr);
+  if ($("#mt-reg") && $("#mt-reg").checked) lr.addTo(map);
 });
 const minimap = $("#minimap");
 if (minimap && window.L) {
