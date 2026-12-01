@@ -470,6 +470,10 @@ Offen: –
   eines Bandes unverändert. 443 bisherige Einträge getrennt (Hirzel, Salomon über 180 J.; Erlach, Hans Rudolf
   1478/1544/1601 …); Personen 32 993 → 33 435, mit Gesandten verknüpft 4 564 → 4 670, mit Normdaten 1 204 → 1 236
   (HLS sicher 343 → 361).
+- **Personen von Hand zusammengeführt** (2026-12-01): `config/register_join.tsv` (Label, Band -> Label, Band),
+  `merge_by_hand` nach `merge_same_name`, auch gegen die Zeitspannen-Regel: Hugo von Werdenberg Bd. 2 (Trier 1473, Neuss
+  1475) + Bd. 3/1 + 3/2 (Beleg 1424 bleibt im selben Registereintrag); Graf Jörg Bd. 8 (Verkauf Sargans 1483) =
+  Werdenberg und Sargans, Georg.
 - **Bd. 5/2 II** erfasst und publiziert: 954 S., Register 8 017 Einträge, 100 % auf Stück.
 
 ## 6. Offene Entscheide (für Tobias)
