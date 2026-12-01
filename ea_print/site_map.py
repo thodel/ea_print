@@ -88,6 +88,7 @@ def build(out: Path, page, write) -> dict:
     rpts.sort(key=lambda x: -x[4])
     write(out / "k" / "places.json", json.dumps(rpts, ensure_ascii=False, separators=(",", ":")))
 
+    nreg = sum(1 for r in reg if r.get("note") != "Sachstichwort, kein Ort")
     tn = sum(t["n"] for t in tag)
     tl = sum(g["n"] for g in tpts)
     chips = "".join(f'<li>{e(t["place"])} <span class="meta">{t["n"]}</span></li>'
@@ -103,9 +104,12 @@ def build(out: Path, page, write) -> dict:
         '<label><input type="checkbox" id="mt-reg"> Registerorte</label></div>'
         '<div class="ctl wide" id="myears"></div><div class="map" id="bigmap"></div>'
         f'<p class="meta">Tagungsorte: {len(tpts)} Orte mit {num(tl)} von {num(tn)} Abschieden mit Ortsangabe '
-        f'({100 * tl / max(tn, 1):.0f} %); Registerorte: {num(len(rpts))} von {num(len(reg))} Ortseinträgen verortet. '
+        f'({100 * tl / max(tn, 1):.0f} %); Registerorte: {num(len(rpts))} von {num(nreg)} Ortseinträgen verortet '
+        f'(ohne {num(len(reg) - nreg)} Sachstichworte; Länder, Landschaften und Gewässer bleiben ohne Punkt). '
+        'Wo das Ortsverzeichnis zwischen gleichnamigen Orten schwankt, entscheiden die Tagungsorte (Rapperswil SG, '
+        'Biel BE, Freiburg i. Ü.); die Orte (Stände) stehen bei ihrem Hauptort. '
         'Grundlage: Wikidata (CC0), Karte © OpenStreetMap.</p>'
         + (f'<h2>Tagungsorte ohne Koordinaten</h2><p class="meta">Gebiete (Wallis, Gaster, Rheinthal …), unklare und '
            f'selten genannte Orte; mindestens zwei Abschiede.</p><ul class="chips">{chips}</ul>' if chips else "")), 1,
         [("Karte", "")], head=LEAFLET))
-    return {"tagungsorte": len(tpts), "tag_pieces": tl, "tag_all": tn, "registerorte": len(rpts), "register_all": len(reg)}
+    return {"tagungsorte": len(tpts), "tag_pieces": tl, "tag_all": tn, "registerorte": len(rpts), "register_all": nreg}

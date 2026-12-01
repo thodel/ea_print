@@ -62,8 +62,10 @@ CLASSES = {
     # border regions
     "Q262166": ("municipality", 5), "Q667509": ("municipality", 5), "Q484170": ("municipality", 5),
     "Q747074": ("municipality", 5), "Q42744322": ("city", 5), "Q1187811": ("college town", 3),
+    "WIDE": ("town abroad", 3),  # Q_WIDE: larger towns beyond the border box
 }
-COUNTRY = {"Q39": "CH", "Q183": "DE", "Q40": "AT", "Q142": "FR", "Q38": "IT", "Q347": "LI"}
+COUNTRY = {"Q39": "CH", "Q183": "DE", "Q40": "AT", "Q142": "FR", "Q38": "IT", "Q347": "LI", "Q29": "ES", "Q55": "NL",
+           "Q31": "BE", "Q145": "GB", "Q213": "CZ", "Q36": "PL", "Q28": "HU", "Q32": "LU"}
 
 Q_CH = """SELECT ?item ?coord ?hls ?class ?nm WHERE {
   VALUES ?class { %s }
@@ -86,6 +88,19 @@ Q_BORDER = """SELECT ?item ?coord ?country ?class ?nm WHERE {
   FILTER(?lat > 45.4 && ?lat < 48.7 && ?lon > 5.4 && ?lon < 11.0)
   ?item rdfs:label ?nm . FILTER(LANG(?nm) IN ("de","fr","it"))
 }"""
+
+# the larger towns of Europe beyond the border box (imperial cities, courts, fairs): with their German names
+Q_WIDE = """SELECT ?item ?coord ?country ?nm WHERE {
+  VALUES ?class { wd:Q515 wd:Q1549591 wd:Q42744322 wd:Q22865 wd:Q747074 wd:Q484170 wd:Q262166 wd:Q667509 wd:Q200250 }
+  VALUES ?country { wd:COUNTRY }
+  ?item wdt:P17 ?country ; wdt:P31 ?class ; wdt:P1082 ?pop ;
+        p:P625/psv:P625 [ wikibase:geoLatitude ?lat ; wikibase:geoLongitude ?lon ] ; wdt:P625 ?coord .
+  FILTER(?pop > 15000 && ?lat > 36 && ?lat < 56 && ?lon > -10 && ?lon < 25)
+  { ?item rdfs:label ?nm } UNION { ?item skos:altLabel ?nm }
+  FILTER(LANG(?nm) = "de")
+}"""
+
+WIDE_COUNTRIES = ("Q183", "Q142", "Q38", "Q40", "Q29", "Q55", "Q31", "Q145", "Q213", "Q36", "Q28", "Q32")
 
 # German (and Latin) names of the border places, which Wikidata often keeps only as aliases (Schlettstadt = Sélestat)
 Q_BORDER_ALIAS = """SELECT ?item ?nm WHERE {
@@ -179,7 +194,7 @@ def fetch_gazetteer() -> list[dict]:
             canton_of[_qid(b["item"]["value"])].add(c)
     items: dict[str, dict] = {}
     ch_classes = " ".join(f"wd:{q}" for q in CLASSES if q not in
-                          ("Q262166", "Q667509", "Q484170", "Q747074", "Q42744322", "Q1187811"))
+                          ("Q262166", "Q667509", "Q484170", "Q747074", "Q42744322", "Q1187811", "WIDE"))
     # one query per class (all at once times out on the public endpoint), the border regions per country
     def _try(name: str, q: str) -> list[dict]:
         try:
@@ -191,7 +206,9 @@ def fetch_gazetteer() -> list[dict]:
     border_rows = [b for c in ("Q183", "Q40", "Q142", "Q38", "Q347")
                    for b in _try(f"border_{c}", Q_BORDER.replace("VALUES ?country { wd:Q183 wd:Q40 wd:Q142 wd:Q38 wd:Q347 }",
                                                                     f"VALUES ?country {{ wd:{c} }}"))]
-    for b in ch_rows + border_rows:
+    wide_rows = [{**b, "class": {"value": "x/WIDE"}} for c in WIDE_COUNTRIES
+                 for b in _try(f"wide_{c}", Q_WIDE.replace("COUNTRY", c))]
+    for b in ch_rows + border_rows + wide_rows:
         q = _qid(b["item"]["value"])
         it = items.setdefault(q, {"qid": q, "names": [], "classes": [], "hls": None,
                                   "country": COUNTRY.get(_qid(b["country"]["value"]), "?") if "country" in b else "CH"})
@@ -659,6 +676,82 @@ def resolve_tagungsorte(gaz: "Gazetteer") -> list[dict]:
     return out
 
 
+# ---------------------------------------------------------------- EA: what the Abschiede themselves say
+
+# subheadings of the register that ended up as place entries («Verhältnisse zu», «Zollsachen», «an Zürich»)
+TOPIC = re.compile(r"^[\d(]|^[a-zäöü]|Verhältni|Angelegenheit|Bündni|Beziehung|Stellung|Verschiedenes|Kirchlich|"
+                   r"sachen\b|Zusammenkunft|Verhandlung|Betheiligung|Partei|Einfluß|Mannschaft|Streit|Schiedspr|"
+                   r"Briefe\b|Geistliche|Bischöfe|Reformation|Krieg|Contingent|Gesandt|Boten\b|Burgrecht|Erbeinung|"
+                   r"Unruhen|Vermittl|Klagen|Märkte|Stifte und|^Orte$|Schirm|Besatzung|Disputation|Grundlasten|"
+                   r"Sold|^Gebiet|Landesfagung|Bundesverh|Vertheidigung|überhaupt|Thätigkeit")
+# states, lands and valleys: no point on the map
+LANDS = {name_key(x) for x in (
+    "Frankreich", "Oesterreich", "Österreich", "England", "Spanien", "Piemont", "Veltlin", "Livinen", "Eschenthal",
+    "Savoyen", "Burgund", "Elsass", "Elsaß", "Schwaben", "Lombardei", "Italien", "Deutschland", "Reich",
+    "Venedig, Republik", "Polen", "Ungarn", "Böhmen", "Holland", "Niederlande", "Portugal", "Schweden", "Dänemark",
+    "Lothringen", "Tirol", "Bayern", "Württemberg", "Pfalz", "Sundgau", "Breisgau", "Hegau", "Klettgau", "Thurgau",
+    "Aargau", "Rheinthal", "Toggenburg", "Gaster", "Wallis", "Graubünden", "Bünden", "Engadin", "Prätigau",
+    "Freie Ämter", "Freiämter", "Sarganserland", "Maggiathal", "Mendrisio, Landvogtei", "Bleniothal", "Waldstätte",
+    "Bodensee", "Rhein", "Linth", "Churpfalz", "Misox", "Großpolen", "Polnisch Preußen", "Preußen")}
+# the Orte (Stände) by their chief town
+STAND = {"uri": "Altdorf", "unterwalden": "Sarnen", "schwyz": "Schwyz", "glarus": "Glarus", "appenzell": "Appenzell",
+         "zug": "Zug", "lucern": "Luzern", "luzern": "Luzern"}
+
+
+def ea_head(label: str) -> str:
+    """'Gallen, St., Stadt' -> 'St. Gallen'; 'Freiburg, Stand' -> 'Freiburg'; 'Lauis, Schloß und Herrschaft' -> 'Lauis'"""
+    parts = [x.strip() for x in re.sub(r"\s*\([^)]*\)", "", label).split(",")]
+    if len(parts) > 1 and re.fullmatch(r"(St|S|Sankt)\.?", parts[1]):
+        return f"St. {parts[0]}"
+    return re.sub(r"\s+(?:in|im|am|an der|bei)\s.*$", "", parts[0]) if parts[0] not in ("Freiburg in Uechtland",) else "Freiburg"
+
+
+def ea_known(tag: list[dict]) -> dict[str, dict]:
+    """name key -> point, from config/tagungsorte.tsv and the meeting places resolved from it or from Wikidata."""
+    known: dict[str, dict] = {}
+    for k, f in load_tagungsorte().items():  # the table itself: also places that are no meeting place (Vivis)
+        if (f.get("lat") or "").strip():
+            pt = {"name": f["name"], "lat": float(f["lat"]), "lon": float(f["lon"]), "qid": None, "canton": None}
+            known[name_key(k)] = known[name_key(f["name"])] = pt
+    for t in tag:  # a meeting place named often is good evidence even where the gazetteer hesitated (Brunnen)
+        if t["lat"] is None or (t["confidence"] not in ("sicher", "wahrscheinlich") and t["n"] < 10):
+            continue
+        for nm in (t["place"], clean_place(t["place"]), t["name"]):
+            known.setdefault(name_key(nm), t)
+    for k, town in STAND.items():
+        if name_key(town) in known:
+            known[name_key(k)] = known[name_key(town)]
+    return known
+
+
+def ea_refine(rows: list[dict], known: dict[str, dict], gaz: "Gazetteer") -> Counter:
+    """Places the gazetteer left open or put on a namesake: the Abschiede's own meeting places decide (Rapperswil SG,
+    Biel BE, Freiburg i. Ü.); register subheadings and lands are marked, not placed."""
+    n: Counter = Counter()
+    for r in rows:
+        if r.get("source") == "manuell" or r["confidence"] == "sicher":
+            continue
+        head = ea_head(r["label"])
+        k = name_key(head)
+        if r["lat"] is None and (TOPIC.search(r["label"]) or len(r["label"].split()) > 5):
+            r["note"] = "Sachstichwort, kein Ort"
+            n["topic"] += 1
+            continue
+        if k in LANDS or name_key(r["label"]) in LANDS:
+            r.update(lat=None, lon=None, qid=None, confidence="unresolved", note="Land, Landschaft oder Tal")
+            n["land"] += 1
+            continue
+        t = known.get(k)
+        if not t:
+            continue
+        if r["lat"] is not None and _km(r, t) < 10:
+            continue
+        r.update(lat=t["lat"], lon=t["lon"], qid=t.get("qid"), canton=t.get("canton"), source="tagungsort",
+                 confidence="wahrscheinlich", note=f"nach den Tagungsorten: {t['name']}")
+        n["prior"] += 1
+    return n
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--refresh-wikidata", action="store_true")
@@ -673,6 +766,8 @@ def main():
                 if fname == "places" or ORG_PLACE.search(c["label"] + " " + " ".join(c.get("descriptions") or [])):
                     clusters.append(c)
     rows = [resolve(c, gaz, {}, None, {}) for c in clusters]
+    tag = resolve_tagungsorte(gaz)
+    print("ea_refine:", dict(ea_refine(rows, ea_known(tag), gaz)))
     fixes = load_fixes()
     for r, c in zip(rows, clusters):
         f = fix_for(r["label"], c.get("volumes") or [], fixes)
@@ -694,7 +789,6 @@ def main():
         if r.get("qid") and r["confidence"] in ("sicher", "wahrscheinlich"):
             if size.get(r["cluster"], 0) > by_qid.get(r["qid"], (-1, ""))[0]:
                 by_qid[r["qid"]] = (size.get(r["cluster"], 0), r["cluster"])
-    tag = resolve_tagungsorte(gaz)
     for t in tag:
         if t.get("qid") in by_qid:
             t["cluster"] = by_qid[t["qid"]][1]

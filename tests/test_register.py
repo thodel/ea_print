@@ -358,3 +358,19 @@ def test_piece_title_without_number_place_date():
          "items": [{"kind": "referat", "text": "Da allerlei Gerüchte ausgehen"}]}
     assert piece_title(r) == "Da allerlei Gerüchte ausgehen"
     assert piece_title({"part": "anhang", "no": 7, "heading": ["7."], "items": []}) == "7."
+
+
+def test_ea_head_and_refine():
+    from ea_print.places import ea_head, ea_refine, name_key
+    assert ea_head("Gallen, St., Stadt") == "St. Gallen"
+    assert ea_head("Freiburg in Uechtland") == "Freiburg"
+    assert ea_head("Bünden (III Bünde)") == "Bünden"
+    assert ea_head("Lauis, Schloß und Herrschaft") == "Lauis"
+    pt = {"name": "Rapperswil", "lat": 47.2266, "lon": 8.8184, "qid": None, "canton": None}
+    rows = [{"label": "Rapperswyl", "lat": None, "lon": None, "confidence": "unresolved", "source": None},
+            {"label": "Verhältnisse zu Frankreich", "lat": None, "lon": None, "confidence": "unresolved", "source": None},
+            {"label": "Frankreich", "lat": None, "lon": None, "confidence": "unresolved", "source": None}]
+    n = ea_refine(rows, {name_key("Rapperswyl"): pt}, None)
+    assert rows[0]["lat"] == 47.2266 and rows[0]["confidence"] == "wahrscheinlich"
+    assert rows[1]["note"].startswith("Sachstichwort") and rows[2]["note"].startswith("Land")
+    assert n == {"prior": 1, "topic": 1, "land": 1}
