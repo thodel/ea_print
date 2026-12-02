@@ -521,8 +521,11 @@ Offen: –
   3 Glieder in 2 Jahrgängen. Name aus den typischen Registereinträgen (häufig in der Kette, selten sonst), bei
   Herrschaftsartikeln aus dem Artikel in der Mitte. Seiten: `k/ketten.html` (sortierbar), `k/kette/<id>.html`
   (Zeitlinie, Glieder nach Jahr), auf den Stückseiten «Kette» mit Zeitlinie und früher/später. Lauf:
-  `python -m ea_print.chains` nach `piecelinks`. Offen: Namen der Ketten verbessern (Register-Unterpunkte wie
-  «zu Freiburg» als Name), grosse Ketten um ein Ereignis (Kappelerkrieg) nehmen entfernte Ausreisser auf.
+  `python -m ea_print.chains` nach `piecelinks`. Nachbesserung (2026-12-02): Ketten werden an Zeitlücken ab 20
+  Jahren geteilt, wenn weniger als 2 Verknüpfungen die Lücke überbrücken (Landfriede-Kette jetzt 1524–1564 statt
+  1468–1564); Register-Unterpunkte («zu Freiburg», «2) Neue Bündnisse») benennen keine Kette mehr; Ketten aus
+  Herrschaftsartikeln tragen den Unterpunkt oder zwei typische Wörter ihrer Texte (gleichnamige Ketten 649 → 73).
+  Stand: 1 377 Ketten, 10 783 Glieder.
 - **Bd. 5/2 II** erfasst und publiziert: 954 S., Register 8 017 Einträge, 100 % auf Stück.
 
 ## 6. Offene Entscheide (für Tobias)

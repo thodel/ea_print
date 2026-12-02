@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from collections import Counter, defaultdict
 from functools import cache
 
@@ -23,7 +24,7 @@ from . import config
 from .piecelinks import SIGNALS, _jsonl, settings
 
 DEFAULTS = {"k": 10, "min_score": 0.45, "resolution": 6.0, "max_size": 80, "firm": 0.6, "min_size": 3,
-            "min_years": 2, "seed": 1}
+            "min_years": 2, "seed": 1, "gap": 20, "bridge": 2}
 
 
 def chain_settings() -> dict:
@@ -74,9 +75,65 @@ def label(members: list[str], reg: dict[str, set], df: Counter, n: int, names: d
     need = max(2, math.ceil(len(members) / 4))
     kind_w = {"sub": 1.0, "pla": 0.9, "org": 0.9, "fam": 0.7, "per": 0.6}
     cand = sorted(((v * math.log(n / df[c]) * kind_w.get(c[:3], .5), c) for c, v in cnt.items()
-                   if v >= need and df[c] < n / 40 and c in names), reverse=True)
+                   if v >= need and df[c] < n / 40 and c in names and nameable(names[c])), reverse=True)
     terms = [[c, names[c]] for _, c in cand[:4]]
     return (" · ".join(short(t) for _, t in terms[:3]) if terms else fallback), terms
+
+
+def nameable(t: str) -> bool:
+    """A register label that can name a chain: not a sub-heading cut from its entry («zu Freiburg», «von Venedig»,
+    «2) Neue Bündnisse», «läumdungen», «(Bern, Forts.)»)."""
+    return bool(re.match(r"[A-ZÄÖÜ]\w\w", t)) and "Forts." not in t
+
+
+def split_gaps(g: nx.Graph, c: set[str], year: dict, gap: int, bridge: int) -> list[set[str]]:
+    """Cut a chain where `gap` or more years pass without a piece, unless at least `bridge` links cross the gap:
+    a matter that rests for decades and comes back keeps its links over the pause, a stray neighbour does not."""
+    ms = sorted((x for x in c if year.get(x)), key=lambda x: year[x])
+    parts, cur = [], []
+    for i, x in enumerate(ms):
+        if cur and year[x] - year[cur[-1]] >= gap:
+            before, after = set(cur), set(ms[i:])
+            if sum(1 for a in before for b in g[a] if b in after) < bridge:
+                parts.append(set(cur))
+                cur = []
+        cur.append(x)
+    parts.append(set(cur))
+    return [p for p in parts if p]
+
+
+STOP = {"Abschied", "Abschieden", "Abschiede", "Ständen", "Stände", "Stücke", "Klosters", "Orten", "Herren",
+        "Landvogt", "Landvogts", "Landvögten", "Sache", "Sachen", "Schreiben", "Begehren", "Antwort", "Bericht"}
+
+
+@cache
+def article_words() -> tuple[dict[str, tuple], Counter]:
+    """Herrschaft articles: id -> (sub-topic, set of nouns of the text), and the document frequency of the nouns."""
+    out, df = {}, Counter()
+    for path in sorted((config.OUT_DIR / "split").glob("*.jsonl")):
+        for r in _jsonl(path):
+            for a in r.get("articles") or []:
+                words = set(re.findall(r"\b[A-ZÄÖÜ][a-zäöüß]{4,}\b", a.get("text") or ""))
+                out[f'{r["id"]}#art-{a["no"]}'] = (a.get("sub"), words)
+                df.update(words)
+    return out, df
+
+
+def article_label(members: list[str], base: str) -> str:
+    """A chain of Herrschaft articles: the heading of its central article, then its own sub-topic or the two nouns
+    most typical of its texts («Grandson, Amtsrechnung · Bodenzinse · Mühle»)."""
+    arts, df = article_words()
+    n = max(len(arts), 1)
+    got = [arts[m] for m in members if m in arts]
+    sub = Counter(s for s, _ in got if s).most_common(1)
+    if sub and sub[0][1] * 3 >= len(got):
+        return f"{base} · {short(sub[0][0], 40)}"
+    cnt = Counter(w for _, ws in got for w in ws)
+    need = max(2, math.ceil(len(got) * .4))
+    low = base.lower()
+    kw = sorted(((v * math.log(n / df[w]), w) for w, v in cnt.items()
+                 if v >= need and df[w] < n / 60 and w.lower() not in low and w not in STOP), reverse=True)
+    return " · ".join([base] + [w for _, w in kw[:2]])
 
 
 def short(t: str, n: int = 60) -> str:
@@ -84,7 +141,9 @@ def short(t: str, n: int = 60) -> str:
     for sep in (" [", " (", ";", ": "):
         if sep in t[3:]:
             t = t[:t.index(sep, 3)]
-    t = t.strip(" .,;:„“")
+    t = re.sub(r"\s*\*\)|\s*ϑ\.", "", t).strip(" .,;:„“")
+    seg = t.split(", ")
+    t = ", ".join(x for i, x in enumerate(seg) if x not in seg[:i])  # «Orbe …, Orbe …» from heading and title
     return t if len(t) <= n else t[:n - 2].rsplit(" ", 1)[0] + " …"
 
 
@@ -114,7 +173,10 @@ def main():
         for x in _jsonl(config.OUT_DIR / "superindex" / f"{t}.jsonl"):
             names[x["id"]] = x["label"]
     chains = []
-    for c in communities(g, cs["resolution"], cs["max_size"], cs["seed"]):
+    year = {x: v[1] for x, v in titles.items()}
+    parts = [p for c in communities(g, cs["resolution"], cs["max_size"], cs["seed"])
+             for p in split_gaps(g, prune(g, c, cs["firm"]), year, cs["gap"], cs["bridge"])]
+    for c in parts:
         c = prune(g, c, cs["firm"])
         yrs = {titles.get(x, ("", None))[1] for x in c} - {None}
         if len(c) < cs["min_size"] or len(yrs) < cs["min_years"]:
@@ -124,7 +186,7 @@ def main():
         members = sorted(c, key=lambda x: (titles.get(x, ("", 0))[1] or 0, x))
         lab, terms = label(members, reg, df, len(docs), names, centre_title(centre, titles, docs))
         if sum("#" in x for x in members) * 2 > len(members):  # Herrschaft articles: the register is the section's
-            lab = centre_title(centre, titles, docs)
+            lab = article_label(members, centre_title(centre, titles, docs))
         chains.append({"label": lab, "terms": terms, "centre": centre, "years": [min(yrs), max(yrs)],
                        "members": [[x, titles.get(x, ("", None))[1]] for x in members]})
     chains.sort(key=lambda x: (x["years"][0], x["years"][1], x["label"]))

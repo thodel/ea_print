@@ -425,3 +425,17 @@ def test_chains_short_label():
     assert short("Landgrafschaft Thurgau, Salzsachen. [Acht Orte") == "Landgrafschaft Thurgau, Salzsachen"
     assert short("Sanitätswesen (Pest, Contagion)") == "Sanitätswesen"
     assert len(short("Wort " * 30)) <= 60
+
+
+def test_chains_nameable_and_gaps():
+    import networkx as nx
+    from ea_print.chains import nameable, short, split_gaps
+    assert nameable("Landfriede, zweiter") and not nameable("zu Freiburg") and not nameable("2) Neue Bündnisse")
+    assert not nameable("läumdungen") and not nameable("(Bern, Forts.)")
+    assert short("Orbe mit Tscherliz, Orbe mit Tscherliz") == "Orbe mit Tscherliz"
+    g = nx.Graph()
+    year = {"a": 1468, "b": 1468, "c": 1529, "d": 1531, "e": 1700, "f": 1701}
+    for x, y in [("a", "b"), ("b", "c"), ("c", "d"), ("d", "e"), ("d", "f"), ("c", "e"), ("e", "f")]:
+        g.add_edge(x, y, weight=.5)
+    parts = sorted(sorted(p) for p in split_gaps(g, set(year), year, 20, 2))
+    assert parts == [["a", "b"], ["c", "d", "e", "f"]]   # one link over 1468–1529: cut; two over 1531–1700: kept
