@@ -26,7 +26,7 @@ from pathlib import Path
 
 from lxml import etree
 
-from . import config, piecelinks, site_extra, site_map, site_register, site_sections
+from . import chains, config, piecelinks, site_extra, site_map, site_register, site_sections
 
 T = "{http://www.tei-c.org/ns/1.0}"
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
@@ -90,6 +90,7 @@ SECTIONS = [
     ("r/index.html", "Register", "das Super-Register (Personen, Familien, Orte, Organisationen, Sachen) und das Gesandtenregister"),
     ("k/karte.html", "Karte", "die Karte der Tagungsorte und der Orte aus den Registern"),
     ("k/orte.html", "Orte", "die Liste der Tagungsorte mit Zeitverlauf"),
+    ("k/ketten.html", "Ketten", "die Gegenstände, die über mehrere Jahre wiederkehren, als Zeitlinie"),
     ("r/sankey.html", "Verflechtung", "die Verflechtung von Orten, Gesandten und Registertypen"),
     ("s/verweise.html", "Verweise", "die Verweise zwischen den Abschieden und von den SSRQ-Druckbänden auf die Abschiede"),
     ("a/index.html", "Auswertung", "die Auswertung des Korpus"),
@@ -260,6 +261,7 @@ def build(out: Path):
     sections = site_sections.build(out, page, write)
     karte = site_map.build(out, page, write)
     orte = site_map.build_orte(out, page, write)
+    ketten = chains.build(out, page, write)
 
     # home: hero with search and key figures, volumes as cards by Band (ssrq_print: by canton)
     counted = [v for v in vols if v["volume"] not in excl]
@@ -396,7 +398,7 @@ def herrschaft_html(v: dict, r: dict) -> str:
     if r.get("notes"):
         body += ('<section class="notes"><h2>Anmerkungen</h2>' + "".join(f"<p>{rich(n)}</p>" for n in r["notes"])
                  + "</section>")
-    return (body + piecelinks.related_section(r["id"]) + site_register.piece_section(r["id"])
+    return (body + chains.chain_section(r["id"]) + piecelinks.related_section(r["id"]) + site_register.piece_section(r["id"])
             + site_extra.cited_section(r["id"]))
 
 
@@ -451,7 +453,7 @@ def piece_html(v: dict, r: dict) -> str:
     if r.get("notes"):
         body += ('<section class="notes"><h2>Anmerkungen</h2>' + "".join(f"<p>{rich(n)}</p>" for n in r["notes"])
                  + "</section>")
-    return (body + piecelinks.related_section(r["id"]) + site_register.piece_section(r["id"])
+    return (body + chains.chain_section(r["id"]) + piecelinks.related_section(r["id"]) + site_register.piece_section(r["id"])
             + site_extra.cited_section(r["id"]))
 
 

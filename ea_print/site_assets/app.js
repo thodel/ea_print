@@ -745,6 +745,7 @@ if (kinds) {
 
 // related Abschiede on a piece page: re-rank by the reader's weights; show the first N
 document.querySelectorAll("section.related").forEach(sec => {
+  if (!sec.querySelector("ol.rel")) return;
   const ol = sec.querySelector("ol.rel"), n = +ol.dataset.show || 10, more = sec.querySelector("button.more");
   let all = false;
   const cut = () => [...ol.children].forEach((li, i) => { li.hidden = !all && i >= n; });

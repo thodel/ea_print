@@ -14,3 +14,13 @@ verweis = 0.30   # explicit reference between the two (Sammelverweis, «Abschied
 neighbours = 40  # embedding neighbours considered per unit
 keep = 24        # links kept per unit (by the default score; explicit references always)
 register_df = 150  # a register entry cited by more pieces than this does not propose pairs (Zürich, Bern …)
+
+[chains]
+# ea_print.chains: matters that come back over the years (issue #1, stage 2)
+k = 10            # a link counts if each piece is among the other's k best
+min_score = 0.45  # ... with a default score of at least this
+resolution = 6.0  # Louvain resolution; larger gives smaller chains
+max_size = 80     # a larger community is split again at double resolution
+firm = 0.6        # a member with a single link inside its chain needs a link this strong
+min_size = 3
+min_years = 2     # distinct years

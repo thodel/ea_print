@@ -405,3 +405,23 @@ def test_piecelinks_reason():
     assert reason([0.84, 0.3, 0.5, 1.0, 1.0, 1.0, 4, 3]) == \
         "Verweis · Referat 0.84 · 4 gemeinsame Registereinträge · 3 gemeinsame Gesandte · gleicher Tagungsort"
     assert reason([0.0, 0.1, 0.0, 0.5, 0.0, 0.0, 1, 0]) == "1 gemeinsamer Registereintrag"
+
+
+def test_chains_communities_and_prune():
+    import networkx as nx
+    from ea_print.chains import communities, prune
+    g = nx.Graph()
+    for a, b in [("a", "b"), ("b", "c"), ("a", "c"), ("x", "y"), ("y", "z"), ("x", "z")]:
+        g.add_edge(a, b, weight=.7)
+    g.add_edge("c", "x", weight=.46)
+    g.add_edge("c", "loose", weight=.5)
+    cs = sorted(sorted(c) for c in communities(g, 1.0, 80, 1))
+    assert ["a", "b", "c"] in [sorted(set(c) - {"loose"}) for c in cs]
+    assert prune(g, {"a", "b", "c", "loose"}, .6) == {"a", "b", "c"}
+
+
+def test_chains_short_label():
+    from ea_print.chains import short
+    assert short("Landgrafschaft Thurgau, Salzsachen. [Acht Orte") == "Landgrafschaft Thurgau, Salzsachen"
+    assert short("Sanitätswesen (Pest, Contagion)") == "Sanitätswesen"
+    assert len(short("Wort " * 30)) <= 60

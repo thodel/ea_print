@@ -513,8 +513,16 @@ Offen: –
   38 317 Verweise). Stückseiten: «Verwandte Abschiede» mit Begründung, Gewichte im Browser umstellbar. Geprüft:
   erster/zweiter Landfriede 1529/1531, Friede 1656; Sammelverweise auf Herrschaftsartikel. Lauf:
   `python -m ea_print.piecelinks` nach `superindex` und `places`, vor `site`. Offen: Verhandlungspunkte als
-  eigene Einheit (neuer Einbettungslauf, GPU-Vorrang beachten), Wortlaut-Einbettung, Ketten als Zeitlinie,
+  eigene Einheit (neuer Einbettungslauf, GPU-Vorrang beachten), Wortlaut-Einbettung,
   ~100 von Hand bewertete Paare für die Gewichte, SSRQ→EA und Missiven.
+- **Ketten** (2026-12-02, Issue #1 zweite Stufe; `ea_print/chains.py`, `[chains]` in `config/piecelinks.toml`):
+  Graph der gegenseitigen Top-10-Verknüpfungen mit Score ≥ 0.45, Louvain (Auflösung 6, Gruppen > 80 feiner
+  geteilt), lose Glieder entfernt; 1 347 Ketten mit 11 050 Abschieden und Artikeln (5 726 Stückseiten), mindestens
+  3 Glieder in 2 Jahrgängen. Name aus den typischen Registereinträgen (häufig in der Kette, selten sonst), bei
+  Herrschaftsartikeln aus dem Artikel in der Mitte. Seiten: `k/ketten.html` (sortierbar), `k/kette/<id>.html`
+  (Zeitlinie, Glieder nach Jahr), auf den Stückseiten «Kette» mit Zeitlinie und früher/später. Lauf:
+  `python -m ea_print.chains` nach `piecelinks`. Offen: Namen der Ketten verbessern (Register-Unterpunkte wie
+  «zu Freiburg» als Name), grosse Ketten um ein Ereignis (Kappelerkrieg) nehmen entfernte Ausreisser auf.
 - **Bd. 5/2 II** erfasst und publiziert: 954 S., Register 8 017 Einträge, 100 % auf Stück.
 
 ## 6. Offene Entscheide (für Tobias)
