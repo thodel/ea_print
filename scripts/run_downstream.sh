@@ -18,4 +18,4 @@ ssh -o BatchMode=yes dh@130.92.252.85 'cd /home/dh/ea_print/data && /home/dh/ea_
 .venv/bin/python -m ea_print.superindex
 .venv/bin/python -m ea_print.verweise
 .venv/bin/python -m ea_print.analysis
-.venv/bin/python -m ea_print.site
+EA_DATA_DIR=$PWD/data/gemini38 .venv/bin/python -m ea_print.site   # the prefaces are read from that pages.db; without it 14 of 19 are missing

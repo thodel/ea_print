@@ -543,3 +543,11 @@ Offen: –
 - **Seiten, die fertig aussehen, aber abbrechen:** `finish_reason=length`, Wiederholungsschleifen → `truncated`, Retry; Enden lesen.
 - **Herrschaftsbände** verweisen in Kurzform auf Abschiede („A. 345, Art. 12“) — der Rückverweis muss auf den Allgemeinen Teil desselben Bandes auflösen, sonst fehlen die Hälfte der Stück-Links.
 - **tei-Ressourcen:** 1 CPU, 3,9 GB RAM, `/` bei 82 %. Alles Grosse auf den Share, `pages.db` lokal (SQLite über SMB unzuverlässig).
+
+## Quellenwerk (2026-12-03)
+
+Registereinträge mit Links zum Super-Register des Quellenwerks (https://thodel.github.io/qw_print_pages/g/), Zeile «Quellenwerk»
+(`site_register.quellenwerk`, Tabelle `config/qw_links.tsv`): 1723 Links bei 1581 Einträgen (1136 Orte, 359 Sachen, 45 Personen, 32 Familien, 9 Klöster).
+Die Tabelle macht `qw_print.link_ea` (thodel/qw_print), die QW-Seite zeigt dieselben Paare in der Gegenrichtung; nach einem neuen
+Super-Register dort `scripts/rebuild.sh` laufen lassen und `ea_links.tsv` hierher kopieren.
+Website bauen mit `EA_DATA_DIR=$PWD/data/gemini38 .venv/bin/python -m ea_print.site`.

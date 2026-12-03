@@ -9,6 +9,7 @@ and, on every piece page, the section "Im Register" (piece_section).
 """
 from __future__ import annotations
 
+import csv
 import json
 from collections import Counter, defaultdict
 from functools import cache
@@ -123,7 +124,7 @@ def cluster_li(c: dict, up: str) -> str:
     return (f'<li id="{e(c["id"])}" class="{e(c["_f"])}"><b>{e(c["label"])}</b>{fam}'
             f'{(" <span class=var>(" + e(var) + ")</span>") if var else ""}{(" — " + e(desc)) if desc else ""}{see}'
             f' <span class="ty">{e(vols)}</span>'
-            f'{envoy_links(c, up)}{authority_links(c)}<div class="refs">{refs_html(c.get("refs") or [], up)}</div>'
+            f'{envoy_links(c, up)}{authority_links(c)}{quellenwerk(c)}<div class="refs">{refs_html(c.get("refs") or [], up)}</div>'
             f'{("<ul class=subs>" + subs + "</ul>") if subs else ""}</li>')
 
 
@@ -170,6 +171,32 @@ def authority_links(c: dict) -> str:
         q = "" if x["conf"] == "sicher" else " ?"
         xs.append(f'<a href="{e(x["url"])}" title="{e(x["conf"])}">Königsfelden{q}</a>')
     return f'<div class="meta">Normdaten: {" · ".join(xs)}</div>' if xs else ""
+
+
+QW_URL = "https://thodel.github.io/qw_print_pages/g/index.html#"
+
+
+QW_TSV = Path(__file__).resolve().parent.parent / "config" / "qw_links.tsv"
+
+
+@cache
+def qw_links(path: Path = QW_TSV) -> dict[str, list[dict]]:
+    """Entries of the Quellenwerk's super-register by EA entry. The table is made by qw_print.link_ea (thodel/qw_print), which
+    shows the same pairs the other way; copy <reg>/ea_links.tsv here after a new run."""
+    out = defaultdict(list)
+    if path.exists():
+        with path.open() as fh:
+            for r in csv.DictReader(fh, delimiter="\t"):
+                out[r["ea_id"]].append(r)
+    return dict(out)
+
+
+def quellenwerk(c: dict) -> str:
+    """'Quellenwerk' line of a register entry ('?' = wahrscheinlich; the evidence in the title)."""
+    rows = [r for i in dict.fromkeys([c["id"], *(c.get("merged") or [])]) for r in qw_links().get(i, [])]
+    xs = {r["qw_id"] + r["qw_label"]: f'<a href="{QW_URL}{e(r["qw_id"])}" title="{e(r["evidence"])}">{e(r["qw_label"])}'
+          f'{"" if r["status"] == "sicher" else " ?"}</a>' for r in rows}
+    return f'<div class="meta">Quellenwerk: {" · ".join(xs.values())}</div>' if xs else ""
 
 
 def person_links(c: dict, up: str) -> str:
@@ -245,7 +272,10 @@ def build(out: Path, page, write) -> dict:
                 ('<p class="meta">Aus den gedruckten Registern der Bände (Materien-, Orts- und Personenregister). Die Zahlen sind die '
                  'gedruckten Seiten; ein Link führt zum Abschied, in dem die Seite steht. „Normdaten“: HLS (mit Wikidata '
                  'und GND), für Personen ohne HLS-Artikel Wikidata, SSRQ und Königsfelden, maschinell über Name, Lebensdaten und Stand zugeordnet; „?“ heisst wahrscheinlich, '
-                 'ohne „?“ belegt durch die Gesandtenlisten bzw. die HLS-Id im SSRQ-Register.</p>')
+                 'ohne „?“ belegt durch die Gesandtenlisten bzw. die HLS-Id im SSRQ-Register. „Quellenwerk“ führt zum '
+                 '<a href="https://thodel.github.io/qw_print_pages/g/index.html">Super-Register des Quellenwerks zur Entstehung der '
+                 'Schweizerischen Eidgenossenschaft</a>, maschinell abgeglichen: gleiche Kennung bei passendem Namen, Name und Stand, '
+                 'bei Personen Name und Jahre der Stücke, bei Sachen gleiche Schreibung.</p>')
         for L in letters:
             lis = "".join(envoy_li(c, "../../") if fname == "gesandte" else cluster_li(c, "../../")
                           for c in sorted(by[L], key=lambda c: (norm(c["label"]), c.get("years") or [0])))
