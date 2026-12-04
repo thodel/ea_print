@@ -8,3 +8,4 @@ out/
 *.db-shm
 .env*
 *.egg-info/
+scripts/local.sh

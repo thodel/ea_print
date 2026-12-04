@@ -9,8 +9,10 @@ cd "$(dirname "$0")/.."
 VOLS="${1:-}"
 export EA_OUT_DIR="${EA_OUT_DIR:-$PWD/out}"
 QWEN=data/qwen_tei.db
-ssh -o BatchMode=yes dh@130.92.252.85 'cd /home/dh/ea_print/data && /home/dh/ea_print/.venv/bin/python -c "import sqlite3; sqlite3.connect(\"pages.db\").backup(sqlite3.connect(\"/tmp/ea_pages_copy.db\"))"' \
-  && scp -q dh@130.92.252.85:/tmp/ea_pages_copy.db $QWEN || echo "tei not reachable: using the last copy of the qwen readings"
+[ -f scripts/local.sh ] && . scripts/local.sh   # EA_TEI=user@host, not in the repository
+TEI="${EA_TEI:?set EA_TEI=user@host (scripts/local.sh)}"
+ssh -o BatchMode=yes "$TEI" 'cd /home/dh/ea_print/data && /home/dh/ea_print/.venv/bin/python -c "import sqlite3; sqlite3.connect(\"pages.db\").backup(sqlite3.connect(\"/tmp/ea_pages_copy.db\"))"' \
+  && scp -q "$TEI":/tmp/ea_pages_copy.db $QWEN || echo "tei not reachable: using the last copy of the qwen readings"
 .venv/bin/python -m ea_print.tei ${VOLS:+--volume $VOLS} --db data/gemini38/pages.db --db $QWEN
 .venv/bin/python -m ea_print.segment ${VOLS:+--volume $VOLS}
 # registers: the model step runs on tei (scripts/run_register.sh); here only the merge of what is in out/index

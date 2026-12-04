@@ -6,7 +6,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 VOLS="${1:-}"
-TEI=dh@130.92.252.85
+[ -f scripts/local.sh ] && . scripts/local.sh   # EA_TEI=user@host, not in the repository
+TEI="${EA_TEI:?set EA_TEI=user@host (scripts/local.sh)}"
 R=/home/dh/ea_print_data/register
 SSH="ssh -n -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=30"
 TAG="${VOLS:-all}"; TAG="${TAG//,/_}"

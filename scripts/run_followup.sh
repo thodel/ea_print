@@ -9,7 +9,8 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 LOG=data/followup.log
 STEPS="${*:-A B C}"
-TEI=dh@130.92.252.85
+[ -f scripts/local.sh ] && . scripts/local.sh   # EA_TEI=user@host, not in the repository
+TEI="${EA_TEI:?set EA_TEI=user@host (scripts/local.sh)}"
 log() { echo "[$(date '+%d.%m. %H:%M:%S')] $*" | tee -a $LOG; }
 
 publish() {

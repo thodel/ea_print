@@ -100,14 +100,14 @@ umrechnen), `archives[]`, `envoys[{ort, name, amt}]`, `items[{sig: "a", kind: re
 
 ## 3. Pipeline (Wiederverwendung ssrq_print)
 
-Neues privates Code-Repo **thodel/ea_print**, als Fork von ssrq_print (gleiche Module, gleiche Läufe auf tei).
+Code-Repo **thodel/ea_print** (öffentlich seit 4.12.2026), als Fork von ssrq_print (gleiche Module, gleiche Läufe auf tei).
 Das spätere Herauslösen eines gemeinsamen Kerns (ocr, tei, llm_slots, superindex, link, places, site) bleibt
 offen; erst einmal ist der Fork schneller.
 
 | # | Stufe | Modul (Herkunft) | Änderung für EA |
 |---|---|---|---|
 | 0 | Inventar | `inventory` | Band-IDs wie oben, Teile + Druckseiten **aus den Lesezeichen** |
-| 1 | Seiten-OCR | `ocr` | Prompt EA-v1: Fraktur, EA-Labels (§2), keine Zeilennummern, ſ-Regel (Entscheid offen), Hochskalierung |
+| 1 | Seiten-OCR | `ocr` | Prompt EA-v1: Fraktur, EA-Labels (§2), keine Zeilennummern, ſ → s, Hochskalierung |
 | 2 | TEI je Band | `tei` | `<pb n>` aus Lesezeichen statt Kolumnentitel |
 | 3 | Struktur/Stücke | `structure` | Anker: „Verzeichnis der Tagsatzungen“ + Nummernblöcke der Lesezeichen + nummerierte HEADINGs |
 | 4 | Trennung | `segment` | Metadaten-Extraktion (Kopf, Archive, Gesandte) + Referat/Wortlaut/Apparat; gpt-oss nur für unklare Blöcke |
@@ -172,7 +172,7 @@ Variante auf denselben 30 Seiten (< 1 $). Die Folgeschritte (Trennung, Register)
 
 | Phase | Was | Ergebnis / Abnahme |
 |---|---|---|
-| **P0** Einrichten | Repos `thodel/ea_print` (privat) und `thodel/ea_print_pages` (öffentlich, Pages, MIT + CC0) anlegen; PDFs nach `/mnt/wbkolleg_dh_1/tei/ea_print/pdfs` (3 TB frei); Inventar aus Lesezeichen; ULB-Hochauflösung prüfen | `config/volumes.tsv`, Platzhalterseite online |
+| **P0** Einrichten | Repos `thodel/ea_print` (zuerst privat) und `thodel/ea_print_pages` (öffentlich, Pages, MIT + CC0) anlegen; PDFs nach `/mnt/wbkolleg_dh_1/tei/ea_print/pdfs` (3 TB frei); Inventar aus Lesezeichen; ULB-Hochauflösung prüfen | `config/volumes.tsv`, Platzhalterseite online |
 | **P1** Auflösungstest | 30 Seiten (Text, Fussnoten, Gesandtenliste, Register) in drei Varianten: 1000 px · ×2 hochskaliert · ULB-Original | Entscheid Bildquelle (Unterschiede mit `compare_readings` aus dem ATR-MCP, Endabschnitte lesen) |
 | **P2** Pilot | ~300 Seiten aus 6 Bänden (EA_1, EA_2, EA_4_1b, EA_5_2_I, EA_6_2_II, EA_8), Prompt EA-v1 | Labels, ſ/f, Umlaute über Fraktur-e, Truncation; Prompt v2 |
 | **P3** Vollauf | alle Seiten nach §4, Priorität: zuerst Bände, die von SSRQ am häufigsten zitiert werden (IV 1a–1e, I, II, III) | `pages.db`, `ocr status` |
@@ -481,7 +481,7 @@ Offen: –
   verlinkt), Link auf jeder Bandseite; `s/vorworte.html` Umfang Vorwort gegen Band (SVG) und Matrizen der genannten
   Personen (nach Titeln) und Archive; `s/verzeichnisse.html` Abgleich der Verzeichnisse der Tagsatzungen (Bd. 4/2 I
   bis 6/2 I) mit den Stücken nach Nummer, Ort und Tag: 97–99 % stimmen, Rest als Prüfliste (z. B. Bd. 4/2 I
-  Nr. 43–46 fehlen als Stücke). Offen: Meta-Einleitung (Schritt 3, LLM-Lauf).
+  Nr. 43–47 fehlen als Stücke). Die Meta-Einleitung (Schritt 3) entfällt (Entscheid 4.12.2026).
 - **Karte** (2026-12-01, Issue #3; `ea_print/places.py`, `ea_print/site_map.py`): Wikidata-Ortsverzeichnis wie in
   ssrq_print (Abfrage je Klasse und Grenzland, Fehlschläge übersprungen: Klöster, Täler, Italien; 39 300 Einträge,
   Cache `data/wikidata_raw/`). Tagungsorte aus den Stücken (`meeting_place` ergänzt «St.» aus der Kopfzeile),
@@ -515,6 +515,7 @@ Offen: –
   `python -m ea_print.piecelinks` nach `superindex` und `places`, vor `site`. Offen: Verhandlungspunkte als
   eigene Einheit (neuer Einbettungslauf, GPU-Vorrang beachten), Wortlaut-Einbettung,
   ~100 von Hand bewertete Paare für die Gewichte, SSRQ→EA und Missiven.
+  Plan dafür: `docs/PLAN_dokumentenvergleich.md`.
 - **Ketten** (2026-12-02, Issue #1 zweite Stufe; `ea_print/chains.py`, `[chains]` in `config/piecelinks.toml`):
   Graph der gegenseitigen Top-10-Verknüpfungen mit Score ≥ 0.45, Louvain (Auflösung 6, Gruppen > 80 feiner
   geteilt), lose Glieder entfernt; 1 347 Ketten mit 11 050 Abschieden und Artikeln (5 726 Stückseiten), mindestens
@@ -528,14 +529,18 @@ Offen: –
   Stand: 1 377 Ketten, 10 783 Glieder.
 - **Bd. 5/2 II** erfasst und publiziert: 954 S., Register 8 017 Einträge, 100 % auf Stück.
 
-## 6. Offene Entscheide (für Tobias)
+## 6. Entscheide (Tobias)
 
-1. **ſ in Fraktur:** Die EA setzen ſ rein typographisch (Fraktursatz, keine diplomatische Absicht). Vorschlag:
-   als `s` normalisieren, rund-s/lang-s nicht unterscheiden. Bei der SSRQ war es umgekehrt (ſ nur, wo die Edition es setzt).
-2. **Code-Repo:** Fork `thodel/ea_print` (privat) neben `ea_print_pages` (öffentlich) wie bei der SSRQ — oder alles in einem öffentlichen Repo, da gemeinfrei?
-3. **Bildquelle:** ULB-Hochauflösung nachladen (falls verfügbar) oder mit ×2 auf den vorhandenen PDFs arbeiten (Entscheid nach P1).
+1. **ſ in Fraktur** (4.12.2026): als `s` normalisieren, rund-s und lang-s nicht unterscheiden. Ist so umgesetzt (Prompt,
+   `ocr.fs_fix`, `norm`); in `pages.db` und `out/split` steht kein ſ mehr.
+2. **Code-Repo** (4.12.2026): `thodel/ea_print` wird öffentlich. Vorher geprüft: keine Schlüssel in Dateien und Historie;
+   die Server-Anmeldung steht nur noch in `scripts/local.sh` (nicht im Repo, `EA_TEI=user@host`).
+3. **Bildquelle** (4.12.2026): höher aufgelöste Scans nur für Problemseiten nachladen. Kandidaten sind die 8 Lesungen mit
+   Status `truncated` (PDF-Index ab 0): EA_1 261, EA_4_1b 1494 und 1495, EA_5_1_II 635, EA_5_2_II 633, EA_6_1_I 673,
+   EA_6_1_II 589, EA_8 743.
 4. ~~**Bd. 5/2, zweiter Teil**~~ erledigt 30.11.: lag als `…1618 bis 1648-1.pdf` vor, Gemini 5,80 $, publiziert.
-5. **Daten (Liste) nach P4:** EA-Daten nach altem Stil belassen (Vorschlag, wie zentraleserien) und nur kennzeichnen.
+5. **Daten** (4.12.2026): bleiben im alten Stil, wie im Druck; nicht umgerechnet, Hinweis im Stückverzeichnis.
+6. **Meta-Einleitung** (4.12.2026): entfällt, Issue #4 geschlossen.
 
 ## 7. Risiken
 

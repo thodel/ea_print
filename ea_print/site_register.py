@@ -311,7 +311,9 @@ def build(out: Path, page, write) -> dict:
     if rows:
         write(out / "s" / "documents.json", json.dumps(rows, ensure_ascii=False, separators=(",", ":")))
         write(out / "s" / "documents.html", page("Stückverzeichnis", (
-            '<h1>Stückverzeichnis aller Bände</h1><div class="filters"><input id="dq" class="filter" placeholder="Titel, Ort …">'
+            '<h1>Stückverzeichnis aller Bände</h1><p class="meta">Daten stehen wie im Druck und sind nicht umgerechnet: bis '
+            '1583 julianischer Kalender (alter Stil), danach je nach Ort alter oder neuer Stil; die meisten reformierten '
+            'Orte wechselten erst 1701.</p><div class="filters"><input id="dq" class="filter" placeholder="Titel, Ort …">'
             '<select id="dc"><option value="">alle Teile</option>' +
             "".join(f'<option value="{k}">{e(n)}</option>' for k, n in PART_DE.items()) +
             '</select><select id="do"><option value="">alle Tagungsorte</option>' +

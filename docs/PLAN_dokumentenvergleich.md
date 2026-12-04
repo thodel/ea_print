@@ -1,0 +1,94 @@
+# Plan: Dokumentenvergleich auf Ebene der Verhandlungspunkte (Issue #1)
+
+Stand 4.12.2026. Online sind «Verwandte Abschiede» (`piecelinks.py`) und die Ketten (`chains.py`), beide für ganze Abschiede
+und Herrschaftsartikel.
+
+## Ziel
+
+Verglichen wird der einzelne Verhandlungspunkt (a, b, c …). 8 050 Stücke haben mehrere Punkte. Ihre Einbettung mischt heute alle
+Gegenstände eines Tages und bricht nach 4 000 Zeichen ab. Am Ende führt jeder Punkt zu denselben Geschäften an anderen Tagen,
+und die Ketten bestehen aus Punkten statt aus ganzen Abschieden.
+
+## Ausgangslage (gemessen in `out/split`)
+
+| | Anzahl |
+|---|---|
+| Punkte insgesamt | 74 449 |
+| davon mit eigenem Text (≥ 40 Zeichen, ohne reine Verweise) | 61 793 |
+| davon länger als 4 000 Zeichen (alle Punkte) | 2 439 |
+| Punkte ohne Text (Buchstaben in Sammelverweisen) | 5 928 |
+| Herrschaftsartikel (21 520), grösstenteils schon eingebettet | 0 neu |
+| Wortlaut: Aktenstücke | 6,25 Mio. Zeichen, rund 4 200 Abschnitte zu 1 500 Zeichen |
+
+Die Punkte sind noch nicht sauber getrennt: 8 663 tragen eine Zahl als Zeichen. Davon beginnen 1 086 mit einem Monatsnamen, sind
+also am Zeilenanfang zerschnittene Daten («vom | 1. August 1291»). Betroffen sind vor allem Bd. 1, 2 und 4/1a–e.
+
+## Schritte
+
+### 0. Grundlage bereinigen (Mac, ohne GPU)
+- Zuerst das Issue zu den fehlenden Stücken: Sonst hängen Punkte am falschen Abschied und müssten neu verknüpft werden.
+- `segment.py`: Eine Zahl vor einem Monatsnamen eröffnet keinen Punkt.
+- Feste Kennung je Punkt, `EA_4_1b-0345#p-c`; kommt ein Zeichen im Stück doppelt vor, mit Zähler (`#p-c.2`). Die Stückseite
+  bekommt diese Anker.
+- **Fertig, wenn:** keine Punkte mehr mit Monatsnamen beginnen, die Kennungen eindeutig sind und 50 zufällige Punkte aus
+  verschiedenen Bänden richtig getrennt sind.
+
+### 1. Einbettung der Punkte (GPUStack, qwen3-embedding-4b)
+- Neues Set `punkt` in `embed.py`: Kopf (Art der Versammlung, Ort, Jahr) und Text des Punkts. Lange Punkte in Abschnitten,
+  gemittelt. Reine Verweise und Punkte unter 40 Zeichen fallen weg.
+- Stücke mit nur einem Punkt und die Herrschaftsartikel behalten ihren Vektor aus `referat`. Beide Sets brauchen deshalb dieselbe
+  Instruktion.
+- **Probelauf mit 500 Punkten**: Zeit messen, Einfluss des Kopfs prüfen (Punkte dürfen nicht nach Tag statt nach Gegenstand
+  zusammenfallen). Danach die Laufzeit für etwa 62 000 Texte angeben.
+- **Vorrang:** SSRQ, Telefonbücher und Vernetzte Schweiz gehen vor. Heute macht `embed.py` nur 5 s Pause je Anfrage. Für diesen
+  grösseren Lauf hält es an, solange `priority_busy()` zutrifft. Der Cache macht den Lauf jederzeit fortsetzbar.
+- **Fertig, wenn:** `out/embed/punkt.npy` vollständig ist (rund 320 MB, nicht im Repo).
+
+### 2. Messen, bevor Gewichte gesetzt werden
+- **Automatisch:** Die ausdrücklichen Verweise auf einzelne Herrschaftsartikel dienen als bekannte Paare. Das Signal `verweis` ist
+  dabei ausgeschaltet. Gemessen wird, wie oft das Ziel unter den ersten 10 steht, für jedes Signal allein und zusammen.
+- **Von Hand:** 120 Paare, geschichtet nach Score, Zeitabstand und Band, ohne Anzeige des Scores: «gleiches Geschäft»,
+  «verwandtes Thema», «nichts». Bewertung durch Tobias auf einer einfachen Seite, etwa 1–2 Stunden. 80 Paare legen die Gewichte
+  fest, 40 prüfen sie.
+- **Fertig, wenn:** Gewichte und Schwellen in `config/piecelinks.toml` aus den Paaren kommen und die Trefferquote der 40
+  Prüfpaare im Plan steht.
+
+### 3. Verknüpfung der Punkte
+- `piecelinks.py` für Punkte und Artikel, zusammen rund 83 000 Einheiten, mit den bisherigen Signalen.
+  Register: nur Einträge, deren Seitenverweis auf eine Seite des Punkts führt. Gesandte, Zeit und Ort kommen vom Stück.
+- Andere Punkte desselben Abschieds zählen nicht als Verwandte.
+- Der Wert zweier Abschiede ergibt sich neu aus ihren besten Punktpaaren.
+
+### 4. Website
+- Stückseite: je Punkt «ähnliche Punkte» (bis 5, aufklappbar, mit Begründung). «Verwandte Abschiede» nennt, welche Punkte
+  zusammengehören («c ↔ f»).
+- Daten je Band als JSON, erst beim Aufklappen geladen: Die Website hat rund 0,7 GB, GitHub Pages erlaubt 1 GB.
+
+### 5. Ketten neu aus Punkten
+- `chains.py` auf den Punktgraphen. Ein Abschied kann dann in mehreren Ketten stehen.
+- Kennungen, die einen Neubau überstehen (heute fortlaufend, `k0067` ändert sich bei jedem Lauf).
+- **Prüfen:** Landfriede 1529/1531, eine ennetbirgische Zollsache, eine Amtsrechnungsreihe, dazu 30 zufällige Ketten: Anteil der
+  Glieder, die nicht hineingehören.
+
+### 6. Wortlaut
+- Set `wortlaut`: Aktenstücke und längere „…“-Zitate in Abschnitten von etwa 1 500 Zeichen, als eigenes Signal. Zeigt
+  übernommene Formeln, Mandate und Verträge. Kleiner GPU-Lauf.
+
+### 7. SSRQ und Missiven
+- **SSRQ:** Die Zitate aus den Druckbänden sind schon verlinkt (1 876 Zeilen in `out/verweise/ssrq.jsonl`). Neu ist die
+  inhaltliche Nähe über die vorhandenen SSRQ-Einbettungen. Bekannte Zitate dienen als Prüfung. Vorher klären, ob Modell und
+  Instruktion übereinstimmen.
+- **Missiven:** Briefe über Datum, Ort und Gegenstand an Punkte anbinden. Bekommt ein eigenes Issue, wenn Schritt 5 steht.
+
+## Reihenfolge und Abhängigkeiten
+
+0 → 1 → 2 → 3 → 4 → 5. Schritt 6 kann nach 3 jederzeit folgen, Schritt 7 nach 5. GPU brauchen nur 1 und 6, Geld keiner.
+Tobias wird gebraucht für die Freigabe des Laufs in Schritt 1 und die Bewertung in Schritt 2.
+
+## Risiken
+
+- **Gleichförmige Geschäfte** (Amtsrechnungen, Zölle) liegen sehr nahe beieinander. Dafür gilt die Skalierung je Einheit, und
+  die Prüfpaare enthalten solche Fälle.
+- **Stil der Bearbeiter** (Segesser, Strickler …) kann stärker wirken als der Inhalt. In Schritt 2 den Anteil der Nachbarn aus
+  demselben Band mitmessen.
+- **Kurze Punkte** («Wird in den Abschied genommen») haben keinen eigenen Inhalt. Sie bekommen keine Vorschläge.
