@@ -171,8 +171,11 @@ def looks_looped(text: str) -> bool:
 
 def classify(text: str, finish: str | None) -> tuple[str, str]:
     text = fs_fix(text.strip().replace("ſ", "s"))
-    if text == "[BLANK]" or text.endswith("\n[BLANK]"):   # also with a remark of the model before it (4 pages, 04.12.2026)
-        return "", "ok"
+    if text.endswith("[BLANK]"):      # alone, after a remark of the model (blank page), or superfluous after a real reading
+        body = text[:-len("[BLANK]")].strip()
+        if not re.search(r"(?m)^\[[A-Z]+\]$", body):
+            return "", "ok"
+        text = body
     if not text:
         return text, "empty"
     if finish == "length" or looks_looped(text) or any(x in text for x in ECHO):
