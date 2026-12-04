@@ -171,7 +171,7 @@ def looks_looped(text: str) -> bool:
 
 def classify(text: str, finish: str | None) -> tuple[str, str]:
     text = fs_fix(text.strip().replace("ſ", "s"))
-    if text == "[BLANK]":
+    if text == "[BLANK]" or text.endswith("\n[BLANK]"):   # also with a remark of the model before it (4 pages, 04.12.2026)
         return "", "ok"
     if not text:
         return text, "empty"

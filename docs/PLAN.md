@@ -551,3 +551,13 @@ Registereinträge mit Links zum Super-Register des Quellenwerks (https://thodel.
 Die Tabelle macht `qw_print.link_ea` (thodel/qw_print), die QW-Seite zeigt dieselben Paare in der Gegenrichtung; nach einem neuen
 Super-Register dort `scripts/rebuild.sh` laufen lassen und `ea_links.tsv` hierher kopieren.
 Website bauen mit `EA_DATA_DIR=$PWD/data/gemini38 .venv/bin/python -m ea_print.site`.
+
+## Prüfung auf erfundenen Text (2026-12-04)
+
+Alle 26 648 Lesungen gegen den Anteil Druckfarbe auf dem Seitenbild gehalten, dazu nach Bemerkungen des Modells gesucht.
+Berichtigt in `data/gemini38/pages.db` (vorher: `pages.db.bak-20261204`), PDF-Index ab 0:
+- leere Blätter mit durchscheinendem oder abgefärbtem Druck, teils ergänzt → Text entfernt: EA_2 981, EA_3_1 775, EA_4_1b 755, EA_7_1 703;
+- leere Blätter mit Bemerkung des Modells → Text entfernt: EA_1 391, EA_4_2_II 489, EA_5_2_II 753, EA_6_1_II 7;
+- Bemerkung in einer Tabelle → Satz entfernt: EA_5_1_II 465.
+`classify` behandelt eine Bemerkung mit `[BLANK]` am Schluss jetzt als leer. Dunkle Umschläge (EA_3_1 4, EA_5_1_II 4, EA_6_1_I 4, EA_8 4)
+haben ebenfalls wenig Farbe, sind aber richtig gelesen. Stücke, Nummern und Register sind unverändert.
