@@ -243,7 +243,12 @@ def ocr_image(client: httpx.Client, img: bytes, mime: str, model: str = config.O
     r.raise_for_status()
     d = r.json()
     ch = d["choices"][0]
-    text, status = classify(ch["message"].get("content") or "", ch.get("finish_reason"))
+    # now and then the gateway files the whole answer under `reasoning` and leaves `content` blank (59 pages of ssrq_print)
+    msg = ch["message"]
+    answer = msg.get("content") or ""
+    if not answer.strip() and (msg.get("reasoning") or "").lstrip().startswith("["):
+        answer = msg["reasoning"]
+    text, status = classify(answer, ch.get("finish_reason"))
     u = d.get("usage") or {}
     return {"status": status, "text": text, "finish": ch.get("finish_reason"), "seconds": round(time.time() - t0, 1),
             "prompt_tokens": u.get("prompt_tokens"), "completion_tokens": u.get("completion_tokens")}
