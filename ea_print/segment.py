@@ -13,7 +13,9 @@ Output: out/split/<vol>.jsonl   one record per piece:
         out/split/<vol>.report.json  anchors found, number gaps, unparsed headings, unknown envoy places
 
 Anchors: a HEADING block whose first line is a number ("34.") opens a piece, if the number continues the sequence
-of its part (+1, or a gap of up to MAX_GAP for pages not yet read); numbering restarts in every part. Item letters
+of its part (+1, or a gap of up to MAX_GAP for pages not yet read); numbering restarts in every part. In the edition
+the whole sequence is weighed at once (`assign_numbers`): a misread number is corrected from its neighbours (`no_read`
+keeps the reading), and a number inside a heading, after the references of the piece before, opens a piece too. Item letters
 (a. b. … z. aa.) are accepted only in sequence, so "m. g. Herren" or "u. s. w." do not split an item.
 
   python -m ea_print.segment [--volume EA_4_1b]
@@ -24,6 +26,7 @@ import argparse
 import csv
 import json
 import re
+from functools import cache
 
 from lxml import etree
 
@@ -33,6 +36,7 @@ T = "{http://www.tei-c.org/ns/1.0}"
 NS = {"t": "http://www.tei-c.org/ns/1.0"}
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 MAX_GAP = 25
+FIRST_EDITION = ("EA_1_1839", "EA_1_REG")   # only their register is used (ea_print.edition1839)
 OVERVIEW = re.compile(r"^(Uebersicht|Übersicht|Herrschaftsangelegenheiten|Schirmortsangelegenheiten)\b")
 PIECE_PARTS = ("edition", "beilagen", "anhang", "herrschaft", "schirmort")
 NOTE_HEAD = re.compile(r"^(?:Zu\s+)?(?:Abschied|Seite)\b[\s,]*(\d{1,4})")
@@ -263,6 +267,7 @@ class Piece:
         self.printed: list[str] = []
         self.els: list = []
         self.section: str | None = None
+        self.no_read: int | None = None   # the number as read, where the sequence shows it is wrong
 
 
 def herrschaft_ranges(volume: str) -> list[tuple[int, int, str]]:
@@ -277,10 +282,145 @@ def herrschaft_ranges(volume: str) -> list[tuple[int, int, str]]:
     return out
 
 
+# --- piece numbers: the edition runs 1, 2, 3 …, single numbers are misread («510.» for 410) ----------------------------
+BARE_NUM = re.compile(r"^[\s*]*(\d{1,4})\s*([a-z])?\s*\.?[\s*]*$")
+TAGS = re.compile(r"</?[a-z]+>")
+MISSING, REJECT, REJECT_BACK, REJECT_PLAIN, MISREAD = .4, 1.5, .5, .2, 1.0
+
+
+def heading_number(lines: list[str], i: int):
+    """The piece number in line `i` of a heading: (number, letter) or None. In the first line it may be followed by the
+    title; inside a heading (after «Man sehe auch im Abschnitte Herrschaftsangelegenheiten: …») it stands alone."""
+    t = TAGS.sub("", lines[i]).replace("**", "").lstrip("* ")
+    m = NUM.match(t) if i == 0 else None
+    m = m or BARE_NUM.match(t)
+    if i == 0 and (ab := re.match(r"^(\d{1,4}),\s*([A-Z])\.$", t.strip())):   # Bd. 3/2: Beilage «29, A.», «29, B.»
+        return int(ab.group(1)), ab.group(2).lower()
+    if m is None or (i > 0 and not any(YEAR.search(x) or KIND.search(x) for x in lines[i + 1:])):
+        return None
+    if i == 0 and not NUM.match(t) and not any(YEAR.search(x) for x in lines[1:]):   # «4» without a full stop
+        return None
+    return int(m.group(1)), m.group(2)
+
+
+def assign_numbers(cands: list[tuple[int, str | None, bool]], gaps: list[int] | None = None) -> list[int | None]:
+    """The true number of each candidate (number as read, letter, has a date) of one numbered part, in page order, None
+    where it opens no piece. Cheapest path over the running number: a skipped number, a rejected heading and a
+    corrected one all cost something, so «42, 48, 44, 45» becomes 42, 43, 44, 45 and a lasting jump stays a jump.
+    Numbers printed out of order (Bd. 7/1: 326, 328, 329, 327) keep their number."""
+    best: dict[int | None, tuple[float, tuple | None]] = {None: (0.0, None)}   # last number -> (cost, path)
+    for i, (n, sub, dated) in enumerate(cands):
+        limit = gaps[i] if gaps else MAX_GAP
+        new: dict[int | None, tuple[float, tuple | None]] = {}
+
+        def put(state, cost, path, new=new):
+            if state not in new or cost < new[state][0]:
+                new[state] = (cost, path)
+        for last, (cost, path) in best.items():
+            back = last is not None and 0 < last - n <= 8
+            put(last, cost + (REJECT_PLAIN if not dated else REJECT_BACK if back else REJECT), (None, path))
+            if last is None:
+                put(n, cost, (n, path))
+            elif 0 < n - last <= limit:
+                put(n, cost + MISSING * (n - last - 1), (n, path))
+            elif n == last and sub:
+                put(n, cost, (n, path))
+            if last is not None and dated and n != last + 1:
+                put(last + 1, cost + MISREAD, (last + 1, path))
+        low = min(c for c, _ in new.values())
+        best = {k: v for k, v in new.items() if v[0] <= low + 12}
+    path = min(best.values(), key=lambda v: v[0])[1] if best else None
+    out: list[int | None] = []
+    while path is not None:
+        out.append(path[0])
+        path = path[1]
+    out.reverse()
+    used = {x for x in out if x is not None}
+    for i, (n, _, dated) in enumerate(cands):
+        near = [x for x in out[max(0, i - 3):i + 4] if x is not None]
+        if out[i] is None and dated and n not in used and any(abs(n - x) <= 8 for x in near):
+            out[i] = n
+            used.add(n)
+    return out
+
+
+def number_fixes(volume: str) -> dict[tuple[int, int], int]:
+    """config/piece_no_fix.tsv: numbers of Beilagen and Anhang set by hand, (PDF page from 0, number read) -> number."""
+    f = config.CONFIG_DIR / "piece_no_fix.tsv"
+    if not f.exists():
+        return {}
+    with f.open() as fh:
+        return {(int(r["page"]), int(r["read"])): int(r["no"]) for r in csv.DictReader(fh, delimiter="\t")
+                if r["volume"] == volume}
+
+
+@cache
+def date_fixes() -> dict[str, tuple[str, str, str]]:
+    """config/date_fix.tsv: years misread (a bold 3 as 5) or misprinted: piece id -> (as read, year, lesung | druck)."""
+    f = config.CONFIG_DIR / "date_fix.tsv"
+    if not f.exists():
+        return {}
+    with f.open() as fh:
+        return {r["id"]: (r["read"], r["year"], r["where"]) for r in csv.DictReader(fh, delimiter="\t")}
+
+
+def edition_numbers(tree, hr) -> dict:
+    """(element, line) of every numbered HEADING of the edition -> its number, or None if it opens no piece."""
+    groups: dict[str | None, list] = {}
+    part = section = None
+    unread: dict[str | None, int] = {}
+    for el in tree.find(".//t:body/t:div", NS):
+        tag = etree.QName(el).localname
+        if tag == "pb":
+            idx = int(el.get("facs").rsplit("=", 1)[1]) - 1
+            part = next((k for a, b, k in hr if a <= idx <= b), None) or el.get("type")
+            section = el.get("subtype")
+            if el.get("ana"):
+                unread[section] = unread.get(section, 0) + 1
+        elif tag == "ab" and part == "edition" and el.get("type") == "HEADING":
+            lines = [x for x in "".join(el.itertext()).split("\n") if x.strip()]
+            for i in range(len(lines)):
+                if (h := heading_number(lines, i)):
+                    dated = i > 0 or any(YEAR.search(x) for x in lines[i:]) or (i == 0 and len(lines) == 1 and h[0] >= 100)
+                    groups.setdefault(section, []).append(
+                        ((el, i), (*h, dated), min(MAX_GAP + 4 * unread.get(section, 0), 400)))
+                    unread[section] = 0
+    out = {}
+    for rows in groups.values():
+        for (key, _, _), no in zip(rows, assign_numbers([c for _, c, _ in rows], [g for *_, g in rows])):
+            out[key] = no
+    return out
+
+
+def cut_heading(el, at: int) -> tuple:
+    """A HEADING that closes one piece and opens the next: two headings, cut before line `at`."""
+    lines = [x for x in "".join(el.itertext()).split("\n") if x.strip()]
+    out = []
+    for part in (lines[:at], lines[at:]):
+        new = etree.Element(el.tag, dict(el.attrib))
+        new.attrib.pop(XML_ID, None)
+        new.tail = el.tail
+        for k, x in enumerate(part):
+            lb = etree.SubElement(new, T + "lb", n=str(k + 1))
+            lb.tail = x.strip() + ("\n" if k + 1 < len(part) else "")
+        out.append(new)
+    return tuple(out)
+
+
 def collect(tree, volume: str):
     """Walk the volume TEI, cut it into pieces at numbered HEADINGs (in sequence per part).
     In the Herrschaft parts the piece is the Herrschaft (bookmark section); its HEADINGs are topics, kept in the flow."""
     hr = herrschaft_ranges(volume)
+    numbers, fixes = edition_numbers(tree, hr), number_fixes(volume)
+    blocks = []
+    for el in tree.find(".//t:body/t:div", NS):
+        at = next((i for i in range(1, 60) if numbers.get((el, i)) is not None), None) if el.get("type") == "HEADING" else None
+        if at is None:
+            blocks.append(el)
+        else:
+            head, tail = cut_heading(el, at)
+            numbers[tail, 0] = numbers[el, at]
+            blocks += [head, tail]
     hsec: dict[str, int] = {}
     pieces, last_no, cur, seq = [], {}, None, 0
     unread, seen_ids, sec_no = {}, set(), {}   # unread pages since the last anchor of each part: each may hide a few numbers
@@ -291,7 +431,7 @@ def collect(tree, volume: str):
     note_style = sum(1 for el in tree.iterfind(".//t:ab[@type='HEADING']", NS)
                      if NOTE_HEAD.match("".join(el.itertext()).strip())) >= 3
     notes_no = 0
-    for el in tree.find(".//t:body/t:div", NS):
+    for el in blocks:
         tag = etree.QName(el).localname
         if tag == "pb":
             pb, part, section = el, el.get("type"), el.get("subtype")
@@ -352,20 +492,27 @@ def collect(tree, volume: str):
                 cur.head_lines.extend(lines)
                 continue
         if lab == "HEADING":
-            m = NUM.match(lines[0].replace("**", "")) if lines else None
+            m = heading_number(lines, 0) if lines else None
             if m:
-                n = int(m.group(1))
+                read, sub = m
                 key = (part, section)
+                n = fixes.get((int(pb.get("facs").rsplit("=", 1)[1]) - 1, read), read)
                 prev = last_no.get(key)
                 gap = min(MAX_GAP + 4 * unread.get(key, 0), 400)
                 year_like = 1200 <= n <= 1850 and (prev is None or n - prev > gap)
-                ok = not year_like and (prev is None or 0 <= n - prev <= gap and not (n == prev and not m.group(2)))
+                ok = not year_like and (prev is None or 0 <= n - prev <= gap and not (n == prev and not sub))
+                if part == "edition":
+                    ok = numbers.get((el, 0)) is not None
+                    n = numbers[el, 0] if ok else n
                 if ok:
                     seq += 1
-                    cur = Piece(volume, part, n, m.group(2), seq)
+                    cur = Piece(volume, part, n, sub, seq)
+                    if n != read:
+                        cur.no_read = read
+                        report.setdefault("corrected_numbers", []).append([pb.get(XML_ID), read, n])
                     if cur.id in seen_ids:   # numbering restarts in every Herrschaft: prefix the section ordinal
                         sec_no.setdefault(section, len(sec_no) + 1)
-                        cur.id = f"{volume}-S{sec_no[section]:02d}-{n:04d}{m.group(2) or ''}"
+                        cur.id = f"{volume}-S{sec_no[section]:02d}-{n:04d}{sub or ''}"
                     seen_ids.add(cur.id)
                     pieces.append(cur)
                     last_no[key] = n
@@ -379,7 +526,7 @@ def collect(tree, volume: str):
                     cur.head_lines.extend(lines)
                     cur.els.append(el)
                     continue
-                report["rejected_numbers"].append([pb.get(XML_ID), n, prev])
+                report["rejected_numbers"].append([pb.get(XML_ID), read, prev])
         if cur is None:
             continue
         cur.els.append(el)
@@ -400,7 +547,10 @@ def collect(tree, volume: str):
 def record(p: Piece, report: dict) -> dict:
     if p.part in ("herrschaft", "schirmort"):
         return record_herrschaft(p)
-    h = parse_heading(p.head_lines)
+    fix = date_fixes().get(p.id)
+    h = parse_heading([x.replace(fix[0], fix[1], 1) for x in p.head_lines] if fix else p.head_lines)
+    if fix and fix[2] == "druck":
+        h["date_text"] = h["date_text"].replace(fix[1], f"{fix[1]} [im Druck {fix[0]}]", 1)
     archives = [a.strip() for blk in p.archives for a in ARCHIVE_SPLIT.split(blk) if a.strip()]
     envoys, unknown, refs = parse_envoys(dehyphen(p.envoys_text)) if p.envoys_text else ([], [], [])
     report.setdefault("unknown_envoy_places", []).extend(unknown)
@@ -450,12 +600,13 @@ def record(p: Piece, report: dict) -> dict:
             h["kind"] = m.group(1).strip()
     if (h["no"] is None or not (h["date_text"] or h["kind"])) and "-N" not in p.id:
         report.setdefault("unparsed_headings", []).append([p.id, p.head_lines[:4]])
-    return {"id": p.id, "volume": p.volume, "part": p.part, "no": p.no, "sub": p.sub, "kind": h["kind"],
+    return {"id": p.id, "volume": p.volume, "part": p.part, "no": p.no, "sub": p.sub, "no_read": p.no_read, "year_read": int(fix[0]) if fix else None,
+            "kind": h["kind"],
             "place": h["place"], "date_text": h["date_text"], "date_from": h["date_from"], "date_to": h["date_to"],
             "year": h["year"], "archives": archives, "envoys": envoys, "items": items, "source": source,
             "notes": [n for n, _ in p.notes], "refs": refs,
             "xrefs": [x for t in refs + [i["text"] for i in items if "Art." in i["text"] and "Abschnitt" in i["text"]]
-                      for x in find_art_refs(t)], "section": p.section, "pages": sorted(set(p.pages)), "printed": [x for x in p.printed if x],
+                      for x in find_art_refs(t)], "section": p.section, "pages": list(dict.fromkeys(p.pages)), "printed": [x for x in p.printed if x],
             "heading": p.head_lines}
 
 
@@ -552,7 +703,7 @@ def record_herrschaft(p: Piece) -> dict:
             "date_from": str(min(years)) if years else None, "date_to": str(max(years)) if years else None,
             "year": min(years) if years else None, "archives": [], "envoys": [], "items": [], "source": [],
             "articles": arts, "intro": intro, "notes": [n for n, _ in p.notes], "refs": [], "section": p.section,
-            "pages": sorted(set(p.pages)), "printed": [x for x in p.printed if x], "heading": p.head_lines}
+            "pages": list(dict.fromkeys(p.pages)), "printed": [x for x in p.printed if x], "heading": p.head_lines}
 
 
 # --- cross-references from the Abschiede into the Herrschaft part ----------------------------------------------------
@@ -820,7 +971,7 @@ def main():
     a = ap.parse_args()
     want = set(a.volume.split(",")) if a.volume else None
     with config.VOLUMES_TSV.open() as fh:
-        vols = [v for v in csv.DictReader(fh, delimiter="\t") if not want or v["volume"] in want]
+        vols = [v for v in csv.DictReader(fh, delimiter="\t") if (v["volume"] in want if want else v["volume"] not in FIRST_EDITION)]
     for v in vols:
         rep = run_volume(v)
         if rep:

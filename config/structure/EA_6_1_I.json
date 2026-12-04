@@ -3408,13 +3408,13 @@
 },
 {
 "pdf": 561,
-"printed": "526",
+"printed": "527",
 "kind": "edition",
 "section": "I. Allgemeiner Theil."
 },
 {
 "pdf": 562,
-"printed": "527",
+"printed": "526",
 "kind": "edition",
 "section": "I. Allgemeiner Theil."
 },
@@ -7017,6 +7017,54 @@
 "printed": null,
 "kind": "cover",
 "section": "Rückdeckel"
+},
+{
+"pdf": 9729,
+"printed": "729",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 9730,
+"printed": "730",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 9731,
+"printed": "731",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 9732,
+"printed": "732",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 9733,
+"printed": "733",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 9734,
+"printed": "734",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 9735,
+"printed": "735",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 9736,
+"printed": "736",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
 }
 ]
 }

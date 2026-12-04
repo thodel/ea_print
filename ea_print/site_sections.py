@@ -91,7 +91,7 @@ def text(vol: str, pdf: int) -> str:
 
 def printed(vol: str, pdf: int) -> str:
     pm = structure(vol).get("page_map") or []
-    p = pm[pdf].get("printed") if pdf < len(pm) else None
+    p = next((x.get("printed") for x in ([pm[pdf]] if pdf < len(pm) else pm) if x["pdf"] == pdf), None)
     return str(p) if p else f"PDF {pdf + 1}"
 
 

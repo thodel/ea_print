@@ -26,7 +26,7 @@ also am Zeilenanfang zerschnittene Daten («vom | 1. August 1291»). Betroffen s
 ## Schritte
 
 ### 0. Grundlage bereinigen (Mac, ohne GPU)
-- Zuerst das Issue zu den fehlenden Stücken: Sonst hängen Punkte am falschen Abschied und müssten neu verknüpft werden.
+- Fehlende Stücke (#6): erledigt am 4.12.2026.
 - `segment.py`: Eine Zahl vor einem Monatsnamen eröffnet keinen Punkt.
 - Feste Kennung je Punkt, `EA_4_1b-0345#p-c`; kommt ein Zeichen im Stück doppelt vor, mit Zähler (`#p-c.2`). Die Stückseite
   bekommt diese Anker.

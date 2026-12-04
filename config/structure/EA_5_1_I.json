@@ -5208,25 +5208,25 @@
 },
 {
 "pdf": 861,
-"printed": "824",
-"kind": "edition",
-"section": "I. Allgemeiner Theil."
-},
-{
-"pdf": 862,
-"printed": "825",
-"kind": "edition",
-"section": "I. Allgemeiner Theil."
-},
-{
-"pdf": 863,
 "printed": "826",
 "kind": "edition",
 "section": "I. Allgemeiner Theil."
 },
 {
-"pdf": 864,
+"pdf": 862,
 "printed": "827",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 863,
+"printed": "824",
+"kind": "edition",
+"section": "I. Allgemeiner Theil."
+},
+{
+"pdf": 864,
+"printed": "825",
 "kind": "edition",
 "section": "I. Allgemeiner Theil."
 },

@@ -480,8 +480,8 @@ Offen: –
   `s/vorwort/<Band>.html` die Vorworte als Text (19 Bände, Absätze aus kurzen Schlusszeilen, Seitenwechsel
   verlinkt), Link auf jeder Bandseite; `s/vorworte.html` Umfang Vorwort gegen Band (SVG) und Matrizen der genannten
   Personen (nach Titeln) und Archive; `s/verzeichnisse.html` Abgleich der Verzeichnisse der Tagsatzungen (Bd. 4/2 I
-  bis 6/2 I) mit den Stücken nach Nummer, Ort und Tag: 97–99 % stimmen, Rest als Prüfliste (z. B. Bd. 4/2 I
-  Nr. 43–47 fehlen als Stücke). Die Meta-Einleitung (Schritt 3) entfällt (Entscheid 4.12.2026).
+  bis 6/2 I) mit den Stücken nach Nummer, Ort und Tag: 97–99 % stimmen, Rest als Prüfliste (fehlende
+  Stücke behoben, Issue #6). Die Meta-Einleitung (Schritt 3) entfällt (Entscheid 4.12.2026).
 - **Karte** (2026-12-01, Issue #3; `ea_print/places.py`, `ea_print/site_map.py`): Wikidata-Ortsverzeichnis wie in
   ssrq_print (Abfrage je Klasse und Grenzland, Fehlschläge übersprungen: Klöster, Täler, Italien; 39 300 Einträge,
   Cache `data/wikidata_raw/`). Tagungsorte aus den Stücken (`meeting_place` ergänzt «St.» aus der Kopfzeile),
@@ -566,3 +566,22 @@ Berichtigt in `data/gemini38/pages.db` (vorher: `pages.db.bak-20261204`), PDF-In
 - Bemerkung in einer Tabelle → Satz entfernt: EA_5_1_II 465.
 `classify` behandelt eine Bemerkung mit `[BLANK]` am Schluss jetzt als leer. Dunkle Umschläge (EA_3_1 4, EA_5_1_II 4, EA_6_1_I 4, EA_8 4)
 haben ebenfalls wenig Farbe, sind aber richtig gelesen. Stücke, Nummern und Register sind unverändert.
+
+## Fehlende Stücke (2026-12-04, Issue #6)
+
+95 Stücke dazu (12 775 → 12 870). Die Nummern der Abschiede sind jetzt in allen Bänden lückenlos, jede Nummer der gedruckten
+Verzeichnisse (Bd. 4/2 I bis 6/2 I) hat ihr Stück. Ursachen und Abhilfe:
+- **Nummer verlesen oder verdruckt** («43» als 48; im Druck 603 statt 360): `segment.assign_numbers` wägt die ganze Folge eines
+  Bandes ab, `no_read` hält die gelesene Zahl fest, die Stückseite nennt sie. Beilagen und Anhang: `config/piece_no_fix.tsv`.
+- **Nummer mitten in einer Überschrift**, nach «Man sehe auch im Abschnitte …» (vor allem Bd. 7/1): die Überschrift wird geteilt.
+- **Seiten im Scan vertauscht oder doppelt** (Bd. 2, 3/1, 4/1a, 4/1d, 4/1e, 5/1 I, 6/1 I, 6/2 II, 7/1): `config/page_order.tsv`,
+  gefunden über die Seitenzahlen der Kopfzeilen; `inventory.reading_order` gilt für das TEI. Verschobene Lesezeichen in Bd. 4/1e
+  (S. 856–903) berichtigt.
+- **18 Seiten fehlen im ULB-Scan** (Bd. 3/1 S. 65–72, 4/1e S. 904–905, 6/1 I S. 729–736): nach dem Exemplar der BSB mit qwen
+  gelesen, `config/page_insert.tsv`; Seitenindex 9000 + Druckseite, in `pages.db` mit Variante `ext`. qwen liest hier
+  schlechter als Gemini («Rosten» statt Kosten); ein Gemini-Lauf kostete rund 0,15 $.
+- **31 Jahre berichtigt** (`config/date_fix.tsv`): 25-mal verlesen (fette 3 als 5), 6-mal Druckfehler («1475» statt 1547), alle durch
+  die Kopfzeile bestätigt, viele auch durch den Wochentag.
+
+Danach neu gebaut: Super-Register, Orte, Verweise, Auswertung, Einbettungen (185 neue Texte), Ähnlichkeitskarte, Verknüpfungen, Ketten
+(1 384, neue Kennungen), Website.

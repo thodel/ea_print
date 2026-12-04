@@ -3270,13 +3270,13 @@
 },
 {
 "pdf": 536,
-"printed": "529",
+"printed": "530",
 "kind": "edition",
 "section": "Seite"
 },
 {
 "pdf": 537,
-"printed": "530",
+"printed": "529",
 "kind": "edition",
 "section": "Seite"
 },
@@ -4970,6 +4970,54 @@
 "pdf": 819,
 "printed": null,
 "kind": "cover",
+"section": "Seite"
+},
+{
+"pdf": 9065,
+"printed": "65",
+"kind": "edition",
+"section": "Seite"
+},
+{
+"pdf": 9066,
+"printed": "66",
+"kind": "edition",
+"section": "Seite"
+},
+{
+"pdf": 9067,
+"printed": "67",
+"kind": "edition",
+"section": "Seite"
+},
+{
+"pdf": 9068,
+"printed": "68",
+"kind": "edition",
+"section": "Seite"
+},
+{
+"pdf": 9069,
+"printed": "69",
+"kind": "edition",
+"section": "Seite"
+},
+{
+"pdf": 9070,
+"printed": "70",
+"kind": "edition",
+"section": "Seite"
+},
+{
+"pdf": 9071,
+"printed": "71",
+"kind": "edition",
+"section": "Seite"
+},
+{
+"pdf": 9072,
+"printed": "72",
+"kind": "edition",
 "section": "Seite"
 }
 ]

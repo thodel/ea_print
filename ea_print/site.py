@@ -324,6 +324,9 @@ def build_pages_json(out: Path, v: dict, recs: list[dict]) -> int:
             idx = int(el.get("facs").rsplit("=", 1)[1]) - 1
             cur = {"i": idx, "n": el.get("n"), "s": (el.get("ana") or "").replace("ocr-", ""), "h": "", "b": [], "v": "",
                    "d": starts.get(idx, [])}
+            if (m := re.match(r"(bsb\d+)_(\d+)#", el.get("facs"))):   # a leaf missing in the ULB scan (config/page_insert.tsv)
+                cur["v"] = f"https://www.digitale-sammlungen.de/de/view/{m.group(1)}?page={int(m.group(2))}"
+                cur["x"] = 1
             if cur["s"] == "pending":
                 cur["s"] = "noch nicht gelesen"
             pages.append(cur)
@@ -414,6 +417,9 @@ def piece_html(v: dict, r: dict) -> str:
     body = (f'<h1><span class="no">{e(no)}</span> {e(title)}</h1><p class="meta">{e(meta)}</p>'
             f'<p class="links"><a href="../p.html#{r["pages"][0] if r["pages"] else 0}">Seite im OCR</a> '
             f'<a href="../index.html">Band {e(vl(v))}</a></p>')
+    if r.get("no_read") is not None:
+        body += (f'<p class="meta">Die Nummer ist aus der Reihenfolge berichtigt; im Druck oder in der maschinellen Lesung '
+                 f'steht {e(r["no_read"])}.</p>')
     sb = ""
     if r.get("heading"):
         sb += f'<dt>Kopf</dt><dd>{"<br>".join(rich(x) for x in r["heading"])}</dd>'

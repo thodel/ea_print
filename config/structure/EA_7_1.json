@@ -2478,25 +2478,25 @@
 },
 {
 "pdf": 401,
-"printed": "388",
-"kind": "edition",
-"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
-},
-{
-"pdf": 402,
-"printed": "389",
-"kind": "edition",
-"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
-},
-{
-"pdf": 403,
 "printed": "390",
 "kind": "edition",
 "section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
 },
 {
-"pdf": 404,
+"pdf": 402,
 "printed": "391",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 403,
+"printed": "388",
+"kind": "edition",
+"section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
+},
+{
+"pdf": 404,
+"printed": "389",
 "kind": "edition",
 "section": "Angelegenheiten der Stände und der zugewandten und verbündeten Orte."
 },

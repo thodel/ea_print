@@ -27,6 +27,7 @@ from pathlib import Path
 from lxml import etree
 
 from . import config, norm
+from .inventory import inserted, reading_order
 
 TEI_NS = "http://www.tei-c.org/ns/1.0"
 XML_NS = "http://www.w3.org/XML/1998/namespace"
@@ -100,11 +101,13 @@ def build_volume(vol: dict, dbs: list[Path]) -> tuple[etree._ElementTree, dict]:
     div = SE(body, "div", type="volume")
     rd = readings(dbs, vol["volume"])
     stats = {"pages": int(vol["pages"]), "read": 0, "missing": 0, "models": {}}
-    for page in range(int(vol["pages"])):
+    extra = {r["page"]: f"{r['source']}_{int(r['leaf']):05d}" for r in inserted(vol["volume"])}   # leaf of another scan
+    for page in reading_order(vol["volume"], int(vol["pages"])):
         status, text, model = rd.get(page, ("pending", "", ""))
         blocks = norm.blocks(text) if status == "ok" else []
         info = pm.get(page, {})
-        pb = SE(div, "pb", facs=f"{vol['volume']}.pdf#page={page + 1}")
+        src = extra[page] if page in extra else f"{vol['volume']}.pdf"
+        pb = SE(div, "pb", facs=f"{src}#page={page + 1}")
         pb.set(f"{{{XML_NS}}}id", f"{vol['volume']}_p{page + 1:04d}")
         n = info.get("printed") or header_number(blocks)
         if n:

@@ -77,7 +77,70 @@ def structure(doc: pymupdf.Document, volume: str) -> dict:
         m = PAGE_RE.match(title)
         if m and 0 < page <= n and m.group(1):
             page_map[page - 1]["printed"] = m.group(1)
-    return fill_printed(split_register({"volume": volume, "pages": n, "parts": parts, "page_map": page_map}))
+    return fix_printed(fill_printed(split_register({"volume": volume, "pages": n, "parts": parts, "page_map": page_map})))
+
+
+def page_order(volume: str) -> tuple[list[list[int]], set[int]]:
+    """config/page_order.tsv: leaves scanned in the wrong order (runs of PDF pages from 0, in reading order) and
+    leaves scanned twice. Found from the page numbers in the running heads and from equal readings."""
+    runs, double = [], set()
+    f = config.CONFIG_DIR / "page_order.tsv"
+    if f.exists():
+        with f.open() as fh:
+            for r in csv.DictReader(fh, delimiter="\t"):
+                if r["volume"] == volume:
+                    ps = [int(x) for x in r["pages"].split()]
+                    if r["what"] == "order":
+                        runs.append(ps)
+                    elif r["what"] == "double":
+                        double.update(ps)
+    return runs, double
+
+
+def inserted(volume: str) -> list[dict]:
+    """config/page_insert.tsv: leaves missing in our scan, read from another one (BSB): after which PDF page they
+    belong, their own page index (9000 + printed page), the printed page and the source."""
+    f = config.CONFIG_DIR / "page_insert.tsv"
+    if not f.exists():
+        return []
+    with f.open() as fh:
+        return [{**r, "after": int(r["after"]), "page": int(r["page"])} for r in csv.DictReader(fh, delimiter="\t")
+                if r["volume"] == volume]
+
+
+def reading_order(volume: str, n: int) -> list[int]:
+    """The PDF pages (from 0) of a volume in reading order, without double scans."""
+    runs, double = page_order(volume)
+    out = list(range(n))
+    for run in runs:
+        out[min(run):max(run) + 1] = run
+    out = [p for p in out if p not in double]
+    for r in reversed(inserted(volume)):
+        out.insert(out.index(r["after"]) + 1, r["page"])
+    return out
+
+
+def fix_printed(st: dict) -> dict:
+    """The printed numbers of those pages: the bookmarks count on as if the leaves were in order."""
+    runs, double = page_order(st["volume"])
+    pm = st["page_map"]
+    for run in runs:
+        nums = sorted((pm[p]["printed"] for p in run), key=int)
+        for p, x in zip(run, nums):
+            pm[p]["printed"] = x
+    for p in double:
+        pm[p]["printed"] = None
+    with (config.CONFIG_DIR / "page_order.tsv").open() as fh:
+        for r in csv.DictReader(fh, delimiter="\t"):
+            if r["volume"] == st["volume"] and r["what"] == "printed":   # "first last shift" against the bookmarks
+                a, b, d = (int(x) for x in r["pages"].split())
+                for p in range(a, b + 1):
+                    pm[p]["printed"] = str(int(pm[p]["printed"]) + d)
+    for r in inserted(st["volume"]):
+        if not any(p["pdf"] == r["page"] for p in pm):
+            near = pm[r["after"]]
+            pm.append({"pdf": r["page"], "printed": r["printed"], "kind": near["kind"], "section": near["section"]})
+    return st
 
 
 def fill_printed(st: dict, back: int = 5) -> dict:

@@ -142,3 +142,31 @@ def test_fill_printed():
          (None, "anhang"), ("8", "anhang"), (None, "anhang"), ("12", "anhang")])]
     st = fill_printed({"parts": [], "page_map": pm})
     assert [p["printed"] for p in st["page_map"]] == [None, "1", "2", "3", "4", "5", "7", "8", None, "12"]
+
+
+def test_assign_numbers():
+    from ea_print.segment import assign_numbers
+    def run(ns, dated=True):
+        return assign_numbers([(n, None, dated) for n in ns])
+    assert run([41, 42, 48, 44, 45, 46, 47, 48, 49]) == [41, 42, 43, 44, 45, 46, 47, 48, 49]     # Bd. 4/2 I: 43 read as 48
+    assert run([581, 582, 583, 384, 385, 386, 387, 588, 589]) == list(range(581, 590))
+    assert run([359, 603, 361]) == [359, 360, 361]                                               # misprinted in Bd. 6/1 I
+    assert run([69, 77, 78, 79, 80]) == [69, 77, 78, 79, 80]                                     # pages missing: a real jump
+    assert run([721, 723, 722, 724, 725]) == [721, 723, 722, 724, 725]                           # printed out of order
+    assert assign_numbers([(52, None, True), (2, None, False), (53, None, True), (53, "a", True)]) == [52, None, 53, 53]
+
+
+def test_heading_number_inside():
+    from ea_print.segment import heading_number
+    h = ["Man sehe auch im Abschnitte Herrschaftsangelegenheiten:", "Art. 14. 15.", "17.", "Conferenz von Zürich.", "Baden, 9. Mai 1713."]
+    assert [heading_number(h, i) for i in range(5)] == [None, None, (17, None), None, None]
+    assert heading_number(["<b>732.</b>", "Zürich. 1517, 14. December"], 0) == (732, None)
+    assert heading_number(["* 935.", "Solothurn. 1616"], 0) == (935, None) and heading_number(["29, B.", "Beitritt"], 0) == (29, "b")
+
+
+def test_reading_order():
+    from ea_print.inventory import reading_order
+    o = reading_order("EA_7_1", 500)
+    assert o[400:406] == [400, 403, 404, 401, 402, 405] and len(o) == 500
+    o = reading_order("EA_3_1", 100)
+    assert o[78:90] == [78, 79, 9065, 9066, 9067, 9068, 9069, 9070, 9071, 9072, 80, 81]

@@ -74,7 +74,7 @@ if (pager) fetch("pages.json").then(r => r.json()).then(data => {
     const p = P[k], prev = P[k - 1], next = P[k + 1];
     const starts = p.d.map(([id, no, t]) => `<li><a href="d/${slug(id.split("-").slice(1).join("-"))}.html">Nr. ${esc(no)}</a> ${esc(t)}</li>`).join("");
     pager.innerHTML = `<div class="bar">${prev ? `<a href="#${prev.i}">← vorige</a>` : ""}
-      <b>S. ${esc(p.n ?? "–")}</b> <span class="meta">(PDF-Seite ${p.i + 1} von ${P.length})</span>
+      <b>S. ${esc(p.n ?? "–")}</b> <span class="meta">${p.x ? "(fehlt im Scan der ULB, gelesen nach dem Exemplar der BSB)" : `(PDF-Seite ${p.i + 1} von ${P.length})`}</span>
       ${next ? `<a href="#${next.i}">nächste →</a>` : ""}
       ${p.v ? `<a href="${esc(p.v)}" target="_blank">${esc(data.viewer || "Online")} ↗</a>` : ""} ${data.pdf ? `<a href="${esc(data.pdf)}#page=${p.i + 1}" target="_blank">PDF ↗</a>` : ""}
       <input size="5" placeholder="Seite" id="goto"></div>
