@@ -578,8 +578,9 @@ Verzeichnisse (Bd. 4/2 I bis 6/2 I) hat ihr Stück. Ursachen und Abhilfe:
   gefunden über die Seitenzahlen der Kopfzeilen; `inventory.reading_order` gilt für das TEI. Verschobene Lesezeichen in Bd. 4/1e
   (S. 856–903) berichtigt.
 - **18 Seiten fehlen im ULB-Scan** (Bd. 3/1 S. 65–72, 4/1e S. 904–905, 6/1 I S. 729–736): nach dem Exemplar der BSB mit qwen
-  gelesen, `config/page_insert.tsv`; Seitenindex 9000 + Druckseite, in `pages.db` mit Variante `ext`. qwen liest hier
-  schlechter als Gemini («Rosten» statt Kosten); ein Gemini-Lauf kostete rund 0,15 $.
+  gelesen, `config/page_insert.tsv`; Seitenindex 9000 + Druckseite, in `pages.db` mit Variante `ext`. Zuerst mit qwen gelesen,
+  am 5.12.2026 mit gemini-3.8-flash neu (Tobias; 0,10 $): «Kosten» statt «Rosten», «Nidwalden» statt «Midwaden», alte Schreibung
+  erhalten.
 - **31 Jahre berichtigt** (`config/date_fix.tsv`): 25-mal verlesen (fette 3 als 5), 6-mal Druckfehler («1475» statt 1547), alle durch
   die Kopfzeile bestätigt, viele auch durch den Wochentag.
 
