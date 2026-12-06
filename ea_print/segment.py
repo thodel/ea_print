@@ -423,6 +423,11 @@ def collect(tree, volume: str):
             blocks += [head, tail]
     hsec: dict[str, int] = {}
     pieces, last_no, cur, seq = [], {}, None, 0
+    follows = {}   # HEADING -> the text of the block after it
+    abs_ = [x for x in blocks if etree.QName(x).localname == "ab"]   # across page breaks
+    for a, b in zip(abs_, abs_[1:]):
+        if a.get("type") == "HEADING":
+            follows[a] = "".join(b.itertext()).strip()[:40]
     unread, seen_ids, sec_no = {}, set(), {}   # unread pages since the last anchor of each part: each may hide a few numbers
     pb, part, section = None, None, None
     report = {"anchors": 0, "rejected_numbers": [], "unread_pages": 0}
@@ -497,6 +502,9 @@ def collect(tree, volume: str):
                 read, sub = m
                 key = (part, section)
                 n = fixes.get((int(pb.get("facs").rsplit("=", 1)[1]) - 1, read), read)
+                if n == 0:   # config/piece_no_fix.tsv: a numbered part of a piece, not a piece
+                    m = None
+            if m:
                 prev = last_no.get(key)
                 gap = min(MAX_GAP + 4 * unread.get(key, 0), 400)
                 year_like = 1200 <= n <= 1850 and (prev is None or n - prev > gap)
@@ -504,6 +512,16 @@ def collect(tree, volume: str):
                 if part == "edition":
                     ok = numbers.get((el, 0)) is not None
                     n = numbers[el, 0] if ok else n
+                elif part in ("beilagen", "anhang") and ok and cur is not None and cur.part == part:
+                    # a treaty or mandate in a Beilage numbers its articles (Bd. 7/1, 5/2 II, 6/1 II): a number alone,
+                    # followed by the article text; a Beilage has a title («4. Unionstractat …»), a short Anhang piece
+                    # of Bd. 1 a number and then its date («6.» «1245, 2. Juli. Murten …»)
+                    head = NUM.match(TAGS.sub("", lines[0]).replace("**", "").lstrip("* "))
+                    titled = any(re.search(r"[A-Za-zÄÖÜäöü]{3}", x)
+                                 for x in [head.group(3) if head else ""] + lines[1:])
+                    if not titled and not re.match(r"\W*1[2-8]\d\d\b", follows.get(el, "")):
+                        ok = False
+                        report["articles_in_pieces"] = report.get("articles_in_pieces", 0) + 1
                 if ok:
                     seq += 1
                     cur = Piece(volume, part, n, sub, seq)

@@ -1,3 +1,7 @@
-volume	page	read	no	note
+volume	page	read	no	note (no 0: opens no piece)
 EA_1	327	23	33	Beilage zwischen 32 und 34 (Bündniß Herzog Leopolds, 13.10.1375)
 EA_1	467	205	305	Anhang zwischen 304 und 306
+EA_7_1	1363	3	0	Teil von Beilage 2 (Generalreservation von Appenzell-Außerrhoden), nicht Beilage 3
+EA_7_1	1415	27	0	Artikel des Genfer Règlement (Beilage 9)
+EA_7_1	1416	28	0	Artikel des Genfer Règlement (Beilage 9)
+EA_5_2_II	806	17	0	Stück 17 der Akten Wettsteins in Anhang 8

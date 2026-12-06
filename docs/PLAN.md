@@ -586,3 +586,9 @@ Verzeichnisse (Bd. 4/2 I bis 6/2 I) hat ihr Stück. Ursachen und Abhilfe:
 
 Danach neu gebaut: Super-Register, Orte, Verweise, Auswertung, Einbettungen (185 neue Texte), Ähnlichkeitskarte, Verknüpfungen, Ketten
 (1 384, neue Kennungen), Website.
+
+**Beilagen und Anhang** (2026-12-06, Issue #11): Artikel von Verträgen und Mandaten («4.», «26. / 26.» ohne Titel) eröffnen kein
+Stück mehr, ausser es folgt ein Datum (die kurzen Anhangstücke von Bd. 1). Restfälle in `config/piece_no_fix.tsv` (Nummer 0).
+Bd. 7/1 hat jetzt die 10 Beilagen des gedruckten Verzeichnisses (vorher 37), der Anhang von Bd. 5/2 II 9 Stücke (vorher 16, die
+Stücke 7–9 steckten in «Anhang 35»). Alle anderen Bände unverändert.
+
