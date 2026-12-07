@@ -3,7 +3,8 @@
 # separate, manual step: cd ~/Repos/ea_print_pages && git add -A && git commit && git push).
 # Readings: Gemini first (data/gemini38/pages.db, from this Mac), then qwen (copy of tei's pages.db), so pages
 # that Gemini left empty (RECITATION) are filled by qwen.
-#   scripts/run_downstream.sh [EA_4_1b,EA_5_2_I]      (EA_REGISTER=1: parse the registers on tei first)
+#   scripts/run_downstream.sh [EA_4_1b,EA_5_2_I]      (EA_REGISTER=1: parse the registers on tei first;
+#                                                     EA_EMBED=1: embeddings and map after changed pieces)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 VOLS="${1:-}"
@@ -18,6 +19,11 @@ ssh -o BatchMode=yes "$TEI" 'cd /home/dh/ea_print/data && /home/dh/ea_print/.ven
 # registers: the model step runs on tei (scripts/run_register.sh); here only the merge of what is in out/index
 [ -n "${EA_REGISTER:-}" ] && scripts/run_register.sh "$VOLS"
 .venv/bin/python -m ea_print.superindex
+.venv/bin/python -m ea_print.places
+.venv/bin/python -m ea_print.superindex      # again: the register places now know their coordinates
 .venv/bin/python -m ea_print.verweise
 .venv/bin/python -m ea_print.analysis
+[ -n "${EA_EMBED:-}" ] && scripts/run_embed.sh   # only changed texts are sent (cache on tei)
+.venv/bin/python -m ea_print.piecelinks
+.venv/bin/python -m ea_print.chains
 EA_DATA_DIR=$PWD/data/gemini38 .venv/bin/python -m ea_print.site   # the prefaces are read from that pages.db; without it 14 of 19 are missing
