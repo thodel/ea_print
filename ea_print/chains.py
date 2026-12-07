@@ -103,7 +103,12 @@ def split_gaps(g: nx.Graph, c: set[str], year: dict, gap: int, bridge: int) -> l
 
 
 STOP = {"Abschied", "Abschieden", "Abschiede", "Ständen", "Stände", "Stücke", "Klosters", "Orten", "Herren",
-        "Landvogt", "Landvogts", "Landvögten", "Sache", "Sachen", "Schreiben", "Begehren", "Antwort", "Bericht"}
+        "Landvogt", "Landvogts", "Landvögten", "Sache", "Sachen", "Schreiben", "Begehren", "Antwort", "Bericht",
+        # the date of the yearly account or a word of every account, not of the matter (issue #10)
+        "Michaelis", "Martini", "Johanni", "Abnahme", "Rechnung", "Rechnungen", "Jahrrechnung", "Nidwalden", "Obwalden",
+        "Unterwalden", "Schwyz", "Glarus", "Lucern", "Zürich", "Bern", "Freiburg", "Solothurn", "Basel",
+        "Bezüglich", "Wiederholung", "Beschlusses", "Beschluß", "Verschiedenen", "Einnahme", "Ausgabe", "Ville",
+        "Grand", "Städten", "Betreffend", "Ansehung"}
 
 
 @cache
@@ -142,7 +147,7 @@ def short(t: str, n: int = 60) -> str:
         if sep in t[3:]:
             t = t[:t.index(sep, 3)]
     t = re.sub(r"\s*\*\)|\s*ϑ\.", "", t).strip(" .,;:„“")
-    seg = t.split(", ")
+    seg = [x for x in t.split(", ") if not re.fullmatch(r"1[2-8]\d\d", x)]   # «…, 1792» (a year as rubric)
     t = ", ".join(x for i, x in enumerate(seg) if x not in seg[:i])  # «Orbe …, Orbe …» from heading and title
     return t if len(t) <= n else t[:n - 2].rsplit(" ", 1)[0] + " …"
 
@@ -155,6 +160,66 @@ def centre_title(pid: str, titles: dict, docs: dict) -> str:
     else:
         t = (docs.get(pid) or {}).get("title") or pid
     return short(t, 90)
+
+
+def chain_id(ch: dict) -> str:
+    """A stable name for the page k/kette/<id>.html: from the central piece, not from the place in the list."""
+    import hashlib
+    return "k-" + hashlib.sha1(ch["centre"].encode()).hexdigest()[:8]
+
+
+@cache
+def article_rubric() -> dict[str, tuple]:
+    """Herrschaft article -> (section, topic, sub): the rubric it is printed under."""
+    out = {}
+    for path in sorted((config.OUT_DIR / "split").glob("*.jsonl")):
+        for r in _jsonl(path):
+            for a in r.get("articles") or []:
+                out[f'{r["id"]}#art-{a["no"]}'] = ((r.get("section") or "").rstrip(". *)"), a.get("topic"), a.get("sub"))
+    return out
+
+
+def same_names(chains: list[dict]) -> tuple[list[dict], int, int]:
+    """Chains with the same name (issue #10). Of the same rubric and with a specific name (a sub-topic or typical
+    words: «Grandson, Amtsrechnung», «Orbe …, Amtsrechnung», «… · Banditen»), they are one matter cut by a pause:
+    merged. Others («Bellenz …, Riviera»: only the lordship) get a word of their own, else their years."""
+    rub = article_rubric()
+    arts, _ = article_words()
+    groups = defaultdict(list)
+    for ch in chains:
+        groups[ch["label"]].append(ch)
+    out, merged, named = [], 0, 0
+    for lab, chs in groups.items():
+        if len(chs) == 1:
+            out += chs
+            continue
+        by_rubric = defaultdict(list)
+        for ch in chs:
+            keys = Counter(rub.get(m) for m, _ in ch["members"] if m in rub)
+            key = keys.most_common(1)[0][0] if keys else None
+            specific = key is not None and (" · " in lab or key[2])
+            by_rubric[key if specific else id(ch)].append(ch)
+        rest = []
+        for grp in by_rubric.values():
+            if len(grp) == 1:
+                rest += grp
+                continue
+            big = max(grp, key=lambda c: len(c["members"]))
+            members = sorted({tuple(m) for c in grp for m in c["members"]}, key=lambda m: (m[1] or 0, m[0]))
+            yrs = [y for _, y in members if y]
+            rest.append({**big, "years": [min(yrs), max(yrs)], "members": [list(m) for m in members]})
+            merged += len(grp) - 1
+        if len(rest) > 1:
+            for ch in rest:
+                own = Counter(w for m, _ in ch["members"] for w in (arts.get(m) or (None, set()))[1])
+                other = {w for c in rest if c is not ch for m, _ in c["members"] for w in (arts.get(m) or (None, set()))[1]}
+                low = lab.lower()
+                cand = [w for w, k in own.most_common() if w not in other and w not in STOP and w.lower() not in low
+                        and k * 2 >= len(ch["members"])]
+                ch["label"] = f"{lab} · {cand[0]}" if cand else f'{lab} ({ch["years"][0]}–{ch["years"][1]})'
+                named += 1
+        out += rest
+    return out, merged, named
 
 
 def main():
@@ -189,11 +254,13 @@ def main():
             lab = article_label(members, centre_title(centre, titles, docs))
         chains.append({"label": lab, "terms": terms, "centre": centre, "years": [min(yrs), max(yrs)],
                        "members": [[x, titles.get(x, ("", None))[1]] for x in members]})
+    chains, merged, named = same_names(chains)
     chains.sort(key=lambda x: (x["years"][0], x["years"][1], x["label"]))
     out = config.OUT_DIR / "superindex" / "chains.jsonl"
     with out.open("w") as fh:
-        for i, ch in enumerate(chains, 1):
-            fh.write(json.dumps({"id": f"k{i:04d}", **ch}, ensure_ascii=False, separators=(",", ":")) + "\n")
+        for ch in chains:
+            fh.write(json.dumps({"id": chain_id(ch), **ch}, ensure_ascii=False, separators=(",", ":")) + "\n")
+    print(f"chains: same name: {merged} merged into a longer chain, {named} told apart")
     span = Counter(min((c["years"][1] - c["years"][0]) // 10 * 10, 100) for c in chains)
     print(f"chains: {len(chains)} chains, {sum(len(c['members']) for c in chains)} pieces "
           f"(graph {g.number_of_nodes()} nodes, {g.number_of_edges()} edges); span in years {sorted(span.items())}")

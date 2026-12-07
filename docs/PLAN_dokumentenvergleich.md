@@ -66,7 +66,7 @@ also am Zeilenanfang zerschnittene Daten («vom | 1. August 1291»). Betroffen s
 
 ### 5. Ketten neu aus Punkten
 - `chains.py` auf den Punktgraphen. Ein Abschied kann dann in mehreren Ketten stehen.
-- Kennungen, die einen Neubau überstehen (heute fortlaufend, `k0067` ändert sich bei jedem Lauf).
+- Kennungen, die einen Neubau überstehen: seit 7.12.2026 aus dem zentralen Stück (`k-…`), bei Ketten aus Punkten aus dem zentralen Punkt.
 - **Prüfen:** Landfriede 1529/1531, eine ennetbirgische Zollsache, eine Amtsrechnungsreihe, dazu 30 zufällige Ketten: Anteil der
   Glieder, die nicht hineingehören.
 

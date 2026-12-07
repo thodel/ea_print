@@ -607,3 +607,10 @@ Stücke 7–9 steckten in «Anhang 35»). Alle anderen Bände unverändert.
 Zwei Quellenwerk-Links (Muri, Einsiedeln) auf die neuen Kennungen umgestellt (`config/qw_links.tsv`; qw_print muss
 `ea_links.tsv` nachziehen). Rest: Personennamen mit f (nicht entscheidbar ohne Normdaten), Lesefehler wie «Desterreich».
 
+**Ketten mit gleichem Namen** (2026-12-07, Issue #10; `chains.same_names`): Ketten derselben Rubrik mit einem bestimmten Namen
+(Unterpunkt oder typische Wörter) sind ein Gegenstand, den eine Pause getrennt hatte, und werden zusammengeführt (26); die übrigen
+bekommen ein eigenes Wort aus ihren Texten oder ihre Jahre (35). Wörter jeder Rechnung («Michaelis», «Abnahme») und die Stände nennen
+keine Kette mehr, ein Jahr als Rubrik («…, 1792») fällt weg. Gleichnamige Ketten 73 → 0. Die Kennung kommt jetzt aus dem zentralen
+Stück (`k-` + 8 Zeichen) statt aus der Reihenfolge und bleibt über einen Neubau gleich, solange das zentrale Stück dasselbe ist.
+Stand: 1 342 Ketten.
+

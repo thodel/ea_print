@@ -454,3 +454,20 @@ def test_repair_lines(monkeypatch):
     n = si.repair_lines(rows)
     assert rows[2]["parent"] == "Spitäler" and n["subject_sub"] == 1
     assert [r["id"] for r in rows] == [1, 2, 3, 4, 6] and len(rows[3]["refs"]) == 2
+
+
+def test_chains_same_names(monkeypatch):
+    from ea_print import chains as ch
+    monkeypatch.setattr(ch, "article_rubric", lambda: {"H#art-1": ("Grandson", "Amtsrechnung", None),
+                                                       "H#art-2": ("Grandson", "Amtsrechnung", None),
+                                                       "H#art-3": ("Bellenz", "Riviera", None),
+                                                       "H#art-4": ("Bellenz", "Riviera", None)})
+    monkeypatch.setattr(ch, "article_words", lambda: ({"H#art-3": (None, {"Zoll"}), "H#art-4": (None, {"Brücke"})}, {}))
+    a = {"label": "Grandson, Amtsrechnung · Zehnten", "centre": "H#art-1", "years": [1560, 1561], "members": [["H#art-1", 1560]]}
+    b = {"label": "Grandson, Amtsrechnung · Zehnten", "centre": "H#art-2", "years": [1580, 1581], "members": [["H#art-2", 1580]]}
+    c = {"label": "Bellenz, Riviera", "centre": "H#art-3", "years": [1700, 1701], "members": [["H#art-3", 1700]]}
+    d = {"label": "Bellenz, Riviera", "centre": "H#art-4", "years": [1750, 1751], "members": [["H#art-4", 1750]]}
+    out, merged, named = ch.same_names([a, b, c, d])
+    assert merged == 1 and named == 2 and len(out) == 3
+    assert {x["label"] for x in out} == {"Grandson, Amtsrechnung · Zehnten", "Bellenz, Riviera · Zoll", "Bellenz, Riviera · Brücke"}
+    assert ch.chain_id(a) == ch.chain_id(dict(a, label="x")) and ch.short("Bellenz, Riviera, 1792") == "Bellenz, Riviera"
