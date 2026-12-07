@@ -33,6 +33,7 @@ import json
 import re
 import unicodedata
 from collections import Counter, defaultdict
+from functools import cache
 from pathlib import Path
 
 from rapidfuzz import fuzz
@@ -876,6 +877,94 @@ def place_like(label: str) -> bool:
                or (i == 0 and w.lower() in ("des", "dei", "degli")) for i, w in enumerate(words))  # «des Croisettes»
 
 
+@cache
+def not_place() -> frozenset[str]:
+    """config/register_not_place.tsv: lines of the place registers that look like places but are sub-lines of a lost
+    place heading («Manifeste», «Neugläubige Prediger», «Zuzug von Lausanne»), checked by hand (issue #8)."""
+    f = config.CONFIG_DIR / "register_not_place.tsv"
+    if not f.exists():
+        return frozenset()
+    with f.open() as fh:
+        return frozenset(norm(r["label"]) for r in csv.DictReader(fh, delimiter="\t"))
+
+
+@cache
+def corpus_words() -> Counter:
+    """Word counts of the edited text (out/split), read with the ſ rule: the reference for register words."""
+    c: Counter = Counter()
+    for path in sorted((config.OUT_DIR / "split").glob("*.jsonl")):
+        for r in jsonl(path):
+            for x in (r.get("items") or []) + (r.get("articles") or []) + (r.get("source") or []):
+                c.update(re.findall(r"[A-Za-zÄÖÜäöüß]+", x.get("text") or ""))
+    return c
+
+
+def fix_long_s(label: str) -> str:
+    """ſ read as f in a register line: «Befondere Verhältniffe» -> «Besondere Verhältnisse». A word changes only if
+    a spelling with s instead of f is at least five times as frequent in the edited text («Waffen», «Pfaffen» stay)."""
+    words = corpus_words()
+
+    def one(m: re.Match) -> str:
+        w = m.group(0)
+        pos = [i for i, ch in enumerate(w) if ch == "f" and (i == 0 or w[i - 1] != "p")]
+        if not pos or len(pos) > 4:
+            return w
+        best, best_n = w, words[w]
+        for mask in range(1, 1 << len(pos)):
+            cand = list(w)
+            for k, i in enumerate(pos):
+                if mask >> k & 1:
+                    cand[i] = "s"
+            cand = "".join(cand)
+            if words[cand] > best_n:
+                best, best_n = cand, words[cand]
+        return best if best != w and best_n >= 3 and best_n >= 5 * words[w] else w
+    return re.sub(r"[A-Za-zÄÖÜäöüß]*f[A-Za-zÄÖÜäöüß]*", one, label)
+
+
+NUMBERS_ONLY = re.compile(r"[\d\s.,;()*fF—–-]+")
+LOWER_START = re.compile(r"[a-zäöü]")
+
+
+def repair_lines(entries: list[dict], reach: int = 40) -> Counter:
+    """Register lines the reading damaged (issue #7):
+    - ſ read as f, in the line and in its parent (`fix_long_s`);
+    - a line of page numbers only («107(2). 108. 109», «171*»): the references of the line above, which ran over;
+    - a sub-line without its heading in the subject registers («zu Freiburg», «als Vermittler oder Schiedort»,
+      «läumdungen» from «Ver-läumdungen»): it starts lowercase; it goes under the heading of the line above, as in print."""
+    n: Counter = Counter()
+    prev: dict[tuple, int] = {}
+    drop = set()
+    for i, e in enumerate(entries):
+        for k in ("lemma", "parent"):
+            if e.get(k) and "f" in e[k]:
+                new = fix_long_s(e[k])
+                if new != e[k]:
+                    e[k] = new
+                    n["long_s"] += k == "lemma"
+        key = (e["volume"], e.get("section") or "")
+        lab = clean(e["lemma"])
+        j = prev.get(key)
+        if NUMBERS_ONLY.fullmatch(lab) and j is not None:
+            above = entries[j]
+            above["refs"] = list(above.get("refs") or []) + list(e.get("refs") or [])
+            for x in entries[i + 1:i + 1 + reach]:
+                if x.get("parent") and clean(x["parent"]) == lab:
+                    x["parent"] = above.get("parent") or above["lemma"]
+            drop.add(i)
+            n["numbers_only"] += 1
+            continue
+        if (e["type"] == "subject" and not e.get("parent") and LOWER_START.match(lab) and j is not None
+                and i - j <= reach and entries[j]["type"] == "subject"):
+            above = entries[j]
+            e["parent"] = above.get("parent") or above["lemma"]
+            e["reattached"] = True
+            n["subject_sub"] += 1
+        prev[key] = i
+    entries[:] = [e for i, e in enumerate(entries) if i not in drop]
+    return n
+
+
 def reattach_orphans(entries: list[dict], reach: int = 80, keep: set | frozenset = frozenset()) -> Counter:
     """The reading model at times lost the heading of the sub-lines in the place registers (Bd. 4/1a–e, 6/2 II):
     «Verhandlungen wegen Genf» came out as a place of its own. A top line that does not look like a place goes back
@@ -890,7 +979,7 @@ def reattach_orphans(entries: list[dict], reach: int = 80, keep: set | frozenset
         if m := re.fullmatch(r"\(?(.+?),?\s*Forts\.?\)?", lab):   # «(Zürich, Forts.)»: the heading goes on
             last[key] = (i, m.group(1).strip(" ,"))
             continue
-        if e["id"] in keep or place_like(lab):
+        if e["id"] in keep or (place_like(lab) and norm(lab) not in not_place()):
             last[key] = (i, lab)
             continue
         head = last.get(key)
@@ -932,6 +1021,7 @@ def main():
                 stats[path.stem]["piece"] += bool(x["pieces"])
             entries.append(dict(e, refs=rr))
             stats[path.stem]["entries"] += 1
+    print("superindex: damaged register lines", dict(repair_lines(entries)))
     print("superindex: orphaned register sub-lines", dict(reattach_orphans(entries, keep=set(fixes))))
     piece_year = {r["id"]: r["year"] for path in sorted((config.OUT_DIR / "split").glob("*.jsonl"))
                   for r in jsonl(path) if r.get("year")}

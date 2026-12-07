@@ -592,3 +592,18 @@ Stück mehr, ausser es folgt ein Datum (die kurzen Anhangstücke von Bd. 1). Res
 Bd. 7/1 hat jetzt die 10 Beilagen des gedruckten Verzeichnisses (vorher 37), der Anhang von Bd. 5/2 II 9 Stücke (vorher 16, die
 Stücke 7–9 steckten in «Anhang 35»). Alle anderen Bände unverändert.
 
+## Register: beschädigte Zeilen und Sachwörter als Orte (2026-12-07, Issues #7, #8)
+
+`superindex.repair_lines` vor `reattach_orphans`:
+- **ſ als f** in Lemma und Oberbegriff (`fix_long_s`): ein Wort wird zu s, wenn diese Schreibung im edierten Text mindestens
+  fünfmal häufiger ist («Befondere Verhältniffe» → «Besondere Verhältnisse»; «Waffen», «Pfaffen» bleiben). 151 Zeilen.
+- **Verwaiste Unterpunkte der Sachregister** (Zeile beginnt klein: «zu Freiburg», «als Vermittler oder Schiedort», auch
+  getrennte Wörter wie «läumdungen»): unter das Lemma der Zeile davor, wie im Druck. 3 288 Zeilen; kleingeschriebene Sachen
+  2 079 → 158.
+- **Zeilen aus Seitenzahlen** («107(2). 108. 109», «171*»): die Verweise gehen an die Zeile davor. 11 Zeilen.
+- **Sachwörter im Ortsregister** (`config/register_not_place.tsv`, 270 Zeilen, von Hand aus den nicht verorteten
+  Ortsköpfen ausgewählt, Gebiete, Flüsse und Seen ausgenommen): gelten nicht mehr als Ortslemma, sondern als Unterpunkt des
+  Ortes davor («Manifeste», «Neugläubige Prediger», «Zuzug von Lausanne»). Ortscluster 10 925 → 10 697.
+Zwei Quellenwerk-Links (Muri, Einsiedeln) auf die neuen Kennungen umgestellt (`config/qw_links.tsv`; qw_print muss
+`ea_links.tsv` nachziehen). Rest: Personennamen mit f (nicht entscheidbar ohne Normdaten), Lesefehler wie «Desterreich».
+

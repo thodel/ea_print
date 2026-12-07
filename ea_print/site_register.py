@@ -285,7 +285,8 @@ def build(out: Path, page, write) -> dict:
                        [("Register", "r/index.html"), (title, f"r/{fname}/{letters[0]}.html"), (L, "")]))
     rep_p = config.OUT_DIR / "superindex" / "report.json"
     rep = json.loads(rep_p.read_text()) if rep_p.exists() else {}
-    vols = ", ".join(f'<a href="../v/{v}/register.html">{e(vol_label(v))}</a> ({s["entries"]} Einträge, '
+    vols = ", ".join((f'<a href="../v/{v}/register.html">{e(vol_label(v))}</a>' if (out / "v" / v / "register.html").exists()
+                      else e(vol_label(v))) + f' ({s["entries"]} Einträge, '
                      f'{round(100 * (s.get("piece_share") or 0))} % der Seitenverweise einem Stück zugeordnet)'
                      for v, s in (rep.get("volumes") or {}).items())
     body = ('<h1>Register</h1><p>Die gedruckten Register der Bände, maschinell gegliedert und zu einem Super-Register '

@@ -439,3 +439,18 @@ def test_chains_nameable_and_gaps():
         g.add_edge(x, y, weight=.5)
     parts = sorted(sorted(p) for p in split_gaps(g, set(year), year, 20, 2))
     assert parts == [["a", "b"], ["c", "d", "e", "f"]]   # one link over 1468–1529: cut; two over 1531–1700: kept
+
+
+def test_repair_lines(monkeypatch):
+    from collections import Counter
+    from ea_print import superindex as si
+    monkeypatch.setattr(si, "corpus_words", lambda: Counter({"Besondere": 50, "Verhältnisse": 80, "Waffen": 40}))
+    assert si.fix_long_s("Befondere Verhältniffe") == "Besondere Verhältnisse"
+    assert si.fix_long_s("Waffen") == "Waffen"
+    e = lambda i, lemma, parent=None, refs=(): {"id": i, "volume": "V", "section": "Materien-Register.", "type": "subject",
+                                                 "lemma": lemma, "parent": parent, "refs": list(refs)}
+    rows = [e(1, "Spitäler"), e(2, "Spital zu Baden", "Spitäler"), e(3, "zu Freiburg"), e(4, "Münzen", refs=[{"page": "1"}]),
+            e(5, "171*", refs=[{"page": "2"}]), e(6, "Kronen")]
+    n = si.repair_lines(rows)
+    assert rows[2]["parent"] == "Spitäler" and n["subject_sub"] == 1
+    assert [r["id"] for r in rows] == [1, 2, 3, 4, 6] and len(rows[3]["refs"]) == 2
