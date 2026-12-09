@@ -631,3 +631,18 @@ Stand: 1 342 Ketten.
 - **Länder, Landschaften und Gewässer** stehen als Liste unter der Karte.
 Offen: rund 32 000 Ortsverweise ohne Punkt, darunter weitere Sachwörter und mehrdeutige Namen (Marbach, Thal, Kappel).
 
+## Rest der Prüfliste (2026-12-10, Issue #11)
+
+- **Verzeichnisse der Tagsatzungen** (`site_sections`): Zeilen ohne Punkt nach der Nummer («33 | …»), ohne Datum
+  («? | Bellenz», «In der Fasten») und mit «oder» im Datum werden gelesen; eine Nummer, die zwischen ihren Nachbarn aus der
+  Folge fällt («961» zwischen 690 und 692), gilt als die fehlende; Ortsvergleich über alle Wörter («An d. Sense» = «An der
+  Sense», «Wattwyl u. Lichtensteig» = «Lichtensteig und Wattwyl»). Ergebnis: in Bd. 4/2 I bis 6/2 I hat jede Nummer des
+  Verzeichnisses ihr Stück und umgekehrt, Orte ohne Abweichung.
+- **Daten am Bild geprüft** (`config/list_checked.tsv`): 13 Abweichungen stehen so im Druck (Verzeichnis und Stück widersprechen
+  sich, einmal «31. November» im Stück), eine ist im Bild nicht sicher (Bd. 5/2 I Nr. 922); die Seite «Verzeichnisse» vermerkt das.
+- **Lesefehler im Kopf** berichtigt (`config/heading_fix.tsv`): Bd. 4/2 I Nr. 105 «Lugnis» → Lauis, Bd. 5/2 I Nr. 370 «3. und 9.» →
+  8. und 9. September 1625.
+- **Anhang Bd. 6/1 II und 6/2 II**: in römische Abschnitte gegliedert, jeder mit eigenen Akten ab 1. Die Abschnitte sind jetzt die
+  Stücke (6/1 II: I.–XIX., vorher Akten 15–42 eines einzigen Abschnitts; 6/2 II: Erster Anhang I.–XXIII.), die Akten bleiben im Text.
+  Nur für diese zwei Bände (`segment.ROMAN_ANHANG`); anderswo sind römische Zahlen Unterüberschriften.
+

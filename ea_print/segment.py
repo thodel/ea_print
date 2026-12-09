@@ -26,6 +26,7 @@ import argparse
 import csv
 import json
 import re
+from collections import Counter, defaultdict
 from functools import cache
 
 from lxml import etree
@@ -288,6 +289,17 @@ TAGS = re.compile(r"</?[a-z]+>")
 MISSING, REJECT, REJECT_BACK, REJECT_PLAIN, MISREAD = .4, 1.5, .5, .2, 1.0
 
 
+# the volumes whose Anhang is a series of Roman sections, each with acts numbered from 1 (checked in print); elsewhere
+# Roman headings are sub-headings (Bd. 2: «I. Oesterreich», «II. Kärnthen» in the table of princes)
+ROMAN_ANHANG = {"EA_6_1_II", "EA_6_2_II"}
+ROMAN_HEAD = re.compile(r"^\s*([IVXL]{1,6})\.(?:\s+[A-ZÄÖÜ„»\"(]|\s*$)")   # «I. Actenstücke …» or «I.» over its title
+
+
+def roman(r: str) -> int:
+    v = {"I": 1, "V": 5, "X": 10, "L": 50}
+    return sum(-v[a] if i + 1 < len(r) and v[a] < v[r[i + 1]] else v[a] for i, a in enumerate(r))
+
+
 def heading_number(lines: list[str], i: int):
     """The piece number in line `i` of a heading: (number, letter) or None. In the first line it may be followed by the
     title; inside a heading (after «Man sehe auch im Abschnitte Herrschaftsangelegenheiten: …») it stands alone."""
@@ -352,6 +364,16 @@ def number_fixes(volume: str) -> dict[tuple[int, int], int]:
     with f.open() as fh:
         return {(int(r["page"]), int(r["read"])): int(r["no"]) for r in csv.DictReader(fh, delimiter="\t")
                 if r["volume"] == volume}
+
+
+@cache
+def heading_fixes() -> dict[str, tuple[str, str]]:
+    """config/heading_fix.tsv: piece id -> (as read, as printed), checked against the page image."""
+    f = config.CONFIG_DIR / "heading_fix.tsv"
+    if not f.exists():
+        return {}
+    with f.open() as fh:
+        return {r["id"]: (r["read"], r["correct"]) for r in csv.DictReader(fh, delimiter="\t")}
 
 
 @cache
@@ -428,6 +450,32 @@ def collect(tree, volume: str):
     for a, b in zip(abs_, abs_[1:]):
         if a.get("type") == "HEADING":
             follows[a] = "".join(b.itertext()).strip()[:40]
+    # Beilagen and Anhang: the numbered headings of each part, to see whether a 1 or 2 comes next (a collection of acts starts at 1; a «15.»
+    # before them is a number inside a text, Bd. 6/1 II)
+    low_ahead: dict[tuple, list] = defaultdict(list)
+    _part = _sec = None
+    for i, el in enumerate(blocks):
+        if etree.QName(el).localname == "pb":
+            _part, _sec = el.get("type"), el.get("subtype")
+        elif _part in ("beilagen", "anhang") and el.get("type") == "HEADING":
+            ls = [x for x in "".join(el.itertext()).split("\n") if x.strip()]
+            if ls and (h := heading_number(ls, 0)):
+                low_ahead[(_part, _sec)].append((i, h[0]))
+    pos = {id(el): i for i, el in enumerate(blocks)}
+    # an Anhang in Roman sections («I. Actenstücke …», «VIII. Vnuergrifflich project …», Bd. 6/1 II): the sections are
+    # the pieces, the Arabic numbers inside them the acts of a section
+    roman_keys = set()
+    _cnt: Counter = Counter()
+    _part = _sec = None
+    for el in blocks:
+        if etree.QName(el).localname == "pb":
+            _part, _sec = el.get("type"), el.get("subtype")
+        elif _part == "anhang" and el.get("type") == "HEADING":
+            ls = [x for x in "".join(el.itertext()).split("\n") if x.strip()]
+            if ls and (rh := ROMAN_HEAD.match(TAGS.sub("", ls[0]))) and (len(ls) > 1 or ls[0].strip() != rh.group(0).strip()):
+                _cnt[(_part, _sec)] += 1
+    roman_keys = {k for k, v in _cnt.items() if v >= 3} if volume in ROMAN_ANHANG else set()
+    last_roman: dict[tuple, int] = {}
     unread, seen_ids, sec_no = {}, set(), {}   # unread pages since the last anchor of each part: each may hide a few numbers
     pb, part, section = None, None, None
     report = {"anchors": 0, "rejected_numbers": [], "unread_pages": 0}
@@ -496,6 +544,28 @@ def collect(tree, volume: str):
                 cur.els += [pb, el]
                 cur.head_lines.extend(lines)
                 continue
+        if lab == "HEADING" and (part, section) in roman_keys and lines:
+            rm = ROMAN_HEAD.match(TAGS.sub("", lines[0]))
+            if rm and rm.group(0).strip() == lines[0].strip() and len(lines) == 1:
+                rm = None                                   # «I.» with nothing after it
+            if rm and roman(rm.group(1)) == last_roman.get((part, section), 0) + 1:   # in sequence: «XII. Hausrath»
+                n = roman(rm.group(1))                                               # under XV is a sub-heading
+                last_roman[(part, section)] = n
+                seq += 1
+                cur = Piece(volume, part, n, None, seq)
+                if cur.id in seen_ids:
+                    sec_no.setdefault(section, len(sec_no) + 1)
+                    cur.id = f"{volume}-S{sec_no[section]:02d}-{n:04d}"
+                seen_ids.add(cur.id)
+                cur.section = section
+                pieces.append(cur)
+                report["anchors"] += 1
+                cur.pages.append(int(pb.get("facs").rsplit("=", 1)[1]) - 1)
+                cur.printed.append(pb.get("n") or "")
+                cur.els += [pb, el]
+                cur.head_lines.extend(lines)
+                continue
+            lab = "TEXT"                                    # an act inside the section: its heading stays in the text
         if lab == "HEADING":
             m = heading_number(lines, 0) if lines else None
             if m:
@@ -507,8 +577,14 @@ def collect(tree, volume: str):
             if m:
                 prev = last_no.get(key)
                 gap = min(MAX_GAP + 4 * unread.get(key, 0), 400)
+                dated = any(YEAR.search(x) for x in lines)
+                if part in ("beilagen", "anhang") and dated:
+                    gap = max(gap, 80)          # dated acts of an Anhang, many numbers only in the text (Bd. 6/2 II)
                 year_like = 1200 <= n <= 1850 and (prev is None or n - prev > gap)
                 ok = not year_like and (prev is None or 0 <= n - prev <= gap and not (n == prev and not sub))
+                if (ok and prev is None and n > 2 and part in ("beilagen", "anhang")
+                        and next((k for j, k in low_ahead.get(key, []) if j > pos[id(el)]), 99) <= 2):
+                    ok = False                  # «15.» before the collection's «1.»: a number inside a text
                 if part == "edition":
                     ok = numbers.get((el, 0)) is not None
                     n = numbers[el, 0] if ok else n
@@ -566,7 +642,10 @@ def record(p: Piece, report: dict) -> dict:
     if p.part in ("herrschaft", "schirmort"):
         return record_herrschaft(p)
     fix = date_fixes().get(p.id)
-    h = parse_heading([x.replace(fix[0], fix[1], 1) for x in p.head_lines] if fix else p.head_lines)
+    lines = [x.replace(fix[0], fix[1], 1) for x in p.head_lines] if fix else p.head_lines
+    if (hf := heading_fixes().get(p.id)):                 # config/heading_fix.tsv: a word misread in the heading
+        lines = [x.replace(hf[0], hf[1], 1) for x in lines]
+    h = parse_heading(lines)
     if fix and fix[2] == "druck":
         h["date_text"] = h["date_text"].replace(fix[1], f"{fix[1]} [im Druck {fix[0]}]", 1)
     archives = [a.strip() for blk in p.archives for a in ARCHIVE_SPLIT.split(blk) if a.strip()]

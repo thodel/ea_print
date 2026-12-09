@@ -195,9 +195,11 @@ def preface_html(vol: str, e) -> tuple[str, int]:
 
 # ---------------------------------------------------------------- lists of Tagsatzungen against the pieces
 
-ROW = re.compile(r"^\s*(\d{1,4})\s*\{?\s*([a-z](?:/[a-z])*)?\.\s*(?:\|\s*)?(.+)$")
+ROW = re.compile(r"^\s*(\d{1,4})\s*\{?\s*([a-z](?:/[a-z])*)?(?:\.\s*(?:\|\s*)?|\s*\|\s*)(.+)$")   # «33. |» or «33 |»
 MONTHS = r"(?:J[aä]n|Feb|Hor|M[aä]r|Apr|Mai|May|Jun|Jul|Aug|Sep|O[ck]t|Nov|De[cz])[a-zäöü]*\.?"
-DATE = re.compile(rf"^({MONTHS}\s*[\d?]{{1,2}}\.?(?:\s*(?:[-–—]|bis|u\.|und|,)\s*(?:{MONTHS}\s*)?\d{{1,2}}\.?)*)\s*(.*)$")
+MONTH_END = (r"(?:Januar|Jan|Februar|Febr|Feb|März|Mart|April|Apr|Mai|Juni|Juli|August|Aug|September|Sept|Sep|"
+             r"October|Oct|Oktober|Okt|November|Nov|December|Dec|Dezember|Dez)")   # «… bis 13. Dec.», not «Marthalen.»
+DATE = re.compile(rf"^({MONTHS}\s*[\d?]{{1,2}}\.?(?:\s*(?:[-–—]|bis|u\.|und|oder|,)\s*(?:{MONTHS}\s*)?\d{{1,2}}\.?(?:\s*{MONTH_END}\.)?)*)\s*(.*)$")
 
 HAS_MONTH = re.compile(rf"(?i)\b{MONTHS}")
 
@@ -212,8 +214,9 @@ def parse_row(ln: str) -> dict | None:
         f = [x.strip() for x in rest.split("|")]
         if not HAS_MONTH.search(f[0]) and len(f) > 1 and HAS_MONTH.search(f[1]):
             f = f[1:]
-        if not HAS_MONTH.search(f[0]):
-            return None
+        if not HAS_MONTH.search(f[0]):        # «? | Bellenz.», «In der Fasten. | Rapperswyl.»: no date to compare
+            return ({"no": int(m.group(1)), "sub": m.group(2) or "", "date": f[0].strip(), "place": f[1].strip(" .")}
+                    if len(f) > 1 and f[0] else None)
         d = DATE.match(f[0])                   # '9. August nach 10. | Luggarus.': the date is the whole field
         date, place = (d.group(1), d.group(2)) if d and d.group(2) and not HAS_MONTH.search(d.group(2)) and len(f) < 3 \
             else (f[0], f[1] if len(f) > 1 else "")
@@ -247,22 +250,37 @@ def list_rows(vol: str) -> list[dict]:
                 r = parse_row(ln)
                 if r:
                     rows.append(dict(r, pdf=pg))
+    # a number misread between its neighbours («961» between 690 and 692): the one the sequence asks for
+    for a, r, b in zip(rows, rows[1:], rows[2:]):
+        if b["no"] - a["no"] == 2 and r["no"] != a["no"] + 1 and not r["sub"]:
+            r["no_read"], r["no"] = r["no"], a["no"] + 1
     return rows
 
 
-PLACE_STOP = {"kloster", "gotteshaus", "in", "im", "an", "der", "zu", "st", "sankt", "bad"}
+@cache
+def checked() -> dict[str, tuple[str, str]]:
+    """config/list_checked.tsv: differences between list and piece checked against the page images."""
+    f = config.CONFIG_DIR / "list_checked.tsv"
+    if not f.exists():
+        return {}
+    with f.open() as fh:
+        return {r["id"]: (r["verdict"], r["note"]) for r in csv.DictReader(fh, delimiter="\t")}
 
 
-def _place_key(s: str) -> str:
-    w = [x for x in norm(re.split(r"[,(]| u\. | und ", s or "")[0]).split() if x not in PLACE_STOP]
-    return w[0] if w else ""
+PLACE_STOP = {"kloster", "gotteshaus", "in", "im", "an", "der", "d", "zu", "st", "sankt", "bad", "pfalz", "u", "und"}
+GROUP = re.compile(r"(?i)\borte\b|städte|katholisch|evangel")   # the list's «Orte» column where the place is missing
+
+
+def _place_words(s: str) -> list[str]:
+    return [x for x in norm(re.sub(r"[(),]", " ", s or "")).split() if x not in PLACE_STOP and len(x) > 1]
 
 
 def same_place(a: str, b: str) -> bool:
-    ka, kb = _place_key(a), _place_key(b)
-    if not ka or not kb:
-        return True                            # 'Kloster St' (cut short) or no place: no finding
-    return ka[:4] == kb[:4] or SequenceMatcher(None, ka, kb).ratio() >= .75
+    """«An d. Sense» = «An der Sense», «Elgg» = «Elgau (Elgg)», «Wattwyl u. Lichtensteig» = «Lichtensteig und Wattwyl»"""
+    wa, wb = _place_words(a), _place_words(b)
+    if not wa or not wb or GROUP.search(a or ""):
+        return True                            # 'Kloster St' (cut short), no place, or the list's group column
+    return any(x[:4] == y[:4] or SequenceMatcher(None, x, y).ratio() >= .75 for x in wa for y in wb)
 
 
 def compare(vol: str) -> dict:
@@ -419,6 +437,10 @@ def build(out: Path, page, write) -> dict:
 
         def rlink(r):
             return f'<a href="../v/{vol}/p.html#{r["pdf"]}">S. {e(printed(vol, r["pdf"]))}</a>'
+        def verdict(p):
+            v = checked().get(p["id"])
+            return (f'<br><span class="meta">geprüft: {"so im Druck" if v[0] == "Druck" else e(v[0])}'
+                    f'{" — " + e(v[1]) if v[1] else ""}</span>') if v else ""
         rows = []
         for r in c["missing"]:
             rows.append(f'<tr><td>{r["no"]}{e(r["sub"])}</td><td>im Verzeichnis, kein Stück</td><td>{e(r["date"])}, {e(r["place"])}</td>'
@@ -427,10 +449,10 @@ def build(out: Path, page, write) -> dict:
             rows.append(f'<tr><td>{plink(p)}</td><td>Stück, nicht im Verzeichnis</td><td>–</td>'
                         f'<td>{e(p.get("date_from") or "")}, {e(p.get("place") or "")}</td><td></td></tr>')
         for r, p in c["place"]:
-            rows.append(f'<tr><td>{plink(p)}</td><td>Ort verschieden</td><td>{e(r["place"])}</td><td>{e(p.get("place") or "")}</td>'
+            rows.append(f'<tr><td>{plink(p)}</td><td>Ort verschieden{verdict(p)}</td><td>{e(r["place"])}</td><td>{e(p.get("place") or "")}</td>'
                         f'<td>{rlink(r)}</td></tr>')
         for r, p in c["date"]:
-            rows.append(f'<tr><td>{plink(p)}</td><td>Datum verschieden</td><td>{e(r["date"])}</td><td>{e(p.get("date_from") or "")}</td>'
+            rows.append(f'<tr><td>{plink(p)}</td><td>Datum verschieden{verdict(p)}</td><td>{e(r["date"])}</td><td>{e(p.get("date_from") or "")}</td>'
                         f'<td>{rlink(r)}</td></tr>')
         ok = c["listed"] - len(c["missing"]) - len(c["place"]) - len(c["date"])
         sec.append(f'<h2 id="{vol}">{e(label[vol])}</h2><p class="meta">Verzeichnis: {num(c["listed"])} Nummern · Stücke: '

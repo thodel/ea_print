@@ -170,3 +170,16 @@ def test_reading_order():
     assert o[400:406] == [400, 403, 404, 401, 402, 405] and len(o) == 500
     o = reading_order("EA_3_1", 100)
     assert o[78:90] == [78, 79, 9065, 9066, 9067, 9068, 9069, 9070, 9071, 9072, 80, 81]
+
+
+def test_roman_and_list_rows():
+    from ea_print.segment import roman
+    from ea_print.site_sections import parse_row, same_place
+    assert [roman(x) for x in ("I", "IV", "IX", "XIV", "XIX", "XXIII")] == [1, 4, 9, 14, 19, 23]
+    assert parse_row("33 | September 22. | Altorf. | Uri, Schwyz und Nidwalden. | 6.")["no"] == 33
+    r = parse_row("452. Nov. 12. bis 13. Dec. Malans. Vermittlungsconf. v. Zürich u. Bern")
+    assert r["place"] == "Malans"
+    assert parse_row("462. Mai 10–11. Marthalen. Zürich und Schaffhausen. 1. 12.")["place"] == "Marthalen"
+    assert parse_row("723.|In der Fasten.|Rapperswyl.|Zürich, Schwyz und Glarus.|1.")["place"] == "Rapperswyl"
+    assert same_place("An d. Sense", "An der Sense") and same_place("Elgg", "Elgau (Elgg)")
+    assert same_place("Wattwyl u. Lichtensteig", "Lichtensteig und Wattwyl") and not same_place("Lauis", "Brunnen")
