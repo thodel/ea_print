@@ -20,7 +20,7 @@ Website: https://thodel.github.io/ea_print_pages/ · Plan: [docs/PLAN.md](docs/P
 | 3 | `segment` | Stücke, Stückbeschreibung und Text, Herrschaftsartikel, Sammelverweise (`out/split`); Nummernfolge, `config/piece_no_fix.tsv`, `config/date_fix.tsv` |
 | 4 | `register` | gedruckte Register gliedern (gpt-oss auf tei, `scripts/run_register.sh`) |
 | 5 | `superindex` | Super-Register aller Bände und Gesandtenregister (`out/superindex`); `authority`, `wikidata`, `edition1839` liefern Normdaten und die 1. Auflage |
-| 6 | `places` | Orte und Tagungsorte verorten (Wikidata, HLS, `config/tagungsorte.tsv`) |
+| 6 | `places`, `areas` | Orte und Tagungsorte verorten (Wikidata, HLS, `config/tagungsorte.tsv`); Gemeine Herrschaften als Flächen (`config/areas.tsv`, Umrisse heutiger Bezirke aus OpenStreetMap) |
 | 7 | `verweise`, `analysis` | Verweise in den EA und von den SSRQ-Druckbänden; Daten der Auswertung |
 | 8 | `embed`, `embmap` | Einbettungen (qwen3-embedding-4b, auf tei: `scripts/run_embed.sh`) und Ähnlichkeitskarte |
 | 9 | `piecelinks`, `chains` | verwandte Abschiede und Ketten (`config/piecelinks.toml`) |
@@ -40,6 +40,8 @@ Hilfsmodule: `config` (Pfade), `llm_slots` (GPU-Vorrang anderer Projekte), `ia_i
 | `fs_fix.tsv` | ſ als f gelesen |
 | `register_fixes.tsv`, `register_join.tsv`, `register_same.tsv` | Registerkorrekturen |
 | `tagungsorte.tsv` | alte Schreibungen der Tagungsorte |
+| `register_not_place.tsv` | Zeilen des Ortsregisters, die keine Orte sind |
+| `areas.tsv` | Gemeine Herrschaften und die heutigen Bezirke, die sie annähern |
 | `qw_links.tsv` | Verknüpfungen zum Quellenwerk |
 | `piecelinks.toml` | Gewichte von Dokumentenvergleich und Ketten |
 | `priority.tsv` | Jobs anderer Projekte, denen die EA auf GPUStack weichen |

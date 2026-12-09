@@ -471,3 +471,12 @@ def test_chains_same_names(monkeypatch):
     assert merged == 1 and named == 2 and len(out) == 3
     assert {x["label"] for x in out} == {"Grandson, Amtsrechnung · Zehnten", "Bellenz, Riviera · Zoll", "Bellenz, Riviera · Brücke"}
     assert ch.chain_id(a) == ch.chain_id(dict(a, label="x")) and ch.short("Bellenz, Riviera, 1792") == "Bellenz, Riviera"
+
+
+def test_areas_table():
+    import re
+    from ea_print.areas import rows
+    rs = rows()
+    assert len(rs) >= 10 and all(r["osm"] and r["period"] and r["note"] for r in rs)
+    th = next(r for r in rs if r["area"] == "Landgrafschaft Thurgau")
+    assert re.search(th["register"], "Thurgau, Landgrafschaft") and not re.search(th["register"], "Thurgauer Wachtordnung")

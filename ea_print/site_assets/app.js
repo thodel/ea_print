@@ -317,12 +317,20 @@ if (sform) (async () => {
 
 // ---------------------------------------------------------------- map (k/karte.html): meeting places and register places
 const bigmap = $("#bigmap");
-if (bigmap && window.L) Promise.all([getJSON("tagungsorte.json"), getJSON("places.json")]).then(([tag, reg]) => {
+if (bigmap && window.L) Promise.all([getJSON("tagungsorte.json"), getJSON("places.json"), getJSON("areas.geojson")]).then(([tag, reg, areas]) => {
   tag = tag || []; reg = reg || [];
   const map = L.map(bigmap).setView([46.8, 8.2], 8);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 17, attribution: "© OpenStreetMap"}).addTo(map);
   map.createPane("reg").style.zIndex = 410; map.createPane("tag").style.zIndex = 420;  // meeting places on top
+  map.createPane("area").style.zIndex = 390;
   const lt = L.featureGroup().addTo(map), lr = L.featureGroup();
+  // common lordships (issue #9): today's districts as an approximation of the core, from config/areas.tsv
+  const la = L.geoJSON(areas || {type: "FeatureCollection", features: []}, {pane: "area",
+    style: {color: "#7a4e14", weight: 1.2, fillColor: "#d7b95a", fillOpacity: .22, dashArray: "4 3"},
+    onEachFeature: (f, l) => { const p = f.properties;
+      l.bindPopup(`<b>${esc(p.area)}</b><br>${esc(p.rulers)} · ${esc(p.period)}<br>${p.refs} Registerverweise` +
+        (p.labels.length ? `<br><span class="meta">${p.links.slice(0, 6).map((h, i) => h ? `<a href="../${esc(h)}">${esc(p.labels[i])}</a>` : esc(p.labels[i])).join(" · ")}</span>` : "") +
+        `<br><span class="meta">Fläche: ${esc(p.note)} (Näherung, nicht die historische Grenze)</span>`); }});
   let st = null;
   // meeting places: the area shows the Abschiede in the chosen years (from the counts per decade)
   const inYears = dec => !st || !st.active ? Object.values(dec).reduce((a, b) => a + b, 0)
@@ -347,7 +355,8 @@ if (bigmap && window.L) Promise.all([getJSON("tagungsorte.json"), getJSON("place
   const ys = tag.flatMap(p => p[4]).concat(reg.flatMap(p => p[7]));
   if (ys.length) st = dateSlider($("#myears"), Math.min(...ys), Math.max(...ys), () => draw());
   const tog = (id, layer) => { const c = $(id); if (c) c.addEventListener("change", () => (c.checked ? layer.addTo(map) : map.removeLayer(layer))); };
-  tog("#mt-tag", lt); tog("#mt-reg", lr);
+  tog("#mt-tag", lt); tog("#mt-reg", lr); tog("#mt-area", la);
+  if ($("#mt-area") && $("#mt-area").checked) la.addTo(map);
   if ($("#mt-reg") && $("#mt-reg").checked) lr.addTo(map);
 });
 const minimap = $("#minimap");

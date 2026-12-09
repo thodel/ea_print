@@ -90,6 +90,22 @@ def build(out: Path, page, write) -> dict:
     rpts.sort(key=lambda x: -x[4])
     write(out / "k" / "places.json", json.dumps(rpts, ensure_ascii=False, separators=(",", ":")))
 
+    # common lordships as areas (ea_print.areas), with links into the register
+    ar = src / "areas.geojson"
+    areas = json.loads(ar.read_text()) if ar.exists() else {"type": "FeatureCollection", "features": []}
+    for f in areas["features"]:
+        f["properties"]["links"] = [link(c) for c in f["properties"]["clusters"]]
+    write(out / "k" / "areas.geojson", json.dumps(areas, ensure_ascii=False, separators=(",", ":")))
+    # lands and regions without a point: listed beside the map
+    lands = []
+    for r in reg:
+        c = clusters.get(r["cluster"])
+        if c and r["lat"] is None and (r.get("note") or "").startswith(("Land", "Gewässer")):
+            nref = len(c.get("refs") or []) + sum(len(s.get("refs") or []) for s in c.get("subs") or [])
+            lands.append((nref, c["label"], link(r["cluster"])))
+    lands.sort(key=lambda x: -x[0])
+    land_li = "".join(f'<li><a href="../{e(h)}">{e(lab)}</a> <span class="meta">{n}</span></li>' for n, lab, h in lands[:80] if h)
+
     nreg = sum(1 for r in reg if r.get("note") != "Sachstichwort, kein Ort")
     tn = sum(t["n"] for t in tag)
     tl = sum(g["n"] for g in tpts)
@@ -103,7 +119,8 @@ def build(out: Path, page, write) -> dict:
         'Ortsverzeichnis aus Wikidata identifizieren liessen; die Grösse zeigt die Zahl der zitierenden Stücke, blasse '
         'Kreise sind unsichere Zuordnungen. Ein Klick zeigt den Ort mit Link ins Register.</p>'
         '<div class="maptools"><label><input type="checkbox" id="mt-tag" checked> Tagungsorte</label> '
-        '<label><input type="checkbox" id="mt-reg"> Registerorte</label></div>'
+        '<label><input type="checkbox" id="mt-reg"> Registerorte</label> '
+        '<label><input type="checkbox" id="mt-area" checked> Gemeine Herrschaften</label></div>'
         '<div class="ctl wide" id="myears"></div><div class="map" id="bigmap"></div>'
         f'<p class="meta">Tagungsorte: {len(tpts)} Orte mit {num(tl)} von {num(tn)} Abschieden mit Ortsangabe '
         f'({100 * tl / max(tn, 1):.0f} %); Registerorte: {num(len(rpts))} von {num(nreg)} Ortseinträgen verortet '
@@ -111,6 +128,12 @@ def build(out: Path, page, write) -> dict:
         'Wo das Ortsverzeichnis zwischen gleichnamigen Orten schwankt, entscheiden die Tagungsorte (Rapperswil SG, '
         'Biel BE, Freiburg i. Ü.); die Orte (Stände) stehen bei ihrem Hauptort. '
         'Grundlage: Wikidata (CC0), Karte © OpenStreetMap.</p>'
+        + (f'<p class="meta"><b>Gemeine Herrschaften</b> ({len(areas["features"])}): gestrichelt, mit Herrschaft, regierenden '
+           'Orten und Zeitraum. Ihre damaligen Grenzen gibt es nicht als freie Daten; die Flächen sind heutige Bezirke, die '
+           'den Kern der Herrschaft decken (Umrisse © OpenStreetMap), eine Näherung zur Orientierung, nicht die historische '
+           'Grenze.</p>' if areas["features"] else "")
+        + (f'<h2>Länder, Landschaften und Gewässer</h2><p class="meta">Ohne Punkt auf der Karte; nach Zahl der '
+           f'Registerverweise.</p><ul class="chips">{land_li}</ul>' if land_li else "")
         + (f'<h2>Tagungsorte ohne Koordinaten</h2><p class="meta">Gebiete (Wallis, Gaster, Rheinthal …), unklare und '
            f'selten genannte Orte; mindestens zwei Abschiede.</p><ul class="chips">{chips}</ul>' if chips else "")), 1,
         [("Karte", "")], head=LEAFLET))

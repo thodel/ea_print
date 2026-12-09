@@ -1,0 +1,15 @@
+area	register	osm	rulers	period	note
+Landgrafschaft Thurgau	^(Landgrafschaft )?Thurgau\b	Thurgau, Schweiz	VII, ab 1712 VIII Orte	1460–1798	heute Kanton Thurgau, ohne die Stadt Diessenhofen
+Grafschaft Baden	^(Grafschaft )?Baden, (Grafschaft|Vogtei)|^Grafschaft Baden	Bezirk Baden, Aargau|Bezirk Zurzach, Aargau	VIII Orte, ab 1712 Zürich, Bern, Glarus	1415–1798	heute Bezirke Baden und Zurzach
+Freie Ämter	^(Obere |Untere )?Freie? ?Ämter|^Freiämter|^Freiamt	Bezirk Bremgarten, Aargau|Bezirk Muri, Aargau	VI, später VIII Orte; ab 1712 geteilt	1415–1798	heute Bezirke Bremgarten und Muri
+Rheintal	^Rheinthal|^Rheintal	Wahlkreis Rheintal, St. Gallen	VIII Orte und Appenzell	1490–1798	heute Wahlkreis Rheintal
+Grafschaft Sargans	^Sargans	Wahlkreis Sarganserland, St. Gallen	VII, ab 1712 VIII Orte	1483–1798	heute Wahlkreis Sarganserland
+Gaster und Uznach	^Gaster|^Uznach	Wahlkreis See-Gaster, St. Gallen	Schwyz und Glarus	1438–1798	heute Wahlkreis See-Gaster, ohne Rapperswil
+Lauis (Lugano)	^Lauis	Distretto di Lugano	XII Orte	1512–1798	heute Bezirk Lugano
+Luggarus (Locarno) und Mainthal	^Luggarus|^Mainthal|^Maienthal	Distretto di Locarno|Distretto di Vallemaggia	XII Orte	1512–1798	heute Bezirke Locarno und Vallemaggia
+Mendris (Mendrisio)	^Mendris	Distretto di Mendrisio	XII Orte	1512–1798	heute Bezirk Mendrisio
+Bellenz, Bollenz und Riviera	^Bellenz|^Bollenz|^Riviera|^Revier	Distretto di Bellinzona|Distretto di Blenio|Distretto di Riviera	Uri, Schwyz, Nidwalden	1500–1798	heute Bezirke Bellinzona, Blenio und Riviera
+Grandson	^Grandson	Grandson, District du Jura-Nord vaudois	Bern und Freiburg	1475–1798	nur heutige Gemeinde Grandson als Kern; die Herrschaft war grösser
+Orbe und Echallens	^Orbe|^Orbach|^Tscherliz|^Echallens	District du Gros-de-Vaud	Bern und Freiburg	1475–1798	heute Bezirk Gros-de-Vaud (Echallens), Orbe ohne eigene Fläche
+Murten	^Murten	See/Lac, Freiburg	Bern und Freiburg	1475–1798	heute Seebezirk
+Schwarzenburg	^Schwarzenburg|^Graßburg|^Grasburg	Schwarzenburg, Bern	Bern und Freiburg	1423–1798	nur heutige Gemeinde Schwarzenburg als Kern; die Herrschaft war grösser

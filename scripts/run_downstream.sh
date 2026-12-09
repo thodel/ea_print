@@ -21,6 +21,7 @@ ssh -o BatchMode=yes "$TEI" 'cd /home/dh/ea_print/data && /home/dh/ea_print/.ven
 .venv/bin/python -m ea_print.superindex
 .venv/bin/python -m ea_print.places
 .venv/bin/python -m ea_print.superindex      # again: the register places now know their coordinates
+.venv/bin/python -m ea_print.areas         # common lordships as areas (OSM outlines, cached)
 .venv/bin/python -m ea_print.verweise
 .venv/bin/python -m ea_print.analysis
 [ -n "${EA_EMBED:-}" ] && scripts/run_embed.sh   # only changed texts are sent (cache on tei)

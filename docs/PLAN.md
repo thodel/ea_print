@@ -614,3 +614,20 @@ keine Kette mehr, ein Jahr als Rubrik («…, 1792») fällt weg. Gleichnamige K
 Stück (`k-` + 8 Zeichen) statt aus der Reihenfolge und bleibt über einen Neubau gleich, solange das zentrale Stück dasselbe ist.
 Stand: 1 342 Ketten.
 
+## Karte: Registerorte und Gemeine Herrschaften (2026-12-09, Issue #9)
+
+- **Weiler blockieren keine Gemeinde mehr** (`places.resolve`): ein Weiler oder eine Flur gleichen Namens zählt nicht als
+  Konkurrent einer Gemeinde oder Stadt (Pfyn TG, Maienfeld, Wartau waren deshalb ohne Punkt).
+- **Kleine Orte jenseits der Grenze**: Ortsteile (Q253019) und Dörfer in Deutschland (Q116457956) im Grenzraum ins
+  Ortsverzeichnis (49 895 Einträge, vorher 45 529). Die Abfrage für Frankreich bricht am öffentlichen Endpunkt gelegentlich ab;
+  dann einzeln wiederholen (`places._sparql("border_Q142", …)`), sonst fehlen die französischen Grenzorte.
+- **Weitere Sachwörter** in `config/register_not_place.tsv` («Volksanfragen», «Wachtanstalten» …), Zeilen «Vgl. …» und
+  Abschnittstitel «IV. …» gelten nicht als Ortslemma.
+- Verortet sind jetzt **60 % der Ortsverweise** (ohne Sachstichworte; vorher 53 %); 3 748 Ortseinträge mit Punkt.
+- **Gemeine Herrschaften als Flächen** (`ea_print/areas.py`, `config/areas.tsv`): 14 Herrschaften, gezeichnet mit den heutigen
+  Bezirken, die ihren Kern decken (Umrisse aus OpenStreetMap über Nominatim, vereinfacht, Cache `data/osm_areas/`), mit
+  regierenden Orten, Zeitraum und Links ins Register; auf der Karte als Näherung bezeichnet, nicht als historische Grenze.
+  Grandson und Schwarzenburg nur mit der heutigen Gemeinde als Kern.
+- **Länder, Landschaften und Gewässer** stehen als Liste unter der Karte.
+Offen: rund 32 000 Ortsverweise ohne Punkt, darunter weitere Sachwörter und mehrdeutige Namen (Marbach, Thal, Kappel).
+

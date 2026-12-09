@@ -979,7 +979,8 @@ def reattach_orphans(entries: list[dict], reach: int = 80, keep: set | frozenset
         if m := re.fullmatch(r"\(?(.+?),?\s*Forts\.?\)?", lab):   # «(Zürich, Forts.)»: the heading goes on
             last[key] = (i, m.group(1).strip(" ,"))
             continue
-        if e["id"] in keep or (place_like(lab) and norm(lab) not in not_place()):
+        if e["id"] in keep or (place_like(lab) and norm(lab) not in not_place()
+                               and not re.match(r"Vgl\.|[IVX]+\.\s", lab)):   # «Vgl. Genf», «IV. Einkünfte …»
             last[key] = (i, lab)
             continue
         head = last.get(key)

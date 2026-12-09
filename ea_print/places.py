@@ -63,6 +63,7 @@ CLASSES = {
     "Q262166": ("municipality", 5), "Q667509": ("municipality", 5), "Q484170": ("municipality", 5),
     "Q747074": ("municipality", 5), "Q42744322": ("city", 5), "Q1187811": ("college town", 3),
     "WIDE": ("town abroad", 3),  # Q_WIDE: larger towns beyond the border box
+    "Q253019": ("Ortsteil", 2), "Q116457956": ("village in Germany", 2),   # issue #9: small places across the border
 }
 COUNTRY = {"Q39": "CH", "Q183": "DE", "Q40": "AT", "Q142": "FR", "Q38": "IT", "Q347": "LI", "Q29": "ES", "Q55": "NL",
            "Q31": "BE", "Q145": "GB", "Q213": "CZ", "Q36": "PL", "Q28": "HU", "Q32": "LU"}
@@ -81,7 +82,7 @@ Q_CANTON_OF = """SELECT ?item ?canton WHERE {
 }"""
 Q_CANTONS = "SELECT ?canton ?iso WHERE { ?canton wdt:P31 wd:Q23058 ; wdt:P300 ?iso . }"
 Q_BORDER = """SELECT ?item ?coord ?country ?class ?nm WHERE {
-  VALUES ?class { wd:Q262166 wd:Q667509 wd:Q484170 wd:Q747074 wd:Q515 wd:Q532 wd:Q1549591 wd:Q42744322 }
+  VALUES ?class { wd:Q262166 wd:Q667509 wd:Q484170 wd:Q747074 wd:Q515 wd:Q532 wd:Q1549591 wd:Q42744322 wd:Q253019 wd:Q116457956 }
   VALUES ?country { wd:Q183 wd:Q40 wd:Q142 wd:Q38 wd:Q347 }
   ?item wdt:P31 ?class ; wdt:P17 ?country ; p:P625/psv:P625 [ wikibase:geoLatitude ?lat ; wikibase:geoLongitude ?lon ] ;
         wdt:P625 ?coord .
@@ -468,13 +469,19 @@ def resolve(cluster: dict, gaz: Gazetteer, hls_cat: dict, kf_cache, vol_canton: 
             merged.append(r)
     ranked = merged
     best_s, best_name, best_q, by_hint = ranked[0]
-    lead = best_s - ranked[1][0] if len(ranked) > 1 else 99
+
+    def cls(q: str) -> int:
+        return max((CLASSES.get(c, ("", 0))[1] for c in gaz.items[q]["classes"]), default=0)
+    # a hamlet or locality of the same name (Pfyn TG has one, so have Maienfeld, Wartau, Thal) does not compete with
+    # a municipality or town: the register names the place everyone knows (issue #9)
+    rivals = [r for r in ranked[1:] if not (cls(best_q) >= 4 and cls(r[2]) <= 1)]
+    lead = best_s - rivals[0][0] if rivals else 99
     out["candidates"] = [{"qid": q, "names": gaz.items[q]["names"][:3], "canton": gaz.items[q].get("canton"),
                           "score": round(s, 1)} for s, _, q, _ in ranked[:5]]
     if lead < 6 or best_s < 95:
         return out
     # the class bonus must not be what decides between two places of the same name in the same canton
-    same = [r for r in ranked[1:] if r[1] >= best_name and gaz.items[r[2]].get("canton") == gaz.items[best_q].get("canton")]
+    same = [r for r in rivals if r[1] >= best_name and gaz.items[r[2]].get("canton") == gaz.items[best_q].get("canton")]
     if same and lead < 10:
         return out
     it = gaz.items[best_q]
