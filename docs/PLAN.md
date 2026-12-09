@@ -631,7 +631,7 @@ Stand: 1 342 Ketten.
 - **Länder, Landschaften und Gewässer** stehen als Liste unter der Karte.
 Offen: rund 32 000 Ortsverweise ohne Punkt, darunter weitere Sachwörter und mehrdeutige Namen (Marbach, Thal, Kappel).
 
-## Rest der Prüfliste (2026-12-10, Issue #11)
+## Rest der Prüfliste (2026-12-09, Issue #11)
 
 - **Verzeichnisse der Tagsatzungen** (`site_sections`): Zeilen ohne Punkt nach der Nummer («33 | …»), ohne Datum
   («? | Bellenz», «In der Fasten») und mit «oder» im Datum werden gelesen; eine Nummer, die zwischen ihren Nachbarn aus der
