@@ -13,7 +13,7 @@ und die Ketten bestehen aus Punkten statt aus ganzen Abschieden.
 
 | | Anzahl |
 |---|---|
-| Punkte insgesamt | 74 449 |
+| Punkte insgesamt | 74 159 (nach Schritt 0) |
 | davon mit eigenem Text (≥ 40 Zeichen, ohne reine Verweise) | 61 793 |
 | davon länger als 4 000 Zeichen (alle Punkte) | 2 439 |
 | Punkte ohne Text (Buchstaben in Sammelverweisen) | 5 928 |
@@ -26,6 +26,12 @@ also am Zeilenanfang zerschnittene Daten («vom | 1. August 1291»). Betroffen s
 ## Schritte
 
 ### 0. Grundlage bereinigen (Mac, ohne GPU)
+
+**Erledigt 10.12.2026.** Eine Zahl vor einem Monatsnamen eröffnet keinen Punkt mehr (`segment.DATE_AFTER`): 754 zerschnittene
+Daten wieder im Text, 74 159 Punkte (vorher 74 913), keiner beginnt mehr mit einem Monatsnamen. Jeder Punkt hat eine Kennung
+(`pid`: `p-c`, `p-0` vor dem ersten Zeichen, `p-c.2` bei doppeltem Zeichen; keine doppelten), die Stückseite setzt sie als Anker
+(`…/0345.html#p-c`). 50 Stichproben geprüft: Trennung richtig; ein Altfall mit gestörter Buchstabenfolge (Bd. 3/1 Nr. 455, s/q).
+
 - Fehlende Stücke (#6): erledigt am 4.12.2026.
 - `segment.py`: Eine Zahl vor einem Monatsnamen eröffnet keinen Punkt.
 - Feste Kennung je Punkt, `EA_4_1b-0345#p-c`; kommt ein Zeichen im Stück doppelt vor, mit Zähler (`#p-c.2`). Die Stückseite

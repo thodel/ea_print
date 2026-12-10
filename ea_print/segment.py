@@ -240,12 +240,30 @@ def parse_envoys(text: str) -> tuple[list[dict], list[str], list[str]]:
     return out, unknown, refs
 
 
+# a day before a month name: «1. August», «20. Mai», «8. und 9. September» (issue #1, step 0)
+DATE_AFTER = re.compile(r"(?:\*\*)?\s*(?:(?:und|u\.|bis|oder)\s+\d{1,2}\.\s*)?"
+                        r"(?:Jan|Jän|Jenn|Feb|Horn|Mär|Merz|Apr|Mai|May|Jun|Brach|Jul|Heu|Aug|Sep|Herbst|Oct|Okt|Wein|Nov|"
+                        r"Winter|Dec|Dez|Christ)[a-zäöü]*\b")
+
+
+def item_ids(items: list[dict]) -> None:
+    """A fixed id for each point of a piece: «p-c» after its sign, «p-0» for text before the first sign, «p-c.2» for a
+    sign that comes twice; the piece page anchors them (EA_4_1b-0345#p-c)."""
+    seen: Counter = Counter()
+    for it in items:
+        base = f'p-{it["sig"] or 0}'
+        seen[base] += 1
+        it["pid"] = base if seen[base] == 1 else f"{base}.{seen[base]}"
+
+
 def split_items(text: str, last: str | None) -> tuple[list[tuple[str | None, str]], str | None]:
     """Running text -> [(sig, text)]; sig None for text before the first item (continued from the previous one)."""
     parts, pos, cur, sig = [], 0, None, last
     for m in ITEM.finditer(text):
         cand = m.group(2)
         if cand not in letters_after(sig):
+            continue
+        if cand.isdigit() and DATE_AFTER.match(text, m.end()):   # «vom 1. August 1291»: a date, not point 1
             continue
         if m.start() > pos or cur is not None:
             parts.append((cur, text[pos:m.start()].strip()))
@@ -688,6 +706,7 @@ def record(p: Piece, report: dict) -> dict:
                               "target": {"herrschaft": ms.group("h"), "art": None, "art_to": None, "topic": None}})
             else:
                 items.append({"sig": sig, "kind": kind, "text": x, "pb": pbid})
+    item_ids(items)
     if items and items[0]["sig"] is None:
         first = items[0]
         if h["date_text"] is None and (m := LEAD_DATE.match(first["text"])):

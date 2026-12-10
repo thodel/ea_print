@@ -183,3 +183,16 @@ def test_roman_and_list_rows():
     assert parse_row("723.|In der Fasten.|Rapperswyl.|Zürich, Schwyz und Glarus.|1.")["place"] == "Rapperswyl"
     assert same_place("An d. Sense", "An der Sense") and same_place("Elgg", "Elgau (Elgg)")
     assert same_place("Wattwyl u. Lichtensteig", "Lichtensteig und Wattwyl") and not same_place("Lauis", "Brunnen")
+
+
+def test_dates_are_not_items():
+    from ea_print.segment import item_ids, split_items
+    parts, _ = split_items("Die Urkunde fehlt, bezeugt durch den Bundbrief vom 1. August 1291 (unten Absch. 2).", None)
+    assert [p[0] for p in parts] == [None]
+    parts, _ = split_items("a. Erstens. b. Am 8. und 9. September Tag zu Baden. c. Drittens.", None)
+    assert [p[0] for p in parts] == ["a", "b", "c"]
+    parts, _ = split_items("Wird beschlossen: 1. Die Boten sollen reiten. 2. Jedes Ort zahlt.", None)
+    assert [p[0] for p in parts] == [None, "1", "2"]
+    items = [{"sig": None}, {"sig": "a"}, {"sig": "b"}, {"sig": "a"}]
+    item_ids(items)
+    assert [i["pid"] for i in items] == ["p-0", "p-a", "p-b", "p-a.2"]

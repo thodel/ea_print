@@ -445,7 +445,7 @@ def piece_html(v: dict, r: dict) -> str:
         body += ('<section class="envoys"><h2>Gesandte</h2><table class="pieces"><thead><tr><th>Ort</th><th>Name</th>'
                  f'<th>Amt</th></tr></thead><tbody>{rows}</tbody></table></section>')
     if r.get("items"):
-        its = "".join(f'<div class="item {e(i["kind"].replace("+", "-"))}" title="{e(ITEM_KIND_DE.get(i["kind"], i["kind"]))}">'
+        its = "".join(f'<div class="item {e(i["kind"].replace("+", "-"))}"{" id=" + chr(34) + e(i["pid"]) + chr(34) if i.get("pid") else ""} title="{e(ITEM_KIND_DE.get(i["kind"], i["kind"]))}">'
                       f'{"<b class=sig>" + e(i["sig"]) + ".</b> " if i["sig"] else ""}{rich(i["text"])}'
                       f'{" " + target_html(i["target"]) if i.get("target") else ""}</div>'
                       for i in r["items"])
