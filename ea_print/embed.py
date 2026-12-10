@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import re
 import json
 import os
 import sqlite3
@@ -68,6 +69,9 @@ def units() -> list[dict]:
     return out
 
 
+NOTE_REF = re.compile(r"\b(?:siehe|s\.)\s+Note\)?\.?", re.I)
+
+
 def point_units(head: bool = False) -> list[dict]:
     """One unit per negotiated point (issue #1, step 1): {id «piece#p-c», piece, year, text}. With `head` the text
     starts with kind, place and year of the Abschied; off by default, since the 2026-12-10 probe showed that the
@@ -83,6 +87,8 @@ def point_units(head: bool = False) -> list[dict]:
             h = ", ".join(x for x in (r.get("kind"), r.get("place"), str(r.get("year") or "")) if x)
             for i in its:
                 t = i["text"]
+                if m := NOTE_REF.search(t):        # «…; siehe Note.» ends the point: what follows is the editor's note
+                    t = t[:m.end()]
                 parts = [t[k:k + CHUNK] for k in range(0, min(len(t), 4 * CHUNK), CHUNK)]
                 out.append({"id": f'{r["id"]}#{i.get("pid") or "p-" + str(i.get("sig") or 0)}', "piece": r["id"],
                             "year": r.get("year"), "parts": [(h + ". " if head and h else "") + x for x in parts]})
@@ -176,6 +182,27 @@ def embed(kind: str = "referat") -> None:
     print(f"{kind}: {len(rows)} vectors -> {OUT / (kind + '.npy')} ({time.time() - t0:.0f}s)", flush=True)
 
 
+def embed_points(block: int = 2000) -> None:
+    """Set `punkt` (issue #1, step 1): one vector per point, the mean of its chunks -> out/embed/punkt.npy + .json."""
+    import httpx
+    units = point_units()
+    print(f"punkt: {len(units)} points, {sum(len(u['parts']) for u in units)} texts", flush=True)
+    OUT.mkdir(parents=True, exist_ok=True)
+    X = np.lib.format.open_memmap(OUT / "punkt.npy", mode="w+", dtype=np.float16, shape=(len(units), DIM))
+    t0 = time.time()
+    with httpx.Client() as client:
+        for i in range(0, len(units), block):
+            us = units[i:i + block]
+            vec = embed_texts("punkt", [t for u in us for t in u["parts"]], client)
+            for j, u in enumerate(us):
+                X[i + j] = np.mean([vec[t] for t in u["parts"]], axis=0)
+            print(f"  {i + len(us)}/{len(units)} ({time.time() - t0:.0f}s)", flush=True)
+    X.flush()
+    meta = [{k: u[k] for k in ("id", "piece", "year")} for u in units]
+    (OUT / "punkt.json").write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")))
+    print(f"punkt: {len(units)} vectors -> {OUT / 'punkt.npy'} ({time.time() - t0:.0f}s)", flush=True)
+
+
 def reduce(X: np.ndarray, dims: int, block: int = 4096) -> np.ndarray:
     """PCA to `dims` dimensions in blocks, rows normalised (as ssrq_print.embed.reduce)."""
     n = X.shape[0]
@@ -199,7 +226,8 @@ def reduce(X: np.ndarray, dims: int, block: int = 4096) -> np.ndarray:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("kind", nargs="?", default="referat", choices=list(INSTRUCT))
-    embed(ap.parse_args().kind)
+    kind = ap.parse_args().kind
+    embed_points() if kind == "punkt" else embed(kind)
 
 
 if __name__ == "__main__":

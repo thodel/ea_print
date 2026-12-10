@@ -55,6 +55,12 @@ Daten wieder im Text, 74 159 Punkte (vorher 74 913), keiner beginnt mehr mit ein
 - **Vorrang:** SSRQ, Telefonbücher und Vernetzte Schweiz gehen vor. Heute macht `embed.py` nur 5 s Pause je Anfrage. Für diesen
   grösseren Lauf hält es an, solange `priority_busy()` zutrifft. Der Cache macht den Lauf jederzeit fortsetzbar.
 - **Fertig, wenn:** `out/embed/punkt.npy` vollständig ist (rund 320 MB, nicht im Repo).
+- **Erledigt 10.12.2026:** 57 730 Punkte, 68 642 Texte, 774 s auf GPUStack (mit Zustimmung trotz laufendem Telefonbuch-Auftrag).
+  `out/embed/punkt.npy` (296 MB) und `punkt.json` (id, piece, year); keine leeren Zeilen. Aufruf:
+  `python -m ea_print.embed punkt` (auf tei, mit `scripts/env_tei.sh`).
+  - Punkte enden bei «siehe Note.» bzw. «S. Note»; was folgt, ist die Anmerkung der Herausgeber (`NOTE_REF`).
+  - Über alle Punkte stammen 3 % der fünf nächsten Nachbarn aus demselben Abschied.
+  - Rest aus Schritt 0: etwa 24 Punkte über 1000 Zeichen enthalten mehrere zusammengewachsene Punkte.
 
 ### 2. Messen, bevor Gewichte gesetzt werden
 - **Automatisch:** Die ausdrücklichen Verweise auf einzelne Herrschaftsartikel dienen als bekannte Paare. Das Signal `verweis` ist
