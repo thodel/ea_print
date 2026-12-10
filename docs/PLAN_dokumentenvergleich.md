@@ -44,8 +44,14 @@ Daten wieder im Text, 74 159 Punkte (vorher 74 913), keiner beginnt mehr mit ein
   gemittelt. Reine Verweise und Punkte unter 40 Zeichen fallen weg.
 - Stücke mit nur einem Punkt und die Herrschaftsartikel behalten ihren Vektor aus `referat`. Beide Sets brauchen deshalb dieselbe
   Instruktion.
-- **Probelauf mit 500 Punkten**: Zeit messen, Einfluss des Kopfs prüfen (Punkte dürfen nicht nach Tag statt nach Gegenstand
-  zusammenfallen). Danach die Laufzeit für etwa 62 000 Texte angeben.
+- **Probelauf mit 500 Punkten (erledigt 10.12.2026):** 500 Punkte aus 60 Abschieden, 612 Texte je Variante, je 7 s.
+  - Mit Kopf stammen 56 % der fünf nächsten Nachbarn aus demselben Abschied, ohne Kopf 19 % (zufällig 3 %). Die
+    Wortüberschneidung mit den Nachbarn bleibt gleich (0,043 gegenüber 0,019 bei Zufallspaaren). Der Kopf bündelt also
+    nach Tag, ohne den Gegenstand besser zu treffen. **Entscheid: ohne Kopf** (`point_units(head=False)` ist Standard).
+  - Stichproben über Abschiede hinweg passen sachlich (Neuenburg/Longueville, päpstlicher Dienst, Durchpass).
+    Redaktionelle Punkte wie «siehe Note» tauchen als Nachbarn vieler Punkte auf; sie sollten vor dem Lauf wegfallen.
+  - Laufzeit für alle 69 004 Texte: etwa 15 Minuten GPU-Zeit. Der Probelauf lief mit Zustimmung trotz laufendem
+    Telefonbuch-Auftrag; der volle Lauf wartet weiterhin auf `priority_busy()`.
 - **Vorrang:** SSRQ, Telefonbücher und Vernetzte Schweiz gehen vor. Heute macht `embed.py` nur 5 s Pause je Anfrage. Für diesen
   grösseren Lauf hält es an, solange `priority_busy()` zutrifft. Der Cache macht den Lauf jederzeit fortsetzbar.
 - **Fertig, wenn:** `out/embed/punkt.npy` vollständig ist (rund 320 MB, nicht im Repo).

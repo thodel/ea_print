@@ -30,6 +30,8 @@ DIM = 2560
 BATCH = 32
 INSTRUCT = {"referat": "Instruct: Given the summary of the negotiations of a Swiss federal diet (Tagsatzung) or of an "
                        "article on a common lordship, find texts on the same matter\nQuery: "}
+INSTRUCT["punkt"] = INSTRUCT["referat"]   # one space with the Abschiede and articles (issue #1, step 1)
+CHUNK = 1500
 OUT = config.OUT_DIR / "embed"
 CACHE = config.DATA_DIR / "embed.sqlite"
 LIMIT = 4000
@@ -64,6 +66,51 @@ def units() -> list[dict]:
                             "no": f"{r['no']}{r.get('sub') or ''}" if r["no"] is not None else "",
                             "title": (r.get("kind") or " ".join(r.get("heading") or []))[:160], "text": t[:LIMIT]})
     return out
+
+
+def point_units(head: bool = False) -> list[dict]:
+    """One unit per negotiated point (issue #1, step 1): {id «piece#p-c», piece, year, text}. With `head` the text
+    starts with kind, place and year of the Abschied; off by default, since the 2026-12-10 probe showed that the
+    head makes points cluster by meeting (56 % of top-5 neighbours from the same piece, 19 % without); points of a piece with a single
+    point and pure cross-references are left out (the piece vector serves). Long points come in chunks of CHUNK
+    characters (`parts`), averaged after embedding."""
+    out = []
+    for path in sorted((config.OUT_DIR / "split").glob("*.jsonl")):
+        for r in jsonl(path):
+            its = [i for i in r.get("items") or [] if i.get("kind") != "verweis" and len(i.get("text") or "") >= 40]
+            if len(its) < 2 or r.get("part") in ("herrschaft", "schirmort"):
+                continue
+            h = ", ".join(x for x in (r.get("kind"), r.get("place"), str(r.get("year") or "")) if x)
+            for i in its:
+                t = i["text"]
+                parts = [t[k:k + CHUNK] for k in range(0, min(len(t), 4 * CHUNK), CHUNK)]
+                out.append({"id": f'{r["id"]}#{i.get("pid") or "p-" + str(i.get("sig") or 0)}', "piece": r["id"],
+                            "year": r.get("year"), "parts": [(h + ". " if head and h else "") + x for x in parts]})
+    return out
+
+
+def embed_texts(kind: str, texts: list[str], client) -> dict[str, np.ndarray]:
+    """Vectors for texts, through the cache; new ones from GPUStack (giving way like `embed`)."""
+    from .llm_slots import priority_busy
+    db = _db()
+    keys = {t: _key(kind, t) for t in texts}
+    have = {}
+    ks = list(set(keys.values()))
+    for i in range(0, len(ks), 900):
+        q = ks[i:i + 900]
+        have.update(db.execute(f"SELECT key, vec FROM emb WHERE key IN ({','.join('?' * len(q))})", q))
+    todo = [t for t in dict.fromkeys(texts) if keys[t] not in have]
+    pause = float(os.environ.get("EA_EMBED_YIELD", "5"))
+    for i in range(0, len(todo), BATCH):
+        b = todo[i:i + BATCH]
+        vecs = _request([INSTRUCT[kind] + t for t in b], client)
+        rows = [(keys[t], np.asarray(v, dtype=np.float16).tobytes()) for t, v in zip(b, vecs)]
+        db.executemany("INSERT OR REPLACE INTO emb VALUES (?, ?)", rows)
+        db.commit()
+        have.update(rows)
+        while priority_busy():                 # a priority job runs: wait, do not just slow down
+            time.sleep(pause * 6)
+    return {t: np.frombuffer(have[keys[t]], dtype=np.float16).astype(np.float32) for t in texts}
 
 
 def _db() -> sqlite3.Connection:
