@@ -70,6 +70,18 @@ Daten wieder im Text, 74 159 Punkte (vorher 74 913), keiner beginnt mehr mit ein
   fest, 40 prüfen sie.
 - **Fertig, wenn:** Gewichte und Schwellen in `config/piecelinks.toml` aus den Paaren kommen und die Trefferquote der 40
   Prüfpaare im Plan steht.
+- **Automatisch, gemessen 10.12.2026** (`python -m ea_print.linkeval`, 3000 Artikel, `out/linkeval/auto.json`):
+  - Ein Herrschaftsartikel ist genau der Punkt, der aus seinem Abschied herausgenommen wurde. Der Rest des Abschieds handelt
+    meist von anderem. Der eigene Abschied steht deshalb selten unter den ersten 10: Referat 0,5 %, Standardgewichte 0,7 %,
+    bester Punkt 2,9 % (4 % bei Abschieden mit Punkten). Die Punkte treffen sechsmal öfter, als Massstab taugt der Test nicht.
+  - Zeit, Ort und Gesandte sind für diese Paare trivial (derselbe Tag); Artikel haben kein eigenes Register und keine
+    Gesandten. Diese Gewichte müssen aus den Paaren von Hand kommen.
+  - Stil der Bearbeiter: Von den 10 nächsten Nachbarn stammen beim Referat 58 % aus demselben Band, bei den Punkten 36 %.
+- **Von Hand, vorbereitet 10.12.2026** (`python -m ea_print.linkeval pairs`): 120 Paare aus Punkten, Artikeln und Abschieden
+  ohne Punkte. Schichten: Einbettung Rang 1–3 (40), 4–15 (30), 16–40 (25), Registerpartner ausserhalb der ersten 40 (25).
+  68 Paare über Bände hinweg, 70 mit mehr als 10 Jahren Abstand. Bewertungsseite auf claude.ai (privat, Bewertungen in ihrer
+  Datenbank). Danach `ratings.json` ablegen und `python -m ea_print.linkeval fit`: nicht-negative logistische Anpassung auf
+  80 Paaren, Schwelle nach F1, Prüfung auf 40.
 
 ### 3. Verknüpfung der Punkte
 - `piecelinks.py` für Punkte und Artikel, zusammen rund 83 000 Einheiten, mit den bisherigen Signalen.
