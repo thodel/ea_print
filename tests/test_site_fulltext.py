@@ -1,0 +1,29 @@
+import json
+
+import numpy as np
+
+from ea_print import site_fulltext as F
+
+
+def test_quantise():
+    X = np.random.default_rng(0).normal(size=(5, 768)).astype(np.float32)
+    q8, sc = F.quantise(X)
+    assert q8.shape == (5, F.DIMS) and np.abs(q8).max() == 127
+    Y = X[:, :F.DIMS] / np.linalg.norm(X[:, :F.DIMS], axis=1, keepdims=True)
+    assert np.allclose(q8 * sc[:, None], Y, atol=0.01)
+
+
+def test_postings_roundtrip(tmp_path):
+    ps = [(0, 1), (3, 2), (300, 255), (70000, 1)]
+    blob, prev = bytearray(), -1
+    for k, n in ps:
+        F._varint(k - prev - 1, blob)
+        blob.append(n)
+        prev = k
+    (tmp_path / "ix").mkdir()
+    (tmp_path / "ix" / "zo.bin").write_bytes(bytes(blob))
+    (tmp_path / "ix" / "zo.json").write_text(json.dumps({"zoll": [0, len(blob), len(ps)]}))
+    r = F.Reader.__new__(F.Reader)
+    r.d, r._ix = tmp_path, {}
+    assert r.postings("zoll") == ps
+    assert r.postings("zollamt") == []

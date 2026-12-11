@@ -254,6 +254,8 @@ def build(out: Path):
     reg = site_register.build(out, page, write)
     from . import site_search
     site_search.build_search(out, page, write)
+    from . import site_fulltext
+    site_fulltext.build_fulltext(out, write)
     build_simmap(out)
     site_extra.build_sankey(out, page, write)
     site_extra.build_verweise(out, page, write)
@@ -451,7 +453,7 @@ def piece_html(v: dict, r: dict) -> str:
                       for i in r["items"])
         body += f'<section class="edition"><h2>Verhandlungen</h2>{its}</section>'
     if r.get("source"):
-        body += ('<section class="edition source"><h2>Aktenstück (Wortlaut)</h2>'
+        body += ('<section class="edition source" id="akt"><h2>Aktenstück (Wortlaut)</h2>'
                  + "".join(f"<p>{rich(x['text'])}</p>" for x in r["source"]) + "</section>")
     if r.get("refs") or r.get("xrefs"):
         body += ('<section class="notes"><h2>Verweise</h2>' + "".join(f"<p>{rich(x)}</p>" for x in r.get("refs", []))

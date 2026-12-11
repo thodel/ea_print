@@ -1,0 +1,207 @@
+"""Index der freien Suche für den Browser (docs/PLAN_suche.md, Schritt 4): s/volltext/
+
+Einheiten (Punkte, Abschiede ohne Punkte/Beilagen/Anhang/Herrschaftsartikel, Aktenstück-Abschnitte) sind nach Band
+geordnet; Einheit k hat in allen Dateien die Nummer k.
+
+  meta.json           n, dims, model, prompt, vols [[Band, erste Einheit, Anzahl]], N, avgdl, k1, b, stop (Wörter,
+                      die die Lexik übergeht: Stoppliste und df > 20 %)
+  vec-<Band>.bin      embeddinggemma-300m, auf 256 Dim. gekürzt und neu normiert, int8 je Zeile: zuerst Anzahl ×
+                      float32 Skala, dann Anzahl × 256 int8. Kosinus = Skala · (q · v).
+  units.bin           je Einheit uint16 Länge (Wörter, für BM25), dann je Einheit int16 Jahr (0 = ohne)
+  ix/<xy>.json        Wort -> [Byte-Anfang, Länge, df] in ix/<xy>.bin, nach den ersten zwei Buchstaben
+  ix/<xy>.bin         je Wort: Folge von (varint Abstand zur vorigen Einheit, uint8 Häufigkeit ≤ 255)
+  txt-<Band>.json     {"d": {Abschied: [Bezeichnung, Jahr, Link]}, "u": [[Abschied, Anker, Ausschnitt], …]}
+
+Wörter wie `superindex.norm`, Stoppliste wie `suchvergleich.STOP`. Fragen im Browser: «task: search result |
+query: » + Text, Vektor auf 256 kürzen und normieren.
+"""
+from __future__ import annotations
+
+import gzip
+import json
+import re
+from collections import Counter, defaultdict
+from itertools import groupby
+from pathlib import Path
+
+import numpy as np
+
+from . import config
+from .suchvergleich import SETS, STOP, doc, tokens
+
+SRC = config.OUT_DIR / "suche"
+DIMS, MODEL = 256, "gemma"
+EXCERPT = 240
+DF_MAX = 0.2
+K1, B = 1.5, 0.75
+PROMPT = "task: search result | query: "
+HF_MODEL = "onnx-community/embeddinggemma-300m-ONNX"
+
+
+def vol(uid: str) -> str:
+    return uid.split("-", 1)[0]
+
+
+def _varint(n: int, out: bytearray) -> None:
+    while n >= 0x80:
+        out.append((n & 0x7F) | 0x80)
+        n >>= 7
+    out.append(n)
+
+
+def quantise(X: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    X = X[:, :DIMS].astype(np.float32)
+    X /= np.linalg.norm(X, axis=1, keepdims=True) + 1e-12
+    sc = (np.abs(X).max(1) / 127).astype(np.float32)
+    return np.round(X / sc[:, None]).astype(np.int8), sc
+
+
+def piece_meta() -> dict[str, tuple[str, int | None, str]]:
+    """Abschied -> (Bezeichnung, Jahr, Link relativ zu s/)."""
+    from .site import piece_file
+    out = {}
+    for path in sorted((config.OUT_DIR / "split").glob("*.jsonl")):
+        for line in path.open():
+            r = json.loads(line)
+            lab = ", ".join(x for x in (r.get("place"), r.get("date_text")) if x) or \
+                (r.get("kind") or " ".join(r.get("heading") or []))
+            out[r["id"]] = (lab[:120], r.get("year"), f"../v/{r['volume']}/{piece_file(r['id'])}")
+    return out
+
+
+def build_fulltext(out: Path, write) -> int:
+    if not (SRC / "vec" / f"{MODEL}_punkt.npy").exists():
+        print("site_fulltext: out/suche/vec fehlt, übersprungen")
+        return 0
+    rows = {}
+    for line in gzip.open(SRC / "texte.jsonl.gz", "rt", encoding="utf-8"):
+        r = json.loads(line)
+        if r["set"] in SETS:
+            rows[r["id"]] = r
+    ids = [u for s in SETS for u in json.loads((SRC / "vec" / f"{s}_ids.json").read_text())]
+    X = np.vstack([np.load(SRC / "vec" / f"{MODEL}_{s}.npy") for s in SETS])
+    order = sorted(range(len(ids)), key=lambda i: (vol(ids[i]), i))    # stable: set order inside a volume
+    ids = [ids[i] for i in order]
+    Q8, SC = quantise(X[order])
+    pm = piece_meta()
+    d = out / "s" / "volltext"
+    d.mkdir(parents=True, exist_ok=True)
+
+    vols, a = [], 0
+    for v, grp in groupby(ids, key=vol):
+        n = len(list(grp))
+        vols.append([v, a, n])
+        (d / f"vec-{v}.bin").write_bytes(SC[a:a + n].tobytes() + Q8[a:a + n].tobytes())
+        docs, units = {}, []
+        for u in ids[a:a + n]:
+            p = doc(u)
+            r = rows[u]
+            lab, year, link = pm.get(p.split("#")[0], (p, r.get("year"), ""))
+            if "#art-" in p:
+                lab = (r["parts"][0].split(". Art.")[0])[:120]
+            docs[p] = [lab, year, link]
+            anchor = u.split("#", 1)[1] if "#" in u else ""
+            if anchor.startswith("akt-"):
+                anchor = "akt"
+            text = re.sub(r"\s+", " ", " ".join(r["parts"]))[:EXCERPT]
+            units.append([p, anchor, text])
+        write(d / f"txt-{v}.json", json.dumps({"d": docs, "u": units}, ensure_ascii=False, separators=(",", ":")))
+        a += n
+
+    toks = [Counter(tokens(" ".join(rows[u]["parts"]))) for u in ids]
+    df = Counter(w for c in toks for w in c)
+    stop = sorted(STOP | {w for w, n in df.items() if n > DF_MAX * len(ids)})
+    sset = set(stop)
+    post = defaultdict(list)
+    for k, c in enumerate(toks):
+        for w, n in c.items():
+            if w not in sset:
+                post[w].append((k, min(n, 255)))
+    dl = np.asarray([sum(c.values()) for c in toks], np.float64)
+    buckets = defaultdict(dict)
+    for w in sorted(post):
+        buckets[w[:2]][w] = post[w]
+    nbytes = 0
+    for xy, ws in buckets.items():
+        blob, dirs = bytearray(), {}
+        for w, ps in ws.items():
+            start, prev = len(blob), -1
+            for k, n in ps:
+                _varint(k - prev - 1, blob)
+                blob.append(n)
+                prev = k
+            dirs[w] = [start, len(blob) - start, len(ps)]
+        (d / "ix").mkdir(exist_ok=True)
+        (d / "ix" / f"{xy}.bin").write_bytes(bytes(blob))
+        write(d / "ix" / f"{xy}.json", json.dumps(dirs, ensure_ascii=False, separators=(",", ":")))
+        nbytes += len(blob)
+    years = np.asarray([rows[u].get("year") or 0 for u in ids], np.int16)
+    (d / "units.bin").write_bytes(np.minimum(dl, 65535).astype(np.uint16).tobytes() + years.tobytes())
+    meta = {"n": len(ids), "dims": DIMS, "model": HF_MODEL, "prompt": PROMPT, "vols": vols, "N": len(ids),
+            "avgdl": round(float(dl.mean()), 3), "k1": K1, "b": B, "stop": stop}
+    write(d / "meta.json", json.dumps(meta, ensure_ascii=False, separators=(",", ":")))
+    size = sum(f.stat().st_size for f in d.rglob("*") if f.is_file())
+    print(f"site_fulltext: {len(ids)} Einheiten, {len(vols)} Bände, Lexik {nbytes / 1e6:.1f} MB, "
+          f"zusammen {size / 1e6:.1f} MB")
+    return len(ids)
+
+
+class Reader:
+    """Liest s/volltext/ so, wie es die Seite tut (Vorlage für app.js und Prüfung des Formats)."""
+
+    def __init__(self, d: Path):
+        self.d = d
+        self.meta = m = json.loads((d / "meta.json").read_text())
+        n, self.stop = m["n"], set(m["stop"])
+        raw = (d / "units.bin").read_bytes()
+        self.dl = np.frombuffer(raw[:2 * n], np.uint16).astype(np.float32)
+        self.year = np.frombuffer(raw[2 * n:], np.int16)
+        sc, q8 = [], []
+        for v, a, k in m["vols"]:
+            b = (d / f"vec-{v}.bin").read_bytes()
+            sc.append(np.frombuffer(b[:4 * k], np.float32))
+            q8.append(np.frombuffer(b[4 * k:], np.int8).reshape(k, m["dims"]))
+        self.sc, self.q8 = np.concatenate(sc), np.vstack(q8)
+        self._ix: dict[str, tuple[dict, bytes]] = {}
+
+    def postings(self, w: str) -> list[tuple[int, int]]:
+        xy = w[:2]
+        if xy not in self._ix:
+            f = self.d / "ix" / f"{xy}.json"
+            self._ix[xy] = (json.loads(f.read_text()), (self.d / "ix" / f"{xy}.bin").read_bytes()) \
+                if f.exists() else ({}, b"")
+        dirs, blob = self._ix[xy]
+        if w not in dirs:
+            return []
+        start, ln, _ = dirs[w]
+        out, i, prev = [], start, -1
+        while i < start + ln:
+            gap = shift = 0
+            while True:
+                byte = blob[i]
+                i += 1
+                gap |= (byte & 0x7F) << shift
+                shift += 7
+                if byte < 0x80:
+                    break
+            prev += gap + 1
+            out.append((prev, blob[i]))
+            i += 1
+        return out
+
+    def lex(self, q: str) -> np.ndarray:
+        m, s = self.meta, np.zeros(self.meta["n"], np.float32)
+        for w in set(tokens(q)) - self.stop:
+            ps = self.postings(w)
+            if not ps:
+                continue
+            idf = np.log(1 + (m["N"] - len(ps) + 0.5) / (len(ps) + 0.5))
+            k = np.fromiter((p for p, _ in ps), np.int64)
+            tf = np.fromiter((t for _, t in ps), np.float32)
+            s[k] += idf * tf * (m["k1"] + 1) / (tf + m["k1"] * (1 - m["b"] + m["b"] * self.dl[k] / m["avgdl"]))
+        return s
+
+    def sem(self, qvec: np.ndarray) -> np.ndarray:
+        q = qvec[:self.meta["dims"]].astype(np.float32)
+        q /= np.linalg.norm(q) + 1e-12
+        return self.sc * (self.q8.astype(np.float32) @ q)

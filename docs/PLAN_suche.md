@@ -112,8 +112,9 @@ Treffer werden wie in Basel je **Abschied** zusammengefasst (beste Stelle zählt
     findet mehr») ist billiger als ein grösseres Modell. Französisch geht mit embeddinggemma ordentlich (0,33–0,38).
   - Verkleinern (embeddinggemma, Matryoshka): int8 kostet nichts; 256 statt 768 Dimensionen kostet rund 0,04
     (kombiniert 0,34 statt 0,37), 128 rund 0,05. Vektoren für 96 045 Einheiten: 74 MB (768), 25 MB (256), 12 MB (128).
-- **Vorschlag:** embeddinggemma-300m, kombiniert als Standard, 256 Dimensionen int8 (25 MB, nach Band geteilt). Offen
-  für Tobias: Modell und Dimensionen bestätigen.
+- **Entschieden (11.12.2026, Tobias):** embeddinggemma-300m, kombiniert als Standard, 256 Dimensionen int8 (25 MB,
+  nach Band geteilt). Fragen im Browser mit «task: search result | query: », Dokumente wurden mit
+  «title: none | text: » eingebettet.
 
 ### 4. Index für den Browser
 - **Vektoren:** binär statt JSON. Int8 je Dimension mit einem Skalierungsfaktor je Zeile; 96 000 × 384 = 37 MB, bei
@@ -124,6 +125,16 @@ Treffer werden wie in Basel je **Abschied** zusammengefasst (beste Stelle zählt
   Stückseite (Link mit Anker `#p-…`).
 - Grösse prüfen: Die veröffentlichte Website hat heute rund 0,6 GB, GitHub Pages erlaubt 1 GB.
 - **Fertig, wenn:** `site_fulltext.py` die Dateien unter `s/volltext/` schreibt und der Bau unter 100 MB dazugibt.
+- **Erledigt (11.12.2026):** `ea_print/site_fulltext.py`, aufgerufen von `site.build` nach der Registersuche; Format
+  im Kopf der Datei. 96 045 Einheiten in 22 Bänden, zusammen 73,4 MB:
+  - Vektoren 25 MB (`vec-<Band>.bin`: float32 Skala je Zeile, dann 256 × int8);
+  - Lexik 22 MB auf der Platte (`ix/<xy>.bin` + `.json`, 816 Teile; 15 MB Postings als varint-Abstand + Häufigkeit).
+    Wörter mit df > 20 % stehen mit der Stoppliste in `meta.json` und werden übergangen;
+  - Ausschnitte (240 Zeichen) und Abschiedsbezeichnungen mit Link in `txt-<Band>.json`; `units.bin` mit Länge und Jahr.
+  - Aktenstück-Treffer springen zum neuen Anker `#akt` der Stückseite, Punkte zu `#p-…`, Artikel zu `#art-…`.
+- `site_fulltext.Reader` liest nur diese Dateien, wie es die Seite tun wird (Vorlage für `app.js`), und ergibt dieselben
+  Werte wie Schritt 3: lexikalisch 0,256, semantisch 0,324, kombiniert 0,337 (Vollständig@5).
+- Noch nicht veröffentlicht: kommt mit der Seite in Schritt 5. Filter Stand fehlt im Index (nur Band und Jahr).
 
 ### 5. Seite `s/volltext.html`
 - Eingabe, Suchmodus (kombiniert als Standard; entschieden 11.12.2026). Das Modell lädt beim Öffnen der Seite
