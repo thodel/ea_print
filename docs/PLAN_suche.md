@@ -68,6 +68,15 @@ Treffer werden wie in Basel je **Abschied** zusammengefasst (beste Stelle zählt
 - Gleiche Stückelung wie für qwen (`CHUNK` 1 500 Zeichen, gemittelt) bzw. Modellgrenze 512 Token; e5 mit «passage:» /
   «query:».
 - **Fertig, wenn:** je Kandidat ein `.npy` mit denselben ids wie `punkt.json` und `referat.json` vorliegt.
+- **Erledigt (11.12.2026):** `python -m ea_print.suchembed` schreibt `out/suche/texte.jsonl.gz` (31 MB): 57 730
+  Punkte, 33 911 Einheiten, 4 404 Abschnitte aus Aktenstücken (`Stück#akt-k`, je 1 500 Zeichen, aus `source` von
+  617 Stücken) und die 62 Fragen. `scripts/suche_embed_remote.py` rechnet auf asteraix (eine A40, venv `vllm`,
+  Teile gemittelt und normiert, float16) nach `out/suche/vec/<modell>_<satz>.npy` + `<satz>_ids.json`, zusammen
+  445 MB. Dauer: e5-small 3 min, embeddinggemma 7 min, Qwen3-0.6B 16 min. Die ids stimmen mit `punkt.json` und
+  `referat.json` überein.
+- Vorprüfung (nur semantisch, ohne qwen-4b und Lexik, je Abschied zusammengefasst), Vollständig@5 über alle 62
+  Fragen: e5-small 0,19, embeddinggemma 0,37, Qwen3-0.6B 0,25. Italienische Fragen treffen bei allen kaum (≤ 0,08).
+  Werte bei Fragen mit mehr als fünf Erwartungen können 1 nicht erreichen; die eigentliche Messung ist Schritt 3.
 
 ### 3. Vergleich messen (Mac)
 - `python -m ea_print.suchvergleich`: für jede Frage die Ranglisten in den Modi lexikalisch, semantisch (je Kandidat
