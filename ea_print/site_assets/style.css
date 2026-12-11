@@ -309,3 +309,12 @@ svg.timeline line { stroke: var(--muted); stroke-width: 1; }
 svg.timeline text { font: 11px var(--font-ui); fill: var(--muted); text-anchor: middle; }
 ul.chain { margin: 2px 0 8px; }
 ul.terms { columns: 2; }
+/* freie Suche (s/volltext.html) */
+.vform { flex-wrap: wrap; }
+.vopts { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; margin-top: 6px; }
+.vopts select, .vopts input { font: .95rem var(--font-nav); padding: 4px 6px; }
+.vopts input[type=number] { width: 6em; }
+.reg li.vt { border-left-color: var(--cat-source); }
+.reg li.vt p { margin: 4px 0 0; }
+.reg li.vt mark { background: #fbe3a4; padding: 0 1px; }
+#vstatus.warn { color: #a33; }

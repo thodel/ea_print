@@ -143,6 +143,21 @@ Treffer werden wie in Basel je **Abschied** zusammengefasst (beste Stelle zählt
 - Je Treffer: Abschied (Ort, Datum, Band), Punkt, Ausschnitt, «Mehr davon» (Teil A).
 - Transformers.js mit fester Version von jsDelivr, das Modell von Hugging Face; ohne Netz bleibt lexikalisch.
 - **Fertig, wenn:** die Seite in Chromium und Firefox, auch schmal, sucht und die Ergebnisse von Schritt 3 wiedergibt.
+- **Erledigt (11.12.2026):** `s/volltext.html` (Navigation «Freie Suche»), Skript `site_assets/volltext.js` (ES-Modul,
+  Transformers.js 4.3.2 von jsDelivr), Rechnung wie `site_fulltext.Reader`. Modi kombiniert (Standard), nach
+  Bedeutung, wörtlich; Filter Band und Jahre; 20 Abschiede je Seite mit bester Stelle, Art (Punkt, Aktenstück,
+  Artikel, Abschied), Zahl weiterer Stellen und markierten Suchwörtern; Zustand in der URL.
+  - Modell: `onnx-community/embeddinggemma-300m-ONNX`, q4 in der Fassung `model_no_gather` (195 MB). Das gewöhnliche
+    `model_q4` braucht `GatherBlockQuantized`, das onnxruntime-web (wasm) nicht hat. Ladefortschritt wird angezeigt;
+    bis das Modell da ist, gelten die wörtlichen Treffer, danach wird die Suche wiederholt. `?dtype=q8` stellt um.
+  - Geprüft: Die Fragevektoren im Browser stimmen mit onnxruntime in Python überein (Kosinus 0,9998). q4 gegen
+    die bf16-Vektoren aus Schritt 2: Kosinus 0,97 im Mittel, Vollständig@5 kombiniert 0,334 statt 0,337, nach
+    Bedeutung 0,309 statt 0,324. Die ersten fünf Abschiede der Seite gleichen denen von `Reader` bei 6 von 8
+    Stichfragen, bei den zwei anderen tauschen nur fast gleich gute Treffer die Plätze.
+  - Schmal (375 px) geprüft; das Formular bricht um. Die Seite ist 435 px breit wegen des Markennamens im Kopf,
+    wie alle Seiten der Website. Firefox nicht geprüft (hier nur Chromium).
+  - Abfragen bei geladenem Modell: eine Einbettung im Browser (wasm), dann 96 045 × 256 Multiplikationen; die Dauer
+    war wegen hoher Last des Rechners nicht messbar.
 
 ### 6. «Mehr davon» auf den qwen-Vektoren (Teil A)
 - Punkte, Artikel und Abschiede ohne Punkte: PCA 2 560 → 256 (`embed.reduce`), int8. Vorher messen, wie viele der 10

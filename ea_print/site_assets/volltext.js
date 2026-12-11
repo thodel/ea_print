@@ -1,0 +1,162 @@
+// Freie Suche über alle Abschiede (s/volltext.html, docs/PLAN_suche.md Schritt 5).
+// Index s/volltext/ (ea_print/site_fulltext.py); dieselbe Rechnung wie site_fulltext.Reader:
+// BM25 über norm-Wörter, Kosinus mit embeddinggemma-300m (256 Dim., int8), RRF k = 60 über je 1 000 Einheiten,
+// Treffer je Abschied (beste Stelle zählt). Das Modell lädt beim Öffnen parallel; bis es da ist, zählt die Lexik.
+import { AutoModel, AutoTokenizer, env } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+// same normalisation as ea_print.superindex.norm
+const norm = s => String(s || "").replace(/ſ/g, "s").replace(/ß/g, "ss").normalize("NFKD").toLowerCase()
+  .replace(/[̀-ͯ]/g, "").replace(/v/g, "u").replace(/j/g, "i").replace(/y/g, "i").replace(/w/g, "u")
+  .replace(/(ae|oe|ue)/g, m => m[0]).replace(/th/g, "t").replace(/ck/g, "k").replace(/[^a-z ]/g, " ").replace(/\s+/g, " ").trim();
+
+// fetch with up to three retries (a dropped connection must not break the search)
+const get = async (u, n = 3) => { try { return await fetch(u); } catch (e) { if (!n) throw e; await new Promise(r => setTimeout(r, 400)); return get(u, n - 1); } };
+const BASE = "volltext/", TOP = 1000, RRF_K = 60, PAGE = 20;
+const params = new URLSearchParams(location.search);
+// q4 with a plain Gather: model_q4 uses GatherBlockQuantized, which onnxruntime-web (wasm) lacks
+const DTYPE = params.get("dtype") || "q4", FILE = params.get("datei") || (DTYPE === "q4" ? "model_no_gather" : "model");
+const S = {q: params.get("q") || "", mode: params.get("modus") || "kombi", band: params.get("band") || "",
+           y0: +(params.get("von") || 0), y1: +(params.get("bis") || 0), shown: PAGE};
+const status = (t, cls = "") => { $("#vstatus").innerHTML = t; $("#vstatus").className = "meta " + cls; };
+
+// ---- index
+const meta = await (await get(BASE + "meta.json")).json();
+const N = meta.n, STOP = new Set(meta.stop);
+const units = new Uint8Array(await (await get(BASE + "units.bin")).arrayBuffer());
+const DL = new Uint16Array(units.buffer, 0, N), YEAR = new Int16Array(units.buffer, 2 * N, N);
+const SC = new Float32Array(N), Q8 = new Int8Array(N * meta.dims);
+const vecsReady = Promise.all(meta.vols.map(async ([v, a, n]) => {
+  const b = await (await get(`${BASE}vec-${v}.bin`)).arrayBuffer();
+  SC.set(new Float32Array(b, 0, n), a);
+  Q8.set(new Int8Array(b, 4 * n, n * meta.dims), a * meta.dims);
+}));
+const ix = {}, txt = {};
+const bucket = xy => ix[xy] || (ix[xy] = Promise.all([
+  get(`${BASE}ix/${xy}.json`).then(r => r.ok ? r.json() : {}),
+  get(`${BASE}ix/${xy}.bin`).then(r => r.ok ? r.arrayBuffer() : new ArrayBuffer(0)).then(b => new Uint8Array(b))]));
+const texts = v => txt[v] || (txt[v] = get(`${BASE}txt-${v}.json`).then(r => r.json()));
+const volOf = k => meta.vols.find(([, a, n]) => k >= a && k < a + n);
+
+// ---- model, loaded at once and in parallel (Entscheid 11.12.2026)
+let embed = null;
+const loaded = {};
+const modelReady = (async () => {
+  env.allowLocalModels = false;
+  const progress_callback = p => {
+    if (p.status === "progress" && p.total) {
+      loaded[p.file] = [p.loaded, p.total];
+      const [l, t] = Object.values(loaded).reduce(([a, b], [x, y]) => [a + x, b + y], [0, 0]);
+      status(`Bedeutungssuche lädt: ${Math.round(l / 1e6)} von ${Math.round(t / 1e6)} MB (nur beim ersten Besuch) — bis dahin wörtliche Treffer.`);
+    }
+  };
+  const [tok, model] = await Promise.all([AutoTokenizer.from_pretrained(meta.model),
+    AutoModel.from_pretrained(meta.model, {dtype: DTYPE, model_file_name: FILE, progress_callback})]);
+  embed = async q => {
+    const out = await model(await tok([meta.prompt + q], {padding: true, truncation: true}));
+    const v = out.sentence_embedding.data.slice(0, meta.dims);
+    let s = 0; for (const x of v) s += x * x; s = Math.sqrt(s) || 1;
+    return Float32Array.from(v, x => x / s);
+  };
+  window.eaEmbed = embed;      // für die Prüfung gegen die Python-Vektoren
+})().catch(err => { console.error(err); status("Die Bedeutungssuche konnte nicht geladen werden; es gilt die wörtliche Suche.", "warn"); });
+
+// ---- scoring (as site_fulltext.Reader)
+const tokens = q => [...new Set(norm(q).split(" ").filter(w => w.length > 1 && !STOP.has(w)))];
+async function lex(q) {
+  const s = new Float32Array(N), {k1, b, avgdl} = meta;
+  for (const w of tokens(q)) {
+    const [dir, blob] = await bucket(w.slice(0, 2));
+    if (!dir[w]) continue;
+    const [start, len, df] = dir[w], idf = Math.log(1 + (N - df + 0.5) / (df + 0.5));
+    for (let i = start, k = -1; i < start + len;) {
+      let gap = 0, shift = 0, byte;
+      do { byte = blob[i++]; gap |= (byte & 0x7f) << shift; shift += 7; } while (byte >= 0x80);
+      k += gap + 1;
+      const tf = blob[i++];
+      s[k] += idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * DL[k] / avgdl));
+    }
+  }
+  return s;
+}
+function sem(qv) {
+  const s = new Float32Array(N), D = meta.dims;
+  for (let k = 0; k < N; k++) {
+    let d = 0;
+    for (let j = 0, o = k * D; j < D; j++) d += qv[j] * Q8[o + j];
+    s[k] = SC[k] * d;
+  }
+  return s;
+}
+function ranked(s, ok, positiveOnly) {
+  const idx = [];
+  for (let k = 0; k < N; k++) if (ok(k) && (!positiveOnly || s[k] > 0)) idx.push(k);
+  idx.sort((a, b) => s[b] - s[a]);
+  return idx.slice(0, TOP);
+}
+function rrf(...lists) {
+  const sc = new Map();
+  for (const L of lists) L.forEach((k, r) => sc.set(k, (sc.get(k) || 0) + 1 / (RRF_K + r + 1)));
+  return [...sc.keys()].sort((a, b) => sc.get(b) - sc.get(a));
+}
+
+// ---- search
+let lastQ = null, order = [];
+async function run() {
+  const q = S.q.trim();
+  history.replaceState(null, "", "?" + new URLSearchParams(Object.entries({q, modus: S.mode, band: S.band,
+    von: S.y0 || "", bis: S.y1 || "", dtype: params.get("dtype") || "", datei: params.get("datei") || ""}).filter(([, v]) => v)));
+  if (!q) { $("#vhits").innerHTML = ""; $("#vcount").textContent = ""; return; }
+  const [va, vn] = S.band ? (meta.vols.find(([v]) => v === S.band) || []).slice(1) : [0, N];
+  const ok = k => k >= va && k < va + vn && (!S.y0 || YEAR[k] >= S.y0) && (!S.y1 || (YEAR[k] && YEAR[k] <= S.y1));
+  const useSem = S.mode !== "lex" && embed, useLex = S.mode !== "sem" || !embed;
+  const lists = [];
+  if (useLex) lists.push(ranked(await lex(q), ok, true));
+  if (useSem) { await vecsReady; lists.push(ranked(sem(await embed(q)), ok, false)); }
+  const units = lists.length > 1 ? rrf(...lists) : lists[0];
+  // group by Abschied (or Herrschaft article), best place first
+  const vols = [...new Set(units.slice(0, 400).map(k => volOf(k)[0]))];
+  const T = Object.fromEntries(await Promise.all(vols.map(async v => [v, await texts(v)])));
+  const docs = new Map();
+  for (const k of units.slice(0, 400)) {
+    const [v, a] = volOf(k), [d, anchor, text] = T[v].u[k - a];
+    if (!docs.has(d)) docs.set(d, {d, v, meta: T[v].d[d], places: []});
+    docs.get(d).places.push({anchor, text});
+  }
+  order = [...docs.values()];
+  lastQ = {q, words: new Set(tokens(q)), sem: !!useSem, lex: useLex};
+  show();
+}
+const mark = (text, words) => esc(text).replace(/[\p{L}ſ]+/gu, w => words.has(norm(w)) ? `<mark>${w}</mark>` : w);
+function show() {
+  const {words} = lastQ;
+  const how = lastQ.sem && lastQ.lex ? "kombiniert" : lastQ.sem ? "nach Bedeutung" : "wörtlich";
+  $("#vcount").textContent = order.length ? `${order.length}${order.length >= 400 ? "+" : ""} Abschiede und Artikel (${how})` : "Keine Treffer.";
+  $("#vhits").innerHTML = order.slice(0, S.shown).map(({d, v, meta: [lab, year, link], places}) => {
+    const p = places[0], href = link + (p.anchor ? "#" + p.anchor : "");
+    const kind = p.anchor.startsWith("akt") ? "Aktenstück" : p.anchor.startsWith("p-") ? "Punkt" : p.anchor.startsWith("art-") ? "Artikel" : "Abschied";
+    const more = places.length > 1 ? ` · ${places.length - 1} weitere Stelle${places.length > 2 ? "n" : ""}` : "";
+    return `<li class="vt"><a href="${esc(href)}"><b>${esc(lab)}</b></a> <span class="meta">${esc(meta.labels[v] || v)}${year ? " · " + year : ""} · ${kind}${more}</span>
+      <p>${mark(p.text, words)}${p.text.length >= 240 ? " …" : ""}</p></li>`;
+  }).join("");
+  $("#vmore").hidden = order.length <= S.shown;
+}
+
+// ---- form
+$("#vq").value = S.q;
+$("#vmode").value = S.mode;
+$("#vband").innerHTML = '<option value="">alle Bände</option>' + meta.vols.map(([v]) => `<option value="${v}">${esc(meta.labels[v] || v)}</option>`).join("");
+$("#vband").value = S.band;
+$("#vy0").value = S.y0 || ""; $("#vy1").value = S.y1 || "";
+$("#vform").addEventListener("submit", ev => {
+  ev.preventDefault();
+  Object.assign(S, {q: $("#vq").value, mode: $("#vmode").value, band: $("#vband").value,
+                    y0: +$("#vy0").value || 0, y1: +$("#vy1").value || 0, shown: PAGE});
+  run();
+});
+["#vmode", "#vband"].forEach(s => $(s).addEventListener("change", () => $("#vform").requestSubmit()));
+$("#vmore").addEventListener("click", () => { S.shown += PAGE; show(); });
+status("Bedeutungssuche lädt … bis dahin wörtliche Treffer.");
+modelReady.then(() => { if (embed) { status("Bedeutungssuche bereit.", "ok"); if (S.q) run(); } });
+run();

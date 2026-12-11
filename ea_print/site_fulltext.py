@@ -69,6 +69,38 @@ def piece_meta() -> dict[str, tuple[str, int | None, str]]:
     return out
 
 
+def vol_labels() -> dict[str, str]:
+    import csv
+    from .site import vl
+    return {v["volume"]: vl(v) for v in csv.DictReader(config.VOLUMES_TSV.open(), delimiter="\t")}
+
+
+PAGE = (
+    '<h1>Freie Suche in den Abschieden</h1><p class="intro">Durchsucht werden alle Punkte der Abschiede, die Abschiede '
+    'ohne Punkte, Beilagen und Anhänge, die Artikel zu den gemeinen Herrschaften und der Wortlaut der Aktenstücke. '
+    '<b>Kombiniert</b> verbindet die wörtliche Suche (alte Schreibungen werden angeglichen: ſ/s, v/u, y/i, w/u, th/t, '
+    'Umlaute) mit einer Suche nach Bedeutung, die auch andere Formulierungen findet: «Asylrecht in Kirchen» trifft '
+    '«Kirchenimmunität». Dafür lädt beim ersten Besuch ein Sprachmodell (rund 200 MB, danach im Browser gespeichert); '
+    'bis es da ist, zeigt die Seite die wörtlichen Treffer. Fragen auf Deutsch finden am meisten, französische gehen, '
+    'italienische kaum. Personen, Orte und Sachen findet die <a href="suche.html">Registersuche</a>.</p>'
+    '<form class="searchbar vform" id="vform" role="search"><input class="q" id="vq" type="search" name="q" '
+    'placeholder="z. B. Bettler auf die Galeeren, Münzwert der Plapparte, Schifffahrt auf der Linth">'
+    '<button type="submit">Suchen</button>'
+    '<span class="vopts"><select id="vmode" aria-label="Suchart"><option value="kombi">kombiniert</option>'
+    '<option value="sem">nach Bedeutung</option><option value="lex">wörtlich</option></select>'
+    '<select id="vband" aria-label="Band"></select>'
+    '<input id="vy0" type="number" min="1200" max="1800" placeholder="von" aria-label="von Jahr">'
+    '<input id="vy1" type="number" min="1200" max="1800" placeholder="bis" aria-label="bis Jahr"></span></form>'
+    '<p id="vstatus" class="meta"></p><p class="hitcount" id="vcount"></p><ul class="reg" id="vhits"></ul>'
+    '<p><button id="vmore" type="button" hidden>Weitere Treffer</button></p>')
+
+
+def build_page(out: Path, write) -> None:
+    from .site import BUILD, page
+    write(out / "s" / "volltext.html", page("Freie Suche", PAGE, 1, [("Freie Suche", "")],
+          head=f'<script type="module" src="../assets/volltext.js?v={BUILD}"></script>'))
+
+
 def build_fulltext(out: Path, write) -> int:
     if not (SRC / "vec" / f"{MODEL}_punkt.npy").exists():
         print("site_fulltext: out/suche/vec fehlt, übersprungen")
@@ -138,8 +170,9 @@ def build_fulltext(out: Path, write) -> int:
     years = np.asarray([rows[u].get("year") or 0 for u in ids], np.int16)
     (d / "units.bin").write_bytes(np.minimum(dl, 65535).astype(np.uint16).tobytes() + years.tobytes())
     meta = {"n": len(ids), "dims": DIMS, "model": HF_MODEL, "prompt": PROMPT, "vols": vols, "N": len(ids),
-            "avgdl": round(float(dl.mean()), 3), "k1": K1, "b": B, "stop": stop}
+            "avgdl": round(float(dl.mean()), 3), "k1": K1, "b": B, "stop": stop, "labels": vol_labels()}
     write(d / "meta.json", json.dumps(meta, ensure_ascii=False, separators=(",", ":")))
+    build_page(out, write)
     size = sum(f.stat().st_size for f in d.rglob("*") if f.is_file())
     print(f"site_fulltext: {len(ids)} Einheiten, {len(vols)} Bände, Lexik {nbytes / 1e6:.1f} MB, "
           f"zusammen {size / 1e6:.1f} MB")

@@ -85,6 +85,7 @@ Vorlagen: Digitalisate der ULB Düsseldorf und der Bayerischen Staatsbibliothek 
 # the same sections as ssrq_print_pages; (href, label, what fills it once built)
 SECTIONS = [
     ("s/suche.html", "Suche", "die Volltextsuche über das Super-Register"),
+    ("s/volltext.html", "Freie Suche", "die freie Suche über alle Abschiede, Punkte und Aktenstücke"),
     ("s/documents.html", "Stückverzeichnis", "das Verzeichnis aller Abschiede aller Bände (Nummer, Ort, Datum, Art der Versammlung)"),
     ("s/aehnlichkeit.html", "Ähnlichkeit", "die Karte der Abschiede nach inhaltlicher Ähnlichkeit (2D und 3D)"),
     ("r/index.html", "Register", "das Super-Register (Personen, Familien, Orte, Organisationen, Sachen) und das Gesandtenregister"),
