@@ -84,6 +84,36 @@ Treffer werden wie in Basel je **Abschied** zusammengefasst (beste Stelle zählt
 - Kennzahlen wie in Basel: Vollständig@3 und @5, je Art; dazu Rang jedes erwarteten Abschieds.
 - Entscheid: Modell (Qualität gegen Ladegrösse) und ob «Kombiniert» Standard wird.
 - **Fertig, wenn:** die Tabelle im Plan steht und das Modell gewählt ist.
+- **Gemessen (11.12.2026):** `python -m ea_print.suchvergleich` → `out/suche/vergleich.json` (je Frage und Modus
+  Vollständig@3/@5, Ränge der Erwartungen, die ersten 10 Abschiede). BM25 über `superindex.norm`-Wörter mit kleiner
+  Stoppliste de/fr/it; qwen4b = die GPUStack-Vektoren aus #1 (ohne Aktenstücke), Fragen auf asteraix mit
+  Qwen3-Embedding-4B eingebettet. Vollständig@5:
+
+  | Modus | alle | gezielt | umschrieben | erklärend | mehrere | fr | it |
+  |---|---|---|---|---|---|---|---|
+  | lexikalisch | 0.26 | 0.54 | 0.08 | 0.31 | 0.28 | 0.17 | 0.00 |
+  | e5-small | 0.19 | 0.46 | 0.04 | 0.11 | 0.25 | 0.17 | 0.00 |
+  | kombiniert e5-small | 0.32 | 0.66 | 0.10 | 0.43 | 0.30 | 0.17 | 0.03 |
+  | embeddinggemma | 0.37 | 0.58 | 0.26 | 0.57 | 0.17 | 0.38 | 0.08 |
+  | kombiniert embeddinggemma | 0.37 | 0.62 | 0.16 | 0.49 | 0.38 | 0.33 | 0.06 |
+  | Qwen3-0.6B | 0.25 | 0.52 | 0.10 | 0.30 | 0.23 | 0.17 | 0.03 |
+  | kombiniert Qwen3-0.6B | 0.29 | 0.58 | 0.10 | 0.35 | 0.30 | 0.22 | 0.06 |
+  | qwen-4b (Referenz) | 0.44 | 0.74 | 0.33 | 0.42 | 0.42 | 0.47 | 0.06 |
+  | kombiniert qwen-4b | 0.41 | 0.66 | 0.20 | 0.47 | 0.47 | 0.49 | 0.06 |
+
+  (Spalten de nach Art: je 12–18 Fragen; fr, it: je 6. Kleine Zahlen, Unterschiede unter 0,05 sind Rauschen.)
+- **Befunde:**
+  - embeddinggemma ist das klar beste kleine Modell und kommt nahe an qwen-4b; e5-small (Basels Wahl) liegt allein
+    unter der lexikalischen Suche.
+  - Kombinieren hilft bei gezielten Fragen und bei «mehrere», schadet bei umschriebenen: Dort holt BM25 Treffer zu
+    den heutigen Wörtern nach oben, die nicht passen. Insgesamt gleich (0,37).
+  - Italienische Fragen scheitern in allen Modi, auch mit qwen-4b: Die Modelle ziehen italienischsprachige Beilagen
+    (Verträge mit Mailand und den Bünden) statt der deutschen Regesten. Ein Hinweis auf der Seite («deutsch fragen
+    findet mehr») ist billiger als ein grösseres Modell. Französisch geht mit embeddinggemma ordentlich (0,33–0,38).
+  - Verkleinern (embeddinggemma, Matryoshka): int8 kostet nichts; 256 statt 768 Dimensionen kostet rund 0,04
+    (kombiniert 0,34 statt 0,37), 128 rund 0,05. Vektoren für 96 045 Einheiten: 74 MB (768), 25 MB (256), 12 MB (128).
+- **Vorschlag:** embeddinggemma-300m, kombiniert als Standard, 256 Dimensionen int8 (25 MB, nach Band geteilt). Offen
+  für Tobias: Modell und Dimensionen bestätigen.
 
 ### 4. Index für den Browser
 - **Vektoren:** binär statt JSON. Int8 je Dimension mit einem Skalierungsfaktor je Zeile; 96 000 × 384 = 37 MB, bei
