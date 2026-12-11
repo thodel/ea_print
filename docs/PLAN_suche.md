@@ -1,0 +1,123 @@
+# Plan: Volltextsuche und Suchmodi-Vergleich im Browser (nach «Frag mich was», Stadt.Geschichte.Basel)
+
+Stand 11.12.2026. Vorbild: <https://dokumentation.stadtgeschichtebasel.ch/frag-mich-was/vergleich.html>,
+Quellcode <https://github.com/Stadt-Geschichte-Basel/frag-mich-was>.
+
+## Was das Vorbild macht
+
+- **Suche** (`app.py`): eine statische marimo-Seite in WebAssembly (Pyodide) ohne Server. Drei Modi:
+  - **Semantisch:** Die Frage wird im Browser eingebettet (`Xenova/multilingual-e5-small`, q8, rund 120 MB, über
+    Transformers.js) und mit 6 660 Textstellen verglichen (Kosinus). Die Textstellen sind beim Bauen mit demselben Modell
+    eingebettet, 384 Dimensionen, in `public/embeddings.json` (27,9 MB).
+  - **Lexikalisch:** BM25 (`bm25s` in Pyodide) über Titel und Text, deutsche Stoppwörter, ohne Stammformen.
+  - **Kombiniert:** Reciprocal Rank Fusion der beiden Ranglisten, `1 / (60 + Rang)`, je Publikation die beste Textstelle.
+- **Vergleich** (`compare.py`, die verlinkte Seite): ein gespeicherter Bericht, kein Modell im Browser. 44 Beispielfragen
+  in vier Arten (gezielte Suche, andere Formulierung, erklärende Frage, mehrere Quellen) mit erwarteten Publikationen.
+  Gemessen wird **Vollständig@3/@5**: alle erwarteten Quellen unter den ersten 3 bzw. 5 Treffern. Ergebnis: semantisch
+  38/40 von 44, lexikalisch 31/34, kombiniert 38/41. Die Seite zeigt je Frage die drei Trefferlisten nebeneinander.
+- Stärken: kein Server, die Frage verlässt den Browser nicht, nachprüfbarer Vergleich mit Tests. Kosten: Pyodide und
+  das Modell werden beim ersten Suchen geladen; der Index ist JSON.
+
+## Was davon für EA passt und was nicht
+
+- **Die vorhandenen Einbettungen** (qwen3-embedding-4b, 2 560 Dimensionen: `referat.npy` 33 911 Einheiten, `punkt.npy`
+  57 730 Punkte) lassen sich im Browser **vergleichen**, aber keine **Frage** einbetten: Das Modell hat 4 Mrd. Parameter.
+  Freie Fragen brauchen ein kleines Modell, und dann müssen auch alle Texte mit diesem Modell eingebettet sein.
+- Daraus folgen zwei Teile:
+  - **A. «Mehr davon» ohne Modell:** Von einem Punkt, Artikel oder Abschied aus die nächsten Punkte finden, im Browser,
+    mit Filtern (Zeitraum, Band, Stand, Ort). Läuft auf den qwen-Vektoren, verkleinert.
+  - **B. Freie Suche mit drei Modi** wie in Basel, mit neuen, kleinen Einbettungen (auf asteraix gerechnet).
+- **Kein Pyodide.** Die EA-Website ist statisches HTML mit `app.js`. BM25, Kosinus und RRF sind in JavaScript wenige
+  Zeilen; das spart rund 15 MB Laufzeit und Sekunden beim Start.
+- **Sprache:** Die Regesten sind Deutsch des 19. Jh., Zitate und Aktenstücke frühneuhochdeutsch, französisch,
+  italienisch, lateinisch. Lexikalisch hilft die Normalisierung aus `superindex.norm` (ſ, ů, y/i …); ob ein kleines Modell
+  frühneuhochdeutsche Stellen trägt, muss der Vergleich zeigen.
+
+## Einheiten
+
+| | Anzahl | Zeichen |
+|---|---|---|
+| Punkte (`point_units`) | 57 730 | 42,7 Mio. |
+| Herrschaftsartikel | 20 456 | in `units` |
+| Abschiede ohne Punkte, Beilagen, Anhang | rund 13 500 | in `units` (zusammen 40,1 Mio.) |
+| Aktenstücke (Wortlaut, Abschnitte zu 1 500 Zeichen) | rund 4 200 | 6,25 Mio. |
+
+Treffer werden wie in Basel je **Abschied** zusammengefasst (beste Stelle zählt), angezeigt mit Punkt und Sprung zum Anker.
+
+## Schritte
+
+### 1. Fragenkatalog (Mac, ohne GPU)
+- 50–60 Fragen in den vier Arten von Basel, mit erwarteten Abschieden oder Punkten. Quellen für Erwartungen:
+  - von Hand (Tobias): erklärende Fragen und andere Formulierungen;
+  - abgeleitet: Registereinträge mit wenigen Stücken (gezielte Suche nach Name, Ort, Sache), Ketten und die als
+    «gleiches Geschäft» bewerteten Punktpaare aus #1 (mehrere Quellen).
+- Datei `config/suchfragen.toml`, je Frage: Text, Art, erwartete ids, Notiz.
+- **Fertig, wenn:** der Katalog alle Bände und alle vier Arten abdeckt.
+
+### 2. Kleine Einbettungen (asteraix)
+- Kandidaten mit Browser-Fassung (ONNX, Transformers.js):
+  - `multilingual-e5-small` (384 Dim., q8 rund 120 MB): Basels Wahl, im Browser erprobt;
+  - `embeddinggemma-300m` (768 Dim., auf 256 kürzbar, q8 rund 200–300 MB): stärker, grösser;
+  - `Qwen3-Embedding-0.6B` (1 024 Dim.) nur als Obergrenze: für Besucher zu schwer.
+- Alle rund 96 000 Texte mit jedem Kandidaten einbetten (sentence-transformers, GPU auf asteraix; e5-small einige
+  Minuten, die anderen unter einer Stunde). Vorher `GET /train/gpu` prüfen: ATR-Läufe gehen vor. GPUStack bleibt frei.
+- Gleiche Stückelung wie für qwen (`CHUNK` 1 500 Zeichen, gemittelt) bzw. Modellgrenze 512 Token; e5 mit «passage:» /
+  «query:».
+- **Fertig, wenn:** je Kandidat ein `.npy` mit denselben ids wie `punkt.json` und `referat.json` vorliegt.
+
+### 3. Vergleich messen (Mac)
+- `python -m ea_print.suchvergleich`: für jede Frage die Ranglisten in den Modi lexikalisch, semantisch (je Kandidat
+  und qwen-4b als Referenz, Frage über GPUStack eingebettet), kombiniert (RRF, k = 60).
+- Kennzahlen wie in Basel: Vollständig@3 und @5, je Art; dazu Rang jedes erwarteten Abschieds.
+- Entscheid: Modell (Qualität gegen Ladegrösse) und ob «Kombiniert» Standard wird.
+- **Fertig, wenn:** die Tabelle im Plan steht und das Modell gewählt ist.
+
+### 4. Index für den Browser
+- **Vektoren:** binär statt JSON. Int8 je Dimension mit einem Skalierungsfaktor je Zeile; 96 000 × 384 = 37 MB, bei
+  256 Dimensionen 25 MB. In Teilen zu 4–8 MB (je Band) laden, im Browser zwischenspeichern (Cache API).
+- **Lexikalisch:** invertierter Index wie `site_search` (Wort → Einheiten mit Häufigkeit, nach den ersten zwei
+  Buchstaben verteilt), Länge je Einheit für BM25. Nur die Teile der Suchwörter werden geladen.
+- **Anzeige:** Bezeichnung und die ersten 300 Zeichen je Einheit in Teilen je Band; der volle Text steht auf der
+  Stückseite (Link mit Anker `#p-…`).
+- Grösse prüfen: Die veröffentlichte Website hat heute rund 0,6 GB, GitHub Pages erlaubt 1 GB.
+- **Fertig, wenn:** `site_fulltext.py` die Dateien unter `s/volltext/` schreibt und der Bau unter 100 MB dazugibt.
+
+### 5. Seite `s/volltext.html`
+- Eingabe, Suchmodus (lexikalisch als Standard, weil sofort und ohne Download; semantisch und kombiniert laden das Modell
+  beim ersten Gebrauch mit Fortschrittsanzeige), Filter Zeitraum, Band, Stand.
+- Je Treffer: Abschied (Ort, Datum, Band), Punkt, Ausschnitt, «Mehr davon» (Teil A).
+- Transformers.js mit fester Version von jsDelivr, das Modell von Hugging Face; ohne Netz bleibt lexikalisch.
+- **Fertig, wenn:** die Seite in Chromium und Firefox, auch schmal, sucht und die Ergebnisse von Schritt 3 wiedergibt.
+
+### 6. «Mehr davon» auf den qwen-Vektoren (Teil A)
+- Punkte, Artikel und Abschiede ohne Punkte: PCA 2 560 → 256 (`embed.reduce`), int8. Vorher messen, wie viele der 10
+  nächsten Nachbarn (volle Vektoren) erhalten bleiben; Ziel ≥ 90 %, sonst 384 Dimensionen.
+- Auf Stückseiten und in der Trefferliste: «Ähnliche Punkte», mit Filtern. Ergänzt die vorberechneten Verwandten aus
+  #1 Schritt 3, die ohne Filter bleiben.
+- **Fertig, wenn:** die Nachbarn im Browser mit denen auf dem Server übereinstimmen (Stichprobe von 100).
+
+### 7. Vergleichsseite `s/suchvergleich.html`
+- Wie das Vorbild: gespeicherter Bericht als JSON, ohne Modell. Zusammenfassung je Art und Modus, Tabelle der Fragen
+  mit den Rängen der erwarteten Abschiede, für eine gewählte Frage die drei Trefferlisten nebeneinander.
+- Aussagen oben nur aus den Zahlen; ein Test prüft sie gegen den Bericht (wie `test_comparison_report.py`).
+- **Fertig, wenn:** die Seite veröffentlicht und von der Suche und der Einleitung verlinkt ist.
+
+## Reihenfolge
+
+1 → 2 → 3 → (4, 6) → 5 → 7. Schritt 6 hängt nur an `punkt.npy` und kann vorgezogen werden.
+Tobias wird gebraucht für den Fragenkatalog (Schritt 1) und den Modellentscheid (Schritt 3).
+
+## Offene Entscheide
+
+- Aktenstücke (Wortlaut) aufnehmen? Mehr Treffer in Originalsprache, aber eine schwierigere Prüfung für das kleine Modell.
+- Standardmodus: lexikalisch (sofort) oder kombiniert (besser, aber 120–300 MB beim ersten Mal)?
+- Französische und italienische Bände: Fragen auch in diesen Sprachen in den Katalog?
+
+## Risiken
+
+- **Modellgrösse auf dem Telefon:** 120–300 MB. Lexikalisch bleibt der Standard; der Download beginnt erst auf Wunsch.
+- **Frühneuhochdeutsch:** Kleine Modelle kennen die Schreibweisen schlecht. Der Vergleich misst es; die Regesten der
+  Bearbeiter tragen den grössten Teil.
+- **Gleichförmige Geschäfte** (Rechnungen, Zölle) füllen die Trefferliste. Je Abschied nur die beste Stelle, wie in Basel.
+- **Externe Dienste:** jsDelivr und Hugging Face müssen erreichbar sein; das Modell kann auch neben die Website gelegt
+  werden (Grösse beachten).
