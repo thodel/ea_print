@@ -1,0 +1,423 @@
+# Fragenkatalog für den Suchvergleich (docs/PLAN_suche.md, Schritt 1).
+# art: gezielt | umschrieben | erklaerend | mehrere
+#   gezielt      – Stichwort oder Name, der wörtlich im Text steht
+#   umschrieben  – heutige Wörter für etwas, das der Text anders sagt
+#   erklaerend   – Warum-/Wie-Frage, Antwort steht in einem Punkt
+#   mehrere      – Antwort verteilt über mehrere Abschiede/Jahre
+# erwartet: Einheiten-ids (Abschied, Beilage, Register-Artikel), die unter den
+#   ersten Treffern stehen sollen. Gezählt wird «Vollständig@k»: Anteil der
+#   erwarteten ids unter den ersten k (nach Basel, frag-mich-was).
+# Alle erwarteten ids wurden im Text nachgeprüft (tests/test_suchfragen.py
+# prüft, dass es sie gibt).
+
+# ---- gezielt -------------------------------------------------------------
+
+[[frage]]
+id = "g01"
+art = "gezielt"
+text = "Pfaffenbrief"
+erwartet = ["EA_1-0128", "EA_1-B0031"]
+
+[[frage]]
+id = "g02"
+art = "gezielt"
+text = "Sempacherbrief 1393"
+erwartet = ["EA_1-0198", "EA_1-B0041"]
+
+[[frage]]
+id = "g03"
+art = "gezielt"
+text = "Stanser Verkommnis"
+erwartet = ["EA_3_1-0129", "EA_3_1-0118"]
+
+[[frage]]
+id = "g04"
+art = "gezielt"
+text = "Bundesbrief 1291 Uri Schwyz Unterwalden"
+erwartet = ["EA_1-0002", "EA_1-B0001"]
+
+[[frage]]
+id = "g05"
+art = "gezielt"
+text = "Trücklibund"
+erwartet = ["EA_7_1-B0006"]
+
+[[frage]]
+id = "g06"
+art = "gezielt"
+text = "Goldener oder Borromäischer Bund"
+erwartet = ["EA_4_2_II-B0029"]
+
+[[frage]]
+id = "g07"
+art = "gezielt"
+text = "Toggenburger Erbschaft Schiedspruch"
+erwartet = ["EA_2-B0010"]
+
+[[frage]]
+id = "g08"
+art = "gezielt"
+text = "Disputation zu Baden mit Doctor Eck"
+erwartet = ["EA_4_1a-0342", "EA_4_1a-0354", "EA_4_1a-0357", "EA_4_1a-0359", "EA_4_1a-0361"]
+
+[[frage]]
+id = "g09"
+art = "gezielt"
+text = "Wettstein in Münster und Osnabrück"
+erwartet = ["EA_5_2_I-1151", "EA_5_2_I-1121", "EA_5_2_I-1143"]
+
+[[frage]]
+id = "g10"
+art = "gezielt"
+text = "Bauernversammlung in Huttwyl 1653"
+erwartet = ["EA_6_1_I-0094", "EA_6_1_I-0095"]
+
+[[frage]]
+id = "g11"
+art = "gezielt"
+text = "Fahrschiff des Klosters Fahr und die Gemeinde Schlieren"
+erwartet = ["EA_6_2_II-H05#art-424", "EA_6_2_II-H05#art-425"]
+
+[[frage]]
+id = "g12"
+art = "gezielt"
+text = "Fähnchen auf dem Brunnen zu Messen"
+erwartet = ["EA_4_1c-0663"]
+
+[[frage]]
+id = "g13"
+art = "gezielt"
+text = "Rheinzoll bei Philippsburg"
+erwartet = ["EA_6_1_I-0576"]
+
+[[frage]]
+id = "g14"
+art = "gezielt"
+text = "Schloss Brunegg Ulrich Segesser"
+erwartet = ["EA_4_1c-0225"]
+
+# ---- umschrieben ---------------------------------------------------------
+
+[[frage]]
+id = "u01"
+art = "umschrieben"
+text = "Bettler und Vagabunden als Ruderer an fremde Fürsten abgeben"
+erwartet = ["EA_4_2_I-0514", "EA_4_2_I-0537", "EA_4_2_I-0546", "EA_4_2_I-0665"]
+note = "Text: «auf die Galeeren schicken»"
+
+[[frage]]
+id = "u02"
+art = "umschrieben"
+text = "Hexenverfolgung und Verbrennung von Frauen"
+erwartet = ["EA_3_1-0143", "EA_3_1-0473", "EA_3_1-0475"]
+
+[[frage]]
+id = "u03"
+art = "umschrieben"
+text = "Ausweisung von Fahrenden mit vorgeschriebener Reiseroute"
+erwartet = ["EA_6_2_I-0626"]
+note = "Text: Landstreicher, gedruckter Paß, Route"
+
+[[frage]]
+id = "u04"
+art = "umschrieben"
+text = "Erdstösse als göttliche Strafe gedeutet"
+erwartet = ["EA_4_2_I-0486", "EA_6_2_I-0032"]
+
+[[frage]]
+id = "u05"
+art = "umschrieben"
+text = "Kurswert ausländischer Silbermünzen festlegen"
+erwartet = ["EA_4_1a-0464", "EA_5_2_I-0795"]
+note = "Text: Plaparte, Valvation der Geldsorten"
+
+[[frage]]
+id = "u06"
+art = "umschrieben"
+text = "Massaker an den Protestanten in Paris 1572"
+erwartet = ["EA_4_2_I-0401"]
+note = "Bartholomäusnacht; Text: Ermordung der Hugenotten"
+
+[[frage]]
+id = "u07"
+art = "umschrieben"
+text = "Asylrecht in Kirchen beschränken"
+erwartet = ["EA_7_2-0103", "EA_7_2-0118", "EA_7_2-0129", "EA_7_2-0130"]
+note = "Text: Kirchenimmunität"
+
+[[frage]]
+id = "u08"
+art = "umschrieben"
+text = "Reichssteuer für den Krieg gegen das Osmanische Reich"
+erwartet = ["EA_4_1d-0115", "EA_4_2_I-0552", "EA_5_1_I-0330"]
+note = "Text: Türkensteuer"
+
+[[frage]]
+id = "u09"
+art = "umschrieben"
+text = "Mailand verbietet die Getreideausfuhr"
+erwartet = ["EA_4_1e-0224", "EA_4_1d-0460"]
+note = "Text: Kornsperre, Kornaufschlag"
+
+[[frage]]
+id = "u10"
+art = "umschrieben"
+text = "Eis auf dem See behindert die Schiffe zwischen Zürich und Rapperswil"
+erwartet = ["EA_5_1_I-0487"]
+
+[[frage]]
+id = "u11"
+art = "umschrieben"
+text = "Katholischer Gottesdienst ohne Gemeinde in einem reformierten Dorf"
+erwartet = ["EA_4_2_I-0056"]
+note = "Schwanden, Glarus 1558"
+
+[[frage]]
+id = "u12"
+art = "umschrieben"
+text = "Söldneranwerbung in fremden Kantonen verbieten"
+erwartet = ["EA_4_1e-0303"]
+note = "Bern 1554: Hauptleute sollen keine Berner werben"
+
+[[frage]]
+id = "u13"
+art = "umschrieben"
+text = "Gebühr für Warentransport auf der Reuss hinterzogen"
+erwartet = ["EA_4_1d-0301"]
+note = "Text: Geleitsbüchse Mellingen, Schiffleute"
+
+[[frage]]
+id = "u14"
+art = "umschrieben"
+text = "Kanal der Linth schiffbar machen"
+erwartet = ["EA_8-0096", "EA_8-0101", "EA_8-0119", "EA_8-0130", "EA_8-0142"]
+note = "Text: Spettlinth"
+
+# ---- erklaerend ----------------------------------------------------------
+
+[[frage]]
+id = "e01"
+art = "erklaerend"
+text = "Warum stritten Städte und Länder vor dem Stanser Verkommnis?"
+erwartet = ["EA_3_1-0118", "EA_3_1-0129", "EA_3_1-0013"]
+
+[[frage]]
+id = "e02"
+art = "erklaerend"
+text = "Wie wurde der Landfrieden von 1529 in Glaubensfragen ausgelegt?"
+erwartet = ["EA_4_1b-0146", "EA_4_1b-0160", "EA_4_1b-0169", "EA_4_1b-0180"]
+
+[[frage]]
+id = "e03"
+art = "erklaerend"
+text = "Warum blieb die päpstliche Pension 1518 aus?"
+erwartet = ["EA_3_2-0744"]
+
+[[frage]]
+id = "e04"
+art = "erklaerend"
+text = "Warum wollten die fünf Städte 1636 der Münzvalvation nicht beitreten?"
+erwartet = ["EA_5_2_I-0795"]
+
+[[frage]]
+id = "e05"
+art = "erklaerend"
+text = "Wem fällt das Gut eines aufgehobenen Klosters in den gemeinen Herrschaften zu?"
+erwartet = ["EA_4_1b-0067"]
+
+[[frage]]
+id = "e06"
+art = "erklaerend"
+text = "Warum stritten Bern und Freiburg um den Zoll von Tscherlitz?"
+erwartet = ["EA_5_1_I-0465"]
+
+[[frage]]
+id = "e07"
+art = "erklaerend"
+text = "Warum klagte Schaffhausen 1712 über Warenfuhren von Stein und Zurzach?"
+erwartet = ["EA_6_2_I-0739"]
+
+[[frage]]
+id = "e08"
+art = "erklaerend"
+text = "Wie wurde der Streit zwischen Zürich und Schwyz um die Schifffahrt auf dem Zürichsee behandelt?"
+erwartet = ["EA_8-0128", "EA_7_2-0342"]
+
+[[frage]]
+id = "e09"
+art = "erklaerend"
+text = "Wie wurde die Schiffbarmachung der Spettlinth bezahlt?"
+erwartet = ["EA_8-0130", "EA_8-0142", "EA_8-0170"]
+
+[[frage]]
+id = "e10"
+art = "erklaerend"
+text = "Warum bat Arbon Zürich um Schutz gegen den Bischof von Konstanz?"
+erwartet = ["EA_4_1b-0345", "EA_4_1e-0296"]
+
+[[frage]]
+id = "e11"
+art = "erklaerend"
+text = "Was sollte mit hugenottischen Flüchtlingen in den evangelischen Orten geschehen?"
+erwartet = ["EA_5_1_I-0020", "EA_4_2_I-0405", "EA_6_2_I-0255"]
+
+# ---- mehrere -------------------------------------------------------------
+
+[[frage]]
+id = "m01"
+art = "mehrere"
+text = "Verhandlungen über die Erneuerung der Vereinung mit Frankreich 1507 bis 1510"
+erwartet = ["EA_3_2-0289", "EA_3_2-0335", "EA_3_2-0373"]
+
+[[frage]]
+id = "m02"
+art = "mehrere"
+text = "Frau von Röthelen und die Grafschaft Neuenburg vor dem Rat zu Bern"
+erwartet = ["EA_4_1e-0187", "EA_4_1e-0199", "EA_4_1e-0265"]
+
+[[frage]]
+id = "m03"
+art = "mehrere"
+text = "Jurisdictionsstreit mit dem Bischof von Como"
+erwartet = ["EA_5_1_II-H09#art-384", "EA_5_1_II-H09#art-385", "EA_5_1_II-H09#art-386", "EA_6_2_II-H07#art-196", "EA_6_2_II-H07#art-197", "EA_6_2_II-H07#art-201"]
+
+[[frage]]
+id = "m04"
+art = "mehrere"
+text = "Abnahme der Kammerrechnung von Luggarus und Mainthal"
+erwartet = ["EA_6_1_II-H09#art-3", "EA_6_1_II-H09#art-4", "EA_6_1_II-H09#art-5"]
+
+[[frage]]
+id = "m05"
+art = "mehrere"
+text = "Ewiger Frieden von 1516 als Grundlage der Bundeserneuerung im 18. Jahrhundert"
+erwartet = ["EA_7_1-0324", "EA_7_1-0333", "EA_7_1-0451", "EA_7_2-0353"]
+
+[[frage]]
+id = "m06"
+art = "mehrere"
+text = "Vorbereitung der Badener Disputation 1524 bis 1526"
+erwartet = ["EA_4_1a-0224", "EA_4_1a-0240", "EA_4_1a-0336", "EA_4_1a-0342", "EA_4_1a-0361"]
+
+[[frage]]
+id = "m07"
+art = "mehrere"
+text = "Trostungsbrüche in den Herrschaften von Bern und Freiburg"
+erwartet = ["EA_4_1c-0545", "EA_4_1c-0681", "EA_4_1c-0683", "EA_4_1d-0191"]
+
+[[frage]]
+id = "m08"
+art = "mehrere"
+text = "Lohn des Landschreibers in den ennetbirgischen Vogteien"
+erwartet = ["EA_4_1c-0607", "EA_4_1e-0137"]
+
+# ---- französisch ---------------------------------------------------------
+
+[[frage]]
+id = "f01"
+art = "umschrieben"
+sprache = "fr"
+text = "Envoyer les mendiants aux galères"
+erwartet = ["EA_4_2_I-0514", "EA_4_2_I-0537", "EA_4_2_I-0546", "EA_4_2_I-0665"]
+
+[[frage]]
+id = "f02"
+art = "mehrere"
+sprache = "fr"
+text = "La paix perpétuelle de 1516 et le renouvellement de l'alliance avec la France"
+erwartet = ["EA_7_1-0324", "EA_7_1-0333", "EA_7_1-0451", "EA_7_2-0353"]
+
+[[frage]]
+id = "f03"
+art = "gezielt"
+sprache = "fr"
+text = "La succession de Neuchâtel en 1707"
+erwartet = ["EA_6_2_I-0639", "EA_6_2_I-0644", "EA_6_2_I-0645"]
+
+[[frage]]
+id = "f04"
+art = "erklaerend"
+sprache = "fr"
+text = "Pourquoi des sujets fribourgeois ont-ils payé la taille en France?"
+erwartet = ["EA_7_1-0325"]
+
+[[frage]]
+id = "f05"
+art = "gezielt"
+sprache = "fr"
+text = "Renonciation du duc de Savoie ratifiée par Victor-Amédée en 1617"
+erwartet = ["EA_5_1_II-B0026"]
+note = "Text selbst französisch"
+
+[[frage]]
+id = "f06"
+art = "umschrieben"
+sprache = "fr"
+text = "Les réfugiés huguenots en Suisse"
+erwartet = ["EA_5_1_I-0020", "EA_4_2_I-0405", "EA_6_2_I-0255"]
+
+# ---- italienisch ---------------------------------------------------------
+
+[[frage]]
+id = "i01"
+art = "mehrere"
+sprache = "it"
+text = "Giurisdizione del vescovo di Como nei baliaggi ticinesi"
+erwartet = ["EA_5_1_II-H09#art-384", "EA_5_1_II-H09#art-385", "EA_5_1_II-H09#art-386", "EA_6_2_II-H07#art-196", "EA_6_2_II-H07#art-197", "EA_6_2_II-H07#art-201"]
+
+[[frage]]
+id = "i02"
+art = "gezielt"
+sprache = "it"
+text = "Stipendio del cancelliere di Lugano"
+erwartet = ["EA_4_1e-0137"]
+
+[[frage]]
+id = "i03"
+art = "umschrieben"
+sprache = "it"
+text = "Milano vieta l'esportazione del grano"
+erwartet = ["EA_4_1e-0224", "EA_4_1d-0460"]
+
+[[frage]]
+id = "i04"
+art = "gezielt"
+sprache = "it"
+text = "Valore dei grossi coniati a Bellinzona"
+erwartet = ["EA_4_1a-0464"]
+
+[[frage]]
+id = "i05"
+art = "mehrere"
+sprache = "it"
+text = "Conti della camera di Locarno e Vallemaggia"
+erwartet = ["EA_6_1_II-H09#art-3", "EA_6_1_II-H09#art-4", "EA_6_1_II-H09#art-5"]
+
+[[frage]]
+id = "i06"
+art = "umschrieben"
+sprache = "it"
+text = "Limitare l'immunità ecclesiastica"
+erwartet = ["EA_7_2-0103", "EA_7_2-0118", "EA_7_2-0129", "EA_7_2-0130"]
+
+# ---- Nachtrag: dünn belegte Bände ----------------------------------------
+
+[[frage]]
+id = "e12"
+art = "erklaerend"
+text = "Warum ärgerten sich die Eidgenossen 1448 über ein Gerücht im Wallis?"
+erwartet = ["EA_2-0339"]
+note = "Gerücht, die Vermittler des Friedens mit Savoyen hätten Geld genommen"
+
+[[frage]]
+id = "m09"
+art = "mehrere"
+text = "Krieg Savoyens gegen Freiburg im Uechtland und die Vermittlung 1448"
+erwartet = ["EA_2-0338", "EA_2-0339"]
+
+[[frage]]
+id = "u15"
+art = "umschrieben"
+text = "Basler Gesandter verteidigt beim Friedenskongress die Unabhängigkeit vom Reich"
+erwartet = ["EA_5_2_II-A0008", "EA_5_2_I-1151"]
+note = "Wettstein, Repressalien der Kammer zu Speyer, Exemtion"

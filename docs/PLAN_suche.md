@@ -51,8 +51,12 @@ Treffer werden wie in Basel je **Abschied** zusammengefasst (beste Stelle zählt
   - von Hand (Tobias): erklärende Fragen und andere Formulierungen;
   - abgeleitet: Registereinträge mit wenigen Stücken (gezielte Suche nach Name, Ort, Sache), Ketten und die als
     «gleiches Geschäft» bewerteten Punktpaare aus #1 (mehrere Quellen).
-- Datei `config/suchfragen.toml`, je Frage: Text, Art, erwartete ids, Notiz.
-- **Fertig, wenn:** der Katalog alle Bände und alle vier Arten abdeckt.
+- Datei `config/suchfragen.toml`, je Frage: Text, Art, Sprache, erwartete ids, Notiz.
+- **Erledigt (11.12.2026):** 62 Fragen (18 gezielt, 19 umschrieben, 13 erklärend, 12 mehrere); 50 deutsch,
+  6 französisch, 6 italienisch. Erwartet sind 110 verschiedene ids (147 Erwartungen) aus 22 Bänden, darunter Beilagen und Register-Artikel; alle
+  im Text nachgeprüft. Laden und Kennzahl in `ea_print/suchfragen.py` (`load`, `vollstaendig`),
+  `tests/test_suchfragen.py` prüft, dass es jede erwartete id gibt. Die abgeleiteten Erwartungen aus den
+  Punktpaaren kommen dazu, wenn die Bewertungen da sind. Tobias sieht den Katalog noch durch.
 
 ### 2. Kleine Einbettungen (asteraix)
 - Kandidaten mit Browser-Fassung (ONNX, Transformers.js):
@@ -83,8 +87,9 @@ Treffer werden wie in Basel je **Abschied** zusammengefasst (beste Stelle zählt
 - **Fertig, wenn:** `site_fulltext.py` die Dateien unter `s/volltext/` schreibt und der Bau unter 100 MB dazugibt.
 
 ### 5. Seite `s/volltext.html`
-- Eingabe, Suchmodus (lexikalisch als Standard, weil sofort und ohne Download; semantisch und kombiniert laden das Modell
-  beim ersten Gebrauch mit Fortschrittsanzeige), Filter Zeitraum, Band, Stand.
+- Eingabe, Suchmodus (kombiniert als Standard; entschieden 11.12.2026). Das Modell lädt beim Öffnen der Seite
+  parallel, mit Fortschrittsanzeige; bis es da ist, zeigt die Seite die lexikalischen Treffer und ergänzt dann.
+  Filter Zeitraum, Band, Stand.
 - Je Treffer: Abschied (Ort, Datum, Band), Punkt, Ausschnitt, «Mehr davon» (Teil A).
 - Transformers.js mit fester Version von jsDelivr, das Modell von Hugging Face; ohne Netz bleibt lexikalisch.
 - **Fertig, wenn:** die Seite in Chromium und Firefox, auch schmal, sucht und die Ergebnisse von Schritt 3 wiedergibt.
@@ -107,15 +112,16 @@ Treffer werden wie in Basel je **Abschied** zusammengefasst (beste Stelle zählt
 1 → 2 → 3 → (4, 6) → 5 → 7. Schritt 6 hängt nur an `punkt.npy` und kann vorgezogen werden.
 Tobias wird gebraucht für den Fragenkatalog (Schritt 1) und den Modellentscheid (Schritt 3).
 
-## Offene Entscheide
+## Entscheide (11.12.2026)
 
-- Aktenstücke (Wortlaut) aufnehmen? Mehr Treffer in Originalsprache, aber eine schwierigere Prüfung für das kleine Modell.
-- Standardmodus: lexikalisch (sofort) oder kombiniert (besser, aber 120–300 MB beim ersten Mal)?
-- Französische und italienische Bände: Fragen auch in diesen Sprachen in den Katalog?
+- Aktenstücke (Wortlaut) kommen in den Index, also in Schritt 2 die rund 4 200 Abschnitte mit einbetten.
+- Kein lexikalischer Standard: Das Modell lädt von Anfang an parallel, die Suche ist kombiniert.
+- Der Katalog enthält französische und italienische Fragen (je 6).
 
 ## Risiken
 
-- **Modellgrösse auf dem Telefon:** 120–300 MB. Lexikalisch bleibt der Standard; der Download beginnt erst auf Wunsch.
+- **Modellgrösse auf dem Telefon:** 120–300 MB, die beim Öffnen laden. Das spricht für das kleinste Modell, das im
+  Vergleich genügt; einmal geladen bleibt es im Browser-Cache.
 - **Frühneuhochdeutsch:** Kleine Modelle kennen die Schreibweisen schlecht. Der Vergleich misst es; die Regesten der
   Bearbeiter tragen den grössten Teil.
 - **Gleichförmige Geschäfte** (Rechnungen, Zölle) füllen die Trefferliste. Je Abschied nur die beste Stelle, wie in Basel.
