@@ -26,7 +26,7 @@ from pathlib import Path
 
 from lxml import etree
 
-from . import chains, config, piecelinks, site_extra, site_map, site_register, site_sections
+from . import site_suchvergleich, chains, config, piecelinks, site_extra, site_map, site_register, site_sections
 
 T = "{http://www.tei-c.org/ns/1.0}"
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
@@ -257,6 +257,7 @@ def build(out: Path):
     site_search.build_search(out, page, write)
     from . import site_fulltext
     site_fulltext.build_fulltext(out, write)
+    site_suchvergleich.build(out, write)
     build_simmap(out)
     site_extra.build_sankey(out, page, write)
     site_extra.build_verweise(out, page, write)

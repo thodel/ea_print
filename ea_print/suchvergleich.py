@@ -29,7 +29,12 @@ from .superindex import norm
 D = config.OUT_DIR / "suche"
 V = D / "vec"
 SETS = ("punkt", "einheit", "akten")
-MODELS = ("e5s", "gemma", "qwen06", "qwen4b")
+MODELS = ("e5s", "gemma", "qwen06", "qwen4b", "seite")
+# «seite»: what s/volltext.html computes — embeddinggemma documents cut to 256 dims, int8 per row
+# (site_fulltext.quantise), questions from the q4 ONNX model the browser loads (gemma_onnxq4_frage.npy)
+LABELS = {"lex": "wörtlich (BM25)", "e5s": "multilingual-e5-small", "gemma": "embeddinggemma-300m",
+          "qwen06": "Qwen3-Embedding-0.6B", "qwen4b": "Qwen3-Embedding-4B (Referenz)",
+          "seite": "Freie Suche, wie auf der Seite (embeddinggemma, 256 Dim., q4)"}
 TOP, RRF_K, DEPTH = 1000, 60, 100
 STOP = set(norm("der die das den dem des ein eine einer eines und oder in im an am auf aus bei mit von vom zu zum "
                 "zur fur uber wie was wer wem warum wurde wurden ist sind war sollte sollten sich nicht als dass "
@@ -121,10 +126,17 @@ def run() -> dict:
             X /= np.linalg.norm(X, axis=1, keepdims=True) + 1e-12
             pos = {u: i for i, u in enumerate(uids)}
             remap = np.asarray([pos[u] for u in mu])
+        elif m == "seite":
+            from .site_fulltext import DIMS, quantise
+            q8, sc = quantise(np.vstack([np.load(V / f"gemma_{s}.npy") for s in SETS]))
+            X = q8.astype(np.float32) * sc[:, None]
+            remap = np.arange(len(uids))
         else:
             X = np.vstack([np.load(V / f"{m}_{s}.npy") for s in SETS]).astype(np.float32)
             remap = np.arange(len(uids))
-        Q = np.load(V / f"{m}_frage.npy").astype(np.float32)
+        Q = np.load(V / ("gemma_onnxq4_frage.npy" if m == "seite" else f"{m}_frage.npy")).astype(np.float32)
+        if m == "seite":
+            Q = Q[:, :DIMS] / np.linalg.norm(Q[:, :DIMS], axis=1, keepdims=True)
         S = Q @ X.T
         del X
         sem = {q: remap[ranked(S[i])] for i, q in enumerate(qids)}

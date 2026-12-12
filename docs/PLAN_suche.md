@@ -189,6 +189,16 @@ Treffer werden wie in Basel je **Abschied** zusammengefasst (beste Stelle zählt
   mit den Rängen der erwarteten Abschiede, für eine gewählte Frage die drei Trefferlisten nebeneinander.
 - Aussagen oben nur aus den Zahlen; ein Test prüft sie gegen den Bericht (wie `test_comparison_report.py`).
 - **Fertig, wenn:** die Seite veröffentlicht und von der Suche und der Einleitung verlinkt ist.
+- **Erledigt (12.12.2026):**
+  - `ea_print/site_suchvergleich.py` liest `out/suche/vergleich.json` und schreibt `s/suchvergleich.html` und
+    `s/suchvergleich.json` (216 KB); `site_assets/suchvergleich.js` zeigt die Fragen mit den Rängen je Modell und
+    für eine gewählte Frage die ersten fünf Treffer von wörtlich, nach Bedeutung und kombiniert nebeneinander.
+  - Der Vergleich führt zusätzlich den Modus «seite»: genau das, was die freie Suche rechnet (embeddinggemma auf
+    256 Dim. gekürzt, int8 je Zeile, Fragen aus dem q4-ONNX-Modell des Browsers). Vollständig@5 kombiniert 0,33,
+    nach Bedeutung 0,31 (volle gemma-Vektoren: 0,37 / 0,37).
+  - Die Aussagen oben bildet `statements()` nur aus den Zahlen; `tests/test_suchvergleich_page.py` rechnet die
+    Zusammenfassung aus den Werten je Frage nach und prüft jede Aussage dagegen.
+  - Verlinkt aus der Einleitung der freien Suche; die Seite hat «Freie Suche › Suchvergleich» als Pfad.
 
 ## Reihenfolge
 

@@ -321,3 +321,13 @@ ul.terms { columns: 2; }
 .vwie:not(:empty) { background: var(--panel); border: 1px solid var(--border); border-left: 6px solid var(--cat-pers); padding: 10px 14px; }
 a.mehr { white-space: nowrap; }
 .item a.mehr, .related a.mehr { font: .85rem var(--font-nav); margin-left: 6px; }
+/* Suchvergleich (s/suchvergleich.html) */
+.sv-sum td, .sv-q td { white-space: nowrap; }
+.sv-sum tr.seite { background: #fff6dc; }
+.sv-q td.full { color: #1d6b2f; } .sv-q td.none { color: var(--muted); }
+.sv-q tr.sel { background: #fff6dc; }
+.sv-q td:first-child { white-space: normal; }
+.sv-detail:not(:empty) { background: var(--panel); border: 1px solid var(--border); padding: 10px 14px; margin: 10px 0; }
+.sv-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.sv-cols ol { padding-left: 1.4em; margin: 4px 0; } .sv-cols li.hit { font-weight: 600; }
+.sv-findings li { margin: 4px 0; }
