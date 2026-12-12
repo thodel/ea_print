@@ -49,11 +49,34 @@ def _varint(n: int, out: bytearray) -> None:
     out.append(n)
 
 
-def quantise(X: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    X = X[:, :DIMS].astype(np.float32)
+def quantise(X: np.ndarray, dims: int = DIMS) -> tuple[np.ndarray, np.ndarray]:
+    X = X[:, :dims].astype(np.float32)
     X /= np.linalg.norm(X, axis=1, keepdims=True) + 1e-12
     sc = (np.abs(X).max(1) / 127).astype(np.float32)
+    sc[sc == 0] = 1
     return np.round(X / sc[:, None]).astype(np.int8), sc
+
+
+QW_DIMS = 384
+
+
+def qwen_vectors(ids: list[str]) -> tuple[np.ndarray, np.ndarray]:
+    """«Mehr davon» (step 6): the qwen-4b vectors of #1 (punkt.npy + referat.npy), projected without centring onto
+    QW_DIMS dimensions, int8, in the order of `ids`; units without a qwen vector (Aktenstücke) get zeros, scale 0."""
+    from .embed import reduce
+    E = config.OUT_DIR / "embed"
+    qids = [r["id"] for f in ("punkt.json", "referat.json") for r in json.loads((E / f).read_text())]
+    X = np.vstack([np.load(E / "punkt.npy"), np.load(E / "referat.npy")]).astype(np.float32)
+    X /= np.linalg.norm(X, axis=1, keepdims=True) + 1e-12
+    Y = reduce(X, QW_DIMS, center=False)
+    q8, sc = quantise(Y, QW_DIMS)
+    pos = {u: i for i, u in enumerate(qids)}
+    QQ = np.zeros((len(ids), QW_DIMS), np.int8)
+    QS = np.zeros(len(ids), np.float32)
+    for k, u in enumerate(ids):
+        if (i := pos.get(u)) is not None:
+            QQ[k], QS[k] = q8[i], sc[i]
+    return QQ, QS
 
 
 def piece_meta() -> dict[str, tuple[str, int | None, str]]:
@@ -91,7 +114,7 @@ PAGE = (
     '<select id="vband" aria-label="Band"></select>'
     '<input id="vy0" type="number" min="1200" max="1800" placeholder="von" aria-label="von Jahr">'
     '<input id="vy1" type="number" min="1200" max="1800" placeholder="bis" aria-label="bis Jahr"></span></form>'
-    '<p id="vstatus" class="meta"></p><p class="hitcount" id="vcount"></p><ul class="reg" id="vhits"></ul>'
+    '<p id="vwie" class="vwie"></p><p id="vstatus" class="meta"></p><p class="hitcount" id="vcount"></p><ul class="reg" id="vhits"></ul>'
     '<p><button id="vmore" type="button" hidden>Weitere Treffer</button></p>')
 
 
@@ -115,6 +138,7 @@ def build_fulltext(out: Path, write) -> int:
     order = sorted(range(len(ids)), key=lambda i: (vol(ids[i]), i))    # stable: set order inside a volume
     ids = [ids[i] for i in order]
     Q8, SC = quantise(X[order])
+    QQ, QS = qwen_vectors(ids)
     pm = piece_meta()
     d = out / "s" / "volltext"
     d.mkdir(parents=True, exist_ok=True)
@@ -124,6 +148,7 @@ def build_fulltext(out: Path, write) -> int:
         n = len(list(grp))
         vols.append([v, a, n])
         (d / f"vec-{v}.bin").write_bytes(SC[a:a + n].tobytes() + Q8[a:a + n].tobytes())
+        (d / f"qw-{v}.bin").write_bytes(QS[a:a + n].tobytes() + QQ[a:a + n].tobytes())
         docs, units = {}, []
         for u in ids[a:a + n]:
             p = doc(u)
@@ -169,7 +194,7 @@ def build_fulltext(out: Path, write) -> int:
         nbytes += len(blob)
     years = np.asarray([rows[u].get("year") or 0 for u in ids], np.int16)
     (d / "units.bin").write_bytes(np.minimum(dl, 65535).astype(np.uint16).tobytes() + years.tobytes())
-    meta = {"n": len(ids), "dims": DIMS, "model": HF_MODEL, "prompt": PROMPT, "vols": vols, "N": len(ids),
+    meta = {"n": len(ids), "dims": DIMS, "qw_dims": QW_DIMS, "model": HF_MODEL, "prompt": PROMPT, "vols": vols, "N": len(ids),
             "avgdl": round(float(dl.mean()), 3), "k1": K1, "b": B, "stop": stop, "labels": vol_labels()}
     write(d / "meta.json", json.dumps(meta, ensure_ascii=False, separators=(",", ":")))
     build_page(out, write)
@@ -238,3 +263,17 @@ class Reader:
         q = qvec[:self.meta["dims"]].astype(np.float32)
         q /= np.linalg.norm(q) + 1e-12
         return self.sc * (self.q8.astype(np.float32) @ q)
+
+    def near(self, k: int) -> np.ndarray:
+        """«Mehr davon»: Kosinus der Einheit k zu allen mit qwen-Vektor (wie app: ohne k, -inf ohne Vektor)."""
+        if not hasattr(self, "qs"):
+            m, sc, q8 = self.meta, [], []
+            for v, a, n in m["vols"]:
+                b = (self.d / f"qw-{v}.bin").read_bytes()
+                sc.append(np.frombuffer(b[:4 * n], np.float32))
+                q8.append(np.frombuffer(b[4 * n:], np.int8).reshape(n, m["qw_dims"]))
+            self.qs, self.qq = np.concatenate(sc), np.vstack(q8).astype(np.float32)
+        s = self.qs * self.qs[k] * (self.qq @ self.qq[k])
+        s[self.qs == 0] = -np.inf
+        s[k] = -np.inf
+        return s

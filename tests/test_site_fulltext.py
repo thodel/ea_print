@@ -27,3 +27,15 @@ def test_postings_roundtrip(tmp_path):
     r.d, r._ix = tmp_path, {}
     assert r.postings("zoll") == ps
     assert r.postings("zollamt") == []
+
+
+def test_reduce_uncentred_keeps_neighbours():
+    from ea_print.embed import reduce
+    rng = np.random.default_rng(1)
+    base = rng.normal(size=(1, 64)) * 3                 # large shared direction, as in the qwen vectors
+    X = (base + rng.normal(size=(400, 64)) @ np.diag(np.linspace(2, 0.01, 64))).astype(np.float32)
+    X /= np.linalg.norm(X, axis=1, keepdims=True)
+    nn = lambda M: np.argsort(-(M[:50] @ M.T), axis=1)[:, 1:6]
+    keep = lambda Y: np.mean([len(set(a) & set(b)) / 5 for a, b in zip(nn(X), nn(Y))])
+    assert keep(reduce(X, 16, center=False)) >= keep(reduce(X, 16)) - 0.02
+    assert reduce(X, 16, center=False).shape == (400, 16)

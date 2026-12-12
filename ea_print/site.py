@@ -343,6 +343,23 @@ def build_pages_json(out: Path, v: dict, recs: list[dict]) -> int:
     return len(read)
 
 
+_QW_IDS: set[str] | None = None
+
+
+def mehr(uid: str, label: str = "Mehr davon") -> str:
+    """Link from a piece page to «Mehr davon» in the free search (docs/PLAN_suche.md step 6), only for units that
+    have a qwen vector (out/embed/punkt.json, referat.json)."""
+    global _QW_IDS
+    if _QW_IDS is None:
+        E = config.OUT_DIR / "embed"
+        _QW_IDS = {x["id"] for f in ("punkt.json", "referat.json") if (E / f).exists()
+                   for x in json.loads((E / f).read_text())}
+    if uid not in _QW_IDS:
+        return ""
+    from urllib.parse import quote
+    return f' <a class="mehr" href="../../../s/volltext.html?wie={quote(uid, safe="")}">{e(label)}</a>'
+
+
 def href(pid: str | None, anchor: str = "") -> str | None:
     """Link from a piece page (v/<vol>/d/...) to another piece, also in another volume."""
     if not pid:
@@ -399,11 +416,14 @@ def herrschaft_html(v: dict, r: dict) -> str:
             links.append(f'<a href="{e(href(x["piece"]))}">verhandelt in {e(lab)}</a>')
         yr = f'<span class="meta">({a["year"]})</span> ' if a.get("year") else ""
         lk = '<span class="meta"> · ' + " · ".join(links) + "</span>" if links else ""
-        out.append(f'<div class="item referat" id="art-{a["no"]}"><b class="sig">Art. {a["no"]}.</b> {yr}{rich(a["text"])}{lk}</div>')
+        out.append(f'<div class="item referat" id="art-{a["no"]}"><b class="sig">Art. {a["no"]}.</b> {yr}{rich(a["text"])}{lk}'
+                   f'{mehr(r["id"] + "#art-" + str(a["no"]))}</div>')
     body += f'<section class="edition"><h2>Artikel</h2>{"".join(out)}</section>'
     if r.get("notes"):
         body += ('<section class="notes"><h2>Anmerkungen</h2>' + "".join(f"<p>{rich(n)}</p>" for n in r["notes"])
                  + "</section>")
+    whole = mehr(r["id"], "Mehr davon: inhaltlich nahe Stellen in allen Bänden")
+    body += f'<p class="meta">{whole}</p>' if whole else ""
     return (body + chains.chain_section(r["id"]) + piecelinks.related_section(r["id"]) + site_register.piece_section(r["id"])
             + site_extra.cited_section(r["id"]))
 
@@ -450,7 +470,8 @@ def piece_html(v: dict, r: dict) -> str:
     if r.get("items"):
         its = "".join(f'<div class="item {e(i["kind"].replace("+", "-"))}"{" id=" + chr(34) + e(i["pid"]) + chr(34) if i.get("pid") else ""} title="{e(ITEM_KIND_DE.get(i["kind"], i["kind"]))}">'
                       f'{"<b class=sig>" + e(i["sig"]) + ".</b> " if i["sig"] else ""}{rich(i["text"])}'
-                      f'{" " + target_html(i["target"]) if i.get("target") else ""}</div>'
+                      f'{" " + target_html(i["target"]) if i.get("target") else ""}'
+                      f'{mehr(r["id"] + "#" + (i.get("pid") or "p-" + str(i.get("sig") or 0)))}</div>'
                       for i in r["items"])
         body += f'<section class="edition"><h2>Verhandlungen</h2>{its}</section>'
     if r.get("source"):
@@ -462,6 +483,8 @@ def piece_html(v: dict, r: dict) -> str:
     if r.get("notes"):
         body += ('<section class="notes"><h2>Anmerkungen</h2>' + "".join(f"<p>{rich(n)}</p>" for n in r["notes"])
                  + "</section>")
+    whole = mehr(r["id"], "Mehr davon: inhaltlich nahe Stellen in allen Bänden")
+    body += f'<p class="meta">{whole}</p>' if whole else ""
     return (body + chains.chain_section(r["id"]) + piecelinks.related_section(r["id"]) + site_register.piece_section(r["id"])
             + site_extra.cited_section(r["id"]))
 

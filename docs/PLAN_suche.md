@@ -165,6 +165,24 @@ Treffer werden wie in Basel je **Abschied** zusammengefasst (beste Stelle zählt
 - Auf Stückseiten und in der Trefferliste: «Ähnliche Punkte», mit Filtern. Ergänzt die vorberechneten Verwandten aus
   #1 Schritt 3, die ohne Filter bleiben.
 - **Fertig, wenn:** die Nachbarn im Browser mit denen auf dem Server übereinstimmen (Stichprobe von 100).
+- **Erledigt (12.12.2026):**
+  - Messung (2 000 zufällige Einheiten, die zehn nächsten Nachbarn mit den vollen 2 560 Dimensionen als Massstab):
+    Die PCA mit Zentrierung kommt nicht über 0,68 (512 Dim.), weil die qwen-Vektoren eine grosse gemeinsame Richtung
+    haben (Norm des Mittels 0,73): Schon Zentrieren allein, ohne Kürzen, lässt nur 0,70 übrig. Ohne Zentrierung
+    (`embed.reduce(..., center=False)`, Projektion auf die ersten Eigenvektoren von XᵀX): 256 Dim. 0,81, 384 Dim.
+    0,88, 512 Dim. 0,92; int8 kostet nichts. Für die fünf angezeigten Nachbarn bei 384 Dim.: 99 % liegen unter den
+    wahren zehn nächsten, 85 % unter den wahren fünf.
+  - Gewählt 384 Dim. int8 (die im Plan genannte Rückfallgrösse; das 90-%-Ziel für die zehn nächsten verfehlt sie
+    knapp, für die angezeigten fünf genügt sie). `s/volltext/qw-<Band>.bin`, 36 MB, in derselben Reihenfolge wie
+    die Einheiten der freien Suche; Aktenstücke haben keinen qwen-Vektor. Der Index wächst auf 111 MB, die Website
+    auf rund 0,8 GB.
+  - Seite: `volltext.html?wie=<Einheit>` zeigt die Stelle und die nächsten Abschiede und Artikel (ohne Stellen
+    desselben Abschieds), mit den Filtern Band und Jahr; die qwen-Vektoren laden erst dann. «Mehr davon» steht an
+    jedem Treffer der freien Suche, an jedem Punkt und Herrschaftsartikel der Stückseiten und bei Abschieden ohne
+    Punkte unter dem Text (91 632 Links).
+  - Geprüft: Bei 100 zufälligen Einheiten geben Browser und `site_fulltext.Reader.near` 98-mal dieselben fünf
+    Abschiede in derselben Reihenfolge, in den zwei anderen tauschen fast gleich nahe die Plätze (99,8 % gleiche
+    Abschiede). Eine Abfrage braucht im Browser rund 0,17 s.
 
 ### 7. Vergleichsseite `s/suchvergleich.html`
 - Wie das Vorbild: gespeicherter Bericht als JSON, ohne Modell. Zusammenfassung je Art und Modus, Tabelle der Fragen

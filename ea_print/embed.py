@@ -203,13 +203,16 @@ def embed_points(block: int = 2000) -> None:
     print(f"punkt: {len(units)} vectors -> {OUT / 'punkt.npy'} ({time.time() - t0:.0f}s)", flush=True)
 
 
-def reduce(X: np.ndarray, dims: int, block: int = 4096) -> np.ndarray:
-    """PCA to `dims` dimensions in blocks, rows normalised (as ssrq_print.embed.reduce)."""
+def reduce(X: np.ndarray, dims: int, block: int = 4096, center: bool = True) -> np.ndarray:
+    """PCA to `dims` dimensions in blocks, rows normalised (as ssrq_print.embed.reduce). With center=False the
+    projection is onto the top eigenvectors of XᵀX, which keeps the cosine neighbours of the qwen vectors far better
+    (they share a large common direction: centring alone drops the top-10 overlap to 0.70; docs/PLAN_suche.md step 6)."""
     n = X.shape[0]
     mean = np.zeros(X.shape[1])
-    for i in range(0, n, block):
-        mean += X[i:i + block].astype(np.float64).sum(0)
-    mean /= n
+    if center:
+        for i in range(0, n, block):
+            mean += X[i:i + block].astype(np.float64).sum(0)
+        mean /= n
     cov = np.zeros((X.shape[1], X.shape[1]))
     for i in range(0, n, block):
         b = X[i:i + block].astype(np.float64) - mean

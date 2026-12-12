@@ -318,3 +318,6 @@ ul.terms { columns: 2; }
 .reg li.vt p { margin: 4px 0 0; }
 .reg li.vt mark { background: #fbe3a4; padding: 0 1px; }
 #vstatus.warn { color: #a33; }
+.vwie:not(:empty) { background: var(--panel); border: 1px solid var(--border); border-left: 6px solid var(--cat-pers); padding: 10px 14px; }
+a.mehr { white-space: nowrap; }
+.item a.mehr, .related a.mehr { font: .85rem var(--font-nav); margin-left: 6px; }
