@@ -54,3 +54,27 @@ def test_art_label():
         "Bellenz, Bollenz oder Palese, Riviera, Art. 9"
     assert art_label("Landgrafschaft Thurgau.", "Stifte und Klöster. [Katholische Conferenzen", None, 425) == \
         "Landgrafschaft Thurgau · Stifte und Klöster, Art. 425"
+
+
+def test_stand():
+    from ea_print.site_fulltext import STAENDE, stand
+    assert len(STAENDE) <= 32 and len(set(STAENDE)) == len(STAENDE)
+    for a, b in {"Lucern": "Luzern", "Nidwalden": "Unterwalden", "Obwalden": "Unterwalden", "Abt St. Gallen": "Abt von St. Gallen",
+                 "St. Gallen": "Stadt St. Gallen", "Rotweil": "Rottweil", "III Bünde": "Graubünden", "Für Zürich": "Zürich",
+                 "Gesandte von Bern": "Bern", "Appenzell Innerrhoden": "Appenzell"}.items():
+        assert stand(a) == b
+    assert stand("Frankreich") is None and stand("Amman Yten") is None and stand(None) is None
+
+
+def test_stand_bits(tmp_path, monkeypatch):
+    import json
+    from ea_print import config, site_fulltext as F
+    (tmp_path / "split").mkdir()
+    rows = [{"id": "V-H01", "articles": [{"no": 1, "absch": [{"piece": "V-0001"}], "from": [{"piece": "V-0002"}]},
+                                         {"no": 2, "absch": [{"piece": None}]}]},
+            {"id": "V-0001", "envoys": [{"ort": "Uri"}, {"ort": "Lucern"}, {"ort": "Savoyen"}]},
+            {"id": "V-0002", "envoys": [{"ort": "Bern"}]}, {"id": "V-0003"}]
+    (tmp_path / "split" / "V.jsonl").write_text("\n".join(map(json.dumps, rows)))
+    monkeypatch.setattr(config, "OUT_DIR", tmp_path)
+    names = {u: {o for i, o in enumerate(F.STAENDE) if b >> i & 1} for u, b in F.stand_bits().items()}
+    assert names == {"V-0001": {"Uri", "Luzern"}, "V-0002": {"Bern"}, "V-H01#art-1": {"Uri", "Luzern", "Bern"}}

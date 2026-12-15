@@ -19,7 +19,7 @@ const BASE = "volltext/", TOP = 1000, RRF_K = 60, PAGE = 20;
 const params = new URLSearchParams(location.search);
 // q4 with a plain Gather: model_q4 uses GatherBlockQuantized, which onnxruntime-web (wasm) lacks
 const DTYPE = params.get("dtype") || "q4", FILE = params.get("datei") || (DTYPE === "q4" ? "model_no_gather" : "model");
-const S = {wie: params.get("wie") || "", q: params.get("q") || "", mode: params.get("modus") || "kombi", band: params.get("band") || "",
+const S = {wie: params.get("wie") || "", q: params.get("q") || "", mode: params.get("modus") || "kombi", band: params.get("band") || "", stand: params.get("stand") || "",
            y0: +(params.get("von") || 0), y1: +(params.get("bis") || 0), shown: PAGE};
 const status = (t, cls = "") => { $("#vstatus").innerHTML = t; $("#vstatus").className = "meta " + cls; };
 
@@ -28,6 +28,9 @@ const meta = await (await get(BASE + "meta.json")).json();
 const N = meta.n, STOP = new Set(meta.stop);
 const units = new Uint8Array(await (await get(BASE + "units.bin")).arrayBuffer());
 const DL = new Uint16Array(units.buffer, 0, N), YEAR = new Int16Array(units.buffer, 2 * N, N);
+// Stände mit Gesandten je Einheit (Bit i = meta.staende[i]); 0 = keine Gesandtenliste
+const STAND = new Uint32Array(await (await get(BASE + "staende.bin")).arrayBuffer());
+if (!meta.staende.includes(S.stand)) S.stand = "";
 const SC = new Float32Array(N), Q8 = new Int8Array(N * meta.dims);
 const vecsReady = Promise.all(meta.vols.map(async ([v, a, n]) => {
   const b = await (await get(`${BASE}vec-${v}.bin`)).arrayBuffer();
@@ -135,12 +138,20 @@ function rrf(...lists) {
 let lastQ = null, order = [];
 async function run() {
   const q = S.q.trim();
-  history.replaceState(null, "", "?" + new URLSearchParams(Object.entries({wie: S.wie, q, modus: S.wie ? "" : S.mode, band: S.band,
+  history.replaceState(null, "", "?" + new URLSearchParams(Object.entries({wie: S.wie, q, modus: S.wie ? "" : S.mode, band: S.band, stand: S.stand,
     von: S.y0 || "", bis: S.y1 || "", dtype: params.get("dtype") || "", datei: params.get("datei") || ""}).filter(([, v]) => v)));
   $("#vwie").innerHTML = "";
+  $("#vsnote").textContent = "";
   if (!q && !S.wie) { $("#vhits").innerHTML = ""; $("#vcount").textContent = ""; return; }
   const [va, vn] = S.band ? (meta.vols.find(([v]) => v === S.band) || []).slice(1) : [0, N];
-  const ok = k => k >= va && k < va + vn && (!S.y0 || YEAR[k] >= S.y0) && (!S.y1 || (YEAR[k] && YEAR[k] <= S.y1));
+  if (S.stand) {
+    let have = 0;
+    for (let k = va; k < va + vn; k++) if (STAND[k]) have++;
+    $("#vsnote").textContent = `Nur Stellen aus Abschieden, an denen ${S.stand} laut Gesandtenliste vertreten war. Eine solche Liste `
+      + `gibt es für ${Math.round(100 * have / vn)} % der Stellen ${S.band ? "dieses Bandes" : "aller Bände"}; die übrigen fehlen hier.`;
+  }
+  const bit = S.stand ? 1 << meta.staende.indexOf(S.stand) : 0;
+  const ok = k => k >= va && k < va + vn && (!bit || STAND[k] & bit) && (!S.y0 || YEAR[k] >= S.y0) && (!S.y1 || (YEAR[k] && YEAR[k] <= S.y1));
   if (S.wie) return runNear(ok);
   const useSem = S.mode !== "lex" && embed, useLex = S.mode !== "sem" || !embed;
   const lists = [];
@@ -207,14 +218,19 @@ $("#vq").value = S.q;
 $("#vmode").value = S.mode;
 $("#vband").innerHTML = '<option value="">alle Bände</option>' + meta.vols.map(([v]) => `<option value="${v}">${esc(meta.labels[v] || v)}</option>`).join("");
 $("#vband").value = S.band;
+const opts = a => a.map(s => `<option>${esc(s)}</option>`).join("");
+$("#vstand").innerHTML = `<option value="">alle Stände</option><optgroup label="XIII Orte">${opts(meta.staende.slice(0, meta.orte13))}</optgroup>`
+  + `<optgroup label="Zugewandte">${opts(meta.staende.slice(meta.orte13))}</optgroup>`;
+$("#vstand").value = S.stand;
 $("#vy0").value = S.y0 || ""; $("#vy1").value = S.y1 || "";
 $("#vform").addEventListener("submit", ev => {
   ev.preventDefault();
-  Object.assign(S, {wie: "", q: $("#vq").value, mode: $("#vmode").value, band: $("#vband").value,
+  // «Mehr davon» bleibt beim Ändern der Filter stehen, bis eine Suche eingegeben wird
+  Object.assign(S, {wie: $("#vq").value.trim() ? "" : S.wie, q: $("#vq").value, mode: $("#vmode").value, band: $("#vband").value, stand: $("#vstand").value,
                     y0: +$("#vy0").value || 0, y1: +$("#vy1").value || 0, shown: PAGE});
   run();
 });
-["#vmode", "#vband"].forEach(s => $(s).addEventListener("change", () => $("#vform").requestSubmit()));
+["#vmode", "#vband", "#vstand"].forEach(s => $(s).addEventListener("change", () => $("#vform").requestSubmit()));
 $("#vmore").addEventListener("click", () => { S.shown += PAGE; show(); });
 status("Bedeutungssuche lädt … bis dahin wörtliche Treffer.");
 modelReady.then(() => { if (embed) { status("Bedeutungssuche bereit.", "ok"); if (S.q && !S.wie) run(); } });

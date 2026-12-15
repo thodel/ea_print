@@ -135,6 +135,12 @@ Treffer werden wie in Basel je **Abschied** zusammengefasst (beste Stelle zählt
 - `site_fulltext.Reader` liest nur diese Dateien, wie es die Seite tun wird (Vorlage für `app.js`), und ergibt dieselben
   Werte wie Schritt 3: lexikalisch 0,256, semantisch 0,324, kombiniert 0,337 (Vollständig@5).
 - Noch nicht veröffentlicht: kommt mit der Seite in Schritt 5. Filter Stand fehlt im Index (nur Band und Jahr).
+  **Nachtrag 15.12.2026:** Filter Stand ergänzt (`volltext/staende.bin`, uint32 je Einheit, 384 KB; `?stand=Bern`).
+  Bedeutung: Der Stand war laut Gesandtenliste vertreten, nicht: Er kommt im Text vor. XIII Orte und neun Zugewandte;
+  Ob-/Nidwalden als Unterwalden, «St. Gallen» ohne Zusatz als Stadt. Herrschaftsartikel erben die Stände der
+  Abschiede, in denen sie verhandelt wurden. Abdeckung 57 % der Einheiten (54 275 von 96 045), je Band 0 % (Bd. 1)
+  bis 91 % (Bd. 5/1 I); die Seite nennt den Anteil, sobald der Filter gesetzt ist. Dabei behoben: «Mehr davon»
+  verlor beim Ändern eines Filters den Ausgangspunkt.
 
 ### 5. Seite `s/volltext.html`
 - Eingabe, Suchmodus (kombiniert als Standard; entschieden 11.12.2026). Das Modell lädt beim Öffnen der Seite

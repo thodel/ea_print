@@ -8,6 +8,7 @@ geordnet; Einheit k hat in allen Dateien die Nummer k.
   vec-<Band>.bin      embeddinggemma-300m, auf 256 Dim. gekürzt und neu normiert, int8 je Zeile: zuerst Anzahl ×
                       float32 Skala, dann Anzahl × 256 int8. Kosinus = Skala · (q · v).
   units.bin           je Einheit uint16 Länge (Wörter, für BM25), dann je Einheit int16 Jahr (0 = ohne)
+  staende.bin         je Einheit uint32: Bit i = meta.staende[i] war mit Gesandten vertreten (0 = keine Liste)
   ix/<xy>.json        Wort -> [Byte-Anfang, Länge, df] in ix/<xy>.bin, nach den ersten zwei Buchstaben
   ix/<xy>.bin         je Wort: Folge von (varint Abstand zur vorigen Einheit, uint8 Häufigkeit ≤ 255)
   txt-<Band>.json     {"d": {Abschied: [Bezeichnung, Jahr, Link]}, "u": [[Abschied, Anker, Ausschnitt], …]}
@@ -123,6 +124,48 @@ def art_meta() -> dict[str, tuple[str, int | None]]:
     return out
 
 
+# Filter «Stand»: die XIII Orte (Ob- und Nidwalden als Unterwalden), dann Zugewandte; höchstens 32 (uint32)
+ORTE13 = ("Zürich", "Bern", "Luzern", "Uri", "Schwyz", "Unterwalden", "Zug", "Glarus", "Basel", "Freiburg", "Solothurn",
+          "Schaffhausen", "Appenzell")
+STAENDE = ORTE13 + ("Abt von St. Gallen", "Stadt St. Gallen", "Biel", "Wallis", "Graubünden", "Genf", "Neuenburg",
+                    "Rottweil", "Mülhausen")
+_ORT = {"St. Gallen": "Stadt St. Gallen",       # ohne Zusatz fast immer Burgermeister und Räte der Stadt
+        "Rotweil": "Rottweil", "Mühlhausen": "Mülhausen", "Gotteshausbund": "Graubünden",
+        "Appenzell Innerrhoden": "Appenzell", "Glarus evangelischer Religion": "Glarus"}
+
+
+def stand(ort: str | None) -> str | None:
+    """Ort eines Gesandten -> Name in STAENDE, sonst None (fremde Mächte, Lesefehler)."""
+    from .site_extra import ORT_NORM
+    o = re.sub(r"^(?:(?:Gesandte|Anwälte|Sätze) von|Von|Für) ", "", (ort or "").strip())
+    o = ORT_NORM.get(o, o)
+    o = _ORT.get(o, o)
+    return o if o in STAENDE else None
+
+
+def stand_bits() -> dict[str, int]:
+    """Stück und «<Stück>#art-<n>» -> Bitmaske der vertretenen Stände. Ein Herrschaftsartikel erbt die Stände der
+    Abschiede, in denen er verhandelt wurde. Ohne Gesandtenliste kein Eintrag."""
+    out: dict[str, int] = {}
+    arts: dict[str, set[str]] = {}
+    for path in sorted((config.OUT_DIR / "split").glob("*.jsonl")):
+        for line in path.open():
+            r = json.loads(line)
+            for x in r.get("envoys") or []:
+                if o := stand(x.get("ort")):
+                    out[r["id"]] = out.get(r["id"], 0) | 1 << STAENDE.index(o)
+            for a in r.get("articles") or []:
+                arts[f"{r['id']}#art-{a['no']}"] = {x["piece"] for x in [*a.get("absch", []), *a.get("from", [])]
+                                                    if x.get("piece")}
+    for u, pieces in arts.items():
+        b = 0
+        for q in pieces:
+            b |= out.get(q, 0)
+        if b:
+            out[u] = b
+    return out
+
+
 def vol_labels() -> dict[str, str]:
     import csv
     from .site import vl
@@ -137,16 +180,19 @@ PAGE = (
     '«Kirchenimmunität». Dafür lädt beim ersten Besuch ein Sprachmodell (rund 200 MB, danach im Browser gespeichert); '
     'bis es da ist, zeigt die Seite die wörtlichen Treffer. Fragen auf Deutsch finden am meisten, französische gehen, '
     'italienische kaum (gemessen im <a href="suchvergleich.html">Suchvergleich</a>). «Mehr davon» an einem Treffer '
-    'zeigt inhaltlich nahe Stellen. Personen, Orte und Sachen findet die <a href="suche.html">Registersuche</a>.</p>'
+    'zeigt inhaltlich nahe Stellen. Der Filter <b>Stand</b> beschränkt auf Abschiede, an denen der Stand laut '
+    'Gesandtenliste vertreten war (Ob- und Nidwalden als Unterwalden); Herrschaftsartikel zählen nach den Abschieden, '
+    'in denen sie verhandelt wurden. Personen, Orte und Sachen findet die <a href="suche.html">Registersuche</a>.</p>'
     '<form class="searchbar vform" id="vform" role="search"><input class="q" id="vq" type="search" name="q" '
     'placeholder="z. B. Bettler auf die Galeeren, Münzwert der Plapparte, Schifffahrt auf der Linth">'
     '<button type="submit">Suchen</button>'
     '<span class="vopts"><select id="vmode" aria-label="Suchart"><option value="kombi">kombiniert</option>'
     '<option value="sem">nach Bedeutung</option><option value="lex">wörtlich</option></select>'
     '<select id="vband" aria-label="Band"></select>'
+    '<select id="vstand" aria-label="Stand, der mit Gesandten vertreten war"></select>'
     '<input id="vy0" type="number" min="1200" max="1800" placeholder="von" aria-label="von Jahr">'
     '<input id="vy1" type="number" min="1200" max="1800" placeholder="bis" aria-label="bis Jahr"></span></form>'
-    '<p id="vwie" class="vwie"></p><p id="vstatus" class="meta"></p><p class="hitcount" id="vcount"></p><ul class="reg" id="vhits"></ul>'
+    '<p id="vwie" class="vwie"></p><p id="vstatus" class="meta"></p><p class="hitcount" id="vcount"></p><p class="meta" id="vsnote"></p><ul class="reg" id="vhits"></ul>'
     '<p><button id="vmore" type="button" hidden>Weitere Treffer</button></p>')
 
 
@@ -226,7 +272,10 @@ def build_fulltext(out: Path, write) -> int:
         nbytes += len(blob)
     years = np.asarray([rows[u].get("year") or 0 for u in ids], np.int16)
     (d / "units.bin").write_bytes(np.minimum(dl, 65535).astype(np.uint16).tobytes() + years.tobytes())
-    meta = {"n": len(ids), "dims": DIMS, "qw_dims": QW_DIMS, "model": HF_MODEL, "prompt": PROMPT, "vols": vols, "N": len(ids),
+    sb = stand_bits()
+    bits = np.asarray([sb.get(doc(u), 0) for u in ids], np.uint32)
+    (d / "staende.bin").write_bytes(bits.tobytes())
+    meta = {"n": len(ids), "staende": STAENDE, "orte13": len(ORTE13), "dims": DIMS, "qw_dims": QW_DIMS, "model": HF_MODEL, "prompt": PROMPT, "vols": vols, "N": len(ids),
             "avgdl": round(float(dl.mean()), 3), "k1": K1, "b": B, "stop": stop, "labels": vol_labels()}
     write(d / "meta.json", json.dumps(meta, ensure_ascii=False, separators=(",", ":")))
     build_page(out, write)
@@ -246,6 +295,7 @@ class Reader:
         raw = (d / "units.bin").read_bytes()
         self.dl = np.frombuffer(raw[:2 * n], np.uint16).astype(np.float32)
         self.year = np.frombuffer(raw[2 * n:], np.int16)
+        self.staende = np.frombuffer((d / "staende.bin").read_bytes(), np.uint32)
         sc, q8 = [], []
         for v, a, k in m["vols"]:
             b = (d / f"vec-{v}.bin").read_bytes()
