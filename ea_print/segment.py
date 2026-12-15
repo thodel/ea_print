@@ -32,6 +32,7 @@ from functools import cache
 from lxml import etree
 
 from . import config
+from .ocr import fs_fix
 
 T = "{http://www.tei-c.org/ns/1.0}"
 NS = {"t": "http://www.tei-c.org/ns/1.0"}
@@ -116,7 +117,7 @@ def dehyphen(lines: list[str]) -> str:
             out += s
         else:
             out += (" " if out else "") + s
-    return out
+    return fs_fix(out)          # again after joining: «zu-|fammen» is no word of the list line by line
 
 
 def parse_date(text: str) -> tuple[str | None, str | None, int | None]:
@@ -392,6 +393,26 @@ def heading_fixes() -> dict[str, tuple[str, str]]:
         return {}
     with f.open() as fh:
         return {r["id"]: (r["read"], r["correct"]) for r in csv.DictReader(fh, delimiter="\t")}
+
+
+@cache
+def wortlaut_fixes() -> dict[tuple[str, str], list[tuple[str, str]]]:
+    """config/wortlaut_fix.tsv: source wording the reading model labelled as the editor's account: (piece, page) ->
+    [(first words, label)]. SOURCE / HEADER relabel a whole paragraph of the page (a charter that continues over the
+    page break; a sheet signature); quelle / referat+quelle set the kind of one point and leave the division alone."""
+    out: dict[tuple[str, str], list[tuple[str, str]]] = {}
+    f = config.CONFIG_DIR / "wortlaut_fix.tsv"
+    if f.exists():
+        for r in csv.DictReader(f.open(), delimiter="\t", quoting=csv.QUOTE_NONE):
+            out.setdefault((r["id"], r["pb"]), []).append((r["anfang"], r["art"]))
+    return out
+
+
+def relabel(pid: str, pb: str | None, text: str, label: str, block: bool) -> str:
+    for start, art in wortlaut_fixes().get((pid, (pb or "").rsplit("_", 1)[-1]), []):
+        if art.isupper() == block and text.startswith(start):
+            return art
+    return label
 
 
 @cache
@@ -672,6 +693,9 @@ def record(p: Piece, report: dict) -> dict:
     items, last, source, xref = [], None, [], False
     for lab, lines, pbid in p.flow:
         text = dehyphen(lines)
+        lab = relabel(p.id, pbid, text, lab, block=True)
+        if lab == "HEADER":
+            continue
         if xref or XREF_INTRO.search(text):
             head = XREF_INTRO.split(text, 1)[0].strip() if not xref else ""
             body = text[len(head):] if head else text
@@ -706,6 +730,8 @@ def record(p: Piece, report: dict) -> dict:
                               "target": {"herrschaft": ms.group("h"), "art": None, "art_to": None, "topic": None}})
             else:
                 items.append({"sig": sig, "kind": kind, "text": x, "pb": pbid})
+    for it in items:
+        it["kind"] = relabel(p.id, it["pb"], it["text"], it["kind"], block=False)
     item_ids(items)
     if items and items[0]["sig"] is None:
         first = items[0]

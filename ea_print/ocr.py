@@ -76,18 +76,32 @@ never repeat a block, never add text that is not printed. Output only the labell
 
 # ſ read as f: whole-word forms that are never right in the EA (config/fs_fix.tsv, from the P1 readings)
 _FS: dict[str, str] | None = None
+_FS_PHRASES: list[tuple[str, str]] = []
 
 
-def fs_fix(text: str) -> str:
+def fs_fix(text: str, cont: bool = False) -> str:
     global _FS
     if _FS is None:
         _FS = {}
         f = config.CONFIG_DIR / "fs_fix.tsv"
         if f.exists():
             for r in csv.DictReader(f.open(), delimiter="\t"):
+                if " " in r["wrong"]:          # a phrase: the word alone is also right (feine Mark)
+                    _FS_PHRASES.append((r["wrong"], r["right"]))
+                    continue
                 _FS[r["wrong"]] = r["right"]
                 _FS[r["wrong"][:1].upper() + r["wrong"][1:]] = r["right"][:1].upper() + r["right"][1:]
-    return re.sub(r"\b\w+\b", lambda m: _FS.get(m.group(0), m.group(0)), text) if _FS else text
+    for wrong, right in _FS_PHRASES:
+        text = text.replace(wrong, right)
+    if not _FS:
+        return text
+    broken = len(text.rstrip()) - 1 if text.rstrip().endswith("-") else -1
+
+    def sub(m: re.Match) -> str:
+        if (cont and not text[:m.start()].strip()) or m.end() == broken:
+            return m.group(0)
+        return _FS.get(m.group(0), m.group(0))
+    return re.sub(r"\b\w+\b", sub, text)
 
 
 SCHEMA = """

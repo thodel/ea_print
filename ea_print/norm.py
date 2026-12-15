@@ -28,12 +28,14 @@ def label(name: str) -> str:
     return LABEL_MAP.get(name, "OTHER")
 
 
-def line(s: str) -> str:
+def line(s: str, prev: str = "") -> str:
+    """One line; a word broken at either end stays as it is («betref-|fenden» is not «senden»), segment.dehyphen
+    corrects it after joining."""
     s = s.replace("ſ", "s").replace("**", "\x00")  # keep bold marks out of the etc. rule
     s = ETC.sub("ꝛc.", s)
     s = SUPRUN.sub(lambda m: "^{" + m.group(0).translate(SUPS) + "}", s)
     s = LINE_END_HYPHEN.sub("-", s)
-    return fs_fix(s.replace("\x00", "**"))
+    return fs_fix(s.replace("\x00", "**"), cont=prev.endswith("-"))
 
 
 LABEL_LINE = re.compile(r"^\s*\[([A-Za-z]+)\]\s*(.*)$")
@@ -49,9 +51,9 @@ def blocks(text: str) -> list[tuple[str, list[str]]]:
                 out.append((lab, lines))
             lab, lines = label(m.group(1)), []
             if m.group(2).strip():
-                lines.append(line(m.group(2).strip()))
+                lines.append(line(m.group(2).strip(), out[-1][1][-1] if out else ""))
         elif raw.strip():
-            lines.append(line(raw.strip()))
+            lines.append(line(raw.strip(), lines[-1] if lines else ""))
     if lines:
         out.append((lab, lines))
     return out

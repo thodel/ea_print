@@ -196,3 +196,27 @@ def test_dates_are_not_items():
     items = [{"sig": None}, {"sig": "a"}, {"sig": "b"}, {"sig": "a"}]
     item_ids(items)
     assert [i["pid"] for i in items] == ["p-0", "p-a", "p-b", "p-a.2"]
+
+
+def test_long_s_fix_and_broken_words():
+    from ea_print import norm
+    from ea_print.ocr import fs_fix
+    from ea_print.segment import dehyphen
+    assert fs_fix("ab feiten Fedem Eidgenoffen") == "ab feiten Jedem Eidgenossen"
+    # right words of the sources that only look misread
+    for ok in ("eine feine Mark Silber", "Fache im Rhein", "Hans Felber", "zum oftern mal", "Walter Cleff"):
+        assert fs_fix(ok) == ok
+    assert fs_fix("ihn in seinem Besitz und vor feine Gerichte") == "ihn in seinem Besitz und vor seine Gerichte"
+    # «Eid-|gnoffen» only after joining; «gnoffen» alone at the start of the second line is left for that
+    (lab, lines), = norm.blocks("[TEXT]\nuns Eid-\ngnoffen und Klofter-\nleute, Klofter")
+    assert lines == ["uns Eid-", "gnoffen und Klofter-", "leute, Kloster"]
+    assert dehyphen(lines[:2]).startswith("uns Eidgnossen")
+
+
+def test_wortlaut_fixes():
+    from ea_print.segment import relabel, wortlaut_fixes
+    assert relabel("EA_1-B0001", "EA_1_p0266", "quis de conspiratis dampnificatus", "TEXT", block=True) == "SOURCE"
+    assert relabel("EA_1-B0001", "EA_1_p0265", "quis de conspiratis dampnificatus", "TEXT", block=True) == "TEXT"
+    assert relabel("EA_3_2-0583", "EA_3_2_p0867", "Zum andern nachdem", "referat", block=False) == "quelle"
+    assert relabel("EA_3_2-0583", "EA_3_2_p0867", "Zum andern nachdem", "TEXT", block=True) == "TEXT"
+    assert {a for v in wortlaut_fixes().values() for _, a in v} <= {"SOURCE", "HEADER", "quelle", "referat+quelle"}
