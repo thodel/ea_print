@@ -67,14 +67,15 @@ def mode_de(m: str) -> str:
 
 
 def doc_labels(ids: set[str]) -> dict[str, list]:
-    from .site_fulltext import piece_meta
-    pm = piece_meta()
+    from .site_fulltext import art_meta, piece_meta
+    pm, am = piece_meta(), art_meta()
     out = {}
     for d in ids:
         piece, _, art = d.partition("#art-")
         lab, year, link = pm.get(piece, (piece, None, ""))
         if art:
-            lab, link = f"{lab}, Art. {art}", f"{link}#art-{art}"
+            lab, year = am.get(d, (f"{lab}, Art. {art}", year))
+            link = f"{link}#art-{art}"
         out[d] = [lab, year, link]
     return out
 

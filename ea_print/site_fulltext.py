@@ -21,6 +21,7 @@ import gzip
 import json
 import re
 from collections import Counter, defaultdict
+from difflib import SequenceMatcher
 from itertools import groupby
 from pathlib import Path
 
@@ -92,6 +93,36 @@ def piece_meta() -> dict[str, tuple[str, int | None, str]]:
     return out
 
 
+def art_label(section: str, topic: str | None, sub: str | None, no: int) -> str:
+    """«Abtei und Thal Engelberg · Thalvögte der III Schirmorte, Art. 228»: Herrschaft, Thema, Unterthema, Nummer.
+    Fussnotenzeichen und Klammerzusätze fallen weg, ebenso ein Thema, das nur die Herrschaft wiederholt
+    (auch in einer Lesevariante: «Palese»/«Balese»)."""
+    def clean(x: str | None) -> str:
+        x = re.sub(r"\s*[(\[][^)\]]*([)\]]|$)", "", x or "")
+        return re.sub(r"\s+", " ", x).strip(" .*:;,)]")
+    parts: list[str] = []
+    for x in map(clean, (section, topic, sub)):
+        if x and not any(x.lower() in y.lower() or SequenceMatcher(None, x.lower(), y.lower()).ratio() > 0.85
+                         for y in parts):
+            parts.append(x)
+    lab = " · ".join(parts)
+    if len(lab) > 130:
+        lab = lab[:130].rsplit(" ", 1)[0].rstrip(" ,;·") + " …"
+    return f"{lab}, Art. {no}" if lab else f"Art. {no}"
+
+
+def art_meta() -> dict[str, tuple[str, int | None]]:
+    """Herrschaftsartikel «<Stück>#art-<n>» -> (Bezeichnung, Jahr des Artikels, None wenn nicht datiert)."""
+    out = {}
+    for path in sorted((config.OUT_DIR / "split").glob("*.jsonl")):
+        for line in path.open():
+            r = json.loads(line)
+            for a in r.get("articles") or []:
+                out[f"{r['id']}#art-{a['no']}"] = (
+                    art_label(r.get("section") or "", a.get("topic"), a.get("sub"), a["no"]), a.get("year"))
+    return out
+
+
 def vol_labels() -> dict[str, str]:
     import csv
     from .site import vl
@@ -140,7 +171,7 @@ def build_fulltext(out: Path, write) -> int:
     ids = [ids[i] for i in order]
     Q8, SC = quantise(X[order])
     QQ, QS = qwen_vectors(ids)
-    pm = piece_meta()
+    pm, am = piece_meta(), art_meta()
     d = out / "s" / "volltext"
     d.mkdir(parents=True, exist_ok=True)
 
@@ -155,8 +186,8 @@ def build_fulltext(out: Path, write) -> int:
             p = doc(u)
             r = rows[u]
             lab, year, link = pm.get(p.split("#")[0], (p, r.get("year"), ""))
-            if "#art-" in p:
-                lab = (r["parts"][0].split(". Art.")[0])[:120]
+            if p in am:
+                lab, year = am[p]
             docs[p] = [lab, year, link]
             anchor = u.split("#", 1)[1] if "#" in u else ""
             if anchor.startswith("akt-"):

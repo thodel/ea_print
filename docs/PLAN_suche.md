@@ -199,6 +199,9 @@ Treffer werden wie in Basel je **Abschied** zusammengefasst (beste Stelle zählt
   - Die Aussagen oben bildet `statements()` nur aus den Zahlen; `tests/test_suchvergleich_page.py` rechnet die
     Zusammenfassung aus den Werten je Frage nach und prüft jede Aussage dagegen.
   - Verlinkt aus der Einleitung der freien Suche; die Seite hat «Freie Suche › Suchvergleich» als Pfad.
+  - Nachtrag (15.12.2026): Herrschaftsartikel tragen hier und in der freien Suche Herrschaft, Thema und Nummer
+    («Abtei und Thal Engelberg · Thalvögte der III Schirmorte, Art. 228») und das Jahr des Artikels statt des
+    Anfangsjahrs des Abschnitts (`site_fulltext.art_label`, `art_meta`); undatierte Artikel bleiben ohne Jahr.
 
 ## Reihenfolge
 

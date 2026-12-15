@@ -39,3 +39,18 @@ def test_reduce_uncentred_keeps_neighbours():
     keep = lambda Y: np.mean([len(set(a) & set(b)) / 5 for a, b in zip(nn(X), nn(Y))])
     assert keep(reduce(X, 16, center=False)) >= keep(reduce(X, 16)) - 0.02
     assert reduce(X, 16, center=False).shape == (400, 16)
+
+
+def test_art_label():
+    from ea_print.site_fulltext import art_label
+    assert art_label("Abtei und Thal Engelberg.", "Thalvögte der III Schirmorte *)", None, 228) == \
+        "Abtei und Thal Engelberg · Thalvögte der III Schirmorte, Art. 228"
+    assert art_label("Grandson.", "Amtsrechnung. (Siehe die Anmerkungen zu Seite 1339)", None, 543) == \
+        "Grandson · Amtsrechnung, Art. 543"
+    assert art_label("Grafschaft Uznach und Gaster.", "Grafschaft Uznach und Gaster", None, 1) == \
+        "Grafschaft Uznach und Gaster, Art. 1"
+    assert art_label("X", "Wort " * 60, None, 2).endswith(" …, Art. 2")
+    assert art_label("Bellenz, Bollenz oder Palese, Riviera.", "Bellenz, Bollenz oder Balese, Riviera", None, 9) == \
+        "Bellenz, Bollenz oder Palese, Riviera, Art. 9"
+    assert art_label("Landgrafschaft Thurgau.", "Stifte und Klöster. [Katholische Conferenzen", None, 425) == \
+        "Landgrafschaft Thurgau · Stifte und Klöster, Art. 425"
