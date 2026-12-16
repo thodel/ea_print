@@ -219,4 +219,17 @@ def test_wortlaut_fixes():
     assert relabel("EA_1-B0001", "EA_1_p0265", "quis de conspiratis dampnificatus", "TEXT", block=True) == "TEXT"
     assert relabel("EA_3_2-0583", "EA_3_2_p0867", "Zum andern nachdem", "referat", block=False) == "quelle"
     assert relabel("EA_3_2-0583", "EA_3_2_p0867", "Zum andern nachdem", "TEXT", block=True) == "TEXT"
-    assert {a for v in wortlaut_fixes().values() for _, a in v} <= {"SOURCE", "HEADER", "quelle", "referat+quelle"}
+    assert {a for v in wortlaut_fixes().values() for _, a in v} <= {"SOURCE", "HEADER", "TEXT", "NOTES", "quelle", "referat",
+                                                                   "referat+quelle"}
+    assert relabel("EA_2-B0058", "EA_2_p0952", "Pergamentene Urkunde mit anhängendem königlichem Siegel.", "SOURCE",
+                   block=True) == "NOTES"
+
+
+def test_editor_tail():
+    from ea_print.segment import editor_tail
+    assert editor_tail("„Herr Landtamman ist Gesandter gen Brunen worden.“ — Ein Abschied hat sich nicht vorgefunden.")
+    assert editor_tail("„Uf hüt sind die botten erschinen.“ (Nidwaldner Protokoll vom 16. November 1596. — Der Abschied fehlt.)")
+    assert not editor_tail("„Uf hüt sind die botten erschinen.“")                      # nothing after the quotation
+    assert not editor_tail("„Vff Mittwuchen“ wider vß dem pann zuo helfen vnd ouch der lütpriester das gotswort soll nit predigen")
+    assert not editor_tail("„Uf hüt.“ Das Schreiben lautet: „Als dann die botten von den Orten")  # quotation left open
+    assert not editor_tail("Der Rath beschließt, „daß sy kommen“ sollen und die Boten der Orte das melden")

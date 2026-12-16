@@ -399,7 +399,8 @@ def heading_fixes() -> dict[str, tuple[str, str]]:
 def wortlaut_fixes() -> dict[tuple[str, str], list[tuple[str, str]]]:
     """config/wortlaut_fix.tsv: source wording the reading model labelled as the editor's account: (piece, page) ->
     [(first words, label)]. SOURCE / HEADER relabel a whole paragraph of the page (a charter that continues over the
-    page break; a sheet signature); quelle / referat+quelle set the kind of one point and leave the division alone."""
+    page break; a sheet signature), TEXT / NOTES the reverse: the editor's account or an archive note carried as source.
+    quelle / referat / referat+quelle set the kind of one point and leave the division alone."""
     out: dict[tuple[str, str], list[tuple[str, str]]] = {}
     f = config.CONFIG_DIR / "wortlaut_fix.tsv"
     if f.exists():
@@ -413,6 +414,23 @@ def relabel(pid: str, pb: str | None, text: str, label: str, block: bool) -> str
         if art.isupper() == block and text.startswith(start):
             return art
     return label
+
+
+# "„…“ — Der Abschied fehlt.": a quotation with the editor's remark, reference or summary after its last closing mark
+EDITOR = re.compile(r"\b(?:und|auf|aus|zu|nicht|ist|seien?|wird|werden|wurde|haben|der|die|das|dem|den|diese[rs]?|vo[nm]|eine?|"
+                    r"fehlt|siehe|vgl|Abschied|Rathsbuch|Archiv|Protokoll|Original|Acten)\b", re.I)
+OLD_SPELLING = re.compile(r"\b(?:vnn?d|vff?|uff?|uß|vß|zuo|nit|ouch|vnns?|syn?|dz|gsin|hand|üch|inen|harumb|est|cum|que|les|che|"
+                          r"vnser\w*|w[öe]ll\w*|söll\w*|sölich\w*|üwer\w*)\b", re.I)
+
+
+def editor_tail(text: str) -> bool:
+    """A point read as source wording that opens with a quotation and goes on, after the last closing mark, in the
+    editor's modern German. Where a mark is missing or the rest keeps the old spelling, the point stays as it is."""
+    end = max(text.rfind("“"), text.rfind("”"))
+    if not re.match(r"\W*„", text) or end < 0 or "„" in (rest := text[end + 1:]):
+        return False
+    new = len(EDITOR.findall(rest))
+    return len(re.findall(r"[^\W\d_]{2,}", rest)) >= 4 and new >= 2 and new > 3 * len(OLD_SPELLING.findall(rest))
 
 
 @cache
@@ -696,6 +714,9 @@ def record(p: Piece, report: dict) -> dict:
         lab = relabel(p.id, pbid, text, lab, block=True)
         if lab == "HEADER":
             continue
+        if lab == "NOTES":
+            p.notes.append((text, pbid))
+            continue
         if xref or XREF_INTRO.search(text):
             head = XREF_INTRO.split(text, 1)[0].strip() if not xref else ""
             body = text[len(head):] if head else text
@@ -731,6 +752,8 @@ def record(p: Piece, report: dict) -> dict:
             else:
                 items.append({"sig": sig, "kind": kind, "text": x, "pb": pbid})
     for it in items:
+        if it["kind"] == "quelle" and editor_tail(it["text"]):
+            it["kind"] = "referat+quelle"
         it["kind"] = relabel(p.id, it["pb"], it["text"], it["kind"], block=False)
     item_ids(items)
     if items and items[0]["sig"] is None:
