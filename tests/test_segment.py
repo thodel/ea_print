@@ -268,3 +268,27 @@ def test_editor_tail():
     assert not editor_tail("„Vff Mittwuchen“ wider vß dem pann zuo helfen vnd ouch der lütpriester das gotswort soll nit predigen")
     assert not editor_tail("„Uf hüt.“ Das Schreiben lautet: „Als dann die botten von den Orten")  # quotation left open
     assert not editor_tail("Der Rath beschließt, „daß sy kommen“ sollen und die Boten der Orte das melden")
+
+
+def test_year_part():
+    from ea_print.segment import year_part
+    assert year_part("1556.") == (1556, "") and year_part("1619–1623.") == (False, "")
+    assert year_part("1717. Art. 569. Abnahme der Amtsrechnung.") == (1717, "Art. 569. Abnahme der Amtsrechnung.")
+    assert year_part("1741. [Die XII zu Lauis regierenden Orte.]") == (1741, "")
+    assert year_part("1778. Januar. Art. 1—5. Mai. Art. 6—13.") == (1778, "")
+    assert year_part("1785. (Man sehe Seite 102. Abschied 103.) 1786. Januar. (Man sehe Seite 110.) Mai.") == (1786, "")
+    assert year_part("1. Beeidigung von Beamten.") is None and year_part("Landschreiber zu Bellenz.") is None
+
+
+def test_year_heading_ends_list():
+    """The lists of officials come first, then the articles by years: «Landschreiber» is not their topic."""
+    from types import SimpleNamespace
+    from ea_print.segment import record_herrschaft
+    flow = [("HEADING", ["Landschreiber zu Bellenz."], "p1"), ("TEXT", ["1652. Joh. Leonhard Betschart."], "p1"),
+            ("HEADING", ["1649."], "p1"), ("TEXT", ["Art. 1. Uri wird gemahnt. Absch. 4. a. — 2. Ebenso Schwyz. Absch. 5. b."], "p1"),
+            ("HEADING", ["b. In Bollenz"], "p1"), ("HEADING", ["1650."], "p2"), ("TEXT", ["Art. 3. Es bleibt dabei. Absch. 9. c."], "p2")]
+    r = record_herrschaft(SimpleNamespace(id="X-H1", volume="X", part="herrschaft", section="Bellenz.", flow=flow, notes=[],
+                                          pages=["p1", "p2"], printed=["1", "2"], head_lines=[]))
+    assert [(a["no"], a["topic"], a["sub"], a["year"]) for a in r["articles"]] == [
+        (1, None, None, 1649), (2, None, None, 1649), (3, None, None, 1650)]
+    assert r["intro"][0]["head"] == "Landschreiber zu Bellenz"

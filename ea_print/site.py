@@ -419,10 +419,20 @@ def herrschaft_html(v: dict, r: dict) -> str:
     for a in arts:
         if a["topic"]:
             first.setdefault(a["topic"], a["no"])
+    by_year = bool(arts) and not first          # divided by years only, as printed (Bellenz, Grandson, Murten, …)
+    years: dict[int, int] = {}
+    for a in arts if by_year else []:
+        if a.get("year"):
+            years.setdefault(a["year"], a["no"])
+    if len(years) > 1:
+        body += '<p class="meta">Jahre: ' + " · ".join(f'<a href="#art-{n}">{y}</a>' for y, n in years.items()) + "</p>"
     if len(first) > 1:
         body += '<p class="meta">Themen: ' + " · ".join(f'<a href="#art-{n}">{e(t)}</a>' for t, n in first.items()) + "</p>"
-    out, cur_t, cur_s = [], None, None
+    out, cur_t, cur_s, cur_y = [], None, None, None
     for a in arts:
+        if by_year and a.get("year") and a["year"] != cur_y:
+            cur_y = a["year"]
+            out.append(f"<h3>{cur_y}</h3>")
         if a["topic"] != cur_t:
             cur_t, cur_s = a["topic"], None
             if cur_t:

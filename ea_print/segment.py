@@ -785,7 +785,21 @@ ART_SOFT = re.compile(r"(?:Absch\.\s*\d{1,4}\.?\s*[a-z]{0,3}\.?|§\s*\d{1,3}\.)\
 ART_YEAR = re.compile(r"^(?:\((1[2-8]\d\d)(?:[^)]{0,30})\)\.?|(?:\d{1,2}\.\s+)?(1[2-8]\d\d)(?:\s*(?:u\.|und|[-–—])\s*1[2-8]\d\d)?\.)\s*")
 ABSCH = re.compile(r"Absch\.\s*(\d{1,4})\s*\.?\s*([a-z]{1,3})?\b")
 PARA = re.compile(r"§\s*(\d{1,3})")
-YEAR_HEAD = re.compile(r"^\s*(1[2-8]\d\d)\.?\s*$")
+# headings of the Herrschaften divided by years only: "1717. Art. 569. …", "1741. [Die XII zu Lauis regierenden Orte.]",
+# "1792. (Man sehe Seite 192.)", "1778. Januar. Art. 1—5. Mai. Art. 6—13.", "1619–1623."
+YEAR_PART = re.compile(r"^\s*(?P<a>1[2-8]\d\d)\.?\s*(?:(?P<b>[–—-]+\s*1[2-8]\d\d)\.?\s*$|(?P<art>Art\..*)$|(?P<rest>[\[(].*|"
+                       r"(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|October|November|December)\b.*)?$)", re.S)
+YEAR_LAST = re.compile(r"(?:^|\)\s*)(1[2-8]\d\d)\.")
+
+
+def year_part(text: str) -> tuple[int | bool, str] | None:
+    """A heading that opens a year -> (year, article text standing in the heading); False as year for a span of years."""
+    if not (m := YEAR_PART.match(text)):
+        return None
+    if m["b"]:
+        return False, ""
+    last = YEAR_LAST.findall(text.strip()) if m["rest"] else []      # "1785. (Man sehe …) 1786. Januar. …"
+    return int(last[-1] if last else m["a"]), m["art"] or ""
 TOPIC_HEAD = re.compile(r"^\s*(?:([IVX]+|\d{1,2})\.|([a-z]{1,2})\.)?\s*(.+?)\.?\s*$")
 
 
@@ -903,14 +917,24 @@ def split_articles(texts: list[str]) -> list[list[tuple[tuple[int, int] | None, 
 
 def record_herrschaft(p: Piece) -> dict:
     topic, sub, year = None, None, None
+    by_year = False             # past a year heading: the part is divided by years, not by topics
     arts: list[dict] = []
     intro: list[dict] = []      # lists before the first article: Landvögte, Landschreiber, …
     blocks: list[tuple] = []    # (topic, sub, year, text, pb id)
     for lab, lines, pbid in p.flow:
         text = dehyphen(lines).replace("**", "")
         if lab == "HEADING" and len(text) < 200:
-            if (m := YEAR_HEAD.match(text)):
-                year = int(m.group(1))
+            if (yp := year_part(text)):
+                # the topic before it headed a list ("Landschreiber zu Bellenz.", "Amtsrechnung."), not these articles
+                year, topic, sub, by_year = yp[0], None, None, True
+                if yp[1]:
+                    blocks.append((topic, sub, year, yp[1], pbid))
+                continue
+            if by_year and re.match(r"\s*(?:\[.*\]|\d+|[a-z]{1,2}\.\s.*)\.?\s*$", text):
+                continue        # "[XIII und zugewandte Orte.]", a page number, "b. In Bollenz" within an account
+            by_year = False
+            if (m := re.match(r"(.{5,}?)\.\s+(1[2-8]\d\d)\.\s*$", text)) and m[1] == (p.section or "").rstrip(". *)"):
+                year, topic, sub, by_year = int(m[2]), None, None, True       # "Grafschaft Uznach und Gaster. 1713."
                 continue
             head, art, rest = text.partition("Art.")   # "Ortsstimmen für Beamtungen. Art. 19. (1684). …"
             # "1. Verwaltung im Allgemeinen. a. Verwaltungs- und Rechnungssachen." -> topic + subtopic
@@ -931,6 +955,7 @@ def record_herrschaft(p: Piece) -> dict:
             intro.append({"head": topic, "text": text, "pb": pbid})
             continue
         blocks.append((topic, sub, year, text, pbid))
+    span = False
     for (topic, sub, year, _, pbid), found in zip(blocks, split_articles([b[3] for b in blocks])):
         for n, x in found:
             if n is None:
@@ -942,8 +967,11 @@ def record_herrschaft(p: Piece) -> dict:
             y = year
             if (m := ART_YEAR.match(x)):
                 y, x = int(m.group(1) or m.group(2)), x[m.end():]
+            elif y is False:              # "1625–1630.": only a year named by an article of the same span goes on
+                y = arts[-1]["year"] if arts and span else None
             elif y is None and arts and arts[-1]["topic"] == topic:
                 y = arts[-1]["year"]          # the year is printed only when it changes
+            span = year is False
             arts.append({"no": n[0], **({"to": n[1]} if n[1] > n[0] else {}), "topic": topic, "sub": sub, "year": y, "text": x, "pb": pbid})
     for a in arts:
         a["absch"] = [{"no": int(m.group(1)), "sig": m.group(2)} for m in ABSCH.finditer(a["text"])]
