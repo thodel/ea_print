@@ -8,7 +8,12 @@ und die Fragen aus config/suchfragen.toml. Gerechnet wird auf asteraix mit scrip
 nur diese Datei braucht; zurück kommen je Modell und Satz ein .npy (float16, normiert, Mittel der Teile) und die
 ids in derselben Reihenfolge.
 
+`export_artikel` schreibt nur die Herrschaftsartikel, deren Text seit dem Export neu oder anders ist, nach
+out/suche/artikel.jsonl.gz (Satz «artikel»); ihre Vektoren (vec/gemma_artikel.npy, artikel_ids.json) gehen in
+site_fulltext den älteren vor. texte.jsonl.gz bleibt, weil der Suchvergleich daran hängt.
+
   python -m ea_print.suchembed            # export
+  python -m ea_print.suchembed artikel    # export_artikel
 """
 from __future__ import annotations
 
@@ -54,5 +59,24 @@ def export() -> None:
     print(n, OUT / "texte.jsonl.gz", file=sys.stderr)
 
 
+def export_artikel() -> None:
+    from .ocr import fs_fix
+    old = {}
+    for line in gzip.open(OUT / "texte.jsonl.gz", "rt", encoding="utf-8"):
+        if "#art-" in line[:200]:
+            r = json.loads(line)
+            old[r["id"]] = fs_fix("".join(r["parts"]))
+    n = 0
+    with gzip.open(OUT / "artikel.jsonl.gz", "wt", encoding="utf-8") as f:
+        for u in embed.units():
+            t = u["text"]
+            if "#art-" in u["id"] and old.get(u["id"]) != fs_fix(t):
+                n += 1
+                f.write(json.dumps({"set": "artikel", "id": u["id"], "piece": u["id"].split("#")[0], "year": u["year"],
+                                    "parts": [t[k:k + embed.CHUNK] for k in range(0, len(t), embed.CHUNK)]},
+                                   ensure_ascii=False) + "\n")
+    print(n, OUT / "artikel.jsonl.gz", file=sys.stderr)
+
+
 if __name__ == "__main__":
-    export()
+    export_artikel() if sys.argv[1:] == ["artikel"] else export()

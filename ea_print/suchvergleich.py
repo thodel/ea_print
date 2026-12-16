@@ -120,12 +120,13 @@ def run() -> dict:
     modes: dict[str, dict[str, list[str]]] = {"lex": {q: docs_of(lex[q], uids) for q in qids}}
     for m in MODELS:
         if m == "qwen4b":     # Referenz: GPUStack-Vektoren ohne Aktenstücke
-            mu = ids["punkt"] + ids["einheit"]
-            X = np.vstack([np.load(config.OUT_DIR / "embed" / f) for f in ("punkt.npy", "referat.npy")])
-            X = X.astype(np.float32)
+            E = config.OUT_DIR / "embed"
+            mu = [r["id"] for f in ("punkt.json", "referat.json") for r in json.loads((E / f).read_text())]
+            X = np.vstack([np.load(E / f) for f in ("punkt.npy", "referat.npy")]).astype(np.float32)
             X /= np.linalg.norm(X, axis=1, keepdims=True) + 1e-12
             pos = {u: i for i, u in enumerate(uids)}
-            remap = np.asarray([pos[u] for u in mu])
+            known = [i for i, u in enumerate(mu) if u in pos]      # articles embedded later are not in the comparison
+            X, remap = X[known], np.asarray([pos[mu[i]] for i in known])
         elif m == "seite":
             from .site_fulltext import DIMS, quantise
             q8, sc = quantise(np.vstack([np.load(V / f"gemma_{s}.npy") for s in SETS]))

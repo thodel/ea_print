@@ -74,6 +74,11 @@ Treffer werden wie in Basel je **Abschied** zusammengefasst (beste Stelle zählt
   Teile gemittelt und normiert, float16) nach `out/suche/vec/<modell>_<satz>.npy` + `<satz>_ids.json`, zusammen
   445 MB. Dauer: e5-small 3 min, embeddinggemma 7 min, Qwen3-0.6B 16 min. Die ids stimmen mit `punkt.json` und
   `referat.json` überein.
+- **Nachtrag (16.12.2026):** Die Herrschaftsteile sind neu zerlegt (34 207 statt 21 520 Artikel). 12 220 neue oder geänderte
+  Artikel stehen in `out/suche/artikel.jsonl.gz` (`python -m ea_print.suchembed artikel`), ihre Vektoren in
+  `vec/gemma_artikel.npy`; sie gehen den älteren vor. Gerechnet auf der CPU von asteraix (float32, 30 min; Kosinus zu den
+  GPU-Vektoren ≥ 0,9997). `referat.npy` ist mit `scripts/run_embed.sh` ergänzt (45 807 Einheiten). Der Suchvergleich
+  beruht weiter auf dem Stand vom 11.12.
 - Vorprüfung (nur semantisch, ohne qwen-4b und Lexik, je Abschied zusammengefasst), Vollständig@5 über alle 62
   Fragen: e5-small 0,19, embeddinggemma 0,37, Qwen3-0.6B 0,25. Italienische Fragen treffen bei allen kaum (≤ 0,08).
   Werte bei Fragen mit mehr als fünf Erwartungen können 1 nicht erreichen; die eigentliche Messung ist Schritt 3.

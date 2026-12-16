@@ -118,14 +118,18 @@ def art_label(section: str, topic: str | None, sub: str | None, no: int) -> str:
 
 @cache
 def article_units() -> dict[str, tuple[dict, bool]]:
-    """Herrschaftsartikel, wie sie heute in out/split stehen -> (Einheit, Vektor noch gültig). Der Export mit den Vektoren
-    (texte.jsonl.gz) ist älter als die Zerlegung der Herrschaftsteile vom 2026-12-16; ein Vektor gilt weiter, wenn der
-    Artikel gleich beginnt. Die übrigen findet die Suche wörtlich, nach Bedeutung erst nach neuem Einbetten."""
+    """Herrschaftsartikel, wie sie heute in out/split stehen -> (Einheit, Vektor gültig). Der Export mit den Vektoren
+    (texte.jsonl.gz) ist älter als die Zerlegung der Herrschaftsteile vom 2026-12-16; was seither neu oder anders ist, steht
+    in artikel.jsonl.gz (suchembed artikel) und geht vor. Ein Vektor gilt, wenn der Artikel gleich beginnt; die übrigen
+    findet die Suche nur wörtlich, bis sie eingebettet sind."""
     from .embed import units
     key = lambda t: re.sub(r"\W", "", fs_fix(re.split(r"Art\. \d+", t, maxsplit=1)[-1]).lower())[:60]
     old = {}
-    if (SRC / "texte.jsonl.gz").exists():
-        for line in gzip.open(SRC / "texte.jsonl.gz", "rt", encoding="utf-8"):
+    names = ["texte.jsonl.gz"] + ["artikel.jsonl.gz"] * (SRC / "vec" / f"{MODEL}_artikel.npy").exists()
+    for name in names:
+        if not (SRC / name).exists():
+            continue
+        for line in gzip.open(SRC / name, "rt", encoding="utf-8"):
             if "#art-" in line[:200]:
                 r = json.loads(line)
                 old[r["id"]] = key(r["parts"][0])
@@ -244,6 +248,11 @@ def build_fulltext(out: Path, write) -> int:
     ids = [u for s in SETS for u in json.loads((SRC / "vec" / f"{s}_ids.json").read_text())]
     X = np.vstack([np.load(SRC / "vec" / f"{MODEL}_{s}.npy") for s in SETS])
     # the articles as they are today: vectors where the text is the same, else none (zeros)
+    if (SRC / "vec" / f"{MODEL}_artikel.npy").exists():        # articles embedded later go first (suchembed artikel)
+        late = json.loads((SRC / "vec" / "artikel_ids.json").read_text())
+        gone = set(late)
+        keep = [i for i, u in enumerate(ids) if u not in gone]
+        ids, X = [ids[i] for i in keep] + late, np.vstack([X[keep], np.load(SRC / "vec" / f"{MODEL}_artikel.npy")])
     arts, pos = article_units(), {u: i for i, u in enumerate(ids)}
     rows = {u: r for u, r in rows.items() if "#art-" not in u} | {u: r for u, (r, _) in arts.items()}
     keep = [i for i, u in enumerate(ids) if "#art-" not in u]

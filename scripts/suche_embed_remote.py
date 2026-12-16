@@ -3,6 +3,7 @@ models of docs/PLAN_suche.md step 2. Per model and set: <model>_<set>.npy (float
 parts) and <set>_ids.json. Questions (set «frage») get the model's query prompt, everything else the document one.
 
   python suche_embed_remote.py texte.jsonl.gz outdir [model ...]
+  CUDA_VISIBLE_DEVICES= nice -n 19 python …      # on the CPU while a training has the GPUs
 """
 import gzip
 import json
@@ -35,8 +36,9 @@ def main():
         (out / f"{s}_ids.json").write_text(json.dumps([r["id"] for r in rs], ensure_ascii=False))
     for name in names:
         hf, doc, query, maxlen = MODELS[name]
-        kw = {"model_kwargs": {"torch_dtype": torch.bfloat16}} if name != "e5s" else {}
-        m = SentenceTransformer(hf, device="cuda", **kw)
+        kw = {"model_kwargs": {"torch_dtype": torch.bfloat16}} if name != "e5s" and torch.cuda.is_available() else \
+            {"model_kwargs": {"torch_dtype": torch.float32}}
+        m = SentenceTransformer(hf, device="cuda" if torch.cuda.is_available() else "cpu", **kw)
         m.max_seq_length = maxlen
         for s, rs in sets.items():
             t0 = time.time()
