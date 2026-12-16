@@ -25,8 +25,9 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import re
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, namedtuple
 from functools import cache
 
 from lxml import etree
@@ -778,7 +779,7 @@ def record(p: Piece, report: dict) -> dict:
 # --- Herrschaft parts: topics and numbered articles ------------------------------------------------------------------
 # "Art. 1. (1681). Von den VIII … Absch. 92. n. — 2. (1685). …" (Bd. 4–6) / "Art. 38. Ablegung … § 1. || 39. …" (Bd. 7–8)
 ART = re.compile(r"(?:(?<=^)|(?<=\s))(Art\.\s*)?(\d{1,4})\.\s+(?=[(\[A-ZÄÖÜ„»\"]|1[2-8]\d\d\b|\d{1,2}\.\s)")
-ART_SEP = re.compile(r"(?:\|\||[—–]|^)\s*$")
+ART_SEP = re.compile(r"(?:\|\||‖|[—–]|--|\s-|^)\s*$")
 ART_SOFT = re.compile(r"(?:Absch\.\s*\d{1,4}\.?\s*[a-z]{0,3}\.?|§\s*\d{1,3}\.)\s*$")   # separator lost in OCR
 # "(1681). …" (Bd. 4–6) / "1778. …" / "1. 1781. …" (Bd. 8: sub-article 1 of the year 1781)
 ART_YEAR = re.compile(r"^(?:\((1[2-8]\d\d)(?:[^)]{0,30})\)\.?|(?:\d{1,2}\.\s+)?(1[2-8]\d\d)(?:\s*(?:u\.|und|[-–—])\s*1[2-8]\d\d)?\.)\s*")
@@ -788,33 +789,123 @@ YEAR_HEAD = re.compile(r"^\s*(1[2-8]\d\d)\.?\s*$")
 TOPIC_HEAD = re.compile(r"^\s*(?:([IVX]+|\d{1,2})\.|([a-z]{1,2})\.)?\s*(.+?)\.?\s*$")
 
 
-def split_articles(text: str, last: int | None, gap: bool = False) -> tuple[list[tuple[int | None, str]], int | None]:
-    """Running Herrschaft text -> [(article no, text)]; None for text continuing the previous article.
-    An article starts at the beginning of a block or after a separator ("—", "||"); "Art. N." may restart at 1."""
-    parts, pos, cur = [], 0, None
+ART_IBID = re.compile(r"(?:Ibid\.?(?:\s*[a-z]{1,3}\.?)?|Ebend\w*\.?(?:\s*[a-z]{1,3}\.?)?)\s*$")
+ART_CITED = re.compile(r"(?:\b(?:[Ss]iehe|[Vv]gl|[Vv]ergl?|[Ss]|[Nn]ote|[Zz]u|[Uu]nd|[Uu]|[Bb]is|[Ii]m|[Dd]en|[Dd]em|[Dd]es|[Dd]er|[Aa]m|[Vv]om)\.?|,)\s*$")
+ART_MONTH = re.compile(r"(?:J[aä]n(?:uar|ner)|Februar|Hornung|M[aä]rz|April|Mai|Brachmonat|Juni|Heumonat|Juli|August|Sept(?:ember)?|Herbstmonat|"
+                       r"O[ck]t(?:ober)?|Weinmonat|Nov(?:ember)?|Wintermonat|De[cz](?:ember)?|Christmonat)\b")
+ART_DITTO = re.compile(r"(?:[„\"”“»]|,,)\s*(\d{1,4})\.[*†]?\)?\s+(?![a-z]{1,3}\b|[„\"”])")     # tables: "Art. 6. 60 Guld. „ 7. 36 „"
+# two or more articles in one: "— 304. u. 305. (1568). …", "— 179—181. (1683). …"; or the stop lost: "— 437 (1569). …"
+ART_MULTI = re.compile(r"(?:(?<=^)|(?<=\s)|(?<=[|—–]))(Art\.\s*)?(\d{1,4})(?:\s*\.?\s*(?:u\.|und|[—–-])\s*(\d{1,4})\.?|(?=\s))\s*(?=[(\[A-ZÄÖÜ„»\"])")
+# the space lost: "Ibid. a.197. (1631.) S. Absch.", "Art. 8.1556. 40 Pf"
+ART_TIGHT = re.compile(r"(\d{1,4})\.\s*(?=\(1[2-8]\d\d\.?\)\.?\s+[A-ZÄÖÜ„]|1[2-8]\d\d\.\s)")
+# a number (with its year) from the margin, printed beside the line in which the article starts and read into the line:
+# "nicht die 64.III Städte … Absch. 357. o. — Die …", "er möglichst 331. (1639.)geschont werde. Ibid. a. Den …"
+ART_MARGIN = re.compile(r"(?:(?<=^)|(?<=[\s-]))(\d{1,4})\.\s*(\(1[2-8]\d\d\.?\)\.?)?(?=[A-Za-zÄÖÜäöü(„])")
+ART_NEXT = re.compile(r"(?:\|\||[—–]|(?:Ibid|Ebend\w*|Absch\.\s*\d{1,4})\.(?:\s*[a-z]{1,3}\.)?)\s+(?=[(\[A-ZÄÖÜ„»])(?!Absch|Ibid)")
+MAX_ART = 1400
+
+Cand = namedtuple("Cand", "start end no to score drop year explicit")
+
+
+def article_candidates(text: str) -> list[Cand]:
+    """Places where an article may start: start, end of the number, number (to: last of several), score, margin number to
+    drop from the text with its year, "Art." printed. The score says how much the place looks like a start;
+    article_chain decides by the sequence."""
+    out: list[Cand] = []
     for m in ART.finditer(text):
-        n = int(m.group(2))
-        explicit = bool(m.group(1))
-        sep = bool(ART_SEP.search(text[:m.start()]))
-        if not sep and not (last is not None and n == last + 1 and (explicit or ART_SOFT.search(text[:m.start()]))):
+        n, before, after = int(m.group(2)), text[max(0, m.start() - 60):m.start()], text[m.end():m.end() + 14]
+        if not 0 < n < MAX_ART:
             continue
-        if last is None:   # after unread pages a block may open with any article number
-            ok = explicit or n == 1 or (gap and m.start() == 0 and n < 1200)
-        else:
-            ok = 0 < n - last <= 3 or (explicit and (0 < n - last <= 25 or n == 1))
-        if not ok:
+        explicit, sep = bool(m.group(1)), bool(ART_SEP.search(before)) or m.start() == 0
+        soft = bool(ART_SOFT.search(before) or ART_IBID.search(before))
+        if not sep and (ART_MONTH.match(after) or not soft and ART_CITED.search(before)):
             continue
-        if m.start() > pos or cur is not None:
-            parts.append((cur, text[pos:m.start()].strip()))
-        cur, last, pos = n, n, m.end()
-    parts.append((cur, text[pos:].strip()))
-    return [(n, re.sub(r"\s*(?:\|\||[—–])\s*$", "", x)) for n, x in parts if x or n is not None], last
+        sc = 3 if explicit and sep else 2.5 if explicit else 2 if sep else \
+            1.5 if soft else .4 if re.search(r"[.“»)*\]]\s*$", before) else 0
+        if sc:
+            out.append(Cand(m.start(), m.end(), n, n, sc + (.3 if ART_YEAR.match(text[m.end():m.end() + 40]) else 0), None, "", explicit))
+    for m in ART_MULTI.finditer(text):
+        n, to, before = int(m.group(2)), int(m.group(3) or m.group(2)), text[max(0, m.start() - 12):m.start()]
+        if 0 < n < MAX_ART and 0 <= to - n <= 8 and (ART_SEP.search(before) or m.start() == 0 or m.group(1) and to > n):
+            out.append(Cand(m.start(), m.end(), n, to, (2.2 + to - n) if to > n else 1.4, None, "", False))
+    seen = {c.end for c in out}
+    for rx, sc in ((ART_DITTO, 1), (ART_TIGHT, 1.4)):
+        for m in rx.finditer(text):
+            if 0 < int(m.group(1)) < MAX_ART and m.end() not in seen and not text[max(0, m.start() - 1):m.start()].isdigit():
+                seen.add(m.end())
+                out.append(Cand(m.start(), m.end(), int(m.group(1)), int(m.group(1)), sc, None, "", False))
+    for m in ART_MARGIN.finditer(text):
+        n = int(m.group(1))
+        if 0 < n < MAX_ART and (d := ART_NEXT.search(text, m.end(), m.end() + 150)):
+            out.append(Cand(d.end(), d.end(), n, n, 1.3, m.span(), m.group(2) or "", False))
+    return sorted(out, key=lambda c: (c.start, c.no))
+
+
+def article_chain(cands: list[Cand]) -> list[int]:
+    """Indices of the candidates that make the best sequence of article numbers over a whole Herrschaft: rising, with a
+    price on every gap, so that a lost or misread number costs one article and not the rest of the section. A new start
+    at "Art. 1." is possible. Candidates of numbered lists inside an article lose against the running numbers."""
+    best: list[float] = []
+    prev: list[int | None] = []
+    size: list[int] = []
+    by_no: dict[int, int] = {}          # number -> index of the best chain ending there
+    top: int | None = None              # best chain so far, for a new start at 1
+    for i, c in enumerate(cands):
+        n, sc = c.no, c.score
+        b, p = sc - (0 if n == 1 else 1), None
+        for k, j in by_no.items():
+            if k < n and cands[j].end <= c.start:
+                v = best[j] + sc - (0 if n == k + 1 else .5 + .75 * math.log2(n - k))
+                if v > b:
+                    b, p = v, j
+        # a new start at "Art. 1." is cheap after the few last articles of the Herrschaft before; later it is mostly a
+        # treaty printed inside an article
+        if n == 1 and c.explicit and top is not None and best[top] + sc - (5 if size[top] <= 12 else 40) > b:
+            b, p = best[top] + sc - (5 if size[top] <= 12 else 40), top
+        best.append(b)
+        prev.append(p)
+        size.append(1 if p is None else size[p] + 1)
+        if c.to not in by_no or b > best[by_no[c.to]]:
+            by_no[c.to] = i
+        if top is None or b > best[top]:
+            top = i
+    out = []
+    while top is not None:
+        out.append(top)
+        top = prev[top]
+    return out[::-1]
+
+
+def split_articles(texts: list[str]) -> list[list[tuple[tuple[int, int] | None, str]]]:
+    """Blocks of one Herrschaft -> per block [((article no, last no), text)]; None for text continuing the previous article."""
+    cands = [(k, c) for k, t in enumerate(texts) for c in article_candidates(t)]
+    chosen: dict[int, list[Cand]] = {}
+    for i in article_chain([c._replace(start=c.start + (k << 24), end=c.end + (k << 24)) for k, c in cands]):
+        chosen.setdefault(cands[i][0], []).append(cands[i][1])
+    out = []
+    for k, text in enumerate(texts):
+        drops = [c.drop for c in chosen.get(k, []) if c.drop]
+
+        def cut(a: int, b: int) -> str:
+            t, at = "", a
+            for x, y in drops:
+                if a <= x < b:
+                    t, at = t + text[at:x], y
+            return re.sub(r"\s*(?:\|\||[—–])\s*$", "", (t + text[at:b]).strip())
+        parts, pos, cur, year = [], 0, None, ""
+        for c in chosen.get(k, []):
+            parts.append((cur, year + cut(pos, c.start)))
+            cur, pos, year = (c.no, c.to), c.end, c.year + " " if c.year else ""
+        parts.append((cur, year + cut(pos, len(text))))
+        out.append([(n, x) for n, x in parts if x or n is not None])
+    return out
 
 
 def record_herrschaft(p: Piece) -> dict:
-    topic, sub, year, last, gap = None, None, None, None, False
+    topic, sub, year = None, None, None
     arts: list[dict] = []
     intro: list[dict] = []      # lists before the first article: Landvögte, Landschreiber, …
+    blocks: list[tuple] = []    # (topic, sub, year, text, pb id)
     for lab, lines, pbid in p.flow:
         text = dehyphen(lines).replace("**", "")
         if lab == "HEADING" and len(text) < 200:
@@ -835,18 +926,17 @@ def record_herrschaft(p: Piece) -> dict:
                 continue
             text = "Art." + rest
         if lab == "UNREAD":
-            last, gap = None, True
             continue
         if lab == "ENVOYS":
             intro.append({"head": topic, "text": text, "pb": pbid})
             continue
-        found, _ = split_articles(text, last, gap)
-        gap = False
+        blocks.append((topic, sub, year, text, pbid))
+    for (topic, sub, year, _, pbid), found in zip(blocks, split_articles([b[3] for b in blocks])):
         for n, x in found:
             if n is None:
-                if arts and last is not None:
+                if arts:
                     arts[-1]["text"] += " " + x
-                elif not arts:
+                else:
                     intro.append({"head": topic, "text": x, "pb": pbid})
                 continue
             y = year
@@ -854,14 +944,10 @@ def record_herrschaft(p: Piece) -> dict:
                 y, x = int(m.group(1) or m.group(2)), x[m.end():]
             elif y is None and arts and arts[-1]["topic"] == topic:
                 y = arts[-1]["year"]          # the year is printed only when it changes
-            last = n
-            arts.append({"no": n, "topic": topic, "sub": sub, "year": y, "text": x, "pb": pbid})
+            arts.append({"no": n[0], **({"to": n[1]} if n[1] > n[0] else {}), "topic": topic, "sub": sub, "year": y, "text": x, "pb": pbid})
     for a in arts:
         a["absch"] = [{"no": int(m.group(1)), "sig": m.group(2)} for m in ABSCH.finditer(a["text"])]
         a["par"] = [int(m.group(1)) for m in PARA.finditer(a["text"])]
-    while len(arts) > 1 and arts[0]["no"] > arts[1]["no"]:   # tail of the previous Herrschaft before "Art. 1."
-        a = arts.pop(0)
-        intro.insert(0, {"head": a["topic"], "text": f"{a['no']}. {a['text']}", "pb": a["pb"]})
     years = [a["year"] for a in arts if a["year"]]
     return {"id": p.id, "volume": p.volume, "part": p.part, "no": None, "sub": None, "kind": None, "place": None,
             "date_text": f"{min(years)}–{max(years)}" if years else None,
@@ -953,6 +1039,19 @@ def pick(cands: list[str], art: int | None, ranges: dict[str, tuple[int, int]]) 
     return cands[0] if cands else None
 
 
+def citing(pieces: dict[str, dict], no: int | None, sig: str | None, cands: list[str], named: bool = False) -> str | None:
+    """Which of the Herrschaften with the cited article number is meant: the articles name the Abschied they come from
+    ("Absch. 415. f."), so the one that names this Abschied and point is certain; None if none or several do. Where only the number of the
+    Abschied agrees, a Herrschaft named in the reference (`named`) is not overruled."""
+    for same, sure in ((lambda x: x["no"] == no and x.get("sig") and x["sig"] == sig, True), (lambda x: x["no"] == no, False)):
+        hits = [p for p, a in pieces.items() if any(same(x) for x in a.get("absch") or [])] if no is not None else []
+        if len(hits) == 1 and (sure or not named or hits[0] in cands):
+            return hits[0]
+        if hits:
+            return next((p for p in cands if p in hits), None)
+    return None
+
+
 def herrschaft_volume(vol: str, have: set[str]) -> str:
     """Bd. 4–6: the Herrschaft part is the second volume (EA_6_2_I -> EA_6_2_II); Bd. 7–8 have it in the same volume."""
     if vol.endswith("_I") and vol + "I" in have:
@@ -970,6 +1069,13 @@ def link_all() -> None:
            for v, rs in recs.items()}
     ranges = {r["id"]: (min(a["no"] for a in r["articles"]), max(a["no"] for a in r["articles"]))
               for rs in recs.values() for r in rs if r.get("articles")}
+    # article number -> {piece: its article}, per volume; an article of several numbers ("137. u. 138.") stands under each
+    arts: dict[str, dict[int, dict[str, dict]]] = {v: defaultdict(dict) for v in recs}
+    for v, rs in recs.items():
+        for r in rs:
+            for a in r.get("articles", []):
+                for n in range(a["no"], a.get("to", a["no"]) + 1):
+                    arts[v][n].setdefault(r["id"], a)
     back: dict[str, dict[int, list]] = {}
     for v, rs in recs.items():
         hv = herrschaft_volume(v, have)
@@ -981,11 +1087,22 @@ def link_all() -> None:
                     continue
                 tg["volume"] = hv
                 cands = resolve_herrschaft(tg["herrschaft"], secs.get(hv, {}))
+                named = bool(cands)
                 if cands:
                     context = cands
                 elif tg.get("art"):        # "Landvögte Art. 158": a topic in the Herrschaft named before
                     cands = context
                 tg["piece"] = pick(cands, tg.get("art"), ranges)
+                tg.pop("no_article", None)
+                if tg.get("art"):
+                    with_no = arts[hv].get(tg["art"], {})
+                    if cited := citing(with_no, r["no"], it.get("sig"), [p for p in cands if p in with_no], named):
+                        tg["piece"] = cited
+                    elif tg["piece"] not in with_no:
+                        hit = next((p for p in cands if p in with_no), None)
+                        tg["piece"] = hit or (tg["piece"] if named else None)
+                        if not hit:
+                            tg["no_article"] = True      # the number is missing there: link to the Herrschaft only
                 if tg["piece"] and tg.get("art"):
                     for n in range(tg["art"], (tg.get("art_to") or tg["art"]) + 1):
                         back.setdefault(tg["piece"], {}).setdefault(n, []).append({"piece": r["id"], "sig": it["sig"]})
@@ -995,7 +1112,7 @@ def link_all() -> None:
             for a in r.get("articles", []):
                 for x in a["absch"]:
                     x["piece"] = eds.get(ev, {}).get((x["no"], None))
-                a["from"] = back.get(r["id"], {}).get(a["no"], [])
+                a["from"] = [x for n in range(a["no"], a.get("to", a["no"]) + 1) for x in back.get(r["id"], {}).get(n, [])]
         with (out / f"{v}.jsonl").open("w") as fh:
             for r in rs:
                 fh.write(json.dumps(r, ensure_ascii=False) + "\n")
@@ -1065,6 +1182,27 @@ def split_tei(vol: dict, pieces: list[Piece], recs: list[dict]) -> etree._Elemen
     return etree.ElementTree(tei)
 
 
+def move_tails(recs: list[dict]) -> None:
+    """A Herrschaft begins in the middle of a page: the last articles of the one before stand there first ("… 155. 156.
+    157." and then "Art. 1."). They go back to the Herrschaft they continue; other leftovers become introduction."""
+    prev = None
+    for r in recs:
+        if r["part"] not in ("herrschaft", "schirmort"):
+            continue
+        arts = r["articles"]
+        k = next((i for i in range(1, len(arts)) if arts[i]["no"] <= arts[i - 1]["no"]), 0)
+        if 0 < k <= 12 and k < len(arts) / 2:
+            tail, r["articles"] = arts[:k], arts[k:]
+            if prev and prev["articles"] and 0 < tail[0]["no"] - prev["articles"][-1]["no"] <= 5:
+                for x in reversed(r["intro"]):             # text before the first number continues the last article
+                    prev["articles"][-1]["text"] += " " + x["text"]
+                r["intro"] = []
+                prev["articles"] += tail
+            else:
+                r["intro"] += [{"head": a["topic"], "text": f"{a['no']}. {a['text']}", "pb": a["pb"]} for a in tail]
+        prev = r
+
+
 def link_notes(recs: list[dict]) -> None:
     """Anhang notes of Bd. 7–8 ("Zu Abschied 228, b. (Seite 225. 227.)", "Zu Seite 562. Art. 143."): the Abschied they
     belong to, by number or else by the first printed page named, as {"about": {"piece", "sig", "pages"}}."""
@@ -1112,6 +1250,7 @@ def run_volume(vol: dict) -> dict | None:
     pieces, report = collect(tree, vol["volume"])
     recs = [record(p, report) for p in pieces]
     link_notes(recs)
+    move_tails(recs)
     out = config.OUT_DIR / "split"
     out.mkdir(parents=True, exist_ok=True)
     with (out / f"{vol['volume']}.jsonl").open("w") as fh:

@@ -374,6 +374,9 @@ def mehr(uid: str, label: str = "Mehr davon") -> str:
         E = config.OUT_DIR / "embed"
         _QW_IDS = {x["id"] for f in ("punkt.json", "referat.json") if (E / f).exists()
                    for x in json.loads((E / f).read_text())}
+        if _QW_IDS:
+            from .site_fulltext import article_units
+            _QW_IDS = {u for u in _QW_IDS if "#art-" not in u} | {u for u, (_, same) in article_units().items() if same and u in _QW_IDS}
     if uid not in _QW_IDS:
         return ""
     from urllib.parse import quote
@@ -394,8 +397,10 @@ def target_html(tg: dict) -> str:
         lab += f", Art. {art}" + (f"–{tg['art_to']}" if tg.get("art_to") and tg["art_to"] != art else "")
     if tg.get("topic"):
         lab += f" ({tg['topic']})"
-    h = href(tg.get("piece"), f"art-{art}" if art else "")
-    return f'→ <a href="{e(h)}">{e(lab)}</a>' if h else f'→ {e(lab)} <span class="meta">(noch nicht gelesen)</span>'
+    h = href(tg.get("piece"), f"art-{art}" if art and not tg.get("no_article") else "")
+    if not h:
+        return f'→ {e(lab)} <span class="meta">(Artikel nicht gefunden)</span>'
+    return f'→ <a href="{e(h)}">{e(lab)}</a>' + (' <span class="meta">(Artikelnummer dort nicht gefunden)</span>' if tg.get("no_article") else "")
 
 
 def herrschaft_html(v: dict, r: dict) -> str:
@@ -436,7 +441,9 @@ def herrschaft_html(v: dict, r: dict) -> str:
             links.append(f'<a href="{e(href(x["piece"]))}">verhandelt in {e(lab)}</a>')
         yr = f'<span class="meta">({a["year"]})</span> ' if a.get("year") else ""
         lk = '<span class="meta"> · ' + " · ".join(links) + "</span>" if links else ""
-        out.append(f'<div class="item referat" id="art-{a["no"]}"><b class="sig">Art. {a["no"]}.</b> {yr}{rich_lang(a["text"])}{lk}'
+        more = "".join(f'<span id="art-{n}"></span>' for n in range(a["no"] + 1, a.get("to", a["no"]) + 1))
+        nos = f'{a["no"]}–{a["to"]}' if a.get("to") else a["no"]
+        out.append(f'<div class="item referat" id="art-{a["no"]}">{more}<b class="sig">Art. {nos}.</b> {yr}{rich_lang(a["text"])}{lk}'
                    f'{mehr(r["id"] + "#art-" + str(a["no"]))}</div>')
     body += f'<section class="edition"><h2>Artikel</h2>{"".join(out)}</section>'
     if r.get("notes"):

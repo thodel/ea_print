@@ -24,6 +24,7 @@ import json
 import re
 from collections import Counter, defaultdict
 from difflib import SequenceMatcher
+from functools import cache
 from itertools import groupby
 from pathlib import Path
 
@@ -113,6 +114,27 @@ def art_label(section: str, topic: str | None, sub: str | None, no: int) -> str:
     if len(lab) > 130:
         lab = lab[:130].rsplit(" ", 1)[0].rstrip(" ,;·") + " …"
     return f"{lab}, Art. {no}" if lab else f"Art. {no}"
+
+
+@cache
+def article_units() -> dict[str, tuple[dict, bool]]:
+    """Herrschaftsartikel, wie sie heute in out/split stehen -> (Einheit, Vektor noch gültig). Der Export mit den Vektoren
+    (texte.jsonl.gz) ist älter als die Zerlegung der Herrschaftsteile vom 2026-12-16; ein Vektor gilt weiter, wenn der
+    Artikel gleich beginnt. Die übrigen findet die Suche wörtlich, nach Bedeutung erst nach neuem Einbetten."""
+    from .embed import units
+    key = lambda t: re.sub(r"\W", "", fs_fix(re.split(r"Art\. \d+", t, maxsplit=1)[-1]).lower())[:60]
+    old = {}
+    if (SRC / "texte.jsonl.gz").exists():
+        for line in gzip.open(SRC / "texte.jsonl.gz", "rt", encoding="utf-8"):
+            if "#art-" in line[:200]:
+                r = json.loads(line)
+                old[r["id"]] = key(r["parts"][0])
+    out = {}
+    for u in units():
+        if "#art-" in u["id"]:
+            row = {"set": "einheit", "id": u["id"], "piece": u["id"].split("#")[0], "year": u["year"], "parts": [u["text"]]}
+            out[u["id"]] = (row, old.get(u["id"]) == key(u["text"]))
+    return out
 
 
 def art_meta() -> dict[str, tuple[str, int | None]]:
@@ -221,10 +243,24 @@ def build_fulltext(out: Path, write) -> int:
             rows[r["id"]] = r
     ids = [u for s in SETS for u in json.loads((SRC / "vec" / f"{s}_ids.json").read_text())]
     X = np.vstack([np.load(SRC / "vec" / f"{MODEL}_{s}.npy") for s in SETS])
+    # the articles as they are today: vectors where the text is the same, else none (zeros)
+    arts, pos = article_units(), {u: i for i, u in enumerate(ids)}
+    rows = {u: r for u, r in rows.items() if "#art-" not in u} | {u: r for u, (r, _) in arts.items()}
+    keep = [i for i, u in enumerate(ids) if "#art-" not in u]
+    new = list(arts)
+    A = np.zeros((len(new), X.shape[1]), X.dtype)
+    for j, u in enumerate(new):
+        if arts[u][1]:
+            A[j] = X[pos[u]]
+    ids, X = [ids[i] for i in keep] + new, np.vstack([X[keep], A])
+    stale = {u for u, (_, same) in arts.items() if not same}
     order = sorted(range(len(ids)), key=lambda i: (vol(ids[i]), i))    # stable: set order inside a volume
     ids = [ids[i] for i in order]
     Q8, SC = quantise(X[order])
     QQ, QS = qwen_vectors(ids)
+    for k, u in enumerate(ids):
+        if u in stale:
+            SC[k], QS[k] = 0, 0
     pm, am = piece_meta(), art_meta()
     d = out / "s" / "volltext"
     d.mkdir(parents=True, exist_ok=True)
@@ -247,7 +283,7 @@ def build_fulltext(out: Path, write) -> int:
             if anchor.startswith("akt-"):
                 anchor = "akt"
             text = re.sub(r"\s+", " ", " ".join(r["parts"]))[:EXCERPT]
-            units.append([p, anchor, text])
+            units.append([p, anchor, text] + ([1] if u in stale else []))       # 1: no vector, no «Mehr davon»
         write(d / f"txt-{v}.json", json.dumps({"d": docs, "u": units}, ensure_ascii=False, separators=(",", ":")))
         a += n
 

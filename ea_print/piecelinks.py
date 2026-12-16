@@ -43,6 +43,10 @@ def embedding_neighbours(k: int) -> tuple[list[dict], dict[str, list[tuple[str, 
     """Top-k cosine neighbours of every unit; also the median and the 99.9th percentile of the neighbour cosines."""
     meta = json.loads((config.OUT_DIR / "embed" / "referat.json").read_text())
     x = np.load(config.OUT_DIR / "embed" / "referat.npy").astype(np.float32)
+    from .site_fulltext import article_units       # articles that start otherwise today (or are gone) have no vector
+    arts = article_units()
+    keep = [i for i, m in enumerate(meta) if "#art-" not in m["id"] or arts.get(m["id"], (None, False))[1]]
+    meta, x = [meta[i] for i in keep], x[keep]
     x /= np.linalg.norm(x, axis=1, keepdims=True) + 1e-9
     ids = [m["id"] for m in meta]
     nb: dict[str, list[tuple[str, float]]] = {}

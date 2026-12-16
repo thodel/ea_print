@@ -66,14 +66,49 @@ def test_lead_date_and_kind():
 
 def test_split_articles_styles():
     from ea_print.segment import split_articles
+    nos = lambda *t: [n for b in split_articles(list(t)) for n, _ in b if n]
     t = ("Art. 1. (1681). Die Malefizrechnung wird genehmigt. Absch. 6. w. — 2. Die Amtsrechnung wird gutgeheissen. "
          "Absch. 6. aa. 3. (1682). Die Rechnung wird genehmigt; 1. Keine Obrigkeit soll … Absch. 31. t.")
-    arts, last = split_articles(t, None)
-    assert [n for n, _ in arts] == [1, 2, 3] and last == 3          # "3." after a lost separator, "1." inside text
-    arts, _ = split_articles("Art. 38. Ablegung der Kirchenrechnung. § 1. || 39. 1781 u. 1782. Weil … § 2.", None)
-    assert [n for n, _ in arts] == [38, 39]
-    arts, _ = split_articles("26. Sebastian del Co soll abhelfen. § 9. || 27. Aehnlicher Auftrag. § 10.", None, gap=True)
-    assert [n for n, _ in arts] == [26, 27]
+    assert nos(t) == [(1, 1), (2, 2), (3, 3)]                       # "3." after a lost separator, "1." inside text
+    assert nos("Art. 38. Ablegung der Kirchenrechnung. § 1. || 39. 1781 u. 1782. Weil … § 2.") == [(38, 38), (39, 39)]
+    assert nos("26. Sebastian del Co soll abhelfen. § 9. || 27. Aehnlicher Auftrag. § 10.") == [(26, 26), (27, 27)]
+    # several articles in one, the stop lost
+    assert nos("Art. 4. Es bleibt dabei. Absch. 7. a. — 5. u. 6. (1568). Der Vogt soll. Absch. 8. b. — 7 (1569). Ebenso. Absch. 9. c."
+               ) == [(4, 4), (5, 6), (7, 7)]
+
+
+def test_split_articles_gap():
+    """A lost number costs its article, not the rest of the Herrschaft (4/2 II Thurgau had 3 articles instead of 573)."""
+    from ea_print.segment import split_articles
+    t = [f"— {n}. Verhandlung des Landvogts. Absch. {n + 3}. a." for n in (1, 2, 3, 40, 41, 42, 43, 44)]
+    t.insert(2, "Der Landvogt ordnet: 1. Niemand soll. 2. Jeder soll. 3. Keiner darf. 4. Wer aber.")     # a list, no articles
+    assert [n[0] for b in split_articles(t) for n, _ in b if n] == [1, 2, 3, 40, 41, 42, 43, 44]
+
+
+def test_split_articles_margin():
+    """The number stood in the margin beside the line in which the article begins."""
+    from ea_print.segment import split_articles
+    (b,) = split_articles(["63. Der Landvogt soll anwesend sein, damit die 64.III Städte nicht aufgehalten werden. Absch. 357. o. — "
+                           "Die Rechnungen sollen Niemandem gezeigt werden. Absch. 357. u. — 65. (1702). Aus beiden Rechnungen."])
+    assert [n for n, _ in b] == [(63, 63), (64, 64), (65, 65)]
+    assert b[0][1].endswith("damit die III Städte nicht aufgehalten werden. Absch. 357. o.") and b[1][1].startswith("Die Rechnungen")
+
+
+def test_citing():
+    from ea_print.segment import citing
+    p = {"H01": {"absch": [{"no": 5, "sig": "a"}]}, "H02": {"absch": [{"no": 415, "sig": "f"}]}, "H03": {"absch": []}}
+    assert citing(p, 415, "f", ["H01"]) == "H02" and citing(p, 415, "x", []) == "H02" and citing(p, 9, "a", ["H01"]) is None
+    assert citing(p, 415, "x", [], named=True) is None
+
+
+def test_move_tails():
+    from ea_print.segment import move_tails
+    a = lambda *ns: [{"no": n, "topic": None, "text": f"t{n}", "pb": "p"} for n in ns]
+    rs = [{"part": "herrschaft", "articles": a(*range(1, 11)), "intro": []},
+          {"part": "herrschaft", "articles": a(11, 12, *range(1, 9)), "intro": [{"head": None, "text": "Schluss", "pb": "p"}]}]
+    move_tails(rs)
+    assert [x["no"] for x in rs[0]["articles"]] == list(range(1, 13)) and rs[0]["articles"][9]["text"] == "t10 Schluss"
+    assert [x["no"] for x in rs[1]["articles"]] == list(range(1, 9)) and not rs[1]["intro"]
 
 
 def test_parse_xref_table():

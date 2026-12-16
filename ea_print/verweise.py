@@ -76,7 +76,7 @@ class Volumes:
                     self.no_of[r["id"]] = r["no"]
                     self.byno[r["volume"]].setdefault((r["part"], r["no"]), r["id"])
                 for a in r.get("articles") or []:
-                    self.arts[r["id"]].add(a["no"])
+                    self.arts[r["id"]].update(range(a["no"], a.get("to", a["no"]) + 1))
 
     def resolver(self, vols: list[str]) -> Resolver:
         key = vols[-1]
@@ -185,11 +185,11 @@ def internal() -> list[dict]:
                 tg = i.get("target")
                 if tg:
                     out.append({"kind": "verweis", "from": r["id"], "from_volume": r["volume"], "to": tg.get("piece"),
-                                "to_volume": tg.get("volume"), "anchor": f"art-{tg['art']}" if tg.get("art") else None,
+                                "to_volume": tg.get("volume"), "anchor": f"art-{tg['art']}" if tg.get("art") and not tg.get("no_article") else None,
                                 "label": f"{i.get('sig') or ''} {tg.get('herrschaft') or ''}".strip()})
             for tg in r.get("xrefs") or []:
                 out.append({"kind": "verweis", "from": r["id"], "from_volume": r["volume"], "to": tg.get("piece"),
-                            "to_volume": tg.get("volume"), "anchor": f"art-{tg['art']}" if tg.get("art") else None,
+                            "to_volume": tg.get("volume"), "anchor": f"art-{tg['art']}" if tg.get("art") and not tg.get("no_article") else None,
                             "label": tg.get("herrschaft") or ""})
             for a in r.get("articles") or []:
                 for x in a.get("absch") or []:

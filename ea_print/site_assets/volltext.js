@@ -160,7 +160,7 @@ async function run() {
   const useSem = S.mode !== "lex" && embed, useLex = S.mode !== "sem" || !embed;
   const lists = [];
   if (useLex) lists.push(ranked(await lex(q), ok, true));
-  if (useSem) { await vecsReady; lists.push(ranked(sem(await embed(q)), ok, false)); }
+  if (useSem) { await vecsReady; lists.push(ranked(sem(await embed(q)), k => ok(k) && SC[k], false)); }
   const units = lists.length > 1 ? rrf(...lists) : lists[0];
   // group by Abschied (or Herrschaft article), best place first
   order = await group(units.slice(0, 400));
@@ -175,7 +175,7 @@ async function group(units, skip = null) {
     const [v, a] = volOf(k), u = T[v].u[k - a], [d, anchor, text] = u;
     if (d === skip) continue;
     if (!docs.has(d)) docs.set(d, {d, v, meta: T[v].d[d], places: []});
-    docs.get(d).places.push({anchor, text, id: unitId(u)});
+    docs.get(d).places.push({anchor, text, id: u[3] ? null : unitId(u)});
   }
   return [...docs.values()];
 }
@@ -184,6 +184,7 @@ async function runNear(ok) {
   const k = await unitIndex(S.wie);
   if (k < 0) { status(""); $("#vcount").textContent = "Diese Stelle ist nicht im Index."; $("#vhits").innerHTML = ""; return; }
   await qwLoad();
+  if (!QS[k]) { status(""); $("#vcount").textContent = "Zu dieser Stelle sind noch keine ähnlichen berechnet."; $("#vhits").innerHTML = ""; return; }
   const [v, a] = volOf(k), T = await texts(v), [d, anchor, text] = T.u[k - a], [lab, year, link] = T.d[d];
   $("#vwie").innerHTML = `<b>Mehr davon:</b> Stellen, die inhaltlich nahe sind bei <a href="${esc(link + (anchor ? "#" + anchor : ""))}">${esc(lab)}</a>
     <span class="meta">${esc(meta.labels[v] || v)}${year ? " · " + year : ""}</span><br>${esc(text)}${text.length >= 240 ? " …" : ""}`;
