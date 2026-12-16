@@ -5,6 +5,7 @@ Data: out/split, out/superindex (ea_print.superindex), out/verweise (ea_print.ve
 """
 from __future__ import annotations
 
+import csv
 import json
 import re
 import shutil
@@ -45,6 +46,28 @@ def cited_section(pid: str) -> str:
                   for path, title, raw, _a in rows[:40])
     return (f'<section class="notes"><h2>Zitiert in den SSRQ-Druckbänden</h2><ul>{lis}</ul>'
             f'{"<p class=meta>… und " + str(len(rows) - 40) + " weitere</p>" if len(rows) > 40 else ""}</section>')
+
+
+@cache
+def same_text() -> dict[str, list[dict]]:
+    """config/gleicher_text.tsv: the same charter or letter printed in another edition (SSRQ, Quellenwerk) or elsewhere
+    in the Abschiede; found by shared word sequences, each pair compared. ziel: URL, or a piece id of the Abschiede."""
+    out: dict[str, list[dict]] = {}
+    for r in csv.DictReader((config.CONFIG_DIR / "gleicher_text.tsv").open(encoding="utf-8"), delimiter="\t"):
+        out.setdefault(r["id"], []).append(r)
+    return out
+
+
+def same_text_row(pid: str) -> str:
+    """On a piece page (depth 3): a line of the description that leads to the other print of the same text."""
+    from .site_register import piece_href
+    lis = []
+    for r in same_text().get(pid, []):
+        outside = r["ziel"].startswith("https://")
+        url = r["ziel"] if outside else piece_href(r["ziel"], "../../../")
+        lis.append(f'<li><a href="{e(url)}">{e(r["edition"])}{" ↗" if outside else ""}</a>: {e(r["titel"])} '
+                   f'<span class="meta">({e(r["umfang"])})</span></li>')
+    return f'<dt>Auch gedruckt in</dt><dd><ul>{"".join(lis)}</ul></dd>' if lis else ""
 
 
 # ---------------------------------------------------------------- Verflechtung

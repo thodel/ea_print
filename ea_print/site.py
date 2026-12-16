@@ -461,6 +461,7 @@ def piece_html(v: dict, r: dict) -> str:
         sb += f'<dt>Art</dt><dd>{e(r["kind"])}</dd>'
     if r.get("archives"):
         sb += "<dt>Überlieferung</dt><dd><ul>" + "".join(f"<li>{rich(a)}</li>" for a in r["archives"]) + "</ul></dd>"
+    sb += site_extra.same_text_row(r["id"])
     if sb:
         body += f'<section class="description"><h2>Stückbeschreibung</h2><dl class="sb">{sb}</dl></section>'
     if r.get("envoys"):
