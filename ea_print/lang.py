@@ -103,6 +103,41 @@ def dominant(text: str) -> str | None:
     return best if n >= 6 and n >= .8 * known and n >= .5 * sum(c.values()) else None
 
 
+SENTENCE = re.compile(r"(?<=[.:;!?“”»)])\s+")
+
+
+WINDOW = 14
+
+
+def segments(text: str, atoms=()) -> list[tuple[str | None, str]]:
+    """The text in order as (language, stretch): la/fr/it for stretches in that language, None for the rest (German or
+    undecided). Cuts fall at sentence ends, in long sentences every WINDOW words (bilingual treaties run on without a
+    stop), and never inside one of the atoms (start, end): quotations, superscripts."""
+    cuts = [0]
+    for end in [*(m.end() for m in SENTENCE.finditer(text)), len(text)]:
+        gaps = [m.end() for m in re.finditer(r"\s+", text[cuts[-1]:end])]
+        base = cuts[-1]
+        cuts += [base + g for g in gaps[WINDOW - 1:-WINDOW // 2:WINDOW]]
+        if end > cuts[-1]:
+            cuts.append(end)
+    cuts = [c for c in cuts if not any(x < c < y for x, y in atoms)]
+    runs: list[list] = []
+    for x, y in zip(cuts, cuts[1:]):
+        k = guess([w.lower() for w in TOKEN.findall(text[x:y])])
+        if runs and (k is None or k == runs[-1][0] or runs[-1][0] is None):
+            runs[-1][0], runs[-1][1] = runs[-1][0] or k, runs[-1][1] + text[x:y]
+        else:
+            runs.append([k, text[x:y]])
+    out: list[list] = []
+    for k, t in runs:
+        k = k if k in LANGS and dominant(t) == k else None
+        if out and out[-1][0] == k:
+            out[-1][1] += t
+        else:
+            out.append([k, t])
+    return [(k, t) for k, t in out]
+
+
 def piece_texts(r: dict) -> list[str]:
     return ([x["text"] for x in r.get("source") or []] + [x["text"] for x in r.get("items") or []]
             + [x["text"] for x in r.get("articles") or []] + [x["text"] for x in r.get("intro") or []]

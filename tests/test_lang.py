@@ -25,8 +25,27 @@ def test_languages():
 def test_rich_lang():
     from ea_print.site import rich_lang
     assert rich_lang(LA).startswith('<span lang="la">')
-    h = rich_lang("Der Bote meldet: „" + FR + "“ und die Orte nehmen das in den Abschied, um es heimzubringen und zu berathen.")
-    assert '<q class="src" lang="fr">' in h and h.startswith("Der Bote")
+    h = rich_lang("Der Bote meldet den Orten: „" + FR + "“ und „nit mer“ und die Orte nehmen das in den Abschied, um es heimzubringen und zu berathen.")
+    assert 'lang="fr"' in h and "lang" not in h[:h.index("Nous") - 25] and h.startswith("Der Bote")
     assert 'lang="it"' in rich_lang("Der Vertrag lautet: «" + IT + "» Die Boten der Orte sollen das heimbringen, und man "
                                     "wird auf dem nächsten Tag darüber reden, was zu thun sei.")
     assert "lang=" not in rich_lang(DE)
+    h = rich_lang("Erklärung des Königs an die Boten der Orte. " + FR + " Das Original liegt in dem Staatsarchiv Bern.")
+    assert h.startswith('Erklärung des Königs an die Boten der Orte. <span lang="fr">Nous')
+    assert h.endswith("</span>Das Original liegt in dem Staatsarchiv Bern.")
+
+
+def test_segments_bilingual():
+    from ea_print.lang import segments
+    t = " ".join([IT, DE, IT, DE])
+    seg = segments(t)
+    assert "".join(x for _, x in seg) == t
+    assert [k for k, _ in seg] == ["it", None, "it", None]
+    q = "Der Bote meldet: „" + FR + "“ Das nimmt jeder Bote heim."
+    assert not any(x.count("„") != x.count("“") for _, x in segments(q, [(q.index("„"), q.index("“") + 1)]))
+
+
+def test_rich_unclosed_quotation():
+    from ea_print.site import rich
+    assert rich("„Anno domini 1417") == "„Anno domini 1417"                  # was cut by its last letter
+    assert rich("„Anno“ domini") == '<q class="src">Anno</q> domini'

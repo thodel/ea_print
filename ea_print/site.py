@@ -160,17 +160,15 @@ INL = re.compile(r"(\^\{[^}]*\}|\*\*[^*]+\*\*|„[^“]{2,}“)")
 def rich(text: str) -> str:
     """Escape, then superscripts, bold item letters and quoted source wording (in „…“) as marked-up spans."""
     out = []
-    for part in INL.split(text or ""):
-        if not part:
-            continue
-        if part.startswith("^{"):
+    for i, part in enumerate(INL.split(text or "")):
+        if not i % 2:                       # between the matches; may start with an unclosed „
+            out.append(e(part))
+        elif part.startswith("^{"):
             out.append(f"<sup>{e(part[2:-1])}</sup>")
         elif part.startswith("**"):
             out.append(f"<b>{e(part[2:-2])}</b>")
-        elif part.startswith("„"):
-            out.append(f'<q class="src">{e(part[1:-1])}</q>')
         else:
-            out.append(e(part))
+            out.append(f'<q class="src">{e(part[1:-1])}</q>')
     return "".join(out)
 
 
@@ -178,14 +176,21 @@ GUILLEMETS = re.compile(r"([«»])([^«»„“]{30,})([«»])")
 
 
 def rich_lang(text: str) -> str:
-    """rich() with the language of Latin, French and Italian wording (lang attribute, WCAG 3.1.2): the whole passage
-    where it is in one of them, else the quotations in it."""
-    if d := lang.dominant(text or ""):
-        return f'<span lang="{d}">{rich(text)}</span>'
-    h = re.sub(r'<q class="src">(.*?)</q>', lambda m: f'<q class="src" lang="{d}">{m.group(1)}</q>'
-               if (d := lang.dominant(html.unescape(m.group(1)))) else m.group(0), rich(text))
-    return GUILLEMETS.sub(lambda m: f'{m.group(1)}<span lang="{d}">{m.group(2)}</span>{m.group(3)}'
-                          if "<" not in m.group(2) and (d := lang.dominant(html.unescape(m.group(2)))) else m.group(0), h)
+    """rich() with the language of Latin, French and Italian wording (lang attribute, WCAG 3.1.2): whole stretches,
+    and in the German around them the quotations."""
+    text = text or ""
+    out = []
+    for k, t in lang.segments(text, [m.span() for m in INL.finditer(text)]):
+        h = rich(t)
+        if k:
+            out.append(f'<span lang="{k}">{h}</span>')
+            continue
+        h = re.sub(r'<q class="src">(.*?)</q>', lambda m: f'<q class="src" lang="{d}">{m.group(1)}</q>'
+                   if (d := lang.dominant(html.unescape(m.group(1)))) else m.group(0), h)
+        out.append(GUILLEMETS.sub(lambda m: f'{m.group(1)}<span lang="{d}">{m.group(2)}</span>{m.group(3)}'
+                                  if "<" not in m.group(2) and (d := lang.dominant(html.unescape(m.group(2))))
+                                  else m.group(0), h))
+    return "".join(out)
 
 
 def ab_html(ab) -> str:
