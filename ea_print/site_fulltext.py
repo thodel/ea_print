@@ -29,6 +29,7 @@ from pathlib import Path
 import numpy as np
 
 from . import config
+from .ocr import fs_fix
 from .suchvergleich import SETS, STOP, doc, tokens
 
 SRC = config.OUT_DIR / "suche"
@@ -210,6 +211,8 @@ def build_fulltext(out: Path, write) -> int:
     for line in gzip.open(SRC / "texte.jsonl.gz", "rt", encoding="utf-8"):
         r = json.loads(line)
         if r["set"] in SETS:
+            # the export is older than some readings corrected since (config/fs_fix.tsv); the vectors stay valid
+            r["parts"] = [fs_fix(x) for x in r["parts"]]
             rows[r["id"]] = r
     ids = [u for s in SETS for u in json.loads((SRC / "vec" / f"{s}_ids.json").read_text())]
     X = np.vstack([np.load(SRC / "vec" / f"{MODEL}_{s}.npy") for s in SETS])

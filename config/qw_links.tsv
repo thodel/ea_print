@@ -132,7 +132,7 @@ pla-059db01706	Klingnau, Propstei	n4a2ffdc1	Klingnau	place	wahrscheinlich	gleich
 pla-05b91a8b48	Königsfelden, Kloster, Schaffnerei	n3ec16206	Königsfelden	place	wahrscheinlich	gleicher Name, 0,6 km entfernt
 pla-05d0ab4e74	Freienwyl	n99c76146	Freienwil	place	wahrscheinlich	gleiche Kennung HLS 001639
 pla-063061f6e2	Ringgenberg	n615de158	Ringgenberg	place	wahrscheinlich	gleiche Kennung HLS 000344
-pla-063c2d8134	Altstätten im Rheinthal	nea515012	Altstätten	place	wahrscheinlich	gleiche Kennung HLS 001340
+pla-063c2d8134	Altstätten im Rheinthal	n369240a2	Altstätten	place	wahrscheinlich	gleiche Kennung HLS 001340
 pla-0694e94e72	Habsheim, Markt	n16e2e48b	Habsheim	place	wahrscheinlich	gleiche Kennung Wikidata Q325043
 pla-06ec6126f8	Töß, Kloster	n3a91ba0c	Töß	place	wahrscheinlich	gleiche Kennung HLS 003129
 pla-070c9f3d1d	Goßliwyl	n868a37f3	Goßliwil	place	wahrscheinlich	gleiche Kennung HLS 001082
@@ -181,7 +181,7 @@ pla-0f66dcbb07	Brieg, Stadt und Zehnten	n7520d61e	Brig	place	wahrscheinlich	glei
 pla-0f712f7454	Novara, Stadt	n838d9fa2	Novara	place	wahrscheinlich	gleiche Kennung Wikidata Q6046
 pla-0f726c6004	Kienberg, Solothurn	nec1365c6	Kienberg	place	wahrscheinlich	gleiche Kennung HLS 001108
 pla-0fc684fbf4	Fussach	nd8ba9799	Fußach	place	wahrscheinlich	gleiche Kennung Wikidata Q701030
-pla-0fe67e7c24	Altstätten, evang	nea515012	Altstätten	place	wahrscheinlich	gleiche Kennung HLS 001340
+pla-0fe67e7c24	Altstätten, evang	n369240a2	Altstätten	place	wahrscheinlich	gleiche Kennung HLS 001340
 pla-1041e55061	Zürich	n3864c5fa	Zürich	place	wahrscheinlich	gleiche Kennung HLS 000171
 pla-1046c3dc48	Hitzkirch, Commenthurei	nfaee607b	Hitzkirch	place	wahrscheinlich	gleiche Kennung HLS 000601
 pla-105481847d	Weesen, Wesen	n87e486d4	Weesen	place	wahrscheinlich	gleiche Kennung HLS 001365
@@ -300,7 +300,7 @@ pla-262d66b1cc	Pfaffnau	n357a5eb7	Pfaffnau	place	wahrscheinlich	gleiche Kennung 
 pla-262e9d3c08	Basel, Domstift	nc96070e1	Basel	place	wahrscheinlich	gleiche Kennung HLS 007478
 pla-266b5f9f3e	Glarus, Ort, Land	na5e9ca1a	Glarus	place	wahrscheinlich	gleiche Kennung HLS 000766
 pla-2691ff319c	Wildegg	n6879392a	Wildegg	place	wahrscheinlich	gleiche Kennung Wikidata Q56342147
-pla-272c048fbb	Mülhausen	n698860ea	Mülhausen	place	wahrscheinlich	gleiche Kennung Wikidata Q79815
+pla-272c048fbb	Mülhausen	ne4bdc703	Mülhausen	place	wahrscheinlich	gleiche Kennung Wikidata Q79815
 pla-279aa0d940	Bellenz	nf9630b34	Bellinzona	place	wahrscheinlich	gleiche Kennung Wikidata Q64044
 pla-27cae3b53f	Faoug	ncb0b28f6	Faoug	place	wahrscheinlich	gleiche Kennung HLS 002315
 pla-2893d23a6a	Cappel, Gotteshaus	n0263f006	Kappel	place	wahrscheinlich	gleiche Kennung Wikidata Q64589
@@ -389,7 +389,7 @@ pla-38acdc1968	Rothenburg, Amt	n9e315aa5	Rotenburg	place	wahrscheinlich	gleiche 
 pla-38acdc1968	Rothenburg, Amt	naf6e32a4	Rotenburg	place	wahrscheinlich	gleiche Kennung HLS 000611
 pla-38c32fab2a	Augsburg, Arrest auf Salzfässer	n1339b7d7	Augsburg	place	wahrscheinlich	gleiche Kennung Wikidata Q2749
 pla-392c6141a0	Maienfeld, Herrschaft	na2134559	Maienfeld	place	wahrscheinlich	gleiche Kennung HLS 001606
-pla-3961add2fb	Othmarsheim	n543f0571	Ottmarsheim	place	wahrscheinlich	gleiche Kennung Wikidata Q148787
+pla-3961add2fb	Othmarsheim	n7a93701b	Ottmarsheim	place	wahrscheinlich	gleiche Kennung Wikidata Q148787
 pla-39a7b841b3	Straßburg, Bisthum, Bischof	n25b5bcce	Straßburg	place	wahrscheinlich	gleiche Kennung Wikidata Q6602
 pla-39ad2ed679	Peterlingen, Schloß	ndf549f20	Payerne	place	wahrscheinlich	gleiche Kennung Wikidata Q69525
 pla-39b9dc470f	Küßnacht	nb546081e	Küßnacht	place	wahrscheinlich	gleiche Kennung HLS 000715
@@ -595,7 +595,7 @@ pla-60bdf9a513	Pfäffikon am Zürichsee	n2a2f1e6b	Pfäffikon	place	wahrscheinlic
 pla-6108c3bd02	Geroldschwyl	nd86bfca7	Geroldswil	place	wahrscheinlich	gleiche Kennung HLS 000162
 pla-611fa30b55	Balstall, Balsthal	nbf0154a7	Balsthal	place	wahrscheinlich	gleiche Kennung HLS 001066
 pla-6180163194	Romont (Remund), Stadt	nbba427ee	Romont	place	wahrscheinlich	gleicher Name, 0,7 km entfernt
-pla-61815237fd	Altstätten, Frauenkloster	nea515012	Altstätten	place	wahrscheinlich	gleiche Kennung HLS 001340
+pla-61815237fd	Altstätten, Frauenkloster	n369240a2	Altstätten	place	wahrscheinlich	gleiche Kennung HLS 001340
 pla-61a14498e5	Marthalen	n9133fa45	Marthalen	place	wahrscheinlich	gleiche Kennung HLS 000029
 pla-61a6e29c16	Murten, Stadt	n23645c83	Murten	place	wahrscheinlich	gleiche Kennung HLS 001014
 pla-620dae51de	Baar, im Kanton Zug	na4a52628	Baar	place	wahrscheinlich	gleiche Kennung HLS 000787
@@ -837,7 +837,7 @@ pla-950e6e25cc	Kienberg	nec1365c6	Kienberg	place	wahrscheinlich	gleiche Kennung 
 pla-951bfc9dc3	Geltwyl	n0733cd60	Geltwil	place	wahrscheinlich	gleiche Kennung HLS 001787
 pla-956f2936c7	Flüelen	n4e587605	Flüelen	place	wahrscheinlich	gleiche Kennung Wikidata Q69665
 pla-958593006e	Bischofzell, Stadt	n70f02ab7	Bischofszell	place	wahrscheinlich	gleiche Kennung HLS 001865
-pla-95d167a22a	Altstätten	nea515012	Altstätten	place	wahrscheinlich	gleiche Kennung Wikidata Q68281
+pla-95d167a22a	Altstätten	n369240a2	Altstätten	place	wahrscheinlich	gleiche Kennung Wikidata Q68281
 pla-95eff3d2ac	Basel, Stift, Bisthum	nc96070e1	Basel	place	wahrscheinlich	gleiche Kennung HLS 007478
 pla-96036337c1	Stadt Besançon, Burgrecht mit Bern, Freiburg und Solothurn	nd85ae15e	Besançon	place	wahrscheinlich	gleiche Kennung Wikidata Q37776
 pla-96a8bda17f	Faido (Pfeid)	nf1b17000	Faido	place	wahrscheinlich	gleiche Kennung HLS 002076
@@ -1156,7 +1156,7 @@ pla-d9bbf4d232	Como, Bisthum, Bischof	nda4eb564	Como	place	wahrscheinlich	gleich
 pla-d9dba73008	Giengen	n2ef3cc26	Giengen	place	wahrscheinlich	gleiche Kennung Wikidata Q547710
 pla-da28ade87c	Giornico (Irnis)	na4e4ed83	Giornico	place	wahrscheinlich	gleiche Kennung HLS 002077
 pla-dad15d340a	Dottikon	nabbb3541	Dottikon	place	wahrscheinlich	gleiche Kennung HLS 001664
-pla-dc27ad1c72	Kaisersberg	n768b7652	Kaisersberg	place	wahrscheinlich	gleiche Kennung Wikidata Q83485
+pla-dc27ad1c72	Kaisersberg	nf484d635	Kaisersberg	place	wahrscheinlich	gleiche Kennung Wikidata Q83485
 pla-dc2995372a	Peterlingen, Payerne	ndf549f20	Payerne	place	wahrscheinlich	gleiche Kennung HLS 002584
 pla-dc47802997	Gallen, St., Abtei	n8ccfbe64	St. Gallen	place	wahrscheinlich	gleicher Name, 0,0 km entfernt
 pla-dc606d9197	Constanz, Domcapitel	na7e4a23f	Konstanz	place	wahrscheinlich	gleiche Kennung Wikidata Q3834
@@ -1286,7 +1286,7 @@ pla-fb26347fd4	Dornach, Dorf und Brücke	ne516ed79	Dornach	place	wahrscheinlich	
 pla-fb68a44aa6	Safenweil, ober und nieder	n4bd1c0de	Safenwil	place	wahrscheinlich	gleiche Kennung HLS 001822
 pla-fb93b0a95f	Wyl, Amt	nd6c10cb8	Wil	place	wahrscheinlich	gleicher Name, 0,6 km entfernt
 pla-fbae72bcca	Töß, Wirth	n3a91ba0c	Töß	place	wahrscheinlich	gleiche Kennung HLS 003129
-pla-fbb288b700	Altstätten (Altstetten) im Rheinthal	nea515012	Altstätten	place	wahrscheinlich	gleiche Kennung Wikidata Q68281
+pla-fbb288b700	Altstätten (Altstetten) im Rheinthal	n369240a2	Altstätten	place	wahrscheinlich	gleiche Kennung Wikidata Q68281
 pla-fc4e5463bb	Zurzach, Stadt, Marktort	nacab25a2	Zurzach. P	place	wahrscheinlich	gleiche Kennung Wikidata Q65246908
 pla-fcaabd3932	Altdorf	n2f26f280	Altdorf	place	wahrscheinlich	gleicher Name, 0,0 km entfernt
 pla-fcbb941ab2	Sachseln (Sachsfen)	n1b775b12	Sachsen	place	wahrscheinlich	gleiche Kennung HLS 000745
@@ -1397,7 +1397,7 @@ sub-2fc85d6660	Schirm	s8dc58b08	Schirm	subject	sicher	gleiches Wort
 sub-3086182843	Eigenleute	s3cae8cbc	zeichnis eigen luͥt	subject	sicher	gleiches Wort, übersetzt «Eigenleute»
 sub-3086182843	Eigenleute	s7975b5b2	mancipia	subject	sicher	gleiches Wort, übersetzt «Eigenleute»
 sub-3086182843	Eigenleute	sb0e4d0bf	Eigenleute	subject	sicher	gleiches Wort
-sub-3124b8b927	Pferde	s43510911	röff	subject	sicher	gleiches Wort, übersetzt «Pferde»
+sub-3124b8b927	Pferde	s555cb6c6	Roß	subject	sicher	gleiches Wort, übersetzt «Pferde»
 sub-31f7a6482e	Reichslehen	sf3294a7b	Reichslehen	subject	sicher	gleiches Wort
 sub-32465c6406	Eid	s2292588c	Eid	subject	sicher	gleiches Wort
 sub-32465c6406	Eid	safb1ac14	sacramentum	subject	sicher	gleiches Wort, übersetzt «Eid»
@@ -1709,7 +1709,7 @@ sub-e897483bdf	Collatur	s0c859ce3	Kollatur	subject	sicher	gleiches Wort
 sub-e8b9c56234	Elle	s5542ff70	Elle	subject	sicher	gleiches Wort
 sub-e8b9c56234	Elle	sc44b16ae	ulna	subject	sicher	gleiches Wort, übersetzt «Elle»
 sub-e9801e6599	Armbrust	s0d4ed399	Armbrust	subject	sicher	gleiches Wort
-sub-e9801e6599	Armbrust	s8ba2aa82	armbreft	subject	sicher	gleiches Wort, übersetzt «Armbrust»
+sub-e9801e6599	Armbrust	sc276c368	armbreſt	subject	sicher	gleiches Wort, übersetzt «Armbrust»
 sub-e9801e6599	Armbrust	s8be43b43	ballista	subject	sicher	gleiches Wort, übersetzt «Armbrust»
 sub-e9c1c7ee9a	Hofgericht	sf0eb7f26	Hofgericht	subject	sicher	gleiches Wort
 sub-e9e95f3a95	Streitigkeiten	s5a5d338b	Streitigkeiten	subject	sicher	gleiches Wort

@@ -141,7 +141,7 @@ def build(out: Path, write) -> int:
         '<div id="svdetail" class="sv-detail"></div>'
         '<table class="pieces sv-q"><thead><tr><th>Frage</th><th>Art</th><th>wörtlich</th><th>nach Bedeutung</th>'
         '<th>kombiniert</th></tr></thead><tbody id="svrows"></tbody></table></section>')
-    write(out / "s" / "suchvergleich.html", page("Suchvergleich", body, 1, [("Freie Suche", "volltext.html"),
+    write(out / "s" / "suchvergleich.html", page("Suchvergleich", body, 1, [("Freie Suche", "s/volltext.html"),
                                                                           ("Suchvergleich", "")],
           head=f'<script defer src="../assets/suchvergleich.js?v={BUILD}"></script>'))
     return n
