@@ -16,7 +16,7 @@ from functools import cache
 from html import escape
 from pathlib import Path
 
-from . import config
+from . import config, lang
 from .superindex import TYPES, norm
 
 TYPE_DE = {"persons": "Personen", "families": "Familien", "places": "Orte", "orgs": "Körperschaften",
@@ -303,10 +303,12 @@ def build(out: Path, page, write) -> dict:
 
     # super-Stückverzeichnis (rows for app.js #dtab: id, volume, part, no, year, date, title, "")
     from .site_map import piece_place
+    langs = {r["id"]: lang.languages(lang.piece_texts(r))
+             for p in sorted((config.OUT_DIR / "split").glob("*.jsonl")) for r in jsonl(p)}
     ort = piece_place()  # the normalised meeting place, for the Ort facet (k/orte.html links here with #ort=…)
     rows = [[x["id"], x["volume"], x["part"], f'{x["no"]}{x.get("sub") or ""}' if x["no"] is not None else "",
              x.get("year"), x.get("date") or "", (x.get("title") or "") + (f' ({x["place"]})' if x.get("place") else ""), "",
-             ort.get(x["id"], "")]
+             ort.get(x["id"], ""), " ".join(langs.get(x["id"], []))]
             for x in d["docs"].values()]
     rows.sort(key=lambda r: (r[4] or 9999, r[1], r[0]))
     if rows:
@@ -314,11 +316,15 @@ def build(out: Path, page, write) -> dict:
         write(out / "s" / "documents.html", page("Stückverzeichnis", (
             '<h1>Stückverzeichnis aller Bände</h1><p class="meta">Daten stehen wie im Druck und sind nicht umgerechnet: bis '
             '1583 julianischer Kalender (alter Stil), danach je nach Ort alter oder neuer Stil; die meisten reformierten '
-            'Orte wechselten erst 1701.</p><div class="filters"><input id="dq" class="filter" placeholder="Titel, Ort …">'
+            'Orte wechselten erst 1701. Die Sprachen sind maschinell bestimmt: Stücke mit mindestens '
+            f'{lang.MIN_WORDS} Wörtern Latein, Französisch oder Italienisch, auch in Zitaten und Anmerkungen.</p><div class="filters"><input id="dq" class="filter" placeholder="Titel, Ort …">'
             '<select id="dc"><option value="">alle Teile</option>' +
             "".join(f'<option value="{k}">{e(n)}</option>' for k, n in PART_DE.items()) +
             '</select><select id="do"><option value="">alle Tagungsorte</option>' +
             "".join(f'<option>{e(o)}</option>' for o, _ in Counter(r[8] for r in rows if r[8]).most_common()) +
+            '</select><select id="dl" aria-label="Sprache des Wortlauts"><option value="">alle Sprachen</option>' +
+            "".join(f'<option value="{k}">mit {n} ({sum(k in r[9].split() for r in rows)})</option>'
+                    for k, n in lang.LANG_DE.items()) +
             '</select><div class="ctl wide" id="dyears"></div><span id="dn"></span></div>'
             '<table class="pieces" id="dtab"><thead><tr><th>Band</th><th>Nr.</th><th>Datum</th><th>Titel</th></tr></thead>'
             '<tbody></tbody></table>'), 1, [("Stückverzeichnis", "")]))

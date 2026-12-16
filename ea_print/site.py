@@ -26,7 +26,7 @@ from pathlib import Path
 
 from lxml import etree
 
-from . import site_suchvergleich, chains, config, piecelinks, site_extra, site_map, site_register, site_sections
+from . import site_suchvergleich, chains, config, lang, piecelinks, site_extra, site_map, site_register, site_sections
 
 T = "{http://www.tei-c.org/ns/1.0}"
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
@@ -172,6 +172,20 @@ def rich(text: str) -> str:
         else:
             out.append(e(part))
     return "".join(out)
+
+
+GUILLEMETS = re.compile(r"([«»])([^«»„“]{30,})([«»])")
+
+
+def rich_lang(text: str) -> str:
+    """rich() with the language of Latin, French and Italian wording (lang attribute, WCAG 3.1.2): the whole passage
+    where it is in one of them, else the quotations in it."""
+    if d := lang.dominant(text or ""):
+        return f'<span lang="{d}">{rich(text)}</span>'
+    h = re.sub(r'<q class="src">(.*?)</q>', lambda m: f'<q class="src" lang="{d}">{m.group(1)}</q>'
+               if (d := lang.dominant(html.unescape(m.group(1)))) else m.group(0), rich(text))
+    return GUILLEMETS.sub(lambda m: f'{m.group(1)}<span lang="{d}">{m.group(2)}</span>{m.group(3)}'
+                          if "<" not in m.group(2) and (d := lang.dominant(html.unescape(m.group(2)))) else m.group(0), h)
 
 
 def ab_html(ab) -> str:
@@ -417,11 +431,11 @@ def herrschaft_html(v: dict, r: dict) -> str:
             links.append(f'<a href="{e(href(x["piece"]))}">verhandelt in {e(lab)}</a>')
         yr = f'<span class="meta">({a["year"]})</span> ' if a.get("year") else ""
         lk = '<span class="meta"> · ' + " · ".join(links) + "</span>" if links else ""
-        out.append(f'<div class="item referat" id="art-{a["no"]}"><b class="sig">Art. {a["no"]}.</b> {yr}{rich(a["text"])}{lk}'
+        out.append(f'<div class="item referat" id="art-{a["no"]}"><b class="sig">Art. {a["no"]}.</b> {yr}{rich_lang(a["text"])}{lk}'
                    f'{mehr(r["id"] + "#art-" + str(a["no"]))}</div>')
     body += f'<section class="edition"><h2>Artikel</h2>{"".join(out)}</section>'
     if r.get("notes"):
-        body += ('<section class="notes"><h2>Anmerkungen</h2>' + "".join(f"<p>{rich(n)}</p>" for n in r["notes"])
+        body += ('<section class="notes"><h2>Anmerkungen</h2>' + "".join(f"<p>{rich_lang(n)}</p>" for n in r["notes"])
                  + "</section>")
     whole = mehr(r["id"], "Mehr davon: inhaltlich nahe Stellen in allen Bänden")
     body += f'<p class="meta">{whole}</p>' if whole else ""
@@ -462,6 +476,9 @@ def piece_html(v: dict, r: dict) -> str:
     if r.get("archives"):
         sb += "<dt>Überlieferung</dt><dd><ul>" + "".join(f"<li>{rich(a)}</li>" for a in r["archives"]) + "</ul></dd>"
     sb += site_extra.same_text_row(r["id"])
+    if ls := lang.languages(lang.piece_texts(r)):
+        sb += ("<dt>Fremdsprachiger Wortlaut</dt><dd>" + ", ".join(
+            f'<a href="../../../s/documents.html#sprache={k}">{lang.LANG_DE[k]}</a>' for k in ls) + "</dd>")
     if sb:
         body += f'<section class="description"><h2>Stückbeschreibung</h2><dl class="sb">{sb}</dl></section>'
     if r.get("envoys"):
@@ -471,19 +488,19 @@ def piece_html(v: dict, r: dict) -> str:
                  f'<th>Amt</th></tr></thead><tbody>{rows}</tbody></table></section>')
     if r.get("items"):
         its = "".join(f'<div class="item {e(i["kind"].replace("+", "-"))}"{" id=" + chr(34) + e(i["pid"]) + chr(34) if i.get("pid") else ""} title="{e(ITEM_KIND_DE.get(i["kind"], i["kind"]))}">'
-                      f'{"<b class=sig>" + e(i["sig"]) + ".</b> " if i["sig"] else ""}{rich(i["text"])}'
+                      f'{"<b class=sig>" + e(i["sig"]) + ".</b> " if i["sig"] else ""}{rich_lang(i["text"])}'
                       f'{" " + target_html(i["target"]) if i.get("target") else ""}'
                       f'{mehr(r["id"] + "#" + (i.get("pid") or "p-" + str(i.get("sig") or 0)))}</div>'
                       for i in r["items"])
         body += f'<section class="edition"><h2>Verhandlungen</h2>{its}</section>'
     if r.get("source"):
         body += ('<section class="edition source" id="akt"><h2>Aktenstück (Wortlaut)</h2>'
-                 + "".join(f"<p>{rich(x['text'])}</p>" for x in r["source"]) + "</section>")
+                 + "".join(f"<p>{rich_lang(x['text'])}</p>" for x in r["source"]) + "</section>")
     if r.get("refs") or r.get("xrefs"):
         body += ('<section class="notes"><h2>Verweise</h2>' + "".join(f"<p>{rich(x)}</p>" for x in r.get("refs", []))
                  + "".join(f"<p>{target_html(x)}</p>" for x in r.get("xrefs", [])) + "</section>")
     if r.get("notes"):
-        body += ('<section class="notes"><h2>Anmerkungen</h2>' + "".join(f"<p>{rich(n)}</p>" for n in r["notes"])
+        body += ('<section class="notes"><h2>Anmerkungen</h2>' + "".join(f"<p>{rich_lang(n)}</p>" for n in r["notes"])
                  + "</section>")
     whole = mehr(r["id"], "Mehr davon: inhaltlich nahe Stellen in allen Bänden")
     body += f'<p class="meta">{whole}</p>' if whole else ""

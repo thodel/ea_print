@@ -8,6 +8,7 @@ geordnet; Einheit k hat in allen Dateien die Nummer k.
   vec-<Band>.bin      embeddinggemma-300m, auf 256 Dim. gekürzt und neu normiert, int8 je Zeile: zuerst Anzahl ×
                       float32 Skala, dann Anzahl × 256 int8. Kosinus = Skala · (q · v).
   units.bin           je Einheit uint16 Länge (Wörter, für BM25), dann je Einheit int16 Jahr (0 = ohne)
+  sprachen.bin        je Einheit uint8: Bit 0 Latein, 1 Französisch, 2 Italienisch (ea_print.lang)
   staende.bin         je Einheit uint32: Bit i = meta.staende[i] war mit Gesandten vertreten (0 = keine Liste)
   ix/<xy>.json        Wort -> [Byte-Anfang, Länge, df] in ix/<xy>.bin, nach den ersten zwei Buchstaben
   ix/<xy>.bin         je Wort: Folge von (varint Abstand zur vorigen Einheit, uint8 Häufigkeit ≤ 255)
@@ -29,6 +30,7 @@ from pathlib import Path
 import numpy as np
 
 from . import config
+from .lang import LANG_DE, LANGS, MIN_WORDS, languages
 from .ocr import fs_fix
 from .suchvergleich import SETS, STOP, doc, tokens
 
@@ -183,7 +185,9 @@ PAGE = (
     'italienische kaum (gemessen im <a href="suchvergleich.html">Suchvergleich</a>). «Mehr davon» an einem Treffer '
     'zeigt inhaltlich nahe Stellen. Der Filter <b>Stand</b> beschränkt auf Abschiede, an denen der Stand laut '
     'Gesandtenliste vertreten war (Ob- und Nidwalden als Unterwalden); Herrschaftsartikel zählen nach den Abschieden, '
-    'in denen sie verhandelt wurden. Personen, Orte und Sachen findet die <a href="suche.html">Registersuche</a>.</p>'
+    'in denen sie verhandelt wurden. Der Filter <b>Sprache</b> zeigt nur Stellen mit mindestens '
+    f'{MIN_WORDS} Wörtern Latein, Französisch oder Italienisch (maschinell bestimmt). '
+    'Personen, Orte und Sachen findet die <a href="suche.html">Registersuche</a>.</p>'
     '<form class="searchbar vform" id="vform" role="search"><input class="q" id="vq" type="search" name="q" '
     'placeholder="z. B. Bettler auf die Galeeren, Münzwert der Plapparte, Schifffahrt auf der Linth">'
     '<button type="submit">Suchen</button>'
@@ -191,6 +195,7 @@ PAGE = (
     '<option value="sem">nach Bedeutung</option><option value="lex">wörtlich</option></select>'
     '<select id="vband" aria-label="Band"></select>'
     '<select id="vstand" aria-label="Stand, der mit Gesandten vertreten war"></select>'
+    '<select id="vsprache" aria-label="Sprache des Wortlauts"></select>'
     '<input id="vy0" type="number" min="1200" max="1800" placeholder="von" aria-label="von Jahr">'
     '<input id="vy1" type="number" min="1200" max="1800" placeholder="bis" aria-label="bis Jahr"></span></form>'
     '<p id="vwie" class="vwie"></p><p id="vstatus" class="meta"></p><p class="hitcount" id="vcount"></p><p class="meta" id="vsnote"></p><ul class="reg" id="vhits"></ul>'
@@ -278,7 +283,9 @@ def build_fulltext(out: Path, write) -> int:
     sb = stand_bits()
     bits = np.asarray([sb.get(doc(u), 0) for u in ids], np.uint32)
     (d / "staende.bin").write_bytes(bits.tobytes())
-    meta = {"n": len(ids), "staende": STAENDE, "orte13": len(ORTE13), "dims": DIMS, "qw_dims": QW_DIMS, "model": HF_MODEL, "prompt": PROMPT, "vols": vols, "N": len(ids),
+    lb = np.asarray([sum(1 << LANGS.index(k) for k in languages(rows[u]["parts"])) for u in ids], np.uint8)
+    (d / "sprachen.bin").write_bytes(lb.tobytes())
+    meta = {"n": len(ids), "staende": STAENDE, "orte13": len(ORTE13), "sprachen": [[k, LANG_DE[k]] for k in LANGS], "dims": DIMS, "qw_dims": QW_DIMS, "model": HF_MODEL, "prompt": PROMPT, "vols": vols, "N": len(ids),
             "avgdl": round(float(dl.mean()), 3), "k1": K1, "b": B, "stop": stop, "labels": vol_labels()}
     write(d / "meta.json", json.dumps(meta, ensure_ascii=False, separators=(",", ":")))
     build_page(out, write)

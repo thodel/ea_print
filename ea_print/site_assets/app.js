@@ -96,8 +96,8 @@ if (dtab) fetch("documents.json").then(r => r.json()).then(rows => {
   const ys = rows.map(r => r[4]).filter(Boolean);
   let yst = null;
   const draw = () => {
-    const q = fold($("#dq").value), c = $("#dc").value, o = $("#do") ? $("#do").value : "";
-    const hit = rows.filter(r => (!c || r[2] === c) && (!o || r[8] === o) && (!q || fold(r[6]).includes(q)) && inRange(yst, r[4]));
+    const q = fold($("#dq").value), c = $("#dc").value, o = $("#do") ? $("#do").value : "", l = $("#dl") ? $("#dl").value : "";
+    const hit = rows.filter(r => (!c || r[2] === c) && (!o || r[8] === o) && (!l || (r[9] || "").split(" ").includes(l)) && (!q || fold(r[6]).includes(q)) && inRange(yst, r[4]));
     $("#dn").textContent = `${hit.length} Stücke${hit.length > 1000 ? " (erste 1000 angezeigt)" : ""}`;
     dtab.tBodies[0].innerHTML = hit.slice(0, 1000).map(r =>
       `<tr><td><a href="../${r[7] === "e" ? "e" : "v"}/${esc(r[1])}/index.html">${esc(volLabel(r[1]))}</a></td><td class="no">${esc(r[3])}</td><td>${esc(r[5])}</td>
@@ -106,7 +106,9 @@ if (dtab) fetch("documents.json").then(r => r.json()).then(rows => {
   yst = dateSlider($("#dyears"), Math.min(...ys), Math.max(...ys), draw);
   const ort = new URLSearchParams(location.hash.slice(1)).get("ort");  // k/orte.html: #ort=Baden
   if (ort && $("#do")) $("#do").value = ort;
-  ["#dq", "#dc", "#do"].forEach(s => $(s) && $(s).addEventListener("input", draw)); draw();
+  const spr = new URLSearchParams(location.hash.slice(1)).get("sprache");  // Stückseite: #sprache=la
+  if (spr && $("#dl")) $("#dl").value = spr;
+  ["#dq", "#dc", "#do", "#dl"].forEach(s => $(s) && $(s).addEventListener("input", draw)); draw();
 });
 
 // sortable tables (k/orte.html): a click on the head sorts by data-v, else the text; numbers as numbers

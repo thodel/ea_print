@@ -19,7 +19,7 @@ const BASE = "volltext/", TOP = 1000, RRF_K = 60, PAGE = 20;
 const params = new URLSearchParams(location.search);
 // q4 with a plain Gather: model_q4 uses GatherBlockQuantized, which onnxruntime-web (wasm) lacks
 const DTYPE = params.get("dtype") || "q4", FILE = params.get("datei") || (DTYPE === "q4" ? "model_no_gather" : "model");
-const S = {wie: params.get("wie") || "", q: params.get("q") || "", mode: params.get("modus") || "kombi", band: params.get("band") || "", stand: params.get("stand") || "",
+const S = {wie: params.get("wie") || "", q: params.get("q") || "", mode: params.get("modus") || "kombi", band: params.get("band") || "", stand: params.get("stand") || "", sprache: params.get("sprache") || "",
            y0: +(params.get("von") || 0), y1: +(params.get("bis") || 0), shown: PAGE};
 const status = (t, cls = "") => { $("#vstatus").innerHTML = t; $("#vstatus").className = "meta " + cls; };
 
@@ -31,6 +31,9 @@ const DL = new Uint16Array(units.buffer, 0, N), YEAR = new Int16Array(units.buff
 // Stände mit Gesandten je Einheit (Bit i = meta.staende[i]); 0 = keine Gesandtenliste
 const STAND = new Uint32Array(await (await get(BASE + "staende.bin")).arrayBuffer());
 if (!meta.staende.includes(S.stand)) S.stand = "";
+// Latein, Französisch, Italienisch in der Einheit (Bit i = meta.sprachen[i])
+const LANG = new Uint8Array(await (await get(BASE + "sprachen.bin")).arrayBuffer());
+if (!meta.sprachen.some(([k]) => k === S.sprache)) S.sprache = "";
 const SC = new Float32Array(N), Q8 = new Int8Array(N * meta.dims);
 const vecsReady = Promise.all(meta.vols.map(async ([v, a, n]) => {
   const b = await (await get(`${BASE}vec-${v}.bin`)).arrayBuffer();
@@ -138,7 +141,7 @@ function rrf(...lists) {
 let lastQ = null, order = [];
 async function run() {
   const q = S.q.trim();
-  history.replaceState(null, "", "?" + new URLSearchParams(Object.entries({wie: S.wie, q, modus: S.wie ? "" : S.mode, band: S.band, stand: S.stand,
+  history.replaceState(null, "", "?" + new URLSearchParams(Object.entries({wie: S.wie, q, modus: S.wie ? "" : S.mode, band: S.band, stand: S.stand, sprache: S.sprache,
     von: S.y0 || "", bis: S.y1 || "", dtype: params.get("dtype") || "", datei: params.get("datei") || ""}).filter(([, v]) => v)));
   $("#vwie").innerHTML = "";
   $("#vsnote").textContent = "";
@@ -151,7 +154,8 @@ async function run() {
       + `gibt es für ${Math.round(100 * have / vn)} % der Stellen ${S.band ? "dieses Bandes" : "aller Bände"}; die übrigen fehlen hier.`;
   }
   const bit = S.stand ? 1 << meta.staende.indexOf(S.stand) : 0;
-  const ok = k => k >= va && k < va + vn && (!bit || STAND[k] & bit) && (!S.y0 || YEAR[k] >= S.y0) && (!S.y1 || (YEAR[k] && YEAR[k] <= S.y1));
+  const lbit = S.sprache ? 1 << meta.sprachen.findIndex(([k]) => k === S.sprache) : 0;
+  const ok = k => k >= va && k < va + vn && (!bit || STAND[k] & bit) && (!lbit || LANG[k] & lbit) && (!S.y0 || YEAR[k] >= S.y0) && (!S.y1 || (YEAR[k] && YEAR[k] <= S.y1));
   if (S.wie) return runNear(ok);
   const useSem = S.mode !== "lex" && embed, useLex = S.mode !== "sem" || !embed;
   const lists = [];
@@ -222,15 +226,17 @@ const opts = a => a.map(s => `<option>${esc(s)}</option>`).join("");
 $("#vstand").innerHTML = `<option value="">alle Stände</option><optgroup label="XIII Orte">${opts(meta.staende.slice(0, meta.orte13))}</optgroup>`
   + `<optgroup label="Zugewandte">${opts(meta.staende.slice(meta.orte13))}</optgroup>`;
 $("#vstand").value = S.stand;
+$("#vsprache").innerHTML = '<option value="">alle Sprachen</option>' + meta.sprachen.map(([k, n]) => `<option value="${k}">mit ${n}</option>`).join("");
+$("#vsprache").value = S.sprache;
 $("#vy0").value = S.y0 || ""; $("#vy1").value = S.y1 || "";
 $("#vform").addEventListener("submit", ev => {
   ev.preventDefault();
   // «Mehr davon» bleibt beim Ändern der Filter stehen, bis eine Suche eingegeben wird
-  Object.assign(S, {wie: $("#vq").value.trim() ? "" : S.wie, q: $("#vq").value, mode: $("#vmode").value, band: $("#vband").value, stand: $("#vstand").value,
+  Object.assign(S, {wie: $("#vq").value.trim() ? "" : S.wie, q: $("#vq").value, mode: $("#vmode").value, band: $("#vband").value, stand: $("#vstand").value, sprache: $("#vsprache").value,
                     y0: +$("#vy0").value || 0, y1: +$("#vy1").value || 0, shown: PAGE});
   run();
 });
-["#vmode", "#vband", "#vstand"].forEach(s => $(s).addEventListener("change", () => $("#vform").requestSubmit()));
+["#vmode", "#vband", "#vstand", "#vsprache"].forEach(s => $(s).addEventListener("change", () => $("#vform").requestSubmit()));
 $("#vmore").addEventListener("click", () => { S.shown += PAGE; show(); });
 status("Bedeutungssuche lädt … bis dahin wörtliche Treffer.");
 modelReady.then(() => { if (embed) { status("Bedeutungssuche bereit.", "ok"); if (S.q && !S.wie) run(); } });
