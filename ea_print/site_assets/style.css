@@ -293,8 +293,12 @@ table.heat td { width: 13px; height: 16px; padding: 0;
   background: color-mix(in srgb, var(--accent) calc(var(--v) * 100%), var(--panel)); }
 
 /* Verwandte Abschiede (piece pages) */
-ol.rel li { margin: 0 0 8px; }
-details.weights { display: inline-block; margin-left: 8px; }
+/* own class: .rel is the small label of the register review */
+ol.verwandt { margin: 10px 0; padding-left: 2em; font: 1rem/1.35 var(--font-nav); }
+ol.verwandt li { margin: 0 0 10px; }
+ol.verwandt .meta { margin: 0; font-size: .9rem; }
+details.weights { margin: 6px 0; font: .95rem var(--font-nav); }
+details.weights summary { cursor: pointer; }
 details.weights label { display: inline-flex; align-items: center; gap: 4px; margin: 4px 12px 0 0; font: .9rem var(--font-nav); }
 details.weights input { width: 90px; }
 section.related button.more { font: .9rem var(--font-nav); }

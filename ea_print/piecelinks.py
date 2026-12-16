@@ -231,6 +231,6 @@ def related_section(pid: str, show: int = 10) -> str:
     return (f'<section class="related"><h2>Verwandte Abschiede</h2>'
             f'<p class="meta">Nach Referat (Einbettung), gemeinsamen Registereinträgen und Gesandten, Zeit, Tagungsort '
             f'und ausdrücklichen Verweisen.</p><details class="weights"><summary>Gewichte</summary>{sliders}</details>'
-            f'<ol class="rel" data-show="{show}">{"".join(h for _, h in rows)}</ol>'
+            f'<ol class="verwandt" data-show="{show}">{"".join(h for _, h in rows)}</ol>'
             f'{"<button class=more type=button>alle " + str(len(rows)) + " zeigen</button>" if len(rows) > show else ""}'
             '</section>')
