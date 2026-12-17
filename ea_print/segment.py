@@ -945,7 +945,8 @@ def herrschaft_titles(p: Piece) -> list[tuple]:
         parts, rest = titel.heading_parts(text)
         if parts and parts[0][0] == "2" and parts[0][1].startswith("Landschreiber") and [k for _, k in marks if k.isdigit()][-1:] == ["1"] \
                 and next((m[1] for lb, ls, _ in flow[at + 1:] if lb == "HEADING" and (m := re.match(r"\W*(\d+)\.\s", ls[0]))), "") == "2":
-            out.append(("TEXT", text, pbid))                  # "Art. 1. Verzeichniß der Landvögte. 2. Landschreiber.": an article
+            # "Art. 1. Verzeichniß der Landvögte und Landschreiber. 1. Landvögte. … 2. Landschreiber.": a list, no article 2
+            out.append(("TEXT", re.sub(r"^\W*2\.\s+", "", text), pbid))
             continue
         if any(len(t) >= (200 if k is None or titel.NOT_TITLE.search(t) else 320) for k, t, _ in parts):
             out.append(("TEXT", text, pbid))
