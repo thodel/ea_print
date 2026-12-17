@@ -32,20 +32,62 @@ def e(s) -> str:
 
 
 @cache
-def by_piece_ssrq() -> dict:
-    p = config.OUT_DIR / "verweise" / "by_piece.json"
-    return json.loads(p.read_text()) if p.exists() else {}
+def back_references() -> dict:
+    d = config.OUT_DIR / "verweise"
+    if (d / "ssrq.jsonl").exists() and not (d / "rueckverweise.json").exists():
+        raise SystemExit("out/verweise is older than the back references: run python -m ea_print.verweise")
+    return json.loads((d / "rueckverweise.json").read_text()) if (d / "rueckverweise.json").exists() else {}
+
+
+def place_name(anchor: str | None) -> str:
+    """The cited place within a piece: «Art. 43», «c», or the piece as a whole."""
+    if not anchor:
+        return ""
+    return f"Art. {anchor[4:]}" if anchor.startswith("art-") else anchor.removeprefix("p-")
+
+
+def cited_mark(pid: str, anchor: str | None) -> str:
+    """Beside an article or letter: the way to the later note at the end of the page, if the SSRQ cite this place."""
+    n = sum(1 for r in (back_references().get(pid) or {}).get("stueck", []) if anchor and r["anchor"] == anchor)
+    if not n:
+        return ""
+    tip = f"Nachträglicher Hinweis: {n} {'Verweis' if n == 1 else 'Verweise'} der Rechtsquellen (SSRQ) auf diese Stelle"
+    return f' <a class="rueck-marke" href="#rueck-{e(anchor)}" title="{tip}">↩ SSRQ{" " + str(n) if n > 1 else ""}</a>'
 
 
 def cited_section(pid: str) -> str:
-    """On a piece page (depth 3): where the SSRQ print volumes cite this piece."""
-    rows = by_piece_ssrq().get(pid) or []
-    if not rows:
+    """Last on a piece page (depth 3), set off from the edition: which pieces of the SSRQ print volumes cite this piece.
+    A note of this website, made from the citations in the SSRQ; the printed Abschiede do not have it."""
+    back = back_references().get(pid)
+    if not back:
         return ""
-    lis = "".join(f'<li><a href="{SSRQ_URL}{e(path)}">{e(title)}</a> <span class="meta">({e(raw)})</span></li>'
-                  for path, title, raw, _a in rows[:40])
-    return (f'<section class="notes"><h2>Zitiert in den SSRQ-Druckbänden</h2><ul>{lis}</ul>'
-            f'{"<p class=meta>… und " + str(len(rows) - 40) + " weitere</p>" if len(rows) > 40 else ""}</section>')
+
+    def li(r):
+        raw = " · ".join(f"«{e(x)}»" for x in r["raw"])
+        title = r["title"] if len(r["title"]) <= 160 else r["title"][:160].rsplit(" ", 1)[0] + " …"
+        return (f'<li><a href="{SSRQ_URL}{e(r["page"])}">SSRQ {e(r["label"])} ↗</a>{" " + e(title) if title else ""} '
+                f'<span class="meta">zitiert als {raw}</span></li>')
+
+    sure, page = back["stueck"], back["seite"]
+    body = ""
+    if sure:
+        groups: dict = {}
+        for r in sure:
+            groups.setdefault(r["anchor"], []).append(r)
+        if list(groups) == [None]:
+            body += f'<ul>{"".join(map(li, sure))}</ul>'
+        else:
+            rows = "".join((f'<dt id="rueck-{e(a)}"><a href="#{e(a)}">zu {e(place_name(a))}</a></dt>' if a else "<dt>zum Stück</dt>")
+                           + f'<dd><ul>{"".join(map(li, g))}</ul></dd>' for a, g in groups.items())
+            body += f'<dl class="sb">{rows}</dl>'
+    if page:
+        body += ('<h3>Nur über die Seite bestimmt</h3><p class="meta">Das Zitat führt auf eine Druckseite, auf der auch dieses Stück '
+                 f'steht; ob dieses gemeint ist, lässt sich daraus nicht sicher sagen.</p><ul>{"".join(map(li, page))}</ul>')
+    return ('<aside class="rueck" id="rueckverweise" aria-labelledby="rueck-titel">'
+            '<p class="rueck-kopf"><b>Nachträglicher Hinweis</b> – nicht Teil der gedruckten Abschiede</p>'
+            f'<h2 id="rueck-titel">{"Auf dieses Stück verweisen die Rechtsquellen" if sure else "Möglicher Verweis aus den Rechtsquellen"}</h2>'
+            '<p class="meta">Für diese Website ergänzt: Stücke der gedruckten Bände der Sammlung Schweizerischer Rechtsquellen (SSRQ), '
+            f'die auf diese Stelle der Abschiede verweisen. Maschinell aus den Zitaten gelesen.</p>{body}</aside>')
 
 
 @cache
@@ -117,10 +159,9 @@ def build_verweise(out: Path, page, write) -> dict:
     if not inn and not ss:
         return {}
     # SSRQ -> EA: matrix canton x Band, and the list
-    canton = lambda v: v.split("_")[0]   # noqa: E731
     bands = sorted({x["band"] for x in ss})
     roman = {1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII"}
-    mat = Counter((canton(x["ssrq_volume"]), x["band"]) for x in ss)
+    mat = Counter((x["ssrq_label"].split(" ")[0], x["band"]) for x in ss)      # «SG III/2, Nr. 55»
     kts = sorted({k for k, _ in mat}, key=lambda k: -sum(n for (a, _), n in mat.items() if a == k))
     mx = max(mat.values()) if mat else 1
     cell = lambda n: (f'<td style="background:rgba(210,25,56,{0.08 + 0.6 * n / mx:.2f})">{n}</td>' if n else "<td></td>")  # noqa: E731
@@ -135,12 +176,11 @@ def build_verweise(out: Path, page, write) -> dict:
         if x["level"] == "stueck":
             return f'<a href="{e(piece_href(x["piece"] + ("#" + x["anchor"] if x.get("anchor") else ""), "../"))}">{e(piece_label(x["piece"]))}</a>'
         if x["level"] == "seite":
-            idx = int(x["pb"].rsplit("_p", 1)[1]) - 1
-            return f'<a href="../v/{e(x["volume"])}/p.html#{idx}">{e(vol_label(x["volume"]))} S. {e(x["page"])}</a>'
+            return f'<a href="../v/{e(x["volume"])}/p.html#{x["page_index"]}">{e(vol_label(x["volume"]))} S. {e(x["page"])}</a>'
         if x["level"] == "band" and x.get("volume"):
             return f'<a href="../v/{e(x["volume"])}/index.html">{e(vol_label(x["volume"]))}</a>'
         return '<span class="meta">nicht auflösbar</span>'
-    srows = "".join(f'<tr><td><a href="{SSRQ_URL}{e(x["ssrq_page"])}">{e(x["ssrq_title"][:110])}</a></td>'
+    srows = "".join(f'<tr><td><a href="{SSRQ_URL}{e(x["ssrq_page"])}">{e(x["ssrq_label"])}</a> {e(x["ssrq_title"][:110])}</td>'
                     f'<td>{e(x["raw"])}</td><td>{target(x)}</td><td>{LV[x["level"]]}</td></tr>'
                     for x in sorted(ss, key=lambda x: (x["band"], x.get("volume") or "", x.get("page") or 0)))
     # inside the EA: volume -> volume
@@ -153,8 +193,9 @@ def build_verweise(out: Path, page, write) -> dict:
         '<h1>Verweise</h1><p class="intro">Zwei Arten von Verweisen: <b>innerhalb der Abschiede</b> (die Sammelverweise der '
         'Abschiede auf die Herrschaftsangelegenheiten und umgekehrt die Abschiede, die ein Herrschaftsartikel nennt) und '
         '<b>von den SSRQ-Druckbänden auf die Abschiede</b> (jede Zitierung «Eidg. Absch.», «Absch.», «EA» auf den Stückseiten '
-        f'der <a href="{SSRQ_URL}index.html">SSRQ-Druckbände</a>). Ebene: <b>Stück</b> = auf den Abschied (bzw. Artikel) '
-        'aufgelöst, <b>Seite</b> = auf die Seite, <b>Band</b> = nur auf den Band.</p>'
+        f'der <a href="{SSRQ_URL}index.html">SSRQ-Druckbände</a>); auf den Stückseiten der Abschiede stehen sie als «Nachträglicher '
+        'Hinweis», abgesetzt von der Edition. Ebene: <b>Stück</b> = auf den Abschied (bzw. Artikel) '
+        'aufgelöst, <b>Seite</b> = auf die Seite, <b>Band</b> = nur auf den Band, <b>unklar</b> = Angaben widersprechen sich.</p>'
         f'<h2>SSRQ → Abschiede</h2><p class="meta">{len(ss)} Zitierungen auf {len({x["ssrq_page"] for x in ss})} SSRQ-Stückseiten · '
         + " · ".join(f"{LV[k]}: {lv.get(k, 0)}" for k in ("stueck", "seite", "band", "unklar")) + '</p>'
         f'<h3>Nach Kanton der SSRQ und Band der Abschiede</h3>{matrix}'
