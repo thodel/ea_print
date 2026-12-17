@@ -124,7 +124,8 @@ def load_hls(path: Path = HLS_CSV, before: int = 1820) -> dict[str, list[dict]]:
         b, d = _year(r.get("bio.birth_date")), _year(r.get("bio.death_date"))
         if not ((b and b < before - 30) or (d and d < before)):
             continue
-        fn = _name_parts("x, " + (r.get("bio.first_name") or ""))[1]
+        fn = _name_parts("x, " + (r.get("bio.first_name") or ""))[1] or \
+            _name_parts("x, " + re.sub(r"\(.*?\)|\b(?:de|von)\b.*", "", r.get("title") or "").rsplit(" ", 1)[0])[1]
         rec = {"id": r["id"], "title": r.get("title"), "birth": b, "death": d, "fn": fn, "qid": r.get("wikidata_qid") or None,
                "gnd": r.get("gnd") or None, "stand": hls_stand(r.get("description") or ""),
                "desc": r.get("description") or ""}
@@ -187,12 +188,44 @@ def _stand(p: dict, envoys: dict) -> set:
     return st - {None}
 
 
+def _lived(p: dict, h: dict) -> bool:
+    """The years of the pieces that name the person (if known) reach into the adult life of the candidate."""
+    c = p.get("cited")
+    return not c or not (h["birth"] and c[1] < h["birth"] + 15 or h["death"] and c[0] > h["death"] + 2)
+
+
+def _one_of(persons: list[dict], n: Counter) -> None:
+    """One HLS article for persons with different forenames: it stays with those whose forenames are all the same as in
+    the article («Rämi, Simeon Tobias», not «Rämi, Johann Anton», for Tobie de Raemy); else with none of them."""
+    groups = defaultdict(list)
+    for p in persons:
+        if (h := (p.get("authority") or {}).get("hls")):
+            groups[h["id"]].append(p)
+    for ps in groups.values():
+        names = [_name_parts(p["label"])[1] for p in ps]
+        if all(_in_order(a, b) for a in names for b in names):
+            continue                                       # «Johann», «Johann Heinrich»: may be one man
+        title = norm(ps[0]["authority"]["hls"]["title"] or "").replace("c", "k").split()
+        john = {"hans": "iohann", "iohannes": "iohann", "ioh": "iohann"}
+        title = [john.get(x, x) for x in title]
+        said = lambda f: sum(1 for x in (john.get(x, x.replace("c", "k")) for x in f) if any(x == y or len(x) > 2 and len(y) > 2 and (x[:4] == y[:4]) for y in title))  # noqa: E731
+        best = max(said(f) for f in names)
+        for p, f in zip(ps, names):
+            if best == 0 or said(f) < best:
+                del p["authority"]
+                n["shared_dropped"] += 1
+
+
 def _match(label: str, fn: list[str], act, exact: bool, st: set, is_envoy: bool, pool: list[dict],
            common: int) -> list[dict]:
     """Candidates of one name pool (HLS or Wikidata records: id, fn, birth, death, stand, desc) for a register person."""
     size = len({x["id"] for x in pool})
     out = []
     for h in pool:
+        if not h["fn"]:
+            continue                                       # an article without a forename fits everybody of the name
+        if fn[1:] and fn[1] != "st" and not stand_of(fn[1]) and h["fn"][0] in ("iohann", "iohannes", "hans") and not h["fn"][1:]:
+            continue                                       # «Johannes» is not «Johann Caspar» nor «Johann Jakob»
         if not (_strict(fn, h["fn"]) or (size <= 3 and _in_order(fn, h["fn"]))):
             continue                                       # same forenames; more or fewer only for a rare surname
         if size > common and not (exact and ({h["stand"], h.get("born")} & st)):
@@ -260,6 +293,12 @@ def link(persons: list[dict], envoys: list[dict], hls: dict | None = None, ssrq:
             h["born"] = wd_born.get(str(h["id"]).lstrip("0")) or wd_qborn.get(h.get("qid"))
     variety = Counter(s for s, f in {(s, tuple(r["fn"])) for s, rs in s_sur.items() for r in rs})
     n = Counter()
+    forenames = {str(h["id"]): h["fn"] for hs in hls.values() for h in hs}
+
+    def forename(sur: str, w: dict) -> bool:
+        """An alias of Wikidata made a forename the surname: «Martir, Peter», Bellenz, is not Petrus Martyr Vermigli."""
+        return sur in forenames.get(str(w.get("hls") or ""), [])
+
     for p in persons:
         if "," not in p["label"]:
             continue
@@ -272,7 +311,7 @@ def link(persons: list[dict], envoys: list[dict], hls: dict | None = None, ssrq:
         # HLS
         is_envoy = bool(p.get("envoys"))
         cands = _match(p["label"], fn, act, exact, st, is_envoy, hls.get(sur, []), common)
-        if len({h["id"] for h in cands}) == 1:
+        if len({h["id"] for h in cands}) == 1 and _lived(p, cands[0]):
             h = cands[0]
             conf = "sicher" if exact and _strict(fn, h["fn"]) else "wahrscheinlich"
             auth["hls"] = {"id": h["id"], "conf": conf, "title": h["title"], "birth": h["birth"], "death": h["death"]}
@@ -282,9 +321,10 @@ def link(persons: list[dict], envoys: list[dict], hls: dict | None = None, ssrq:
                 auth["gnd"] = h["gnd"]
             n["hls_" + conf] += 1
         # Wikidata without an HLS article
-        if not auth.get("hls") and wd:
+        dead = len({h["id"] for h in cands}) == 1 and not auth       # the one article of the name is of another time
+        if not auth.get("hls") and not dead and wd:
             wc = _match(p["label"], fn, act, exact, st, is_envoy, wd.get(sur, []), common)
-            if len({w["id"] for w in wc}) == 1:
+            if len({w["id"] for w in wc}) == 1 and _lived(p, wc[0]) and not forename(sur, wc[0]):
                 w = wc[0]
                 conf = "sicher" if exact and _strict(fn, w["fn"]) else "wahrscheinlich"
                 auth["wd"] = {"id": w["id"], "conf": conf, "title": w["title"], "birth": w["birth"], "death": w["death"]}
@@ -333,9 +373,12 @@ def link(persons: list[dict], envoys: list[dict], hls: dict | None = None, ssrq:
             n["kf_" + kfs[0]["conf"]] += 1
         if auth:
             p["authority"] = auth
+    _one_of(persons, n)
     for ps_ in kf_by_name.values():                       # one KF person for two EA persons: neither
         if len(ps_) > 1:
             for p in ps_:
+                if "kf" not in p.get("authority", {}):
+                    continue
                 del p["authority"]["kf"]
                 n["kf_wahrscheinlich"] -= 1
                 if not p["authority"]:

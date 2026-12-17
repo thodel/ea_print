@@ -26,7 +26,7 @@ from pathlib import Path
 
 from lxml import etree
 
-from . import site_suchvergleich, chains, config, lang, piecelinks, site_extra, site_map, site_register, site_sections
+from . import site_suchvergleich, chains, config, lang, piecelinks, site_extra, site_map, site_register, site_sections, site_zeitschriften
 
 T = "{http://www.tei-c.org/ns/1.0}"
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
@@ -94,6 +94,7 @@ SECTIONS = [
     ("k/ketten.html", "Ketten", "die Gegenstände, die über mehrere Jahre wiederkehren, als Zeitlinie"),
     ("r/sankey.html", "Verflechtung", "die Verflechtung von Orten, Gesandten und Registertypen"),
     ("s/verweise.html", "Verweise", "die Verweise zwischen den Abschieden und von den SSRQ-Druckbänden auf die Abschiede"),
+    ("s/zeitschriften.html", "Zeitschriften", "die Aufsätze auf e-periodica, die die Abschiede anführen"),
     ("a/index.html", "Auswertung", "die Auswertung des Korpus"),
     ("s/sections.html", "Einleitungen", "die Vorworte und Verzeichnisse der Bände"),
 ]
@@ -280,6 +281,7 @@ def build(out: Path):
     build_simmap(out)
     site_extra.build_sankey(out, page, write)
     site_extra.build_verweise(out, page, write)
+    site_zeitschriften.build(out, page, write)
     site_extra.build_analysis(out, page, write, BUILD)
     sections = site_sections.build(out, page, write)
     karte = site_map.build(out, page, write)
@@ -468,7 +470,7 @@ def herrschaft_html(v: dict, r: dict) -> str:
     whole = mehr(r["id"], "Mehr davon: inhaltlich nahe Stellen in allen Bänden")
     body += f'<p class="meta">{whole}</p>' if whole else ""
     return (body + chains.chain_section(r["id"]) + piecelinks.related_section(r["id"]) + site_register.piece_section(r["id"])
-            + site_extra.cited_section(r["id"]))
+            + site_extra.cited_section(r["id"]) + site_zeitschriften.section(r["id"]))
 
 
 def piece_html(v: dict, r: dict) -> str:
@@ -533,7 +535,7 @@ def piece_html(v: dict, r: dict) -> str:
     whole = mehr(r["id"], "Mehr davon: inhaltlich nahe Stellen in allen Bänden")
     body += f'<p class="meta">{whole}</p>' if whole else ""
     return (body + chains.chain_section(r["id"]) + piecelinks.related_section(r["id"]) + site_register.piece_section(r["id"])
-            + site_extra.cited_section(r["id"]))
+            + site_extra.cited_section(r["id"]) + site_zeitschriften.section(r["id"]))
 
 
 def envoy_name(pid: str, i: int, name: str) -> str:

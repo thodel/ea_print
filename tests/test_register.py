@@ -471,3 +471,18 @@ def test_areas_table():
     assert len(rs) >= 10 and all(r["osm"] and r["period"] and r["note"] for r in rs)
     th = next(r for r in rs if r["area"] == "Landgrafschaft Thurgau")
     assert re.search(th["register"], "Thurgau, Landgrafschaft") and not re.search(th["register"], "Thurgauer Wachtordnung")
+
+
+def test_authority_other_people():
+    """Links that looked right by the name only: an article without a forename, a child, a forename taken for a surname."""
+    from ea_print.authority import link
+    def h(i, fn, b, d, title=""):
+        return {"id": i, "title": title, "birth": b, "death": d, "fn": fn, "qid": None, "gnd": None, "stand": None, "desc": ""}
+    hls = {"fucs": [h("1", [], 1624, 1689)], "fuks": [h("1", [], 1624, 1689)], "fehr": [h("2", ["iohannes"], 1763, 1823, "Johannes Fehr")],
+           "grob": [h("3", ["iost"], 1611, 1692, "Jost Grob")], "uermigli": [h("4", ["petrus", "martir"], 1499, 1562)]}
+    wd = {"martir": [dict(h("Q4", ["peter"], 1499, 1562), hls="4", born=None)]}
+    ps = [{"id": str(i), "type": "person", "label": x, "refs": [], "years": y, "cited": c} for i, (x, y, c) in enumerate([
+        ("Fuchs, Martin", [1649, 1680], [1649, 1660]), ("Fehr, Johann Jakob", [1778, 1830], [1795, 1795]), ("Grob, Jost", [1618, 1680], [1618, 1618]),
+        ("Martir, Peter, Lauis", [1549, 1555], [1554, 1554]), ("Grob, Jost", [1618, 1680], [1640, 1650])])]
+    link(ps, [], hls=hls, ssrq=({}, {}), wd=wd, kf=({}, {}))
+    assert [bool((p.get("authority") or {}).get("hls")) for p in ps] == [False, False, False, False, True]

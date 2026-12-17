@@ -663,3 +663,21 @@ Offen: rund 32 000 Ortsverweise ohne Punkt, darunter weitere Sachwörter und meh
   Artikel und Buchstaben, die zitiert werden, tragen eine Marke «↩ SSRQ», die dorthin führt.
 - Zwei SSRQ-Bände (Sargans, SG II/2/1) zitieren die Nummer ohne «Nr.»: `NUMBERED`.
 - Bei einem Bereich («Art. 87–97») steht der Rückverweis beim ersten Artikel.
+
+## Zeitschriften auf e-periodica (2026-12-17)
+
+- **e-periodica → Abschiede** (`ea_print.eperiodica`): 70 484 Beiträge über den MCP durchsucht, 8 686 mit Stichwort gelesen, Zitatstellen in
+  `data/eperiodica/` (nicht im Repo: Texte urheberrechtlich geschützt). Gelesen und aufgelöst mit `ea_print.ssrq_zitate`, dem Leser der
+  SSRQ-Rückverweise; hinzu kommen französische Formen, Hochzahlen, Seitenreihen, Datum neben dem Zitat, Erscheinungsjahr des Bandes
+  (Aufsätze vor 1874 meinen für Bd. 1 die Auflage von 1839).
+  Ergebnis: 13 603 Zitate in 876 Aufsätzen, 6 609 auf das Stück, 6 044 auf die Seite, 390 nur Band, 560 unklar; 2 770 Stücke.
+  Probe an 80 Zitaten mit unmittelbar folgendem Datum (nicht zur Auflösung benutzt): 74 auf den Tag, 77 innert 30 Tagen.
+- **Abschiede → Zeitschriften**: 188 Angaben im Apparat (Geschichtsfreund, Archiv, Anzeiger, Argovia), 184 einem Aufsatz zugeordnet;
+  am Volltext geprüft, sechs Fälle von Hand (`config/zeitschriften_fix.tsv`).
+- **Seiten**: Abschnitt «In Zeitschriften» auf 7 805 Stückseiten, Übersicht `s/zeitschriften.html`. Nur Bibliographie und Zitat, kein Text.
+- **Normdaten**: HLS-Artikel ohne Vornamen passten zu jeder Person des Namens, Lebensdaten wurden nur gegen den Band geprüft. Jetzt auch gegen
+  die Jahre der Stücke; 83 falsche oder unhaltbare Zuweisungen fallen weg, keine neue kommt hinzu.
+- **Links zu anderen Sammlungen** geprüft: SSRQ (1 933 Ziele), Quellenwerk (1 019) und die Gegenlinks aus SSRQ, QW und QSG (2 787) ohne tote Ziele.
+- Offen: rund 40 Zitate nennen einen Buchstaben, den unsere Gliederung des Stücks nicht kennt (Hinweis auf übersehene Buchstaben).
+
+Lauf: `eperiodica fetch` auf tei → `data/eperiodica/` → `superindex` → `python -m ea_print.eperiodica` → `site`.
