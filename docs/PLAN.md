@@ -670,7 +670,7 @@ Offen: rund 32 000 Ortsverweise ohne Punkt, darunter weitere Sachwörter und meh
   `data/eperiodica/` (nicht im Repo: Texte urheberrechtlich geschützt). Gelesen und aufgelöst mit `ea_print.ssrq_zitate`, dem Leser der
   SSRQ-Rückverweise; hinzu kommen französische Formen, Hochzahlen, Seitenreihen, Datum neben dem Zitat, Erscheinungsjahr des Bandes
   (Aufsätze vor 1874 meinen für Bd. 1 die Auflage von 1839).
-  Ergebnis: 13 603 Zitate in 876 Aufsätzen, 6 609 auf das Stück, 6 044 auf die Seite, 390 nur Band, 560 unklar; 2 770 Stücke.
+  Ergebnis: 13 660 Zitate in 876 Aufsätzen, 6 552 auf das Stück, 6 201 auf die Seite, 346 nur Band, 561 unklar; 2 765 Stücke.
   Probe an 80 Zitaten mit unmittelbar folgendem Datum (nicht zur Auflösung benutzt): 74 auf den Tag, 77 innert 30 Tagen.
 - **Abschiede → Zeitschriften**: 188 Angaben im Apparat (Geschichtsfreund, Archiv, Anzeiger, Argovia), 184 einem Aufsatz zugeordnet;
   am Volltext geprüft, sechs Fälle von Hand (`config/zeitschriften_fix.tsv`).

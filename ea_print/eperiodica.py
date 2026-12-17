@@ -238,6 +238,9 @@ def out_by(volume: str, year: int) -> bool:
     return year >= PRINTED.get(re.sub(r"_I{1,2}$", "", volume), 0) - 1
 
 
+LONG = 60        # printed pages: of the Toggenburg files in 6/2 (S. 2392–2624) the page says more than the piece
+
+
 class Locator:
     """The shared Finder, and what the words around a citation add: a date chooses among the pieces of a page, an
     article older than Bd. I of 1874 cites the edition of 1839."""
@@ -273,6 +276,8 @@ class Locator:
                 v = pid.split("-")[0]
                 return {**got, "volume": v, "piece": pid, "anchor": self.f.anchor(pid, c.get("let")), "level": "stueck", "why": "Seite und Datum",
                         "page_index": self.f.idx.get((v, page))}
+        if got["why"] == "einziges Stück der Seite" and len(self.f.span[got["piece"]]) > LONG:
+            return {**got, "piece": None, "pieces": [got["piece"]], "level": "seite", "why": "sehr langes Stück"}
         return got
 
 

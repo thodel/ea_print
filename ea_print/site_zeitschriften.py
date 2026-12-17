@@ -98,8 +98,10 @@ def section(pid: str) -> str:
         n = len(page)
         body += (f'<details><summary>{n} {"Aufsatz führt" if n == 1 else "Aufsätze führen"} eine Druckseite an, auf der auch dieses Stück steht</summary>'
                  f'<p class="meta">Ob dieses Stück gemeint ist, lässt sich aus der Seitenzahl allein nicht sagen.</p><ul>{lis}</ul></details>')
-    return ('<section class="notes" id="zeitschriften"><h2>In Zeitschriften (e-periodica)</h2>'
-            f'<p class="meta">Für diese Website ergänzt, maschinell aus den Zitaten gelesen; <a href="../../../s/zeitschriften.html">mehr dazu</a>.</p>{body}</section>')
+    return ('<aside class="rueck" id="zeitschriften" aria-labelledby="zs-titel">'            # the frame of site_extra.cited_section
+            '<p class="rueck-kopf"><b>Nachträglicher Hinweis</b> – nicht Teil der gedruckten Abschiede</p>'
+            '<h2 id="zs-titel">In Zeitschriften (e-periodica)</h2>'
+            f'<p class="meta">Für diese Website ergänzt, maschinell aus den Zitaten gelesen; <a href="../../../s/zeitschriften.html">mehr dazu</a>.</p>{body}</aside>')
 
 
 def build(out: Path, page, write) -> dict:
@@ -145,7 +147,7 @@ def build(out: Path, page, write) -> dict:
     body = (
         '<h1>Zeitschriften</h1><p class="intro">Aufsätze in Schweizer Geschichtszeitschriften auf <a href="https://www.e-periodica.ch">e-periodica</a> '
         '(ETH-Bibliothek Zürich), die die Abschiede anführen, und umgekehrt die Zeitschriften, die der Apparat der Abschiede nennt. '
-        'Ebene: <b>Stück</b> = auf den Abschied bestimmt, <b>Seite</b> = auf der Druckseite stehen mehrere Stücke, <b>Band</b> = ohne Seite und Nummer, '
+        'Ebene: <b>Stück</b> = auf den Abschied bestimmt, <b>Seite</b> = auf der Druckseite stehen mehrere Stücke, oder das Stück ist sehr lang, <b>Band</b> = ohne Seite und Nummer, '
         '<b>unklar</b> = die Angaben passen nicht zu den Bänden.</p>'
         f'<p class="meta">{len(d["rows"])} Zitate in {len(by)} Aufsätzen · ' + " · ".join(f"{LEVEL[k]}: {lv.get(k, 0)}" for k in LEVEL) +
         ' · Die Links führen auf den Anfang des Aufsatzes, die Seite steht daneben.</p>'
