@@ -587,6 +587,12 @@ Verzeichnisse (Bd. 4/2 I bis 6/2 I) hat ihr Stück. Ursachen und Abhilfe:
 Danach neu gebaut: Super-Register, Orte, Verweise, Auswertung, Einbettungen (185 neue Texte), Ähnlichkeitskarte, Verknüpfungen, Ketten
 (1 384, neue Kennungen), Website.
 
+**Titel in den Herrschaftsteilen** (2026-12-17, `ea_print/titel.py`): Viele Zwischentitel sind als Zeile des Lauftexts gelesen
+(«p. Unterganggericht der Vogtei Eggen.»), die Stufen (1. · A. · a. · α.) ergeben sich aus der Folge aller Zeichen einer Herrschaft
+(Strahlsuche, verträgt fehlende und verlesene Zeichen). `topic` ist die oberste Stufe, `sub` die unteren, mit « · » verbunden;
+`orte` hält «[Acht Orte: Art. 26–59 …]» des Titels beim ersten Artikel. Fehlt ein Titel im Text, gilt das gedruckte
+Inhaltsverzeichnis. Abgleich mit den Verzeichnissen (20 082 prüfbare Artikel): 13 statt 2 322 unter einem falschen Titel.
+
 **Beilagen und Anhang** (2026-12-06, Issue #11): Artikel von Verträgen und Mandaten («4.», «26. / 26.» ohne Titel) eröffnen kein
 Stück mehr, ausser es folgt ein Datum (die kurzen Anhangstücke von Bd. 1). Restfälle in `config/piece_no_fix.tsv` (Nummer 0).
 Bd. 7/1 hat jetzt die 10 Beilagen des gedruckten Verzeichnisses (vorher 37), der Anhang von Bd. 5/2 II 9 Stücke (vorher 16, die

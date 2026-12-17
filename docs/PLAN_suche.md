@@ -79,6 +79,9 @@ Treffer werden wie in Basel je **Abschied** zusammengefasst (beste Stelle zählt
   `vec/gemma_artikel.npy`; sie gehen den älteren vor. Gerechnet auf der CPU von asteraix (float32, 30 min; Kosinus zu den
   GPU-Vektoren ≥ 0,9997). `referat.npy` ist mit `scripts/run_embed.sh` ergänzt (45 807 Einheiten). Der Suchvergleich
   beruht weiter auf dem Stand vom 11.12.
+- **Nachtrag (17.12.2026):** Titel der nach Themen gegliederten Herrschaften berichtigt (rund 10 000 Artikel mit anderem
+  Titel, `ea_print/titel.py`). Weil der Titel Teil des eingebetteten Textes ist, sind diese Artikel neu eingebettet, wieder auf
+  der CPU von asteraix und mit qwen3-embedding-4b über tei; Ablage wie am 16.12.
 - Vorprüfung (nur semantisch, ohne qwen-4b und Lexik, je Abschied zusammengefasst), Vollständig@5 über alle 62
   Fragen: e5-small 0,19, embeddinggemma 0,37, Qwen3-0.6B 0,25. Italienische Fragen treffen bei allen kaum (≤ 0,08).
   Werte bei Fragen mit mehr als fünf Erwartungen können 1 nicht erreichen; die eigentliche Messung ist Schritt 3.
