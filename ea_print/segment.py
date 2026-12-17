@@ -32,7 +32,7 @@ from functools import cache
 
 from lxml import etree
 
-from . import config
+from . import config, titel
 from .ocr import fs_fix
 
 T = "{http://www.tei-c.org/ns/1.0}"
@@ -800,7 +800,6 @@ def year_part(text: str) -> tuple[int | bool, str] | None:
         return False, ""
     last = YEAR_LAST.findall(text.strip()) if m["rest"] else []      # "1785. (Man sehe …) 1786. Januar. …"
     return int(last[-1] if last else m["a"]), m["art"] or ""
-TOPIC_HEAD = re.compile(r"^\s*(?:([IVX]+|\d{1,2})\.|([a-z]{1,2})\.)?\s*(.+?)\.?\s*$")
 
 
 ART_IBID = re.compile(r"(?:Ibid\.?(?:\s*[a-z]{1,3}\.?)?|Ebend\w*\.?(?:\s*[a-z]{1,3}\.?)?)\s*$")
@@ -915,48 +914,131 @@ def split_articles(texts: list[str]) -> list[list[tuple[tuple[int, int] | None, 
     return out
 
 
-def record_herrschaft(p: Piece) -> dict:
-    topic, sub, year = None, None, None
+PART_TITLE = re.compile(r"(?:Lauis|Mendris|Luggarus|Mainthal|Bellenz|Uznach|Gaster)(?: oder [A-Z]\w+(?: [A-Z]\w+)?)?$")
+
+
+def herrschaft_titles(p: Piece) -> list[tuple]:
+    """The flow of a Herrschaft with its headings resolved: (label, value, pb id); for a heading the value is
+    ("year", year, rest), ("part", title), ("note", text) or ("title", depth, title, note, marker),
+    with depth and marker None for a heading without one."""
+    out: list[tuple] = []
+    marks: list[tuple[int, str]] = []            # (index in out, marker) since the last new start
+    runs = [marks]
+    section = (p.section or "").rstrip(". *)")
     by_year = False             # past a year heading: the part is divided by years, not by topics
+    flow = titel.inline_titles(p.flow)
+    for at, (lab, lines, pbid) in enumerate(flow):
+        text = dehyphen(lines).replace("**", "")
+        if lab != "HEADING" or titel.ART_NO.match(text):      # "734. (1765.)" is an article
+            out.append((lab if lab != "HEADING" else "TEXT", text, pbid))
+            continue
+        if (yp := year_part(text)) and len(text) < 200:
+            out.append(("HEADING", ("year", *yp), pbid))
+            by_year = True
+            continue
+        if by_year and re.match(r"\s*(?:\[.*\]|\d+|[a-z]{1,2}\.\s.*)\.?\s*$", text):
+            continue            # "[XIII und zugewandte Orte.]", a page number, "b. In Bollenz" within an account
+        if (m := re.match(r"(.{5,}?)\.\s+(1[2-8]\d\d)\.\s*$", text)) and m[1] == section:
+            out.append(("HEADING", ("year", int(m[2]), ""), pbid))            # "Grafschaft Uznach und Gaster. 1713."
+            by_year = True
+            continue
+        parts, rest = titel.heading_parts(text)
+        if parts and parts[0][0] == "2" and parts[0][1].startswith("Landschreiber") and [k for _, k in marks if k.isdigit()][-1:] == ["1"] \
+                and next((m[1] for lb, ls, _ in flow[at + 1:] if lb == "HEADING" and (m := re.match(r"\W*(\d+)\.\s", ls[0]))), "") == "2":
+            out.append(("TEXT", text, pbid))                  # "Art. 1. Verzeichniß der Landvögte. 2. Landschreiber.": an article
+            continue
+        if any(len(t) >= (200 if k is None or titel.NOT_TITLE.search(t) else 320) for k, t, _ in parts):
+            out.append(("TEXT", text, pbid))
+            continue
+        by_year = by_year and not parts
+        for k, t, note in parts:
+            if k is None:
+                t = re.sub(r"(?<=\w)\.\s+Inhalt$", "", t)           # "Rheinthal. Inhalt."
+            if k is None and (titel.CONTENTS.match(t) or re.fullmatch(r"[\d\s.]+", t)):
+                continue
+            if k is None and (t.startswith("Schirmortsangelegenheiten") or titel.same_title(t, section[:len(t) + 12], .75)):
+                marks = []
+                runs.append(marks)
+                out.append(("HEADING", ("part", None), pbid))
+            elif k is None and re.fullmatch(r"[\[(].*[\])]?", t):
+                out.append(("HEADING", ("note", t.strip("[]() .")), pbid))
+            else:
+                if k is not None:
+                    marks.append((len(out), k))
+                out.append(("HEADING", ("title", None if k is None else 0, t, note, k), pbid))
+        if rest:
+            out.append(("TEXT", rest, pbid))
+    # a heading without marker before a new "1." ("Mendris oder Mendrisio.") opens a part of its own
+    heads = [i for i, x in enumerate(out) if x[0] == "HEADING" and x[1][0] in ("title", "part")]
+    for n, i in enumerate(heads):
+        nxt = next((out[j][1] for j in heads[n + 1:] if out[j][1][0] == "part" or out[j][1][0] == "title" and out[j][1][4] is not None), ("part",))
+        if out[i][1][0] == "title" and out[i][1][4] is None and nxt[0] == "title" and nxt[4] in ("1", "I") and PART_TITLE.match(out[i][1][2]):
+            out[i] = ("HEADING", ("part", out[i][1][2]), out[i][2])
+            for r, run in enumerate(runs):
+                if run and run[0][0] < i < run[-1][0]:
+                    runs[r:r + 1] = [[x for x in run if x[0] < i], [x for x in run if x[0] > i]]
+                    break
+    for run in runs:
+        for (i, k), depth in zip(run, titel.levels([k for _, k in run])):
+            t, note = out[i][1][2:4]
+            out[i] = ("HEADING", ("title", depth, t, note, k), out[i][2])
+    return out
+
+
+def record_herrschaft(p: Piece) -> dict:
+    path: list[str] = []        # titles of the open levels
+    extra = part = None         # a heading without marker below them ("Landschreiber."); a part ("Mendris oder Mendrisio.")
+    topic, sub, year = None, None, None
+    below = False               # the headings belong under a topic of the Herrschaft before ("b. Zurzach." at the top of the page)
+    orte = ""                   # "[Acht Orte: Art. 26–59. …]" of the heading, kept with the first article under it
     arts: list[dict] = []
     intro: list[dict] = []      # lists before the first article: Landvögte, Landschreiber, …
-    blocks: list[tuple] = []    # (topic, sub, year, text, pb id)
-    for lab, lines, pbid in p.flow:
-        text = dehyphen(lines).replace("**", "")
-        if lab == "HEADING" and len(text) < 200:
-            if (yp := year_part(text)):
+    blocks: list[tuple] = []    # (topic, sub, year, text, pb id, orte)
+    for lab, val, pbid in herrschaft_titles(p):
+        if lab == "HEADING":
+            kind = val[0]
+            if kind == "note":
+                orte = f"{orte} {val[1]}".strip()
+                continue
+            if kind == "year":
                 # the topic before it headed a list ("Landschreiber zu Bellenz.", "Amtsrechnung."), not these articles
-                year, topic, sub, by_year = yp[0], None, None, True
-                if yp[1]:
-                    blocks.append((topic, sub, year, yp[1], pbid))
-                continue
-            if by_year and re.match(r"\s*(?:\[.*\]|\d+|[a-z]{1,2}\.\s.*)\.?\s*$", text):
-                continue        # "[XIII und zugewandte Orte.]", a page number, "b. In Bollenz" within an account
-            by_year = False
-            if (m := re.match(r"(.{5,}?)\.\s+(1[2-8]\d\d)\.\s*$", text)) and m[1] == (p.section or "").rstrip(". *)"):
-                year, topic, sub, by_year = int(m[2]), None, None, True       # "Grafschaft Uznach und Gaster. 1713."
-                continue
-            head, art, rest = text.partition("Art.")   # "Ortsstimmen für Beamtungen. Art. 19. (1684). …"
-            # "1. Verwaltung im Allgemeinen. a. Verwaltungs- und Rechnungssachen." -> topic + subtopic
-            for k, seg in enumerate(re.split(r"(?<=\.)\s+(?=[a-z]{1,2}\.\s)", head.strip())):
-                m = TOPIC_HEAD.match(seg)
-                if not m:
-                    continue
-                if m.group(2):
-                    sub = m.group(3)
-                elif k == 0:
-                    topic, sub, year = m.group(3), None, None
-            if not art:
-                continue
-            text = "Art." + rest
+                year, path, extra, part = val[1], [], None, None
+            elif kind == "part":
+                year, path, extra, part, orte, below = None, [], None, val[1], "", False
+            else:
+                _, depth, t, note, mark = val
+                if depth is None and path:
+                    extra = t
+                elif depth is None:
+                    path, extra = [], t
+                else:
+                    path, extra = path[:depth] + [t], None
+                    if depth == 0:
+                        year, orte, below = None, "", not re.match(r"[\dIVX]", mark)
+                orte = " ".join(x for x in (orte, note) if x)
+            full = path + ([extra] if extra else [])
+            topic = " · ".join(x for x in (part, full[0] if full else None) if x) or None
+            sub = " · ".join(full[1:]) or None
+            if kind == "year" and val[2]:
+                blocks.append((topic, sub, year, val[2], pbid, "", below))
+            continue
         if lab == "UNREAD":
             continue
         if lab == "ENVOYS":
-            intro.append({"head": topic, "text": text, "pb": pbid})
+            intro.append({"head": topic, "text": val, "pb": pbid})
             continue
-        blocks.append((topic, sub, year, text, pbid))
-    span = False
-    for (topic, sub, year, _, pbid), found in zip(blocks, split_articles([b[3] for b in blocks])):
+        if topic and (m := re.match(r"\s*(\[[^\]]*\]\.?)\s*", val)) and titel.NOTE.search(m[1]):
+            orte, val = m[1].strip("[]. "), val[m.end():]     # the Orte read into the text after the heading
+            if not val:
+                continue
+        blocks.append((topic, sub, year, val, pbid, orte, below))
+        orte = ""
+    span, pending = False, None             # pending: the Orte of a heading whose first article comes in a later block
+    for (topic, sub, year, _, pbid, orte, below), found in zip(blocks, split_articles([b[3] for b in blocks])):
+        if orte:
+            if pending:
+                intro.append({"head": pending[0], "text": f"[{pending[1]}]", "pb": pbid})
+            pending = (topic, orte)
         for n, x in found:
             if n is None:
                 if arts:
@@ -972,7 +1054,9 @@ def record_herrschaft(p: Piece) -> dict:
             elif y is None and arts and arts[-1]["topic"] == topic:
                 y = arts[-1]["year"]          # the year is printed only when it changes
             span = year is False
-            arts.append({"no": n[0], **({"to": n[1]} if n[1] > n[0] else {}), "topic": topic, "sub": sub, "year": y, "text": x, "pb": pbid})
+            arts.append({"no": n[0], **({"to": n[1]} if n[1] > n[0] else {}), "topic": topic, "sub": sub, "year": y, "text": x, "pb": pbid,
+                         **({"orte": pending[1]} if pending and pending[0] == topic else {}), **({"below": True} if below else {})})
+            pending = None
     for a in arts:
         a["absch"] = [{"no": int(m.group(1)), "sig": m.group(2)} for m in ABSCH.finditer(a["text"])]
         a["par"] = [int(m.group(1)) for m in PARA.finditer(a["text"])]
@@ -1225,10 +1309,19 @@ def move_tails(recs: list[dict]) -> None:
                 for x in reversed(r["intro"]):             # text before the first number continues the last article
                     prev["articles"][-1]["text"] += " " + x["text"]
                 r["intro"] = []
+                last = prev["articles"][-1]
+                for a in tail:                             # "b. Zurzach." printed on this page belongs under its "16. Locales."
+                    if not a["topic"]:
+                        a["topic"], a["sub"] = last["topic"], last.get("sub")
+                    elif a.pop("below", None) and last["topic"]:
+                        a["topic"], a["sub"] = last["topic"], " · ".join(x for x in (a["topic"], a["sub"]) if x)
                 prev["articles"] += tail
             else:
                 r["intro"] += [{"head": a["topic"], "text": f"{a['no']}. {a['text']}", "pb": a["pb"]} for a in tail]
         prev = r
+    for r in recs:
+        for a in r.get("articles") or []:
+            a.pop("below", None)
 
 
 def link_notes(recs: list[dict]) -> None:
@@ -1270,6 +1363,25 @@ def link_notes(recs: list[dict]) -> None:
         r["date_from"], r["date_to"], r["year"] = (tgt.get("date_from"), tgt.get("date_to"), tgt.get("year")) if tgt else (None, None, None)
 
 
+def fill_from_contents(tree, pieces: list[Piece], recs: list[dict]) -> int:
+    """Headings that only the printed contents of a Herrschaft have. Returns the number of articles concerned."""
+    pages: dict[int, list] = defaultdict(list)
+    page = 0
+    for el in tree.iterfind(".//t:body//*", NS):
+        tag = etree.QName(el).localname
+        if tag == "pb":
+            page = int(el.get(XML_ID).rsplit("_p", 1)[1])
+        elif tag == "ab":
+            pages[page].append((el.get("type"), "".join(el.itertext()).split("\n")))
+    done = 0
+    for p, r in zip(pieces, recs):
+        if r.get("articles") and any(a["topic"] for a in r["articles"]):
+            first = min(r["pages"] or [0])
+            at = int(r["articles"][0]["pb"].rsplit("_p", 1)[1])
+            done += titel.fill_titles(r["articles"], titel.contents([b for n in range(first, at + 1) for b in pages[n]]))
+    return done
+
+
 def run_volume(vol: dict) -> dict | None:
     src = config.OUT_DIR / "tei" / f"{vol['volume']}.xml"
     if not src.exists():
@@ -1277,6 +1389,7 @@ def run_volume(vol: dict) -> dict | None:
     tree = etree.parse(str(src))
     pieces, report = collect(tree, vol["volume"])
     recs = [record(p, report) for p in pieces]
+    report["titles_from_contents"] = fill_from_contents(tree, pieces, recs)
     link_notes(recs)
     move_tails(recs)
     out = config.OUT_DIR / "split"

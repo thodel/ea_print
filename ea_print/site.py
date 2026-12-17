@@ -438,9 +438,15 @@ def herrschaft_html(v: dict, r: dict) -> str:
             if cur_t:
                 out.append(f"<h3>{e(cur_t)}</h3>")
         if a["sub"] != cur_s:
+            # "Benedictinerkloster Rheinau · Rechte des Abts": only the levels that change
+            old, new = (cur_s or "").split(" · "), (a["sub"] or "").split(" · ")
             cur_s = a["sub"]
-            if cur_s:
-                out.append(f"<h4>{e(cur_s)}</h4>")
+            same = next((i for i, (x, y) in enumerate(zip(old, new)) if x != y), min(len(old), len(new)))
+            for i, t in enumerate(new[same:] if len(new) > same else []):
+                if t:
+                    out.append(f"<h{min(same + i, 2) + 4}>{e(t)}</h{min(same + i, 2) + 4}>")
+        if a.get("orte"):
+            out.append(f'<p class="meta">[{e(a["orte"])}]</p>')
         links = []
         for x in a.get("absch", []):
             h = href(x.get("piece"))

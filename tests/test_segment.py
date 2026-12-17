@@ -292,3 +292,51 @@ def test_year_heading_ends_list():
     assert [(a["no"], a["topic"], a["sub"], a["year"]) for a in r["articles"]] == [
         (1, None, None, 1649), (2, None, None, 1649), (3, None, None, 1650)]
     assert r["intro"][0]["head"] == "Landschreiber zu Bellenz"
+
+
+def test_heading_parts():
+    from ea_print.titel import heading_parts
+    parts, rest = heading_parts("18. Judicatur- und Competenzconflicte. A. Mit dem Bischof von Constanz. [Acht Orte: Art. 402—405. 411; "
+                                "Zürich und Bern: Art. 406.] a. Wegen Verantwortung der Obervögte.")
+    assert [(k, t) for k, t, _ in parts] == [("18", "Judicatur- und Competenzconflicte"), ("A", "Mit dem Bischof von Constanz"),
+                                             ("a", "Wegen Verantwortung der Obervögte")]
+    assert parts[1][2].startswith("Acht Orte: Art. 402") and rest == ""
+    assert heading_parts("f. Scharfrichter. Art. 384. (1745.) Es wird bewilligt.") == (
+        [("f", "Scharfrichter", "")], "Art. 384. (1745.) Es wird bewilligt.")
+    assert heading_parts("c. Zwischen dem Thurgau und den [sanctgallischen] Malefizgerichten.")[0][0][1].endswith("[sanctgallischen] Malefizgerichten")
+
+
+def test_heading_levels():
+    from ea_print.titel import levels
+    # "30. Stifte und Klöster": a. b.(a. b.) c.(a. b. c.) d. e.(a. b.) — the small letters on two levels
+    assert levels("30 a b a b c a b c d e a b f 31 a".split()) == [0, 1, 1, 2, 2, 1, 2, 2, 2, 1, 1, 2, 2, 1, 0, 1]
+    assert levels("18 A a b c B a b 19 a α b c d b c".split()) == [0, 1, 2, 2, 2, 1, 2, 2, 0, 1, 2, 2, 2, 2, 1, 1]
+    assert levels("12 A a i k 1 m B a 13".split()) == [0, 1, 2, 2, 2, 2, 2, 1, 2, 0]        # "1." for "l."
+    assert levels("6 I a b c II d e 7".split()) == [0, 1, 2, 2, 2, 1, 2, 2, 0]         # the letters run on
+
+
+def test_titles_in_running_text():
+    from types import SimpleNamespace
+    from ea_print.segment import record_herrschaft
+    flow = [("HEADING", ["Landgrafschaft Thurgau."], "p1"), ("HEADING", ["19. Justizsachen."], "p1"),
+            ("HEADING", ["m. Bestellung der Richter."], "p1"),
+            ("TEXT", ["Art. 686. (1770.) Man bleibt dabei. Absch. 208, § 34.", "n. Gerichtskosten und Taxen für Appella-", "tionsbriefe.",
+                      "Art. 687. (1760.) Der Landvogt berichtet. Absch. 201, § 36. || 688. (1761.) Zwei Punkte:", "a. Der erste Punkt.",
+                      "b. Der zweite Punkt. Absch. 217, § 37.", "o. Fürkauf. Art. 689. (1762.) Es wird ge-", "nehmigt. Absch. 217, § 38."], "p1"),
+            ("HEADING", ["690. (1765.)"], "p2"), ("TEXT", ["Einhellig genehmigt. Absch. 250, § 18."], "p2")]
+    r = record_herrschaft(SimpleNamespace(id="X-H1", volume="X", part="herrschaft", section="Landgrafschaft Thurgau.", flow=flow, notes=[],
+                                          pages=[1, 2], printed=["1", "2"], head_lines=[]))
+    assert [(a["no"], a["topic"], a["sub"]) for a in r["articles"]] == [
+        (686, "Justizsachen", "Bestellung der Richter"), (687, "Justizsachen", "Gerichtskosten und Taxen für Appellationsbriefe"),
+        (688, "Justizsachen", "Gerichtskosten und Taxen für Appellationsbriefe"), (689, "Justizsachen", "Fürkauf"),
+        (690, "Justizsachen", "Fürkauf")]
+    assert r["articles"][2]["text"].endswith("Der zweite Punkt. Absch. 217, § 37.") and "genehmigt" in r["articles"][3]["text"]
+
+
+def test_titles_from_contents():
+    from ea_print.titel import contents, fill_titles
+    e = contents([("INDEX", ["18. Judicatur.", "k. Wegen des Bereinigungsrechtes. 432-439.", "l. Wegen der Landesherr=", "lichkeit. 440-444.",
+                             "m. Wegen Obsignation. 445. 446.", "19. Justizsachen. 447."])])
+    assert e[2] == ("l", "Wegen der Landesherrlichkeit", [440, 441, 442, 443, 444]) and e[3][2] == [445, 446]
+    arts = [{"no": n, "topic": "Judicatur", "sub": "Wegen der Landesherrlichkeit"} for n in range(440, 447)]
+    assert fill_titles(arts, e) == 2 and arts[4]["sub"] == "Wegen der Landesherrlichkeit" and arts[5]["sub"] == "Wegen Obsignation"
