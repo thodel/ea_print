@@ -460,7 +460,7 @@ def herrschaft_html(v: dict, r: dict) -> str:
         more = "".join(f'<span id="art-{n}"></span>' for n in range(a["no"] + 1, a.get("to", a["no"]) + 1))
         nos = f'{a["no"]}–{a["to"]}' if a.get("to") else a["no"]
         out.append(f'<div class="item referat" id="art-{a["no"]}">{more}<b class="sig">Art. {nos}.</b> {yr}{rich_lang(a["text"])}{lk}'
-                   f'{mehr(r["id"] + "#art-" + str(a["no"]))}</div>')
+                   f'{mehr(r["id"] + "#art-" + str(a["no"]))}{site_extra.cited_mark(r["id"], "art-" + str(a["no"]))}</div>')
     body += f'<section class="edition"><h2>Artikel</h2>{"".join(out)}</section>'
     if r.get("notes"):
         body += ('<section class="notes"><h2>Anmerkungen</h2>' + "".join(f"<p>{rich_lang(n)}</p>" for n in r["notes"])
@@ -518,7 +518,7 @@ def piece_html(v: dict, r: dict) -> str:
         its = "".join(f'<div class="item {e(i["kind"].replace("+", "-"))}"{" id=" + chr(34) + e(i["pid"]) + chr(34) if i.get("pid") else ""} title="{e(ITEM_KIND_DE.get(i["kind"], i["kind"]))}">'
                       f'{"<b class=sig>" + e(i["sig"]) + ".</b> " if i["sig"] else ""}{rich_lang(i["text"])}'
                       f'{" " + target_html(i["target"]) if i.get("target") else ""}'
-                      f'{mehr(r["id"] + "#" + (i.get("pid") or "p-" + str(i.get("sig") or 0)))}</div>'
+                      f'{mehr(r["id"] + "#" + (i.get("pid") or "p-" + str(i.get("sig") or 0)))}{site_extra.cited_mark(r["id"], i.get("pid"))}</div>'
                       for i in r["items"])
         body += f'<section class="edition"><h2>Verhandlungen</h2>{its}</section>'
     if r.get("source"):

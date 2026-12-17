@@ -339,3 +339,18 @@ a.mehr { white-space: nowrap; }
 h4 + h5, h5 + h6 { margin-top: .4em; }
 main h5 { font-size: 1em; font-weight: 600; }
 main h6 { font-size: 1em; font-weight: 400; font-style: italic; }
+
+/* Rückverweise aus den SSRQ: a later note of this website, set off from the edition (no panel, dashed frame, own colour) */
+aside.rueck { margin: 44px 0 14px; padding: 12px 22px 14px; background: var(--cat-ann-pale); border: 2px dashed var(--cat-ann-dk); font: 1rem/1.45 var(--font-nav); }
+aside.rueck .rueck-kopf { margin: 0 0 8px; color: var(--cat-ann-dk); font-size: .95rem; }
+aside.rueck .rueck-kopf b { text-transform: uppercase; letter-spacing: .05em; }
+aside.rueck h2 { margin: 0 0 4px; font-size: 1.45rem; }
+aside.rueck h3 { margin: 16px 0 2px; font-size: 1.15rem; }
+aside.rueck ul { margin: 4px 0; padding-left: 1.1rem; }
+aside.rueck li { margin: 0 0 6px; }
+aside.rueck dl.sb dt { white-space: nowrap; padding-top: 4px; font-size: 1rem; line-height: 1.45; }
+aside.rueck dt:target { outline: 3px solid var(--cat-ann); outline-offset: 2px; }
+a.rueck-marke { margin-left: 6px; padding: 0 5px; white-space: nowrap; font: .85rem var(--font-nav); color: var(--cat-ann-dk);
+  background: var(--cat-ann-pale); border: 1px dashed var(--cat-ann-dk); text-decoration: none; }
+a.rueck-marke:hover { text-decoration: underline; }
+@media (max-width: 600px) { aside.rueck { padding: 10px 12px; } aside.rueck dl.sb { display: block; } aside.rueck dd { margin-bottom: 8px; } }

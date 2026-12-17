@@ -652,3 +652,14 @@ Offen: rund 32 000 Ortsverweise ohne Punkt, darunter weitere Sachwörter und meh
   Stücke (6/1 II: I.–XIX., vorher Akten 15–42 eines einzigen Abschnitts; 6/2 II: Erster Anhang I.–XXIII.), die Akten bleiben im Text.
   Nur für diese zwei Bände (`segment.ROMAN_ANHANG`); anderswo sind römische Zahlen Unterüberschriften.
 
+
+## Rückverweise aus den SSRQ (17.12.2026)
+
+- `ea_print/ssrq_zitate.py` liest die Zitate der Abschiede auf den SSRQ-Stückseiten (mehrere Stellen hinter einer Sigle, Seite,
+  Nummer, Buchstabe, Artikel, Beilage) und sucht das Stück. Sicher ist ein Stück nur, wenn sich Angaben gegenseitig stützen oder nur
+  ein Stück in Frage kommt; sonst bleibt es bei der Seite, beim Band oder bei «unklar».
+- `python -m ea_print.verweise` braucht die SSRQ-Seiten (`EA_SSRQ_PAGES`) und schreibt `out/verweise/rueckverweise.json`.
+- Auf der Stückseite steht am Schluss ein gestrichelt umrandeter Block «Nachträglicher Hinweis – nicht Teil der gedruckten Abschiede»;
+  Artikel und Buchstaben, die zitiert werden, tragen eine Marke «↩ SSRQ», die dorthin führt.
+- Zwei SSRQ-Bände (Sargans, SG II/2/1) zitieren die Nummer ohne «Nr.»: `NUMBERED`.
+- Bei einem Bereich («Art. 87–97») steht der Rückverweis beim ersten Artikel.
