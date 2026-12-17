@@ -25,6 +25,7 @@ ssh -o BatchMode=yes "$TEI" 'cd /home/dh/ea_print/data && /home/dh/ea_print/.ven
 .venv/bin/python -m ea_print.verweise
 .venv/bin/python -m ea_print.analysis
 [ -n "${EA_EMBED:-}" ] && scripts/run_embed.sh   # only changed texts are sent (cache on tei)
+.venv/bin/python -m ea_print.embed meta          # years and titles beside the vectors as they are now
 .venv/bin/python -m ea_print.piecelinks
 .venv/bin/python -m ea_print.chains
 EA_DATA_DIR=$PWD/data/gemini38 .venv/bin/python -m ea_print.site   # the prefaces are read from that pages.db; without it 14 of 19 are missing

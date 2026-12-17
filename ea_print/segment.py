@@ -759,6 +759,8 @@ def record(p: Piece, report: dict) -> dict:
     item_ids(items)
     if items and items[0]["sig"] is None:
         first = items[0]
+        if fix and h["date_text"] is None:                # the Anhang of vol. 1: the year opens the text, not the heading
+            first["text"] = re.sub(rf"^{fix[0]}\b", fix[1], first["text"])
         if h["date_text"] is None and (m := LEAD_DATE.match(first["text"])):
             h["date_text"] = m.group(1).strip()
             h["date_from"], h["date_to"], h["year"] = parse_date(h["date_text"])

@@ -340,3 +340,16 @@ def test_titles_from_contents():
     assert e[2] == ("l", "Wegen der Landesherrlichkeit", [440, 441, 442, 443, 444]) and e[3][2] == [445, 446]
     arts = [{"no": n, "topic": "Judicatur", "sub": "Wegen der Landesherrlichkeit"} for n in range(440, 447)]
     assert fill_titles(arts, e) == 2 and arts[4]["sub"] == "Wegen der Landesherrlichkeit" and arts[5]["sub"] == "Wegen Obsignation"
+
+
+def test_year_corrected_in_the_opening_of_the_text(monkeypatch):
+    """Anhang of vol. 1: the year stands at the head of the text; date_fix.tsv corrects it there too."""
+    from ea_print import segment
+
+    monkeypatch.setattr(segment, "date_fixes", lambda: {"EA_1-A0042": ("1295", "1293", "lesung")})
+    p = segment.Piece("EA_1", "anhang", 42, None, 42)
+    p.head_lines = ["42."]
+    p.flow = [("TEXT", ["1295, 26. Januar. Zürich. Vergleich, erneuert 1295."], "EA_1_p0402")]
+    r = segment.record(p, {})
+    assert (r["year"], r["date_from"]) == (1293, "1293-01-26")
+    assert r["items"][0]["text"] == "1293, 26. Januar. Zürich. Vergleich, erneuert 1295."

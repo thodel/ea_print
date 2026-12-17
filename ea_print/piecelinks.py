@@ -113,7 +113,7 @@ def main():
     def signals(a: str, b: str, cos: float | None, c1: float, ck: float) -> list:
         ra, rb = reg.get(a, set()), reg.get(b, set())
         shared = ra & rb
-        r = sum(idf[c] ** 2 for c in shared) / (norm.get(a, 1) * norm.get(b, 1)) if shared else 0.0
+        r = math.fsum(idf[c] ** 2 for c in shared) / (norm.get(a, 1) * norm.get(b, 1)) if shared else 0.0
         ea, eb = env.get(a, set()), env.get(b, set())
         g = len(ea & eb) / math.sqrt(len(ea) * len(eb)) if ea and eb else 0.0
         ya, yb = year.get(a), year.get(b)
@@ -125,6 +125,12 @@ def main():
 
     def score(s: list) -> float:
         return sum(w.get(k, 0) * s[i] for i, k in enumerate(SIGNALS))
+
+    def best(a: str, partners: Counter, n: int = 30) -> list[tuple[str, float]]:
+        """The n heaviest partners; of equal ones the nearest in time, then by id. (most_common took them in the order
+        of a set, which Python changes from run to run: 2,400 lists differed without any change in the data.)"""
+        ya = int(year.get(a) or 0)
+        return sorted(partners.items(), key=lambda t: (-round(t[1], 6), abs(int(year.get(t[0]) or 0) - ya), t[0]))[:n]
 
     out = config.OUT_DIR / "superindex" / "piecelinks.jsonl"
     stats = Counter()
@@ -138,10 +144,10 @@ def main():
                     for b in by_entry[c]:
                         if b != a:
                             rs[b] += idf[c] ** 2
-            for b, _ in rs.most_common(30):
+            for b, _ in best(a, rs):
                 cand.setdefault(b, None)
             es = Counter(b for c in env.get(a, ()) for b in by_env[c] if b != a)
-            for b, m in es.most_common(30):
+            for b, m in best(a, es):
                 if m >= 2:
                     cand.setdefault(b, None)
             for b in ver.get(a, ()):
@@ -151,7 +157,7 @@ def main():
             own = nb.get(a) or [("", 1.0)]
             c1, ck = own[0][1], own[-1][1]
             rows = [[b, *signals(a, b, c, c1, ck)] for b, c in cand.items()]
-            rows.sort(key=lambda r: -score(r[1:]))
+            rows.sort(key=lambda r: (-round(score(r[1:]), 9), r[0]))
             kept = rows[:keep] + [r for r in rows[keep:] if r[6]]
             stats["units"] += 1
             stats["links"] += len(kept)

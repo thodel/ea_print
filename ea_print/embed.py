@@ -20,6 +20,7 @@ import json
 import os
 import sqlite3
 import time
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -226,11 +227,37 @@ def reduce(X: np.ndarray, dims: int, block: int = 4096, center: bool = True) -> 
     return Y
 
 
+def refresh_meta() -> None:
+    """Year, number and title beside the vectors (referat.json, punkt.json, map_referat.json) after corrections in
+    out/split. The vectors stay: three digits of a date do not move them; texts that changed more need run_embed.sh."""
+    now = {u["id"]: u for u in units()}
+    n = Counter()
+    for name, rows in ((f, json.loads((OUT / f).read_text())) for f in ("referat.json", "punkt.json") if (OUT / f).exists()):
+        for r in rows:
+            u = now.get(r["id"] if name == "referat.json" else r["piece"])
+            for k in ("year", "no", "title"):
+                if u and k in r and r[k] != u[k] and not (name == "punkt.json" and "#art-" in r["id"]):
+                    r[k] = u[k]
+                    n[f"{name} {k}"] += 1
+        (OUT / name).write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")))
+    if (f := OUT / "map_referat.json").exists():
+        m = json.loads(f.read_text())
+        at = {k: m["fields"].index(k) for k in ("year", "no", "title")}
+        for r in m["rows"]:
+            for k, i in at.items():
+                if (u := now.get(r[0])) and r[i] != u[k]:
+                    r[i] = u[k]
+                    n[f"{f.name} {k}"] += 1
+        f.write_text(json.dumps(m, ensure_ascii=False, separators=(",", ":")))
+    print("embed: meta refreshed", dict(n) or "(nothing changed)")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", nargs="?", default="referat", choices=list(INSTRUCT))
+    ap.add_argument("kind", nargs="?", default="referat", choices=[*INSTRUCT, "meta"],
+                    help="meta: no vectors, only year, number and title after corrections in out/split")
     kind = ap.parse_args().kind
-    embed_points() if kind == "punkt" else embed(kind)
+    refresh_meta() if kind == "meta" else embed_points() if kind == "punkt" else embed(kind)
 
 
 if __name__ == "__main__":

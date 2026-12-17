@@ -44,16 +44,22 @@ def graph(links: dict[str, list], w: dict, k: int, min_score: float) -> nx.Graph
 
 
 def communities(g: nx.Graph, resolution: float, max_size: int, seed: int) -> list[set[str]]:
-    out, todo = [], [(set(g), resolution)]
+    # numbers instead of ids: a set of strings has another order in every run of Python, and louvain follows it
+    ids = sorted(g)
+    no = {x: i for i, x in enumerate(ids)}
+    edges = sorted((*sorted((no[a], no[b])), d["weight"]) for a, b, d in g.edges(data=True))
+    out, todo = [], [(set(range(len(ids))), resolution)]
     while todo:
         nodes, r = todo.pop()
-        sub = g.subgraph(nodes)
+        sub = nx.Graph()
+        sub.add_nodes_from(sorted(nodes))
+        sub.add_weighted_edges_from(e for e in edges if e[0] in nodes and e[1] in nodes)
         parts = nx.community.louvain_communities(sub, weight="weight", resolution=r, seed=seed)
         for c in parts:
             if len(c) > max_size and len(parts) > 1 and r < resolution * 64:
                 todo.append((c, r * 2))
             else:
-                out.append(set(c))
+                out.append({ids[i] for i in c})
     return out
 
 
@@ -89,7 +95,7 @@ def nameable(t: str) -> bool:
 def split_gaps(g: nx.Graph, c: set[str], year: dict, gap: int, bridge: int) -> list[set[str]]:
     """Cut a chain where `gap` or more years pass without a piece, unless at least `bridge` links cross the gap:
     a matter that rests for decades and comes back keeps its links over the pause, a stray neighbour does not."""
-    ms = sorted((x for x in c if year.get(x)), key=lambda x: year[x])
+    ms = sorted((x for x in c if year.get(x)), key=lambda x: (year[x], x))
     parts, cur = [], []
     for i, x in enumerate(ms):
         if cur and year[x] - year[cur[-1]] >= gap:
@@ -214,7 +220,7 @@ def same_names(chains: list[dict]) -> tuple[list[dict], int, int]:
                 own = Counter(w for m, _ in ch["members"] for w in (arts.get(m) or (None, set()))[1])
                 other = {w for c in rest if c is not ch for m, _ in c["members"] for w in (arts.get(m) or (None, set()))[1]}
                 low = lab.lower()
-                cand = [w for w, k in own.most_common() if w not in other and w not in STOP and w.lower() not in low
+                cand = [w for w, k in sorted(own.items(), key=lambda t: (-t[1], t[0])) if w not in other and w not in STOP and w.lower() not in low
                         and k * 2 >= len(ch["members"])]
                 ch["label"] = f"{lab} · {cand[0]}" if cand else f'{lab} ({ch["years"][0]}–{ch["years"][1]})'
                 named += 1
@@ -247,7 +253,7 @@ def main():
         if len(c) < cs["min_size"] or len(yrs) < cs["min_years"]:
             continue
         sub = g.subgraph(c)
-        centre = max(c, key=lambda x: sub.degree(x, weight="weight"))
+        centre = max(sorted(c), key=lambda x: round(sum(sorted(d["weight"] for d in sub[x].values())), 9))
         members = sorted(c, key=lambda x: (titles.get(x, ("", 0))[1] or 0, x))
         lab, terms = label(members, reg, df, len(docs), names, centre_title(centre, titles, docs))
         if sum("#" in x for x in members) * 2 > len(members):  # Herrschaft articles: the register is the section's

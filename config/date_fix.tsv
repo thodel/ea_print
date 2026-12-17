@@ -1,10 +1,34 @@
 id	read	year	where	evidence
+EA_1-0050	1351	1331	lesung	Reihenfolge, Bild, Wochentag
 EA_1-0065	1359	1339	lesung	Reihenfolge, Kopfzeile, Bild
 EA_1-0239	1405	1403	lesung	Reihenfolge, Kopfzeile, Bild
 EA_1-0240	1405	1403	lesung	Reihenfolge, Kopfzeile, Bild
 EA_1-0242	1405	1403	lesung	Reihenfolge, Kopfzeile, Bild
 EA_1-0243	1405	1403	lesung	Reihenfolge, Kopfzeile, Bild
 EA_1-0244	1405	1403	lesung	Reihenfolge, Kopfzeile, Bild
+EA_1-A0041	1295	1293	lesung	Reihenfolge, Bild, Wochentag
+EA_1-A0042	1295	1293	lesung	Reihenfolge, Bild
+EA_1-A0043	1295	1293	lesung	Reihenfolge, Bild
+EA_1-A0044	1295	1293	lesung	Reihenfolge, Bild
+EA_1-A0045	1295	1293	lesung	Reihenfolge, Bild
+EA_1-A0121	1522	1322	lesung	Reihenfolge, Bild
+EA_1-A0122	1522	1322	lesung	Reihenfolge, Bild
+EA_1-A0123	1522	1322	lesung	Reihenfolge, Bild
+EA_1-A0124	1525	1323	lesung	Reihenfolge, Bild
+EA_1-A0125	1525	1323	lesung	Reihenfolge, Bild
+EA_1-A0148	1351	1331	lesung	Reihenfolge, Bild, Wochentag
+EA_1-A0149	1352	1332	lesung	Reihenfolge, Bild, Wochentag
+EA_1-A0150	1352	1332	lesung	Reihenfolge, Bild
+EA_1-A0154	1354	1334	lesung	Reihenfolge, Bild, Wochentag
+EA_1-A0155	1354	1334	lesung	Reihenfolge, Bild
+EA_1-A0156	1355	1335	lesung	Reihenfolge, Bild
+EA_1-A0157	1355	1335	lesung	Reihenfolge, Bild
+EA_1-A0158	1355	1335	lesung	Reihenfolge, Bild
+EA_1-A0203	1345	1343	lesung	Reihenfolge, Bild, Wochentag
+EA_1-A0204	1345	1343	lesung	Reihenfolge, Bild
+EA_1-A0205	1345	1343	lesung	Reihenfolge, Bild
+EA_1-A0206	1345	1343	lesung	Reihenfolge, Bild
+EA_1-A0207	1345	1343	lesung	Reihenfolge, Bild
 EA_3_1-0458	1495	1493	lesung	Reihenfolge, Kopfzeile, Bild, Wochentag
 EA_3_1-0459	1495	1493	lesung	Reihenfolge, Kopfzeile, Bild, Wochentag
 EA_3_1-0465	1495	1493	lesung	Reihenfolge, Kopfzeile, Wochentag

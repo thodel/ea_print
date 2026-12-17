@@ -33,6 +33,7 @@ import numpy as np
 from . import config
 from .lang import LANG_DE, LANGS, MIN_WORDS, languages
 from .ocr import fs_fix
+from .segment import date_fixes
 from .suchvergleich import SETS, STOP, doc, tokens
 
 SRC = config.OUT_DIR / "suche"
@@ -245,6 +246,13 @@ def build_fulltext(out: Path, write) -> int:
             # the export is older than some readings corrected since (config/fs_fix.tsv); the vectors stay valid
             r["parts"] = [fs_fix(x) for x in r["parts"]]
             rows[r["id"]] = r
+    pm, am = piece_meta(), art_meta()
+    fixes = date_fixes()                                        # and than the years corrected in config/date_fix.tsv
+    for r in rows.values():
+        if "#art-" not in r["id"] and (m := pm.get(p := r["piece"])):
+            r["year"] = m[1]
+            if f := fixes.get(p):
+                r["parts"] = [re.sub(rf"^{f[0]}\b", f[1], r["parts"][0]), *r["parts"][1:]]
     ids = [u for s in SETS for u in json.loads((SRC / "vec" / f"{s}_ids.json").read_text())]
     X = np.vstack([np.load(SRC / "vec" / f"{MODEL}_{s}.npy") for s in SETS])
     # the articles as they are today: vectors where the text is the same, else none (zeros)
@@ -270,7 +278,6 @@ def build_fulltext(out: Path, write) -> int:
     for k, u in enumerate(ids):
         if u in stale:
             SC[k], QS[k] = 0, 0
-    pm, am = piece_meta(), art_meta()
     d = out / "s" / "volltext"
     d.mkdir(parents=True, exist_ok=True)
 

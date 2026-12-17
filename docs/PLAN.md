@@ -583,6 +583,13 @@ Verzeichnisse (Bd. 4/2 I bis 6/2 I) hat ihr Stück. Ursachen und Abhilfe:
   erhalten.
 - **31 Jahre berichtigt** (`config/date_fix.tsv`): 25-mal verlesen (fette 3 als 5), 6-mal Druckfehler («1475» statt 1547), alle durch
   die Kopfzeile bestätigt, viele auch durch den Wochentag.
+- **24 weitere Jahre in EA 1 berichtigt** (2026-12-17, jetzt 55): Nr. 50 (1331) und im Anhang Nr. 41–45 (1293), 121–123 (1322),
+  124–125 (1323), 148 (1331), 149–150 (1332), 154–155 (1334), 156–158 (1335), 203–207 (1343). Alle verlesen (fette 3 als 5), am Scan
+  geprüft, sechs auch am Wochentag. Gefunden über die Zeitfolge: kein Stück mit Nummer in EA 1 fällt mehr heraus. Im Anhang steht
+  das Jahr am Anfang des Texts; `segment` berichtigt es jetzt auch dort.
+- **Verwandte Stücke und Ketten sind jetzt reproduzierbar.** Bei Gleichstand entschied bisher die Reihenfolge einer Python-Menge, die
+  bei jedem Lauf wechselt (rund 2400 andere Listen bei gleichen Daten). Jetzt geht das zeitlich nähere Stück vor, dann die Kennung.
+  `python -m ea_print.embed meta` führt Jahr und Titel neben den Vektoren nach Korrekturen nach, ohne neu einzubetten.
 
 Danach neu gebaut: Super-Register, Orte, Verweise, Auswertung, Einbettungen (185 neue Texte), Ähnlichkeitskarte, Verknüpfungen, Ketten
 (1 384, neue Kennungen), Website.
