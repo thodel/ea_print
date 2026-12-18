@@ -180,7 +180,7 @@ Variante auf denselben 30 Seiten (< 1 $). Die Folgeschritte (Trennung, Register)
 | **P5** Register + Super-Register | 1 261 Registerseiten → Einträge → Cluster | Auflösung der Seitenverweise auf Stücke ≥ 95 % |
 | **P6** Verknüpfung | SSRQ/HLS/KF/HBLS/Wikidata, Gesandte → Personen | Präzision in Stichprobe |
 | **P7** Site + Querverweise | ea_print_pages; SSRQ→EA-Links in ssrq_print_pages | öffentlich |
-| **P8** (später) | EA_1_1839, Register Bd. 1, fehlender Teil von Bd. 5/2 beschaffen; MCP | |
+| **P8** (später) | ~~EA_1_1839, Register Bd. 1, fehlender Teil von Bd. 5/2 beschaffen~~ (erledigt 30.11./1.12., siehe «Lücken»); MCP | |
 
 P0 und P1 sind in einem Tag machbar und blockieren nichts bei SSRQ/Telefonbüchern.
 
