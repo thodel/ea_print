@@ -19,7 +19,8 @@ const BASE = "volltext/", TOP = 1000, RRF_K = 60, PAGE = 20;
 const params = new URLSearchParams(location.search);
 // q4 with a plain Gather: model_q4 uses GatherBlockQuantized, which onnxruntime-web (wasm) lacks
 const DTYPE = params.get("dtype") || "q4", FILE = params.get("datei") || (DTYPE === "q4" ? "model_no_gather" : "model");
-const S = {wie: params.get("wie") || "", q: params.get("q") || "", mode: params.get("modus") || "kombi", band: params.get("band") || "", stand: params.get("stand") || "", sprache: params.get("sprache") || "",
+const SORTS = ["", "alt", "neu"];
+const S = {wie: params.get("wie") || "", q: params.get("q") || "", mode: params.get("modus") || "kombi", sort: SORTS.includes(params.get("sort")) ? params.get("sort") : "", band: params.get("band") || "", stand: params.get("stand") || "", sprache: params.get("sprache") || "",
            y0: +(params.get("von") || 0), y1: +(params.get("bis") || 0), shown: PAGE};
 const status = (t, cls = "") => { $("#vstatus").innerHTML = t; $("#vstatus").className = "meta " + cls; };
 
@@ -141,7 +142,7 @@ function rrf(...lists) {
 let lastQ = null, order = [];
 async function run() {
   const q = S.q.trim();
-  history.replaceState(null, "", "?" + new URLSearchParams(Object.entries({wie: S.wie, q, modus: S.wie ? "" : S.mode, band: S.band, stand: S.stand, sprache: S.sprache,
+  history.replaceState(null, "", "?" + new URLSearchParams(Object.entries({wie: S.wie, q, modus: S.wie ? "" : S.mode, sort: S.sort, band: S.band, stand: S.stand, sprache: S.sprache,
     von: S.y0 || "", bis: S.y1 || "", dtype: params.get("dtype") || "", datei: params.get("datei") || ""}).filter(([, v]) => v)));
   $("#vwie").innerHTML = "";
   $("#vsnote").textContent = "";
@@ -194,17 +195,27 @@ async function runNear(ok) {
   status(embed ? "Bedeutungssuche bereit." : "");
   show();
 }
+// #13: the hits in order of year (same year: by relevance, the sort is stable; no year: at the end)
+function sorted() {
+  if (!S.sort) return order;
+  const y = h => h.meta[1] ?? null, dir = S.sort === "neu" ? -1 : 1;
+  return [...order].sort((a, b) => (y(a) === null) - (y(b) === null) || dir * ((y(a) ?? 0) - (y(b) ?? 0)));
+}
+const decade = y => y === null || y === undefined ? "ohne Jahr" : `${Math.floor(y / 10) * 10}er Jahre`;
 const mark = (text, words) => esc(text).replace(/[\p{L}ſ]+/gu, w => words.has(norm(w)) ? `<mark>${w}</mark>` : w);
 function show() {
   const {words} = lastQ;
   const how = lastQ.near ? "ähnlich, nach den qwen-Vektoren" : lastQ.sem && lastQ.lex ? "kombiniert" : lastQ.sem ? "nach Bedeutung" : "wörtlich";
-  $("#vcount").textContent = order.length ? `${order.length}${order.length >= 400 ? "+" : ""} Abschiede und Artikel (${how})` : "Keine Treffer.";
-  $("#vhits").innerHTML = order.slice(0, S.shown).map(({d, v, meta: [lab, year, link], places}) => {
+  const by = S.sort === "alt" ? ", älteste zuerst" : S.sort === "neu" ? ", jüngste zuerst" : "";
+  $("#vcount").textContent = order.length ? `${order.length}${order.length >= 400 ? "+" : ""} Abschiede und Artikel (${how}${by})` : "Keine Treffer.";
+  let last;
+  $("#vhits").innerHTML = sorted().slice(0, S.shown).map(({d, v, meta: [lab, year, link], places}) => {
+    const sep = S.sort && decade(year) !== last ? `<li class="vdec">${esc(last = decade(year))}</li>` : "";
     const p = places[0], href = link + (p.anchor ? "#" + p.anchor : "");
     const kind = p.anchor.startsWith("akt") ? "Aktenstück" : p.anchor.startsWith("p-") ? "Punkt" : p.anchor.startsWith("art-") ? "Artikel" : "Abschied";
     const more = places.length > 1 ? ` · ${places.length - 1} weitere Stelle${places.length > 2 ? "n" : ""}` : "";
-    const mehr = p.id ? ` · <a class="mehr" href="?wie=${encodeURIComponent(p.id)}">Mehr davon</a>` : "";
-    return `<li class="vt"><a href="${esc(href)}"><b>${esc(lab)}</b></a> <span class="meta">${esc(meta.labels[v] || v)}${year ? " · " + year : ""} · ${kind}${more}${mehr}</span>
+    const mehr = p.id ? ` · <a class="mehr" href="?wie=${encodeURIComponent(p.id)}${S.sort ? "&sort=" + S.sort : ""}">Mehr davon</a>` : "";
+    return `${sep}<li class="vt"><a href="${esc(href)}"><b>${esc(lab)}</b></a> <span class="meta">${esc(meta.labels[v] || v)}${year ? " · " + year : ""} · ${kind}${more}${mehr}</span>
       <p>${mark(p.text, words)}${p.text.length >= 240 ? " …" : ""}</p></li>`;
   }).join("");
   $("#vmore").hidden = order.length <= S.shown;
@@ -221,6 +232,7 @@ window.eaNear = async (id, n = 5) => {
 // ---- form
 $("#vq").value = S.q;
 $("#vmode").value = S.mode;
+$("#vsort").value = S.sort;
 $("#vband").innerHTML = '<option value="">alle Bände</option>' + meta.vols.map(([v]) => `<option value="${v}">${esc(meta.labels[v] || v)}</option>`).join("");
 $("#vband").value = S.band;
 const opts = a => a.map(s => `<option>${esc(s)}</option>`).join("");
@@ -233,12 +245,19 @@ $("#vy0").value = S.y0 || ""; $("#vy1").value = S.y1 || "";
 $("#vform").addEventListener("submit", ev => {
   ev.preventDefault();
   // «Mehr davon» bleibt beim Ändern der Filter stehen, bis eine Suche eingegeben wird
-  Object.assign(S, {wie: $("#vq").value.trim() ? "" : S.wie, q: $("#vq").value, mode: $("#vmode").value, band: $("#vband").value, stand: $("#vstand").value, sprache: $("#vsprache").value,
+  Object.assign(S, {wie: $("#vq").value.trim() ? "" : S.wie, q: $("#vq").value, mode: $("#vmode").value, sort: $("#vsort").value, band: $("#vband").value, stand: $("#vstand").value, sprache: $("#vsprache").value,
                     y0: +$("#vy0").value || 0, y1: +$("#vy1").value || 0, shown: PAGE});
   run();
 });
 ["#vmode", "#vband", "#vstand", "#vsprache"].forEach(s => $(s).addEventListener("change", () => $("#vform").requestSubmit()));
 $("#vmore").addEventListener("click", () => { S.shown += PAGE; show(); });
+// the order of the hits only: no new search, the URL follows
+$("#vsort").addEventListener("change", () => {
+  S.sort = $("#vsort").value; S.shown = PAGE;
+  const u = new URLSearchParams(location.search); S.sort ? u.set("sort", S.sort) : u.delete("sort");
+  history.replaceState(null, "", "?" + u);
+  if (lastQ) show();
+});
 status("Bedeutungssuche lädt … bis dahin wörtliche Treffer.");
 modelReady.then(() => { if (embed) { status("Bedeutungssuche bereit.", "ok"); if (S.q && !S.wie) run(); } });
 run();
