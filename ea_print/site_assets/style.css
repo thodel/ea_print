@@ -321,6 +321,7 @@ ul.terms { columns: 2; }
 .reg li.vt { border-left-color: var(--cat-source); }
 .reg li.vt p { margin: 4px 0 0; }
 .reg li.vt mark { background: #fbe3a4; padding: 0 1px; }
+.reg li.vdec { background: none; border: 0; border-bottom: 1px solid var(--border); padding: 14px 0 2px; margin: 4px 0 0; font-weight: 600; color: var(--muted, #666); }
 #vstatus.warn { color: #a33; }
 .vwie:not(:empty) { background: var(--panel); border: 1px solid var(--border); border-left: 6px solid var(--cat-pers); padding: 10px 14px; }
 a.mehr { white-space: nowrap; }
